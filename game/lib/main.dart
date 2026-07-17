@@ -167,15 +167,16 @@ class MenuGame extends FlameGame with KeyboardEvents {
               book = null;
             };
         } else {
-          await _enterMap();
+          // Dev: ?scene=fight skips the opening cutscene, hands control over,
+          // and spawns a live goblin next to the player so First Blood combat
+          // can be exercised directly. Not a shipping path.
+          await _enterMap(skipCutscene: scene == 'fight');
           inGame = true;
         }
-        // Dev: ?scene=fight spawns a live goblin next to the player and hands
-        // control over, so First Blood combat can be exercised without the
-        // event-flag gate. Not a shipping path.
         if (scene == 'fight') {
           gameWorld.control = true;
-          gameWorld.enemiesRun = true;
+          gameWorld.enemiesRun = false; // stand still so the swing lines up
+          gameWorld.player.dir = Dir.right; // face the goblin
           final t = gameWorld.enemyDb?.type(1);
           if (t != null) {
             gameWorld.enemies.add(Enemy(t, 1, gameWorld.player.tileX + 1,
@@ -347,7 +348,6 @@ class MenuGame extends FlameGame with KeyboardEvents {
       gameWorld.stepRoutes();
       gameWorld.stepFrame();
       _annAnim?.step(frame * 1000); // the fire/'0' teach hint animates
-      _stepAttack(frame); // FIRE swing: scan hits, end on anim done
       final ha = _heroAnim, hs = _heroSheet;
       if (ha != null && hs != null) {
         // While swinging, the body plays the attack anim (set by _fire); don't
@@ -387,6 +387,9 @@ class MenuGame extends FlameGame with KeyboardEvents {
           ..bodyFrame = ap.spriteFrame
           ..bodyAnimDone = ap.isLastFrame;
       }
+      // Scan the player's swing AFTER the enemy body frames are current, so the
+      // hit test uses this frame's positions, not last frame's.
+      _stepAttack(frame);
     }
   }
 
@@ -397,6 +400,8 @@ class MenuGame extends FlameGame with KeyboardEvents {
     final effect = _effectSheet, anim = _effectAnim;
     final combat = gameWorld.playerCombat;
     if (effect == null || anim == null || combat == null) {
+      // ignore: avoid_print
+      print('FIRE: no-op effect=$effect anim=$anim combat=$combat');
       _attacking = false;
       return;
     }
@@ -459,13 +464,17 @@ class MenuGame extends FlameGame with KeyboardEvents {
 
   /// Load the map, then start its cutscene (M4a). When invoked from the book
   /// (spinner showing), notify it so it can fade in; otherwise go straight in.
-  Future<void> _enterMap() async {
+  Future<void> _enterMap({bool skipCutscene = false}) async {
     status = 'загрузка карты…';
     final path = gameWorld.pendingMapPath ?? '/map/wcww/wcww.ini';
     final parts = path.split('/');
     final mapId = parts[parts.length - 2]; // /map/<id>/<base>.ini → <id>
     gameWorld.onMapLoaded(await TileMap.load(mapId));
-    await _startCutscene(gameWorld.mapScriptPath); // temp_loadMapScript target
+    if (skipCutscene) {
+      gameWorld.control = true; // free-play map, no opening cinematic
+    } else {
+      await _startCutscene(gameWorld.mapScriptPath); // temp_loadMapScript target
+    }
     if (book != null) {
       book!.notifyMapReady(); // spinner → transition (book flips inGame on finish)
     } else {
@@ -804,11 +813,11 @@ class MenuGame extends FlameGame with KeyboardEvents {
 
     _drawTeachHint(canvas, gameWorld.player.px - cx, gameWorld.player.py - cy);
 
-    _hint.render(
-        canvas,
-        'wcww (${gameWorld.player.tileX},${gameWorld.player.tileY}) · Ур. ${started?.level ?? 1}',
-        Vector2(6, 6));
-    _hint.render(canvas, 'тап/стрелки — идти', Vector2(6, _dh - 14));
+    final hud = gameWorld.enemies.isEmpty
+        ? 'wcww (${gameWorld.player.tileX},${gameWorld.player.tileY}) · Ур. ${started?.level ?? 1}'
+        : 'враг HP ${gameWorld.enemies.first.hp}/${gameWorld.enemies.first.maxHp}';
+    _hint.render(canvas, hud, Vector2(6, 6));
+    _hint.render(canvas, 'пробел — удар · стрелки — идти', Vector2(6, _dh - 14));
   }
 
   /// The tutorial key hint — a 1:1 port of `f.e(int,int)` (f.java:6007), which

@@ -43,8 +43,9 @@ class EnemyType {
   final int crit; // row[8]  → x.x  (per-mille)
   final int aiClass; // row[20] → aj.d:B — 1 = melee (both M5 types)
   final int aiSub; // row[24] → aj.i:B — the AI subtype
-  final String spritePath; // row[21]
-  final String pngPath; // row[22]
+  final String spritePath; // row[21] 精灵 — a full path, e.g. "/dj.sprite"
+  final String pngPath; // derived from row[22] (see below)
+  final int palette; // row[23] 调色板 — the palette-swap index (0 = base)
 
   const EnemyType({
     required this.id,
@@ -60,23 +61,32 @@ class EnemyType {
     required this.aiSub,
     required this.spritePath,
     required this.pngPath,
+    required this.palette,
   });
 
-  factory EnemyType.fromRow(DbTable db, List<String> r) => EnemyType(
-        id: db.intAt(r, 0),
-        level: db.intAt(r, 1),
-        name: r[2],
-        hp: db.intAt(r, 3),
-        attack: db.intAt(r, 4),
-        defence: db.intAt(r, 5),
-        hitRate: db.intAt(r, 6),
-        dodge: db.intAt(r, 7),
-        crit: db.intAt(r, 8),
-        aiClass: db.intAt(r, 20),
-        spritePath: r[21],
-        pngPath: r[22],
-        aiSub: db.intAt(r, 24),
-      );
+  factory EnemyType.fromRow(DbTable db, List<String> r) {
+    // col22 图片 is a BASE NAME (like the sword's "sword2_0"), NOT a path —
+    // the engine loads it as j.a(spritePath, name), i.e. "/<name>.png". col23
+    // is the palette-swap index; M5's enemies are palette 0 (the base PNG).
+    // Non-zero palettes need the pre-baked recolored PNGs — deferred.
+    final base = r[22];
+    return EnemyType(
+      id: db.intAt(r, 0),
+      level: db.intAt(r, 1),
+      name: r[2],
+      hp: db.intAt(r, 3),
+      attack: db.intAt(r, 4),
+      defence: db.intAt(r, 5),
+      hitRate: db.intAt(r, 6),
+      dodge: db.intAt(r, 7),
+      crit: db.intAt(r, 8),
+      aiClass: db.intAt(r, 20),
+      spritePath: r[21],
+      pngPath: base.startsWith('/') ? '$base.png' : '/$base.png',
+      palette: db.intAt(r, 23),
+      aiSub: db.intAt(r, 24),
+    );
+  }
 }
 
 /// A combat actor — the port of `aj` (which the original also uses for the
