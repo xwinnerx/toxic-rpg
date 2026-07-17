@@ -364,6 +364,23 @@ void main() {
       renderSpriteFrame(c, npc, npcPng, sBody.spriteFrame, 110, 220, p);
     });
 
+    // M6-B: the transformation. Alex (actor1) beside the pre-baked Erix become
+    // skin (actor1_p0), same sprite geometry — what map_beginBecome swaps to.
+    final becomePng =
+        await _decode('assets/actor1_p0.png'); // bundled recolored skin
+    await _dump('golden_become', (c) {
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+          ui.Paint()..color = const ui.Color(0xFF3B5A2E));
+      final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+      final frame = AnimPlayer(hero, anim: 0).spriteFrame; // stand-down
+      renderSpriteFrame(c, hero, heroPng, frame, 70, 130, p); // Alex
+      renderSpriteFrame(c, hero, becomePng, frame, 170, 130, p); // Erix skin
+      // Mid-ramp: dimmed scene + the transforming hero spotlit (f.j).
+      c.drawRect(const ui.Rect.fromLTWH(0, 180, 240, 140),
+          ui.Paint()..color = const ui.Color(0xB8000000));
+      renderSpriteFrame(c, hero, becomePng, frame, 120, 270, p);
+    });
+
     // ignore: avoid_print
     print('goldens written to $_outDir');
   });

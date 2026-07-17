@@ -87,6 +87,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
   // effect overlays are combat-only — M4e.
   SpriteSheet? _heroSheet;
   ui.Image? _heroPng;
+  ui.Image? _heroBecomePng; // actor1_p0 — the Erix become skin
   AnimPlayer? _heroAnim;
 
   // The tutorial hint (f.java `e(int,int)`): image id 46 = "key" (/key.png,
@@ -284,6 +285,9 @@ class MenuGame extends FlameGame with KeyboardEvents {
       _heroSheet = SpriteSheet.parse(
           hd.buffer.asUint8List(hd.offsetInBytes, hd.lengthInBytes));
       _heroPng = await _loadImage('assets/actor1.png');
+      // The pre-baked "Erix" become skin (actor1_p0.plte → recolored PNG); same
+      // sprite geometry, swapped in when map_beginBecome completes.
+      _heroBecomePng = await _loadImage('assets/actor1_p0.png');
       _heroAnim = AnimPlayer(_heroSheet!);
 
       _keyPng = await _loadImage('assets/key.png');
@@ -820,6 +824,17 @@ class MenuGame extends FlameGame with KeyboardEvents {
       e.$2();
     }
 
+    // Become ramp (f.j): the transform dims the scene to a spotlight; the
+    // engine draws only the dim + the morphing hero over it. Re-draw the hero
+    // on top so he flashes through as he shifts to the Erix skin.
+    if (gameWorld.becomeArmed) {
+      final a = (gameWorld.becomeProgress * 0.72 * 255).round().clamp(0, 255);
+      canvas.drawRect(Rect.fromLTWH(0, 0, _dw, _dh),
+          Paint()..color = Color.fromARGB(a, 0, 0, 0));
+      _drawPlayer(
+          canvas, gameWorld.player.px - cx, gameWorld.player.py - cy);
+    }
+
     // The swing's /effect.sprite overlay, drawn over the player at its anchor.
     if (_attacking && _effectSheet != null && _effectPng != null) {
       renderSpriteFrame(canvas, _effectSheet!, _effectPng!,
@@ -887,7 +902,12 @@ class MenuGame extends FlameGame with KeyboardEvents {
   /// The hero, drawn from its own sprite (f.java `p()`: "/actor1.sprite").
   /// Falls back to a marker only if the sheet failed to load.
   void _drawPlayer(Canvas canvas, double x, double y) {
-    final sheet = _heroSheet, png = _heroPng, anim = _heroAnim;
+    final sheet = _heroSheet, anim = _heroAnim;
+    // Swap to the Erix skin once the become ramp passes its midpoint (f.j:
+    // n2 < s2/2 ? f.a.c.a : f.a.N) and while transformed (f.a.c.a = N).
+    final png = (gameWorld.becomeShowForm && _heroBecomePng != null)
+        ? _heroBecomePng
+        : _heroPng;
     if (sheet != null && png != null && anim != null) {
       renderSpriteFrame(
           canvas, sheet, png, anim.spriteFrame, x, y, _gamePaint);

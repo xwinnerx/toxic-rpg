@@ -148,6 +148,33 @@ void main() {
           reason: 'the overlay is the goblin weapon sprite');
     });
 
+    test('M6-B: beginBecome transforms the hero, then playerChange(0) reverts',
+        () {
+      _now = 0;
+      var everBecame = false;
+      runToDialogue();
+      var guard = 0;
+      while ((world.dialogue != null || world.teaching) && guard++ < 500) {
+        if (world.heroBecome) everBecame = true;
+        if (world.teaching) {
+          satisfyTeach();
+          runToDialogue();
+          continue;
+        }
+        if (world.dialogue!.options != null) {
+          world.chooseSelect(1);
+        } else {
+          world.advanceDialogue();
+        }
+        runToDialogue();
+      }
+      expect(everBecame, isTrue,
+          reason: 'beginBecome flips the hero into the Erix skin');
+      expect(world.heroBecome, isFalse,
+          reason: 'playerChange(0) reverts to Alex by the end');
+      expect(world.becomeArmed, isFalse, reason: 'the ramp cleaned up');
+    });
+
     test('a blocking route gates the script: no walking → no progress', () {
       _now = 0;
       runToDialogue();

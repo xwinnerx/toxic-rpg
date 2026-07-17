@@ -217,6 +217,55 @@ class GameWorld {
   List<String> lore = const [];
   String? mapName; // map_showMapName
 
+  // ---- become / transformation (f.P/Q/S driver, f.j(Graphics)) ----
+  // Alex → the dark "Erix" form. setBecome arms it (Q), beginBecome starts a
+  // ~4.9 s BLOCKING ramp (P, S += 75/frame to > 4500) then flips the hero to
+  // the become skin (actor1_p0) + sword0_1; playerChange(0) reverts to Alex.
+  bool becomeArmed = false; // f.Q
+  bool becoming = false; // f.P
+  int becomeTimer = 0; // f.S
+  ScriptContext? _becomeCtx; // f.e — the script blocked on beginBecome
+  bool heroBecome = false; // the hero currently wears the Erix skin
+
+  /// f.j: the icon cross-fades halves at S == s2/2 (s2 = 4000). Past the
+  /// midpoint the become form shows; the renderer uses this during the ramp.
+  bool get becomeShowForm => heroBecome || (becomeArmed && becomeTimer >= 2000);
+
+  /// 0..1 over the ramp — drives the dim overlay's alpha.
+  double get becomeProgress => (becomeTimer / 4500).clamp(0.0, 1.0);
+
+  /// `map_setBecome`: prime the transform (the prologue passes empty sprite
+  /// names, so there is no custom become sprite — the skin swap does the work).
+  void armBecome() => becomeArmed = true;
+
+  /// `map_beginBecome`: start the ramp and suspend the script until it lands.
+  void beginBecome(ScriptContext c) {
+    becoming = true;
+    _becomeCtx = c;
+    c.suspend();
+  }
+
+  /// One 80 ms frame of `f.j`: advance the ramp; at the end resume the script
+  /// and commit the skin swap (f.a.c.a = N, sword0_1).
+  void tickBecome() {
+    if (!becomeArmed) return;
+    if (becoming) becomeTimer += 75; // f.P: S += 75
+    if (becomeTimer > 4500) {
+      // f.j: S >= 4000 && S > 4500
+      final c = _becomeCtx;
+      _becomeCtx = null;
+      becomeArmed = false;
+      becoming = false;
+      becomeTimer = 0;
+      heroBecome = true; // f.a.c.a = f.a.N + sword0_1
+      c?.resume(); // this.e.a(true)
+    }
+  }
+
+  /// `map_playerChange(bl)`: bl=1 → the become skin, bl=0 → revert to Alex
+  /// (f.a.c.a = 0 + sword2_0).
+  void playerChange(bool become) => heroBecome = become;
+
   // Active cutscene dialogue + the suspended VM context waiting on it.
   Dialogue? dialogue;
   ScriptContext? _dlgCtx;
@@ -267,6 +316,7 @@ class GameWorld {
   /// Do NOT re-install bounds here: scripts own them via `map_setCamera`.
   void stepFrame() {
     tickTeach(keys); // the engine checks taught keys in its input phase
+    tickBecome(); // f.j: the transformation ramp (resumes the blocked script)
     stepCombat(); // enemies think, act, and die
     final camResumed = camera.step();
     fx.tickTremor(camera); // writes camera.y raw, after the clamps, on purpose

@@ -71,6 +71,14 @@ void registerCutsceneHandlers(ScriptEngine e, GameWorld w) {
     n.hasTransform = true;
   });
 
+  // ---- transformation (f.P/Q/S become driver) ----
+  // setBecome(sprite, png): prime the transform (prologue passes ""/"").
+  e.on('map_setBecome', (c, a) => w.armBecome());
+  // beginBecome(): start the ~4.9 s ramp and BLOCK until it lands (f.j resumes).
+  e.on('map_beginBecome', (c, a) => w.beginBecome(c));
+  // playerChange(bl): bl=1 → Erix skin, bl=0 → revert to Alex.
+  e.on('map_playerChange', (c, a) => w.playerChange(a[0].i == 1));
+
   // Return-valued stub (missions not ported yet → 0). getNowEnemyNum /
   // getEnemyNum are LIVE in registerEnemyHandlers (M5 step 11).
   e.on('map_getMissionLabel', (c, a) => c.reg(2).setInt(0));
@@ -96,9 +104,8 @@ const List<String> _stubbed = [
   // Combat + missions: addEnemy/removeEnemy/show/hide/isEnemyRun/setEnemyDir
   // are LIVE in registerEnemyHandlers (M5).
   'map_setMissionNpc', 'map_addMoreScript', 'map_addBldg',
-  // Transformation + items (M5)
-  'map_beginBecome', 'map_setBecome', 'map_playerChange', 'map_wearEquip',
-  'map_setPlayerInv', 'map_setIsSave', 'map_setHintSite',
+  // Items (M5) — become/playerChange are LIVE (M6-B).
+  'map_wearEquip', 'map_setPlayerInv', 'map_setIsSave', 'map_setHintSite',
   // Tutorial input (M4d)
   'map_setMenuKey', // map_setTeachKey is LIVE in registerCameraHandlers (M4d)
   // Misc
