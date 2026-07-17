@@ -1,0 +1,401 @@
+// /map/wc/wc-wcww.s
+// stackSize=0
+
+function main (frame=4, stmts=395) {
+     0: push 9
+     1: api map_getMissionLabel(9)
+     2: push RC
+     3: RA = pop()
+     4: loc[3] = RA
+     5: push loc[3]
+     6: push 10
+     7: RB = pop()
+     8: RA = pop()
+     9: if (RA == RB) goto 12
+    10: push 0
+    11: goto 13
+    12: push 1
+    13: RA = pop()
+    14: if (RA == 0) goto 21
+    15: push "请先去找神父"
+    16: push 2000
+    17: push 500
+    18: push 0
+    19: api main_toCue("请先去找神父", 2000, 500, 0)
+    20: goto 391
+    21: push loc[3]
+    22: push 11
+    23: RB = pop()
+    24: RA = pop()
+    25: if (RA == RB) goto 28
+    26: push 0
+    27: goto 29
+    28: push 1
+    29: RA = pop()
+    30: if (RA == 0) goto 37
+    31: push "请先去找士官长"
+    32: push 2000
+    33: push 500
+    34: push 0
+    35: api main_toCue("请先去找士官长", 2000, 500, 0)
+    36: goto 391
+    37: push loc[3]
+    38: push 13
+    39: RB = pop()
+    40: RA = pop()
+    41: if (RA == RB) goto 44
+    42: push 0
+    43: goto 45
+    44: push 1
+    45: RA = pop()
+    46: if (RA == 0) goto 53
+    47: push "请先把听到的敌情报告给士官长"
+    48: push 2000
+    49: push 500
+    50: push 0
+    51: api main_toCue("请先把听到的敌情报告给士官长", 2000, 500, 0)
+    52: goto 391
+    53: push loc[3]
+    54: push 18
+    55: RB = pop()
+    56: RA = pop()
+    57: if (RA == RB) goto 60
+    58: push 0
+    59: goto 61
+    60: push 1
+    61: RA = pop()
+    62: if (RA == 0) goto 69
+    63: push "请先把先遣队的消息报告给士官长"
+    64: push 2000
+    65: push 500
+    66: push 0
+    67: api main_toCue("请先把先遣队的消息报告给士官长", 2000, 500, 0)
+    68: goto 391
+    69: push loc[3]
+    70: push 21
+    71: RB = pop()
+    72: RA = pop()
+    73: if (RA == RB) goto 76
+    74: push 0
+    75: goto 77
+    76: push 1
+    77: RA = pop()
+    78: if (RA == 0) goto 85
+    79: push "请先把公主的消息报告给士官长"
+    80: push 2000
+    81: push 500
+    82: push 0
+    83: api main_toCue("请先把公主的消息报告给士官长", 2000, 500, 0)
+    84: goto 391
+    85: push loc[3]
+    86: push 22
+    87: RB = pop()
+    88: RA = pop()
+    89: if (RA == RB) goto 92
+    90: push 0
+    91: goto 93
+    92: push 1
+    93: RA = pop()
+    94: if (RA == 0) goto 101
+    95: push "询问帕尔教授关于冥界卷轴的事情"
+    96: push 2000
+    97: push 500
+    98: push 0
+    99: api main_toCue("询问帕尔教授关于冥界卷轴的事情", 2000, 500, 0)
+   100: goto 391
+   101: push loc[3]
+   102: push 24
+   103: RB = pop()
+   104: RA = pop()
+   105: if (RA == RB) goto 108
+   106: push 0
+   107: goto 109
+   108: push 1
+   109: RA = pop()
+   110: if (RA == 0) goto 117
+   111: push "请先把破解石交给帕尔教授"
+   112: push 2000
+   113: push 500
+   114: push 0
+   115: api main_toCue("请先把破解石交给帕尔教授", 2000, 500, 0)
+   116: goto 391
+   117: push loc[3]
+   118: push 25
+   119: RB = pop()
+   120: RA = pop()
+   121: if (RA == RB) goto 124
+   122: push 0
+   123: goto 125
+   124: push 1
+   125: RA = pop()
+   126: if (RA == 0) goto 133
+   127: push "请先向士官长打探黑弥撒执行者的事情"
+   128: push 2000
+   129: push 500
+   130: push 0
+   131: api main_toCue("请先向士官长打探黑弥撒执行者的事情", 2000, 500, 0)
+   132: goto 391
+   133: push loc[3]
+   134: push 34
+   135: RB = pop()
+   136: RA = pop()
+   137: if (RA == RB) goto 140
+   138: push 0
+   139: goto 141
+   140: push 1
+   141: RA = pop()
+   142: if (RA == 0) goto 149
+   143: push "询问士兵还记得什么事情"
+   144: push 2000
+   145: push 500
+   146: push 0
+   147: api main_toCue("询问士兵还记得什么事情", 2000, 500, 0)
+   148: goto 391
+   149: push loc[3]
+   150: push 35
+   151: RB = pop()
+   152: RA = pop()
+   153: if (RA == RB) goto 156
+   154: push 0
+   155: goto 157
+   156: push 1
+   157: RA = pop()
+   158: if (RA == 0) goto 165
+   159: push "询问帕尔教授还记得什么事情"
+   160: push 2000
+   161: push 500
+   162: push 0
+   163: api main_toCue("询问帕尔教授还记得什么事情", 2000, 500, 0)
+   164: goto 391
+   165: push loc[3]
+   166: push 36
+   167: RB = pop()
+   168: RA = pop()
+   169: if (RA == RB) goto 172
+   170: push 0
+   171: goto 173
+   172: push 1
+   173: RA = pop()
+   174: if (RA == 0) goto 181
+   175: push "询问尤莉卡还记得什么事情"
+   176: push 2000
+   177: push 500
+   178: push 0
+   179: api main_toCue("询问尤莉卡还记得什么事情", 2000, 500, 0)
+   180: goto 391
+   181: push loc[3]
+   182: push 40
+   183: RB = pop()
+   184: RA = pop()
+   185: if (RA == RB) goto 188
+   186: push 0
+   187: goto 189
+   188: push 1
+   189: RA = pop()
+   190: if (RA == 0) goto 197
+   191: push "请先把公主的消息报告给士官长"
+   192: push 2000
+   193: push 500
+   194: push 0
+   195: api main_toCue("请先把公主的消息报告给士官长", 2000, 500, 0)
+   196: goto 391
+   197: push loc[3]
+   198: push 41
+   199: RB = pop()
+   200: RA = pop()
+   201: if (RA == RB) goto 204
+   202: push 0
+   203: goto 205
+   204: push 1
+   205: RA = pop()
+   206: if (RA == 0) goto 213
+   207: push "帕尔教授处境危险，快去守护他"
+   208: push 2000
+   209: push 500
+   210: push 0
+   211: api main_toCue("帕尔教授处境危险，快去守护他", 2000, 500, 0)
+   212: goto 391
+   213: push loc[3]
+   214: push 42
+   215: RB = pop()
+   216: RA = pop()
+   217: if (RA == RB) goto 220
+   218: push 0
+   219: goto 221
+   220: push 1
+   221: RA = pop()
+   222: if (RA == 0) goto 229
+   223: push "请先把帕尔教授的消息报告给士官长"
+   224: push 2000
+   225: push 500
+   226: push 0
+   227: api main_toCue("请先把帕尔教授的消息报告给士官长", 2000, 500, 0)
+   228: goto 391
+   229: push loc[3]
+   230: push 54
+   231: RB = pop()
+   232: RA = pop()
+   233: if (RA == RB) goto 236
+   234: push 0
+   235: goto 237
+   236: push 1
+   237: RA = pop()
+   238: if (RA == 0) goto 245
+   239: push "请先把救帕尔教授的消息报告给士官长"
+   240: push 2000
+   241: push 500
+   242: push 0
+   243: api main_toCue("请先把救帕尔教授的消息报告给士官长", 2000, 500, 0)
+   244: goto 391
+   245: push loc[3]
+   246: push 56
+   247: RB = pop()
+   248: RA = pop()
+   249: if (RA == RB) goto 252
+   250: push 0
+   251: goto 253
+   252: push 1
+   253: RA = pop()
+   254: if (RA == 0) goto 261
+   255: push "请先把银之剑的消息报告给士官长"
+   256: push 2000
+   257: push 500
+   258: push 0
+   259: api main_toCue("请先把银之剑的消息报告给士官长", 2000, 500, 0)
+   260: goto 391
+   261: push loc[3]
+   262: push 62
+   263: RB = pop()
+   264: RA = pop()
+   265: if (RA == RB) goto 268
+   266: push 0
+   267: goto 269
+   268: push 1
+   269: RA = pop()
+   270: if (RA == 0) goto 277
+   271: push "请先把神秘金币交给士官长"
+   272: push 2000
+   273: push 500
+   274: push 0
+   275: api main_toCue("请先把神秘金币交给士官长", 2000, 500, 0)
+   276: goto 391
+   277: push loc[3]
+   278: push 67
+   279: RB = pop()
+   280: RA = pop()
+   281: if (RA == RB) goto 284
+   282: push 0
+   283: goto 285
+   284: push 1
+   285: RA = pop()
+   286: if (RA == 0) goto 293
+   287: push "请先把银之剑交给士官长"
+   288: push 2000
+   289: push 500
+   290: push 0
+   291: api main_toCue("请先把银之剑交给士官长", 2000, 500, 0)
+   292: goto 391
+   293: api map_getBackTown()
+   294: push RC
+   295: RA = pop()
+   296: if (RA == 0) goto 329
+   297: push "如果出城您将无法回到使用回城卷轴前的关卡"
+   298: push 2000
+   299: push 500
+   300: push 0
+   301: api main_toCue("如果出城您将无法回到使用回城卷轴前的关卡", 2000, 500, 0)
+   302: push "是否出城？"
+   303: push "否,是"
+   304: api main_toSelectSay("是否出城？", "否,是")
+   305: api main_getSelect()
+   306: push RC
+   307: push 0
+   308: RB = pop()
+   309: RA = pop()
+   310: if (RA == RB) goto 313
+   311: push 0
+   312: goto 314
+   313: push 1
+   314: RA = pop()
+   315: if (RA == 0) goto 317
+   316: goto 328
+   317: push 0
+   318: api map_setIsBackTown(0)
+   319: api main_clearScript()
+   320: push "/map/wcww/wcww.ini"
+   321: api map_loadMap("/map/wcww/wcww.ini")
+   322: push 6
+   323: push 2
+   324: push 0
+   325: api map_setPlayerTo(6, 2, 0)
+   326: push "/map/wcww/wcww.s"
+   327: api temp_loadMapScript("/map/wcww/wcww.s")
+   328: goto 391
+   329: push loc[3]
+   330: push 12
+   331: RB = pop()
+   332: RA = pop()
+   333: if (RA >= RB) goto 336
+   334: push 0
+   335: goto 337
+   336: push 1
+   337: RA = pop()
+   338: if (RA == 0) goto 349
+   339: api main_clearScript()
+   340: push "/map/wcww/wcww.ini"
+   341: api map_loadMap("/map/wcww/wcww.ini")
+   342: push 6
+   343: push 2
+   344: push 0
+   345: api map_setPlayerTo(6, 2, 0)
+   346: push "/map/wcww/wcww.s"
+   347: api temp_loadMapScript("/map/wcww/wcww.s")
+   348: goto 391
+   349: push 0
+   350: push 1
+   351: api main_getPropNum(0, 1)
+   352: push RC
+   353: push 0
+   354: RB = pop()
+   355: RA = pop()
+   356: if (RA == RB) goto 359
+   357: push 0
+   358: goto 360
+   359: push 1
+   360: push 0
+   361: push 1
+   362: api main_isHaveEquip(1, 0, 1)
+   363: push RC
+   364: push 0
+   365: RB = pop()
+   366: RA = pop()
+   367: if (RA == RB) goto 370
+   368: push 0
+   369: goto 371
+   370: push 1
+   371: RB = pop()
+   372: RA = pop()
+   373: if (RA == 0) goto 377
+   374: if (RB == 0) goto 377
+   375: push 1
+   376: goto 378
+   377: push 0
+   378: RA = pop()
+   379: if (RA == 0) goto 386
+   380: push "请先买装备，士官长似乎有任务找你！"
+   381: push 2000
+   382: push 500
+   383: push 0
+   384: api main_toCue("请先买装备，士官长似乎有任务找你！", 2000, 500, 0)
+   385: goto 391
+   386: push "请先装好装备，士官长似乎有任务找你！"
+   387: push 2000
+   388: push 500
+   389: push 0
+   390: api main_toCue("请先装好装备，士官长似乎有任务找你！", 2000, 500, 0)
+   391: push 1
+   392: api map_setControl(1)
+   393: api main_return()
+   394: return
+}
+

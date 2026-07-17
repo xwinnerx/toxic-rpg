@@ -1,0 +1,255 @@
+// /map/yhs-xg/yhs-xg.s
+// stackSize=0
+
+function main (frame=5, stmts=237) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 0
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push "/music/bns.mid"
+     7: api main_loadMusic(0, 0, "/music/bns.mid")
+     8: push "玄关"
+     9: api map_showMapName("玄关")
+    10: push 568
+    11: push 16
+    12: push 0
+    13: api map_addArrowXY(568, 16, 0)
+    14: push 71
+    15: api event_getLabel(71)
+    16: push RC
+    17: push 0
+    18: RB = pop()
+    19: RA = pop()
+    20: if (RA == RB) goto 23
+    21: push 0
+    22: goto 24
+    23: push 1
+    24: RA = pop()
+    25: if (RA == 0) goto 36
+    26: push 20
+    27: push "/huozhu.sprite"
+    28: push "/huozhu.png"
+    29: push 34
+    30: push 0
+    31: push 36
+    32: push 0
+    33: push 1
+    34: push 16
+    35: api map_addFireArea(20, "/huozhu.sprite", "/huozhu.png", 34, 0, 36, 0, 1, 16)
+    36: api main_showMap()
+    37: push 0
+    38: api main_toEffect(0)
+    39: push 1
+    40: api map_setControl(1)
+    41: push 53
+    42: api event_getLabel(53)
+    43: push RC
+    44: push 0
+    45: RB = pop()
+    46: RA = pop()
+    47: if (RA == RB) goto 50
+    48: push 0
+    49: goto 51
+    50: push 1
+    51: RA = pop()
+    52: if (RA == 0) goto 79
+    53: push 3
+    54: api event_getLabel(3)
+    55: push RC
+    56: push 0
+    57: RB = pop()
+    58: RA = pop()
+    59: if (RA == RB) goto 62
+    60: push 0
+    61: goto 63
+    62: push 1
+    63: RA = pop()
+    64: if (RA == 0) goto 78
+    65: push 3
+    66: push 1
+    67: api event_setLabel(3, 1)
+    68: push 53
+    69: push 3
+    70: api event_setLabel(53, 3)
+    71: push "神父处的任务已取消"
+    72: push 2000
+    73: push 500
+    74: push 0
+    75: api main_toCue("神父处的任务已取消", 2000, 500, 0)
+    76: push 5
+    77: call func#1(5)
+    78: goto 102
+    79: push 53
+    80: api event_getLabel(53)
+    81: push RC
+    82: push 1
+    83: RB = pop()
+    84: RA = pop()
+    85: if (RA == RB) goto 88
+    86: push 0
+    87: goto 89
+    88: push 1
+    89: RA = pop()
+    90: if (RA == 0) goto 102
+    91: push 53
+    92: push 3
+    93: api event_setLabel(53, 3)
+    94: push "“正义的屠杀”任务无法完成，已删除"
+    95: push 2000
+    96: push 500
+    97: push 0
+    98: api main_toCue("“正义的屠杀”任务无法完成，已删除", 2000, 500, 0)
+    99: push 5
+   100: call func#1(5)
+   101: goto 102
+   102: push 54
+   103: api event_getLabel(54)
+   104: push RC
+   105: push 0
+   106: RB = pop()
+   107: RA = pop()
+   108: if (RA == RB) goto 111
+   109: push 0
+   110: goto 112
+   111: push 1
+   112: RA = pop()
+   113: if (RA == 0) goto 140
+   114: push 4
+   115: api event_getLabel(4)
+   116: push RC
+   117: push 0
+   118: RB = pop()
+   119: RA = pop()
+   120: if (RA == RB) goto 123
+   121: push 0
+   122: goto 124
+   123: push 1
+   124: RA = pop()
+   125: if (RA == 0) goto 139
+   126: push 4
+   127: push 1
+   128: api event_setLabel(4, 1)
+   129: push 54
+   130: push 3
+   131: api event_setLabel(54, 3)
+   132: push "尤丽卡处的任务已取消"
+   133: push 2000
+   134: push 500
+   135: push 0
+   136: api main_toCue("尤丽卡处的任务已取消", 2000, 500, 0)
+   137: push 3
+   138: call func#1(3)
+   139: goto 163
+   140: push 54
+   141: api event_getLabel(54)
+   142: push RC
+   143: push 1
+   144: RB = pop()
+   145: RA = pop()
+   146: if (RA == RB) goto 149
+   147: push 0
+   148: goto 150
+   149: push 1
+   150: RA = pop()
+   151: if (RA == 0) goto 163
+   152: push 54
+   153: push 3
+   154: api event_setLabel(54, 3)
+   155: push "“黑暗的交易”任务无法完成，已删除"
+   156: push 2000
+   157: push 500
+   158: push 0
+   159: api main_toCue("“黑暗的交易”任务无法完成，已删除", 2000, 500, 0)
+   160: push 3
+   161: call func#1(3)
+   162: goto 163
+   163: push 7
+   164: api event_getLabel(7)
+   165: push RC
+   166: push 0
+   167: RB = pop()
+   168: RA = pop()
+   169: if (RA == RB) goto 172
+   170: push 0
+   171: goto 173
+   172: push 1
+   173: RA = pop()
+   174: if (RA == 0) goto 186
+   175: push 7
+   176: push 3
+   177: api event_setLabel(7, 3)
+   178: push "市民处的任务已取消"
+   179: push 2000
+   180: push 500
+   181: push 0
+   182: api main_toCue("市民处的任务已取消", 2000, 500, 0)
+   183: push 6
+   184: call func#1(6)
+   185: goto 209
+   186: push 7
+   187: api event_getLabel(7)
+   188: push RC
+   189: push 1
+   190: RB = pop()
+   191: RA = pop()
+   192: if (RA == RB) goto 195
+   193: push 0
+   194: goto 196
+   195: push 1
+   196: RA = pop()
+   197: if (RA == 0) goto 209
+   198: push 7
+   199: push 3
+   200: api event_setLabel(7, 3)
+   201: push "“亡灵奏鸣曲”任务无法完成，已删除"
+   202: push 2000
+   203: push 500
+   204: push 0
+   205: api main_toCue("“亡灵奏鸣曲”任务无法完成，已删除", 2000, 500, 0)
+   206: push 6
+   207: call func#1(6)
+   208: goto 209
+   209: push 71
+   210: api event_getLabel(71)
+   211: push RC
+   212: push 0
+   213: RB = pop()
+   214: RA = pop()
+   215: if (RA == RB) goto 218
+   216: push 0
+   217: goto 219
+   218: push 1
+   219: RA = pop()
+   220: if (RA == 0) goto 236
+   221: push 0
+   222: api map_getEnemyNum(0)
+   223: push RC
+   224: RA = pop()
+   225: if (RA == 0) goto 236
+   226: push 20
+   227: api map_removeBldg(20)
+   228: push 71
+   229: push 1
+   230: api event_setLabel(71, 1)
+   231: push "敌人已消灭完，已为您开启下一房间通道"
+   232: push 2000
+   233: push 500
+   234: push 0
+   235: api main_toCue("敌人已消灭完，已为您开启下一房间通道", 2000, 500, 0)
+   236: return
+}
+
+function cancelmission (frame=4, stmts=9) {
+     0: loc[3] = pop()
+     1: push loc[3]
+     2: push 0
+     3: api map_setMissionNpc(loc[3], 0)
+     4: push loc[3]
+     5: api map_setOnlyMission(loc[3])
+     6: push loc[3]
+     7: api map_removeMission(loc[3])
+     8: return
+}
+

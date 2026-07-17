@@ -1,0 +1,285 @@
+// /map/ys-xboss/ys-xboss.s
+// stackSize=0
+
+function main (frame=5, stmts=279) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 0
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push "/music/djys.mid"
+     7: api main_loadMusic(0, 0, "/music/djys.mid")
+     8: push "谜之庭院"
+     9: api map_showMapName("谜之庭院")
+    10: push 1
+    11: api map_setControl(1)
+    12: push 1
+    13: api map_isEnemyRun(1)
+    14: push 9
+    15: api map_getMissionLabel(9)
+    16: push RC
+    17: push 19
+    18: RB = pop()
+    19: RA = pop()
+    20: if (RA > RB) goto 23
+    21: push 0
+    22: goto 24
+    23: push 1
+    24: RA = pop()
+    25: if (RA == 0) goto 41
+    26: push 100
+    27: push "/npcpic/dxtd.sprite"
+    28: push "/npcpic/dxtd.png"
+    29: push ""
+    30: push 168
+    31: push 144
+    32: push 0
+    33: push 0
+    34: api map_addBldg(100, "/npcpic/dxtd.sprite", "/npcpic/dxtd.png", "", 168, 144, 0, 0)
+    35: push "/map/ys-xboss/xboss-dx.s"
+    36: push 9
+    37: push 9
+    38: push 11
+    39: push 9
+    40: api map_addMoreScript("/map/ys-xboss/xboss-dx.s", 9, 9, 11, 9)
+    41: push 9
+    42: api map_getMissionLabel(9)
+    43: push RC
+    44: push 17
+    45: RB = pop()
+    46: RA = pop()
+    47: if (RA == RB) goto 50
+    48: push 0
+    49: goto 51
+    50: push 1
+    51: RA = pop()
+    52: if (RA == 0) goto 153
+    53: push 0
+    54: api map_setIsSave(0)
+    55: push 51
+    56: push 12
+    57: push 8
+    58: push 13
+    59: push 1
+    60: push 0
+    61: api map_addEnemy(51, 12, 8, 13, 1, 0)
+    62: api main_showMap()
+    63: push 2
+    64: api main_toEffect(2)
+    65: push "狂暴地精：杀……杀……杀掉所有人类！"
+    66: push 0
+    67: push 1
+    68: RB = pop()
+    69: RA = pop()
+    70: RA = RA - RB
+    71: push RA
+    72: push 4
+    73: api main_say("狂暴地精：杀……杀……杀掉所有人类！", 0, 1, RA, 4)
+    74: push 51
+    75: push 0
+    76: api map_getEnemyHp(51, 0)
+    77: push RC
+    78: RA = pop()
+    79: if (RA == 0) goto 80
+    80: push 1
+    81: api event_getSaveLabel(1)
+    82: push RC
+    83: push 1
+    84: RB = pop()
+    85: RA = pop()
+    86: if (RA == RB) goto 89
+    87: push 0
+    88: goto 90
+    89: push 1
+    90: RA = pop()
+    91: if (RA == 0) goto 107
+    92: push 9
+    93: push 1
+    94: api map_setMissionFinish(9, 1)
+    95: push "回去禀告士官长战况，看看还有什么任务！"
+    96: push 2000
+    97: push 500
+    98: push 0
+    99: api main_toCue("回去禀告士官长战况，看看还有什么任务！", 2000, 500, 0)
+   100: push 9
+   101: push 18
+   102: push "战士的怒火|士官长|回城禀告士官长，先遣队的情况"
+   103: api map_setMissionLabel(9, 18, "战士的怒火|士官长|回城禀告士官长，先遣队的情况")
+   104: push 9
+   105: push 4
+   106: api map_setMissionNpc(9, 4)
+   107: sleep(3000 ms)
+   108: push 45
+   109: push "/npcpic/csm.sprite"
+   110: push "/npcpic/csm.png"
+   111: push ""
+   112: push 8
+   113: push loc[3]
+   114: RB = pop()
+   115: RA = pop()
+   116: RA += RB
+   117: push RA
+   118: push 9
+   119: push loc[4]
+   120: RB = pop()
+   121: RA = pop()
+   122: RA += RB
+   123: push RA
+   124: push 1
+   125: api map_addNpc(45, "/npcpic/csm.sprite", "/npcpic/csm.png", "", 8, loc[3], RA, 9, loc[4], RA, 1)
+   126: push "/map/ys-xboss/back.s"
+   127: push loc[3]
+   128: push 7
+   129: RB = pop()
+   130: RA = pop()
+   131: RA += RB
+   132: push RA
+   133: push loc[4]
+   134: push 10
+   135: RB = pop()
+   136: RA = pop()
+   137: RA += RB
+   138: push RA
+   139: push loc[3]
+   140: push 8
+   141: RB = pop()
+   142: RA = pop()
+   143: RA += RB
+   144: push RA
+   145: push loc[4]
+   146: push 10
+   147: RB = pop()
+   148: RA = pop()
+   149: RA += RB
+   150: push RA
+   151: api map_addMoreScript("/map/ys-xboss/back.s", loc[3], 7, RA, loc[4], 10, RA, loc[3], 8, RA, loc[4], 10, RA)
+   152: goto 278
+   153: push 9
+   154: api map_getMissionLabel(9)
+   155: push RC
+   156: push 19
+   157: RB = pop()
+   158: RA = pop()
+   159: if (RA == RB) goto 162
+   160: push 0
+   161: goto 163
+   162: push 1
+   163: RA = pop()
+   164: if (RA == 0) goto 275
+   165: push 0
+   166: api map_setControl(0)
+   167: push 100
+   168: push "/npcpic/dxtd.sprite"
+   169: push "/npcpic/dxtd.png"
+   170: push ""
+   171: push 168
+   172: push 144
+   173: push 0
+   174: push 0
+   175: api map_addBldg(100, "/npcpic/dxtd.sprite", "/npcpic/dxtd.png", "", 168, 144, 0, 0)
+   176: push "/map/ys-xboss/xboss-dx.s"
+   177: push 9
+   178: push 9
+   179: push 11
+   180: push 9
+   181: api map_addMoreScript("/map/ys-xboss/xboss-dx.s", 9, 9, 11, 9)
+   182: push 37
+   183: push "/dj.sprite"
+   184: push "/dj.png"
+   185: push ""
+   186: push 9
+   187: push loc[3]
+   188: RB = pop()
+   189: RA = pop()
+   190: RA += RB
+   191: push RA
+   192: push 10
+   193: push loc[4]
+   194: RB = pop()
+   195: RA = pop()
+   196: RA += RB
+   197: push RA
+   198: push 3
+   199: api map_addNpc(37, "/dj.sprite", "/dj.png", "", 9, loc[3], RA, 10, loc[4], RA, 3)
+   200: push 38
+   201: push "/dj.sprite"
+   202: push "/dj.png"
+   203: push ""
+   204: push 12
+   205: push loc[3]
+   206: RB = pop()
+   207: RA = pop()
+   208: RA += RB
+   209: push RA
+   210: push 10
+   211: push loc[4]
+   212: RB = pop()
+   213: RA = pop()
+   214: RA += RB
+   215: push RA
+   216: push 2
+   217: api map_addNpc(38, "/dj.sprite", "/dj.png", "", 12, loc[3], RA, 10, loc[4], RA, 2)
+   218: api main_showMap()
+   219: push 2
+   220: api main_toEffect(2)
+   221: push "地精甲：喂，换岗时间到了吧！"
+   222: push 37
+   223: push 4
+   224: api main_say("地精甲：喂，换岗时间到了吧！", 37, 4)
+   225: push "地精乙：时间过得真快啊！不过这个破遗迹还真是恐怖啊。不过刚才送进的那个女娃真漂亮，你那还有迷魂香没有？"
+   226: push 38
+   227: push 4
+   228: api main_say("地精乙：时间过得真快啊！不过这个破遗迹还真是恐怖啊。不过刚才送进的那个女娃真漂亮，你那还有迷魂香没有？", 38, 4)
+   229: push "地精甲：你不想被领主大人砍头就老实点。我肚子饿了！不知道今天有没有人肉吃，哈哈走吧！"
+   230: push 37
+   231: push 4
+   232: api main_say("地精甲：你不想被领主大人砍头就老实点。我肚子饿了！不知道今天有没有人肉吃，哈哈走吧！", 37, 4)
+   233: push "地精按了一下左边的石头"
+   234: push 2000
+   235: push 500
+   236: push 0
+   237: api main_toCue("地精按了一下左边的石头", 2000, 500, 0)
+   238: push 100
+   239: push 1
+   240: push 2
+   241: api map_setBldgAction(100, 1, 2)
+   242: push "R1U2"
+   243: push 1
+   244: push 1
+   245: push 37
+   246: api map_setNpcRoute("R1U2", 1, 1, 37)
+   247: push 37
+   248: api map_removeNpc(37)
+   249: push 38
+   250: push 3
+   251: api map_setNpcDir(38, 3)
+   252: push "L2U2"
+   253: push 1
+   254: push 1
+   255: push 38
+   256: api map_setNpcRoute("L2U2", 1, 1, 38)
+   257: push 38
+   258: api map_removeNpc(38)
+   259: push 100
+   260: push 0
+   261: push 0
+   262: api map_setBldgAction(100, 0, 0)
+   263: push 9
+   264: push 20
+   265: push "古代遗迹|士官长|进入古代遗迹调查。|探索古代遗迹能否查到公主的消息。"
+   266: api map_setMissionLabel(9, 20, "古代遗迹|士官长|进入古代遗迹调查。|探索古代遗迹能否查到公主的消息。")
+   267: push "进入古代遗迹调查"
+   268: push 2000
+   269: push 500
+   270: push 0
+   271: api main_toCue("进入古代遗迹调查", 2000, 500, 0)
+   272: push 1
+   273: api map_setControl(1)
+   274: goto 278
+   275: api main_showMap()
+   276: push 2
+   277: api main_toEffect(2)
+   278: return
+}
+

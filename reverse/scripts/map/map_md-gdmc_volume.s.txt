@@ -1,0 +1,177 @@
+// /map/md-gdmc/volume.s
+// stackSize=0
+
+function main (frame=3, stmts=171) {
+     0: push "/map/md-gdmc/volume.s"
+     1: api map_delectScriptTile("/map/md-gdmc/volume.s")
+     2: push "神秘的声音在你脑海中响起"
+     3: push 2000
+     4: push 500
+     5: push 0
+     6: api main_toCue("神秘的声音在你脑海中响起", 2000, 500, 0)
+     7: push "神秘之声：天启之光即将降临。"
+     8: push 0
+     9: push 1
+    10: RB = pop()
+    11: RA = pop()
+    12: RA = RA - RB
+    13: push RA
+    14: push 4
+    15: api main_say("神秘之声：天启之光即将降临。", 0, 1, RA, 4)
+    16: push "神秘之声：汝……接受尘世之光。"
+    17: push 0
+    18: push 1
+    19: RB = pop()
+    20: RA = pop()
+    21: RA = RA - RB
+    22: push RA
+    23: push 4
+    24: api main_say("神秘之声：汝……接受尘世之光。", 0, 1, RA, 4)
+    25: push "神秘之声：汝想要接近真相。"
+    26: push 0
+    27: push 1
+    28: RB = pop()
+    29: RA = pop()
+    30: RA = RA - RB
+    31: push RA
+    32: push 4
+    33: api main_say("神秘之声：汝想要接近真相。", 0, 1, RA, 4)
+    34: push "神秘之声：必须破坏光明之力。"
+    35: push 0
+    36: push 1
+    37: RB = pop()
+    38: RA = pop()
+    39: RA = RA - RB
+    40: push RA
+    41: push 4
+    42: api main_say("神秘之声：必须破坏光明之力。", 0, 1, RA, 4)
+    43: push "神秘之声：接近黑暗的代价。"
+    44: push 0
+    45: push 1
+    46: RB = pop()
+    47: RA = pop()
+    48: RA = RA - RB
+    49: push RA
+    50: push 4
+    51: api main_say("神秘之声：接近黑暗的代价。", 0, 1, RA, 4)
+    52: push "神秘之声：毁灭光明。"
+    53: push 0
+    54: push 1
+    55: RB = pop()
+    56: RA = pop()
+    57: RA = RA - RB
+    58: push RA
+    59: push 4
+    60: api main_say("神秘之声：毁灭光明。", 0, 1, RA, 4)
+    61: push "神秘之声：汝如果确定将来的道路。"
+    62: push 0
+    63: push 1
+    64: RB = pop()
+    65: RA = pop()
+    66: RA = RA - RB
+    67: push RA
+    68: push 4
+    69: api main_say("神秘之声：汝如果确定将来的道路。", 0, 1, RA, 4)
+    70: push "神秘之声：那么尘世之光将照亮尔等的道路。"
+    71: push 0
+    72: push 1
+    73: RB = pop()
+    74: RA = pop()
+    75: RA = RA - RB
+    76: push RA
+    77: push 4
+    78: api main_say("神秘之声：那么尘世之光将照亮尔等的道路。", 0, 1, RA, 4)
+    79: push 24
+    80: push 26
+    81: api map_setMapView(24, 26)
+    82: sleep(500 ms)
+    83: push 12
+    84: push 49
+    85: api map_setMapView(12, 49)
+    86: sleep(500 ms)
+    87: push 32
+    88: push 45
+    89: api map_setMapView(32, 45)
+    90: sleep(500 ms)
+    91: push 50
+    92: push 53
+    93: api map_setMapView(50, 53)
+    94: sleep(500 ms)
+    95: push 48
+    96: push 19
+    97: api map_setMapView(48, 19)
+    98: sleep(500 ms)
+    99: push 0
+   100: api map_setViewToPlayer(0)
+   101: push "神秘之声：毁灭光明之力。"
+   102: push 0
+   103: push 1
+   104: RB = pop()
+   105: RA = pop()
+   106: RA = RA - RB
+   107: push RA
+   108: push 4
+   109: api main_say("神秘之声：毁灭光明之力。", 0, 1, RA, 4)
+   110: push "神秘之声：释放黑暗之魂。"
+   111: push 0
+   112: push 1
+   113: RB = pop()
+   114: RA = pop()
+   115: RA = RA - RB
+   116: push RA
+   117: push 4
+   118: api main_say("神秘之声：释放黑暗之魂。", 0, 1, RA, 4)
+   119: push "神秘之声：开启神祗之路。"
+   120: push 0
+   121: push 1
+   122: RB = pop()
+   123: RA = pop()
+   124: RA = RA - RB
+   125: push RA
+   126: push 4
+   127: api main_say("神秘之声：开启神祗之路。", 0, 1, RA, 4)
+   128: push "神秘之声渐渐消失"
+   129: push 2000
+   130: push 500
+   131: push 0
+   132: api main_toCue("神秘之声渐渐消失", 2000, 500, 0)
+   133: push "阿历克斯：毁灭光明之力，释放黑暗之魂！难道是……"
+   134: push 0
+   135: push 1
+   136: RB = pop()
+   137: RA = pop()
+   138: RA = RA - RB
+   139: push RA
+   140: push 4
+   141: api main_say("阿历克斯：毁灭光明之力，释放黑暗之魂！难道是……", 0, 1, RA, 4)
+   142: push "阿历克斯：光明之力应该代表那几个封印石，但是黑暗之魂呢？"
+   143: push 0
+   144: push 1
+   145: RB = pop()
+   146: RA = pop()
+   147: RA = RA - RB
+   148: push RA
+   149: push 4
+   150: api main_say("阿历克斯：光明之力应该代表那几个封印石，但是黑暗之魂呢？", 0, 1, RA, 4)
+   151: push "阿历克斯：算了，不管是什么东西！只要阻挡我前进的道路，砍掉就行了！"
+   152: push 0
+   153: push 1
+   154: RB = pop()
+   155: RA = pop()
+   156: RA = RA - RB
+   157: push RA
+   158: push 4
+   159: api main_say("阿历克斯：算了，不管是什么东西！只要阻挡我前进的道路，砍掉就行了！", 0, 1, RA, 4)
+   160: push "破坏五块封印石"
+   161: push 2000
+   162: push 500
+   163: push 0
+   164: api main_toCue("破坏五块封印石", 2000, 500, 0)
+   165: push 9
+   166: push 27
+   167: push "神祗之路|无|破坏五块封印石，寻找开启神祗之路的方法。"
+   168: api map_setMissionLabel(9, 27, "神祗之路|无|破坏五块封印石，寻找开启神祗之路的方法。")
+   169: api main_return()
+   170: return
+}
+

@@ -1,0 +1,321 @@
+// /map/xxgys-cazj/xxgys-cazj.s
+// stackSize=0
+
+function main (frame=5, stmts=294) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 0
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push "/music/xxgys.mid"
+     7: api main_loadMusic(0, 0, "/music/xxgys.mid")
+     8: push "尘埃之间"
+     9: api map_showMapName("尘埃之间")
+    10: push 1
+    11: api map_mapToning(1)
+    12: push 72
+    13: push 16
+    14: push 0
+    15: api map_addArrowXY(72, 16, 0)
+    16: push 504
+    17: push 16
+    18: push 0
+    19: api map_addArrowXY(504, 16, 0)
+    20: push 502
+    21: push 1
+    22: push 8
+    23: push 3
+    24: push 10
+    25: call func#1(502, 1, 8, 3, 10)
+    26: push 503
+    27: push 7
+    28: push 9
+    29: push 1
+    30: push 10
+    31: call func#1(503, 7, 9, 1, 10)
+    32: push 504
+    33: push 1
+    34: push 10
+    35: push 3
+    36: push 10
+    37: call func#1(504, 1, 10, 3, 10)
+    38: push 505
+    39: push 4
+    40: push 12
+    41: push 6
+    42: push 8
+    43: call func#1(505, 4, 12, 6, 8)
+    44: push 506
+    45: push 7
+    46: push 14
+    47: push 1
+    48: push 10
+    49: call func#1(506, 7, 14, 1, 10)
+    50: push 507
+    51: push 1
+    52: push 19
+    53: push 3
+    54: push 10
+    55: call func#1(507, 1, 19, 3, 10)
+    56: push 508
+    57: push 4
+    58: push 20
+    59: push 6
+    60: push 8
+    61: call func#1(508, 4, 20, 6, 8)
+    62: push 509
+    63: push 7
+    64: push 21
+    65: push 1
+    66: push 10
+    67: call func#1(509, 7, 21, 1, 10)
+    68: push 531
+    69: push 1
+    70: push 22
+    71: push 3
+    72: push 10
+    73: call func#1(531, 1, 22, 3, 10)
+    74: push 510
+    75: push 1
+    76: push 40
+    77: push 2
+    78: push 10
+    79: call func#1(510, 1, 40, 2, 10)
+    80: push 511
+    81: push 4
+    82: push 40
+    83: push 2
+    84: push 10
+    85: call func#1(511, 4, 40, 2, 10)
+    86: push 512
+    87: push 7
+    88: push 40
+    89: push 2
+    90: push 10
+    91: call func#1(512, 7, 40, 2, 10)
+    92: push 513
+    93: push 2
+    94: push 42
+    95: push 2
+    96: push 10
+    97: call func#1(513, 2, 42, 2, 10)
+    98: push 514
+    99: push 6
+   100: push 42
+   101: push 2
+   102: push 10
+   103: call func#1(514, 6, 42, 2, 10)
+   104: push 515
+   105: push 4
+   106: push 57
+   107: push 6
+   108: push 8
+   109: call func#1(515, 4, 57, 6, 8)
+   110: push 516
+   111: push 2
+   112: push 59
+   113: push 2
+   114: push 10
+   115: call func#1(516, 2, 59, 2, 10)
+   116: push 517
+   117: push 6
+   118: push 59
+   119: push 2
+   120: push 10
+   121: call func#1(517, 6, 59, 2, 10)
+   122: push 518
+   123: push 1
+   124: push 61
+   125: push 2
+   126: push 12
+   127: call func#1(518, 1, 61, 2, 12)
+   128: push 519
+   129: push 4
+   130: push 61
+   131: push 2
+   132: push 12
+   133: call func#1(519, 4, 61, 2, 12)
+   134: push 520
+   135: push 7
+   136: push 61
+   137: push 2
+   138: push 12
+   139: call func#1(520, 7, 61, 2, 12)
+   140: push 521
+   141: push 28
+   142: push 47
+   143: push 0
+   144: push 8
+   145: call func#1(521, 28, 47, 0, 8)
+   146: push 522
+   147: push 31
+   148: push 47
+   149: push 0
+   150: push 8
+   151: call func#1(522, 31, 47, 0, 8)
+   152: push 523
+   153: push 34
+   154: push 47
+   155: push 0
+   156: push 8
+   157: call func#1(523, 34, 47, 0, 8)
+   158: push 524
+   159: push 36
+   160: push 49
+   161: push 1
+   162: push 6
+   163: call func#1(524, 36, 49, 1, 6)
+   164: push 525
+   165: push 36
+   166: push 51
+   167: push 1
+   168: push 6
+   169: call func#1(525, 36, 51, 1, 6)
+   170: push 526
+   171: push 29
+   172: push 25
+   173: push 0
+   174: push 10
+   175: call func#1(526, 29, 25, 0, 10)
+   176: push 527
+   177: push 33
+   178: push 25
+   179: push 0
+   180: push 10
+   181: call func#1(527, 33, 25, 0, 10)
+   182: push 528
+   183: push 28
+   184: push 27
+   185: push 0
+   186: push 10
+   187: call func#1(528, 28, 27, 0, 10)
+   188: push 529
+   189: push 31
+   190: push 27
+   191: push 0
+   192: push 10
+   193: call func#1(529, 31, 27, 0, 10)
+   194: push 530
+   195: push 34
+   196: push 27
+   197: push 0
+   198: push 10
+   199: call func#1(530, 34, 27, 0, 10)
+   200: push "s5cazj01"
+   201: push 1
+   202: push 15
+   203: push 7
+   204: push 15
+   205: api map_addTouchScript("s5cazj01", 1, 15, 7, 15)
+   206: push "s5cazj02"
+   207: push 1
+   208: push 31
+   209: push 7
+   210: push 31
+   211: api map_addTouchScript("s5cazj02", 1, 31, 7, 31)
+   212: push "s5cazj03"
+   213: push 1
+   214: push 49
+   215: push 7
+   216: push 49
+   217: api map_addTouchScript("s5cazj03", 1, 49, 7, 49)
+   218: push "s5cazj04"
+   219: push 28
+   220: push 55
+   221: push 34
+   222: push 55
+   223: api map_addTouchScript("s5cazj04", 28, 55, 34, 55)
+   224: push "s5cazj05"
+   225: push 28
+   226: push 32
+   227: push 34
+   228: push 32
+   229: api map_addTouchScript("s5cazj05", 28, 32, 34, 32)
+   230: push "s5cazj06"
+   231: push 28
+   232: push 9
+   233: push 34
+   234: push 9
+   235: api map_addTouchScript("s5cazj06", 28, 9, 34, 9)
+   236: api main_showMap()
+   237: push 0
+   238: api main_toEffect(0)
+   239: push 0
+   240: api map_setControl(0)
+   241: push 9
+   242: api map_getMissionLabel(9)
+   243: push RC
+   244: push 69
+   245: RB = pop()
+   246: RA = pop()
+   247: if (RA == RB) goto 250
+   248: push 0
+   249: goto 251
+   250: push 1
+   251: RA = pop()
+   252: if (RA == 0) goto 291
+   253: push "D3"
+   254: push 1
+   255: push 1
+   256: api map_setPlayerRoute("D3", 1, 1)
+   257: push "德库拉：想不到啊想不到！你竟然可以来到这里阿历克斯，既然你可以来到这里也说明你的能力也在逐渐提高！"
+   258: push 0
+   259: push 1
+   260: RB = pop()
+   261: RA = pop()
+   262: RA = RA - RB
+   263: push RA
+   264: push 4
+   265: api main_say("德库拉：想不到啊想不到！你竟然可以来到这里阿历克斯，既然你可以来到这里也说明你的能力也在逐渐提高！", 0, 1, RA, 4)
+   266: push "德库拉：我的儿子，你体内血族的力量即将爆发！就让我看看你到底有多强大吧！"
+   267: push 0
+   268: push 1
+   269: RB = pop()
+   270: RA = pop()
+   271: RA = RA - RB
+   272: push RA
+   273: push 4
+   274: api main_say("德库拉：我的儿子，你体内血族的力量即将爆发！就让我看看你到底有多强大吧！", 0, 1, RA, 4)
+   275: push "德库拉：你还没有觉醒血族的记忆，那就让我用血族的恐怖火焰！让你想起来吧！"
+   276: push 0
+   277: push 1
+   278: RB = pop()
+   279: RA = pop()
+   280: RA = RA - RB
+   281: push RA
+   282: push 4
+   283: api main_say("德库拉：你还没有觉醒血族的记忆，那就让我用血族的恐怖火焰！让你想起来吧！", 0, 1, RA, 4)
+   284: push 9
+   285: push 70
+   286: push "高傲的死神|无|前往死亡回廊，杀掉镰刀死神，寻找下一房间通道。"
+   287: api map_setMissionLabel(9, 70, "高傲的死神|无|前往死亡回廊，杀掉镰刀死神，寻找下一房间通道。")
+   288: push 1
+   289: api map_setControl(1)
+   290: goto 293
+   291: push 1
+   292: api map_setControl(1)
+   293: return
+}
+
+function fire (frame=8, stmts=18) {
+     0: loc[7] = pop()
+     1: loc[6] = pop()
+     2: loc[5] = pop()
+     3: loc[4] = pop()
+     4: loc[3] = pop()
+     5: push 69
+     6: push loc[3]
+     7: push loc[4]
+     8: push loc[5]
+     9: push 1
+    10: push 0
+    11: api map_addEnemy(69, loc[3], loc[4], loc[5], 1, 0)
+    12: push loc[3]
+    13: push 7
+    14: push loc[6]
+    15: push loc[7]
+    16: api map_setMachinery(loc[3], 7, loc[6], loc[7])
+    17: return
+}
+

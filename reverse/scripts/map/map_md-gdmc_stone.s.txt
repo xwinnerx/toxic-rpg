@@ -1,0 +1,182 @@
+// /map/md-gdmc/stone.s
+// stackSize=0
+
+function main (frame=3, stmts=176) {
+     0: push 9
+     1: api map_getMissionLabel(9)
+     2: push RC
+     3: push 27
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA == RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 174
+    12: push 19
+    13: api event_getLabel(19)
+    14: push RC
+    15: push 1
+    16: RB = pop()
+    17: RA = pop()
+    18: if (RA == RB) goto 21
+    19: push 0
+    20: goto 22
+    21: push 1
+    22: push 20
+    23: api event_getLabel(1, 20)
+    24: push RC
+    25: push 1
+    26: RB = pop()
+    27: RA = pop()
+    28: if (RA == RB) goto 31
+    29: push 0
+    30: goto 32
+    31: push 1
+    32: RB = pop()
+    33: RA = pop()
+    34: if (RA == 0) goto 38
+    35: if (RB == 0) goto 38
+    36: push 1
+    37: goto 39
+    38: push 0
+    39: push 21
+    40: api event_getLabel(0, 21)
+    41: push RC
+    42: push 1
+    43: RB = pop()
+    44: RA = pop()
+    45: if (RA == RB) goto 48
+    46: push 0
+    47: goto 49
+    48: push 1
+    49: RB = pop()
+    50: RA = pop()
+    51: if (RA == 0) goto 55
+    52: if (RB == 0) goto 55
+    53: push 1
+    54: goto 56
+    55: push 0
+    56: push 22
+    57: api event_getLabel(0, 22)
+    58: push RC
+    59: push 1
+    60: RB = pop()
+    61: RA = pop()
+    62: if (RA == RB) goto 65
+    63: push 0
+    64: goto 66
+    65: push 1
+    66: RB = pop()
+    67: RA = pop()
+    68: if (RA == 0) goto 72
+    69: if (RB == 0) goto 72
+    70: push 1
+    71: goto 73
+    72: push 0
+    73: push 23
+    74: api event_getLabel(0, 23)
+    75: push RC
+    76: push 1
+    77: RB = pop()
+    78: RA = pop()
+    79: if (RA == RB) goto 82
+    80: push 0
+    81: goto 83
+    82: push 1
+    83: RB = pop()
+    84: RA = pop()
+    85: if (RA == 0) goto 89
+    86: if (RB == 0) goto 89
+    87: push 1
+    88: goto 90
+    89: push 0
+    90: RA = pop()
+    91: if (RA == 0) goto 174
+    92: push "神秘之声：光明之力已被毁灭。"
+    93: push 0
+    94: push 1
+    95: RB = pop()
+    96: RA = pop()
+    97: RA = RA - RB
+    98: push RA
+    99: push 4
+   100: api main_say("神秘之声：光明之力已被毁灭。", 0, 1, RA, 4)
+   101: push "神秘之声：黑暗之魂即将释放。"
+   102: push 0
+   103: push 1
+   104: RB = pop()
+   105: RA = pop()
+   106: RA = RA - RB
+   107: push RA
+   108: push 4
+   109: api main_say("神秘之声：黑暗之魂即将释放。", 0, 1, RA, 4)
+   110: push "神秘之声：神祗之路开启。"
+   111: push 0
+   112: push 1
+   113: RB = pop()
+   114: RA = pop()
+   115: RA = RA - RB
+   116: push RA
+   117: push 4
+   118: api main_say("神秘之声：神祗之路开启。", 0, 1, RA, 4)
+   119: push "神秘之声：天启骑士……"
+   120: push 0
+   121: push 1
+   122: RB = pop()
+   123: RA = pop()
+   124: RA = RA - RB
+   125: push RA
+   126: push 4
+   127: api main_say("神秘之声：天启骑士……", 0, 1, RA, 4)
+   128: push "神秘之声：终将复活……"
+   129: push 0
+   130: push 1
+   131: RB = pop()
+   132: RA = pop()
+   133: RA = RA - RB
+   134: push RA
+   135: push 4
+   136: api main_say("神秘之声：终将复活……", 0, 1, RA, 4)
+   137: push "所有封印已被坏"
+   138: push 2000
+   139: push 500
+   140: push 0
+   141: api main_toCue("所有封印已被坏", 2000, 500, 0)
+   142: push 50
+   143: push "/npcpic/csm.sprite"
+   144: push "/npcpic/csm.png"
+   145: push ""
+   146: push 36
+   147: push 45
+   148: push 1
+   149: api map_addNpc(50, "/npcpic/csm.sprite", "/npcpic/csm.png", "", 36, 45, 1)
+   150: push "进入未知领域，继续搜寻公主的下落"
+   151: push 2000
+   152: push 500
+   153: push 0
+   154: api main_toCue("进入未知领域，继续搜寻公主的下落", 2000, 500, 0)
+   155: push 9
+   156: push 28
+   157: push "未知领域|无|进入未知领域，继续寻找公主的下落！"
+   158: api map_setMissionLabel(9, 28, "未知领域|无|进入未知领域，继续寻找公主的下落！")
+   159: push "/map/md-gdmc/take.s"
+   160: push 35
+   161: push 45
+   162: push 37
+   163: push 45
+   164: api map_addMoreScript("/map/md-gdmc/take.s", 35, 45, 37, 45)
+   165: sleep(2000 ms)
+   166: push 36
+   167: push 45
+   168: api map_setMapView(36, 45)
+   169: sleep(500 ms)
+   170: push 0
+   171: api map_setViewToPlayer(0)
+   172: push 1
+   173: api map_setIsSave(1)
+   174: api main_return()
+   175: return
+}
+

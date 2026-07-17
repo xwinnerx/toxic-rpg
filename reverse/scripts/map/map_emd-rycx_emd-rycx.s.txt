@@ -1,0 +1,239 @@
+// /map/emd-rycx/emd-rycx.s
+// stackSize=0
+
+function main (frame=5, stmts=167) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 0
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push "/music/emd.mid"
+     7: api main_loadMusic(0, 0, "/music/emd.mid")
+     8: push "熔岩巢穴"
+     9: api map_showMapName("熔岩巢穴")
+    10: push 128
+    11: push 16
+    12: push 0
+    13: api map_addArrowXY(128, 16, 0)
+    14: push 392
+    15: push 1104
+    16: push 0
+    17: api map_addArrowXY(392, 1104, 0)
+    18: push 50
+    19: push 11
+    20: push 57
+    21: push 12
+    22: api map_setContinuance(50, 11, 57, 12)
+    23: push 9
+    24: push 24
+    25: push 19
+    26: push 27
+    27: api map_setContinuance(9, 24, 19, 27)
+    28: push 25
+    29: push 25
+    30: push 30
+    31: push 26
+    32: api map_setContinuance(25, 25, 30, 26)
+    33: push 52
+    34: push 28
+    35: push 59
+    36: push 28
+    37: api map_setContinuance(52, 28, 59, 28)
+    38: push 24
+    39: push 58
+    40: push 31
+    41: push 58
+    42: api map_setContinuance(24, 58, 31, 58)
+    43: push 47
+    44: push 63
+    45: push 54
+    46: push 63
+    47: api map_setContinuance(47, 63, 54, 63)
+    48: push 0
+    49: api map_setControl(0)
+    50: push 9
+    51: api map_getMissionLabel(9)
+    52: push RC
+    53: push 63
+    54: RB = pop()
+    55: RA = pop()
+    56: if (RA == RB) goto 59
+    57: push 0
+    58: goto 60
+    59: push 1
+    60: RA = pop()
+    61: if (RA == 0) goto 142
+    62: push 0
+    63: api map_setIsSave(0)
+    64: push 82
+    65: push "/npcpic/shibing.sprite"
+    66: push "/npcpic/shibing.png"
+    67: push ""
+    68: push 3
+    69: push 3
+    70: push 0
+    71: api map_addNpc(82, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", 3, 3, 0)
+    72: push 83
+    73: push "/npcpic/shibing.sprite"
+    74: push "/npcpic/shibing.png"
+    75: push ""
+    76: push 10
+    77: push 4
+    78: push 0
+    79: api map_addNpc(83, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", 10, 4, 0)
+    80: push "s3slzf06"
+    81: push 23
+    82: push 68
+    83: push 26
+    84: push 68
+    85: api map_addTouchScript("s3slzf06", 23, 68, 26, 68)
+    86: api main_showMap()
+    87: push 0
+    88: api main_toEffect(0)
+    89: push "士兵：快点过来！"
+    90: push 0
+    91: push 1
+    92: RB = pop()
+    93: RA = pop()
+    94: RA = RA - RB
+    95: push RA
+    96: push 4
+    97: api main_say("士兵：快点过来！", 0, 1, RA, 4)
+    98: push "士兵：原来不光我们幸存下来！现在听好，如果你想继续前进！"
+    99: push 0
+   100: push 1
+   101: RB = pop()
+   102: RA = pop()
+   103: RA = RA - RB
+   104: push RA
+   105: push 4
+   106: api main_say("士兵：原来不光我们幸存下来！现在听好，如果你想继续前进！", 0, 1, RA, 4)
+   107: push "士兵：就必须扫荡这片区域的敌人！清除干净后我们为你开启通往下层的通道！"
+   108: push 0
+   109: push 1
+   110: RB = pop()
+   111: RA = pop()
+   112: RA = RA - RB
+   113: push RA
+   114: push 4
+   115: api main_say("士兵：就必须扫荡这片区域的敌人！清除干净后我们为你开启通往下层的通道！", 0, 1, RA, 4)
+   116: push "U1R3U4"
+   117: push 0
+   118: push 1
+   119: push 82
+   120: api map_setNpcRoute("U1R3U4", 0, 1, 82)
+   121: push "L1U6"
+   122: push 1
+   123: push 1
+   124: push 83
+   125: api map_setNpcRoute("L1U6", 1, 1, 83)
+   126: push "扫荡当前区域敌人"
+   127: push 2000
+   128: push 500
+   129: push 0
+   130: api main_toCue("扫荡当前区域敌人", 2000, 500, 0)
+   131: push 9
+   132: push 64
+   133: push "人类的反攻|幸存士兵|杀掉当前地图中所有的敌人！"
+   134: api map_setMissionLabel(9, 64, "人类的反攻|幸存士兵|杀掉当前地图中所有的敌人！")
+   135: push 0
+   136: push 2
+   137: push 70
+   138: push 67
+   139: api map_setCamera(0, 2, 70, 67)
+   140: call func#1()
+   141: goto 166
+   142: push 9
+   143: api map_getMissionLabel(9)
+   144: push RC
+   145: push 64
+   146: RB = pop()
+   147: RA = pop()
+   148: if (RA == RB) goto 151
+   149: push 0
+   150: goto 152
+   151: push 1
+   152: RA = pop()
+   153: if (RA == 0) goto 161
+   154: push 0
+   155: api map_setIsSave(0)
+   156: api main_showMap()
+   157: push 0
+   158: api main_toEffect(0)
+   159: call func#1()
+   160: goto 166
+   161: api main_showMap()
+   162: push 0
+   163: api main_toEffect(0)
+   164: push 1
+   165: api map_setControl(1)
+   166: return
+}
+
+function killenemy (frame=3, stmts=63) {
+     0: push 1
+     1: api map_setControl(1)
+     2: push 0
+     3: api map_getEnemyNum(0)
+     4: push RC
+     5: RA = pop()
+     6: if (RA == 0) goto 61
+     7: push 0
+     8: push 2
+     9: push 70
+    10: push 72
+    11: api map_setCamera(0, 2, 70, 72)
+    12: push 84
+    13: push "/npcpic/shibing.sprite"
+    14: push "/npcpic/shibing.png"
+    15: push ""
+    16: push 24
+    17: push 62
+    18: push 1
+    19: api map_addNpc(84, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", 24, 62, 1)
+    20: push 84
+    21: push 0
+    22: api map_setViewToNpc(84, 0)
+    23: push "快点去找士兵"
+    24: push 2000
+    25: push 500
+    26: push 0
+    27: api main_toCue("快点去找士兵", 2000, 500, 0)
+    28: push "士兵：谢谢你！我现在为您开启密道！"
+    29: push 0
+    30: push 1
+    31: RB = pop()
+    32: RA = pop()
+    33: RA = RA - RB
+    34: push RA
+    35: push 4
+    36: api main_say("士兵：谢谢你！我现在为您开启密道！", 0, 1, RA, 4)
+    37: push 10
+    38: api map_tremorScreen(10)
+    39: push "士兵：后会有期！"
+    40: push 0
+    41: push 1
+    42: RB = pop()
+    43: RA = pop()
+    44: RA = RA - RB
+    45: push RA
+    46: push 4
+    47: api main_say("士兵：后会有期！", 0, 1, RA, 4)
+    48: push "D9D5"
+    49: push 1
+    50: push 1
+    51: push 84
+    52: api map_setNpcRoute("D9D5", 1, 1, 84)
+    53: push 0
+    54: api map_setViewToPlayer(0)
+    55: push 9
+    56: push 65
+    57: push "夺银剑，杀巨龙|士官长|击杀巨龙夺回银之剑。"
+    58: api map_setMissionLabel(9, 65, "夺银剑，杀巨龙|士官长|击杀巨龙夺回银之剑。")
+    59: push 1
+    60: api map_setIsSave(1)
+    61: api main_return()
+    62: return
+}
+

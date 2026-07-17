@@ -1,0 +1,77 @@
+// /map/xxgys-swhl/xxgys-swhl.s
+// stackSize=0
+
+function main (frame=5, stmts=71) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 0
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push "/music/xxgys.mid"
+     7: api main_loadMusic(0, 0, "/music/xxgys.mid")
+     8: push "死亡回廊"
+     9: api map_showMapName("死亡回廊")
+    10: push 1
+    11: api map_mapToning(1)
+    12: push 68
+    13: push 501
+    14: push 11
+    15: push 7
+    16: push 3
+    17: push 1
+    18: api map_addEnemy(68, 501, 11, 7, 3, 1)
+    19: push 121
+    20: push "/npcpic/lt.sprite"
+    21: push "/npcpic/lt.png"
+    22: push "/map/xxgys-swhl/swhl-mysck.s"
+    23: push 288
+    24: push 352
+    25: push 1
+    26: push 1
+    27: api map_addBldg(121, "/npcpic/lt.sprite", "/npcpic/lt.png", "/map/xxgys-swhl/swhl-mysck.s", 288, 352, 1, 1)
+    28: api main_showMap()
+    29: push 0
+    30: api main_toEffect(0)
+    31: push 1
+    32: api map_setControl(1)
+    33: push 9
+    34: api map_getMissionLabel(9)
+    35: push RC
+    36: push 70
+    37: RB = pop()
+    38: RA = pop()
+    39: if (RA == RB) goto 42
+    40: push 0
+    41: goto 43
+    42: push 1
+    43: RA = pop()
+    44: if (RA == 0) goto 58
+    45: push "镰刀死神：渺小的人类，竟然可以来到我这里，看来你还是有点能力的！既然如此，我就陪你玩玩吧！"
+    46: push 0
+    47: push 1
+    48: RB = pop()
+    49: RA = pop()
+    50: RA = RA - RB
+    51: push RA
+    52: push 4
+    53: api main_say("镰刀死神：渺小的人类，竟然可以来到我这里，看来你还是有点能力的！既然如此，我就陪你玩玩吧！", 0, 1, RA, 4)
+    54: push 9
+    55: push 71
+    56: push "高傲的死神|无|杀掉镰刀死神，寻找下一房间通道。"
+    57: api map_setMissionLabel(9, 71, "高傲的死神|无|杀掉镰刀死神，寻找下一房间通道。")
+    58: push 68
+    59: push 0
+    60: api map_getEnemyHp(68, 0)
+    61: push RC
+    62: RA = pop()
+    63: if (RA == 0) goto 70
+    64: push 18
+    65: push 21
+    66: api map_setMapView(18, 21)
+    67: sleep(500 ms)
+    68: push 0
+    69: api map_setViewToPlayer(0)
+    70: return
+}
+

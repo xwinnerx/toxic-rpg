@@ -1,0 +1,134 @@
+// /map/wc/back.s
+// stackSize=0
+
+function main (frame=3, stmts=128) {
+     0: push 9
+     1: api map_getMissionLabel(9)
+     2: push RC
+     3: push 33
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA == RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 27
+    12: api main_clearScript()
+    13: push "/map/wc/wc.ini"
+    14: api map_loadMap("/map/wc/wc.ini")
+    15: push 24
+    16: push 41
+    17: push 0
+    18: api map_setPlayerTo(24, 41, 0)
+    19: push 18
+    20: push 2
+    21: api event_setLabel(18, 2)
+    22: push 1
+    23: api map_setPlayerDir(1)
+    24: push "/map/wc/wc1.s"
+    25: api temp_loadMapScript("/map/wc/wc1.s")
+    26: goto 127
+    27: push "是否回城？"
+    28: push "是,否"
+    29: api main_toSelectSay("是否回城？", "是,否")
+    30: api main_getSelect()
+    31: push RC
+    32: push 0
+    33: RB = pop()
+    34: RA = pop()
+    35: if (RA == RB) goto 38
+    36: push 0
+    37: goto 39
+    38: push 1
+    39: RA = pop()
+    40: if (RA == 0) goto 126
+    41: push 18
+    42: push 1
+    43: api event_setLabel(18, 1)
+    44: push 9
+    45: api map_getMissionLabel(9)
+    46: push RC
+    47: push 24
+    48: RB = pop()
+    49: RA = pop()
+    50: if (RA != RB) goto 53
+    51: push 0
+    52: goto 54
+    53: push 1
+    54: RA = pop()
+    55: if (RA == 0) goto 58
+    56: push 1
+    57: api main_toEffect(1)
+    58: push 9
+    59: api map_getMissionLabel(9)
+    60: push RC
+    61: push 24
+    62: RB = pop()
+    63: RA = pop()
+    64: if (RA == RB) goto 67
+    65: push 0
+    66: goto 68
+    67: push 1
+    68: RA = pop()
+    69: if (RA == 0) goto 114
+    70: push 1
+    71: push 1
+    72: push 160
+    73: push 5
+    74: api map_setBlackScreen(1, 1, 160, 5)
+    75: push "执行者NO.1：人类这边已经得到冥界之卷了，而且着手破解工作了！现在还不阻止他们吗？"
+    76: push 0
+    77: push 1
+    78: RB = pop()
+    79: RA = pop()
+    80: RA = RA - RB
+    81: push RA
+    82: push 4
+    83: api main_say("执行者NO.1：人类这边已经得到冥界之卷了，而且着手破解工作了！现在还不阻止他们吗？", 0, 1, RA, 4)
+    84: push "执行者NO.3：破解？！哼，我不相信这群人类会拥有看得懂冥界之卷的人！不过除非是他……"
+    85: push 0
+    86: push 1
+    87: RB = pop()
+    88: RA = pop()
+    89: RA = RA - RB
+    90: push RA
+    91: push 4
+    92: api main_say("执行者NO.3：破解？！哼，我不相信这群人类会拥有看得懂冥界之卷的人！不过除非是他……", 0, 1, RA, 4)
+    93: push "执行者NO.1：他？那个抛弃神使身份的贱人吗？一个低贱的叛徒！如果是这样的话，我马上去把他的头砍下来！"
+    94: push 0
+    95: push 1
+    96: RB = pop()
+    97: RA = pop()
+    98: RA = RA - RB
+    99: push RA
+   100: push 4
+   101: api main_say("执行者NO.1：他？那个抛弃神使身份的贱人吗？一个低贱的叛徒！如果是这样的话，我马上去把他的头砍下来！", 0, 1, RA, 4)
+   102: push "执行者NO.3：对付一个叛徒，还不用我们执行者出面！那些东方猎兵团似乎可以利用！"
+   103: push 0
+   104: push 1
+   105: RB = pop()
+   106: RA = pop()
+   107: RA = RA - RB
+   108: push RA
+   109: push 4
+   110: api main_say("执行者NO.3：对付一个叛徒，还不用我们执行者出面！那些东方猎兵团似乎可以利用！", 0, 1, RA, 4)
+   111: push 34
+   112: push 1
+   113: api event_setLabel(34, 1)
+   114: api main_clearScript()
+   115: push "/map/wc/wc.ini"
+   116: api map_loadMap("/map/wc/wc.ini")
+   117: push 49
+   118: push 17
+   119: push 0
+   120: api map_setPlayerTo(49, 17, 0)
+   121: push 1
+   122: api map_setPlayerDir(1)
+   123: push "/map/wc/wc1.s"
+   124: api temp_loadMapScript("/map/wc/wc1.s")
+   125: goto 127
+   126: api main_return()
+   127: return
+}
+

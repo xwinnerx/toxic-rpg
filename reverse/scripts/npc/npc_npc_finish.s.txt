@@ -1,0 +1,200 @@
+// /npc/npc_finish.s
+// stackSize=0
+
+function main (frame=3, stmts=1) {
+     0: return
+}
+
+function slsb1 (frame=3, stmts=13) {
+     0: push "搜集地精头骨任务已完成"
+     1: push 2000
+     2: push 500
+     3: push 0
+     4: api main_toCue("搜集地精头骨任务已完成", 2000, 500, 0)
+     5: push 0
+     6: push 4
+     7: push "遗失的武器|道具店老板|把搜集到的地精头骨交给道具店老板。"
+     8: api map_setMissionLabel(0, 4, "遗失的武器|道具店老板|把搜集到的地精头骨交给道具店老板。")
+     9: push 0
+    10: push 11
+    11: api map_setMissionNpc(0, 11)
+    12: return
+}
+
+function slsb3 (frame=3, stmts=16) {
+     0: push "搜集地精头骨任务已完成"
+     1: push 2000
+     2: push 500
+     3: push 0
+     4: api main_toCue("搜集地精头骨任务已完成", 2000, 500, 0)
+     5: push 2
+     6: push 3
+     7: push "弟弟的愤怒|士兵|把搜集到的地精头骨交给士兵。|把搜集到的地精头骨交给士兵。"
+     8: api map_setMissionLabel(2, 3, "弟弟的愤怒|士兵|把搜集到的地精头骨交给士兵。|把搜集到的地精头骨交给士兵。")
+     9: push 2
+    10: push 1
+    11: api map_setMissionFinish(2, 1)
+    12: push 2
+    13: push 15
+    14: api map_setMissionNpc(2, 15)
+    15: return
+}
+
+function slmfs (frame=3, stmts=13) {
+     0: push "击杀骸骨法师和丧尸任务已完成"
+     1: push 2000
+     2: push 500
+     3: push 0
+     4: api main_toCue("击杀骸骨法师和丧尸任务已完成", 2000, 500, 0)
+     5: push 5
+     6: push 3
+     7: push "正义的屠杀|神父|回城到神父处领取任务奖励。"
+     8: api map_setMissionLabel(5, 3, "正义的屠杀|神父|回城到神父处领取任务奖励。")
+     9: push 5
+    10: push 5
+    11: api map_setMissionNpc(5, 5)
+    12: return
+}
+
+function slssyc (frame=3, stmts=13) {
+     0: push "搜集丧尸头骨任务已完成"
+     1: push 2000
+     2: push 500
+     3: push 0
+     4: api main_toCue("搜集丧尸头骨任务已完成", 2000, 500, 0)
+     5: push 3
+     6: push 3
+     7: push "黑暗的交易|尤莉卡|把搜集到的丧尸头骨交给尤莉卡。"
+     8: api map_setMissionLabel(3, 3, "黑暗的交易|尤莉卡|把搜集到的丧尸头骨交给尤莉卡。")
+     9: push 3
+    10: push 2
+    11: api map_setMissionNpc(3, 2)
+    12: return
+}
+
+function mlpjs (frame=3, stmts=44) {
+     0: push 0
+     1: api map_setControl(0)
+     2: push 42
+     3: push 1
+     4: api event_setLabel(42, 1)
+     5: push 9
+     6: push 24
+     7: push "冥界之卷|帕尔教授|回城把破解石交给帕尔教授。"
+     8: api map_setMissionLabel(9, 24, "冥界之卷|帕尔教授|回城把破解石交给帕尔教授。")
+     9: push "任务完成"
+    10: push 2000
+    11: push 500
+    12: push 0
+    13: api main_toCue("任务完成", 2000, 500, 0)
+    14: push 49
+    15: push "/npcpic/csm.sprite"
+    16: push "/npcpic/csm.png"
+    17: push ""
+    18: push 32
+    19: push 45
+    20: push 1
+    21: api map_addNpc(49, "/npcpic/csm.sprite", "/npcpic/csm.png", "", 32, 45, 1)
+    22: push "/map/wc/back.s"
+    23: push 31
+    24: push 46
+    25: push 33
+    26: push 46
+    27: api map_addMoreScript("/map/wc/back.s", 31, 46, 33, 46)
+    28: push 0
+    29: api map_isEnemyRun(0)
+    30: push 32
+    31: push 45
+    32: api map_setMapView(32, 45)
+    33: sleep(500 ms)
+    34: push 0
+    35: api map_setViewToPlayer(0)
+    36: push 1
+    37: api map_isEnemyRun(1)
+    38: push 9
+    39: push 3
+    40: api map_setMissionNpc(9, 3)
+    41: push 1
+    42: api map_setControl(1)
+    43: return
+}
+
+function mldjtg (frame=3, stmts=12) {
+     0: push "任务完成，把收集到的亡灵魔法书交给尤莉卡"
+     1: push 2000
+     2: push 500
+     3: push 0
+     4: api main_toCue("任务完成，把收集到的亡灵魔法书交给尤莉卡", 2000, 500, 0)
+     5: push 9
+     6: push 1
+     7: api map_setMissionFinish(9, 1)
+     8: push 9
+     9: push 2
+    10: api map_setMissionNpc(9, 2)
+    11: return
+}
+
+function slwlyp (frame=3, stmts=13) {
+     0: push "搜集亡灵乐谱任务已完成"
+     1: push 2000
+     2: push 500
+     3: push 0
+     4: api main_toCue("搜集亡灵乐谱任务已完成", 2000, 500, 0)
+     5: push 6
+     6: push 3
+     7: push "亡灵奏鸣曲|市民|回城把亡灵乐谱交给市民。"
+     8: api map_setMissionLabel(6, 3, "亡灵奏鸣曲|市民|回城把亡灵乐谱交给市民。")
+     9: push 6
+    10: push 1
+    11: api map_setMissionNpc(6, 1)
+    12: return
+}
+
+function slbswh (frame=3, stmts=13) {
+     0: push "击杀不死亡魂任务已完成"
+     1: push 2000
+     2: push 500
+     3: push 0
+     4: api main_toCue("击杀不死亡魂任务已完成", 2000, 500, 0)
+     5: push 4
+     6: push 3
+     7: push "不死亡魂|左护卫|回城答复左护卫。"
+     8: api map_setMissionLabel(4, 3, "不死亡魂|左护卫|回城答复左护卫。")
+     9: push 4
+    10: push 29
+    11: api map_setMissionNpc(4, 29)
+    12: return
+}
+
+function sldlqs (frame=3, stmts=13) {
+     0: push "击杀堕落骑士任务已完成"
+     1: push 2000
+     2: push 500
+     3: push 0
+     4: api main_toCue("击杀堕落骑士任务已完成", 2000, 500, 0)
+     5: push 8
+     6: push 3
+     7: push "堕落骑士|士兵|回城答复士兵。"
+     8: api map_setMissionLabel(8, 3, "堕落骑士|士兵|回城答复士兵。")
+     9: push 8
+    10: push 15
+    11: api map_setMissionNpc(8, 15)
+    12: return
+}
+
+function sljmwh (frame=3, stmts=13) {
+     0: push "击杀死神任务已完成"
+     1: push 2000
+     2: push 500
+     3: push 0
+     4: api main_toCue("击杀死神任务已完成", 2000, 500, 0)
+     5: push 7
+     6: push 3
+     7: push "假面舞会|右护卫|回城答复右护卫。"
+     8: api map_setMissionLabel(7, 3, "假面舞会|右护卫|回城答复右护卫。")
+     9: push 7
+    10: push 30
+    11: api map_setMissionNpc(7, 30)
+    12: return
+}
+

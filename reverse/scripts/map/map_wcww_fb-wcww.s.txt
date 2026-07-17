@@ -1,0 +1,20 @@
+// /map/wcww/fb-wcww.s
+// stackSize=0
+
+function main (frame=3, stmts=14) {
+     0: api main_clearScript()
+     1: push 1
+     2: api main_toEffect(1)
+     3: push "/map/wcww/wcww.ini"
+     4: api map_loadMap("/map/wcww/wcww.ini")
+     5: push 10
+     6: push 18
+     7: push 0
+     8: api map_setPlayerTo(10, 18, 0)
+     9: push 3
+    10: api map_setPlayerDir(3)
+    11: push "/npc/instance.s"
+    12: api temp_loadMapScript("/npc/instance.s")
+    13: return
+}
+

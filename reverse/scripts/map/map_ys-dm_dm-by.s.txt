@@ -1,0 +1,35 @@
+// /map/ys-dm/dm-by.s
+// stackSize=0
+
+function main (frame=3, stmts=29) {
+     0: push 1
+     1: api main_toEffect(1)
+     2: push 9
+     3: api map_getMissionLabel(9)
+     4: push RC
+     5: push 15
+     6: RB = pop()
+     7: RA = pop()
+     8: if (RA == RB) goto 11
+     9: push 0
+    10: goto 12
+    11: push 1
+    12: RA = pop()
+    13: if (RA == 0) goto 19
+    14: push 0
+    15: api map_setLoadEnemy(0)
+    16: push 9
+    17: push 2
+    18: api map_saveEvent(9, 2)
+    19: api main_clearScript()
+    20: push "/map/ys-by/by.ini"
+    21: api map_loadMap("/map/ys-by/by.ini")
+    22: push 11
+    23: push 36
+    24: push 0
+    25: api map_setPlayerTo(11, 36, 0)
+    26: push "/map/ys-by/ys-by.s"
+    27: api temp_loadMapScript("/map/ys-by/ys-by.s")
+    28: return
+}
+

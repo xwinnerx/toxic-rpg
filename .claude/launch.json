@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "game-web",
+      "runtimeExecutable": "C:/Users/devpx/flutter/bin/flutter.bat",
+      "runtimeArgs": [
+        "run",
+        "-d",
+        "web-server",
+        "--web-port=8090",
+        "--web-hostname=127.0.0.1"
+      ],
+      "port": 8090,
+      "cwd": "game"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+// /npc/npc_smr.s
+// stackSize=0
+
+function touch (frame=4, stmts=226) {
+     0: push 9
+     1: api map_getMissionLabel(9)
+     2: push RC
+     3: push 20
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA == RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 22
+    12: push "宝藏猎人：（这个遗迹似乎拥有很多宝藏，但是黑暗魔法气息太过强大……）"
+    13: push 0
+    14: push 1
+    15: RB = pop()
+    16: RA = pop()
+    17: RA = RA - RB
+    18: push RA
+    19: push 4
+    20: api main_say("宝藏猎人：（这个遗迹似乎拥有很多宝藏，但是黑暗魔法气息太过强大……）", 0, 1, RA, 4)
+    21: goto 224
+    22: push "宝藏猎人：我们又见面了，上次见过后！我在那个遗迹中找到一个强大的东西！可以召唤出异界传送门的魔法短杖。"
+    23: push 0
+    24: push 1
+    25: RB = pop()
+    26: RA = pop()
+    27: RA = RA - RB
+    28: push RA
+    29: push 4
+    30: api main_say("宝藏猎人：我们又见面了，上次见过后！我在那个遗迹中找到一个强大的东西！可以召唤出异界传送门的魔法短杖。", 0, 1, RA, 4)
+    31: push "宝藏猎人：虽然里面拥有许许多多的财宝！但是被强大的恶魔守护，我现在需要一名勇士！前往异界搜索里面的宝藏！你想参与吗？"
+    32: push 0
+    33: push 1
+    34: RB = pop()
+    35: RA = pop()
+    36: RA = RA - RB
+    37: push RA
+    38: push 4
+    39: api main_say("宝藏猎人：虽然里面拥有许许多多的财宝！但是被强大的恶魔守护，我现在需要一名勇士！前往异界搜索里面的宝藏！你想参与吗？", 0, 1, RA, 4)
+    40: push "宝藏猎人：我现在可以召唤出以下几个异界传送门，你看看吧！"
+    41: push 0
+    42: push 1
+    43: RB = pop()
+    44: RA = pop()
+    45: RA = RA - RB
+    46: push RA
+    47: push 4
+    48: api main_say("宝藏猎人：我现在可以召唤出以下几个异界传送门，你看看吧！", 0, 1, RA, 4)
+    49: push 52
+    50: api event_getLabel(52)
+    51: push RC
+    52: push 0
+    53: RB = pop()
+    54: RA = pop()
+    55: if (RA == RB) goto 58
+    56: push 0
+    57: goto 59
+    58: push 1
+    59: RA = pop()
+    60: if (RA == 0) goto 68
+    61: push "请选择"
+    62: push "影牙要塞（LV1---LV15）,返回"
+    63: api main_toSelectSay("请选择", "影牙要塞（LV1---LV15）,返回")
+    64: push 1
+    65: RA = pop()
+    66: loc[3] = RA
+    67: goto 112
+    68: push 52
+    69: api event_getLabel(52)
+    70: push RC
+    71: push 1
+    72: RB = pop()
+    73: RA = pop()
+    74: if (RA == RB) goto 77
+    75: push 0
+    76: goto 78
+    77: push 1
+    78: RA = pop()
+    79: if (RA == 0) goto 87
+    80: push "请选择"
+    81: push "影牙要塞（LV1---LV15）,血色教堂（LV18--LV28）,返回"
+    82: api main_toSelectSay("请选择", "影牙要塞（LV1---LV15）,血色教堂（LV18--LV28）,返回")
+    83: push 2
+    84: RA = pop()
+    85: loc[3] = RA
+    86: goto 112
+    87: push 52
+    88: api event_getLabel(52)
+    89: push RC
+    90: push 2
+    91: RB = pop()
+    92: RA = pop()
+    93: if (RA == RB) goto 96
+    94: push 0
+    95: goto 97
+    96: push 1
+    97: RA = pop()
+    98: if (RA == 0) goto 106
+    99: push "请选择"
+   100: push "影牙要塞（LV1---LV15）,血色教堂（LV18--LV28）,怒焰峡谷（LV30--LV42）,返回"
+   101: api main_toSelectSay("请选择", "影牙要塞（LV1---LV15）,血色教堂（LV18--LV28）,怒焰峡谷（LV30--LV42）,返回")
+   102: push 3
+   103: RA = pop()
+   104: loc[3] = RA
+   105: goto 112
+   106: push "请选择"
+   107: push "影牙要塞（LV1---LV15）,血色教堂（LV18--LV28）,怒焰峡谷（LV30--LV42）,烈火之地（LV45--LV60）,返回"
+   108: api main_toSelectSay("请选择", "影牙要塞（LV1---LV15）,血色教堂（LV18--LV28）,怒焰峡谷（LV30--LV42）,烈火之地（LV45--LV60）,返回")
+   109: push 4
+   110: RA = pop()
+   111: loc[3] = RA
+   112: api main_getSelect(4)
+   113: push RC
+   114: push loc[3]
+   115: RB = pop()
+   116: RA = pop()
+   117: if (RA == RB) goto 120
+   118: push 0
+   119: goto 121
+   120: push 1
+   121: RA = pop()
+   122: if (RA == 0) goto 124
+   123: goto 224
+   124: api main_getSelect()
+   125: push RC
+   126: push 0
+   127: RB = pop()
+   128: RA = pop()
+   129: if (RA == RB) goto 132
+   130: push 0
+   131: goto 133
+   132: push 1
+   133: RA = pop()
+   134: if (RA == 0) goto 152
+   135: push 65
+   136: push 1
+   137: api event_setLabel(65, 1)
+   138: push 1
+   139: api main_toEffect(1)
+   140: api main_clearScript()
+   141: push "/map/fb-yyys/yyys.ini"
+   142: api map_loadMap("/map/fb-yyys/yyys.ini")
+   143: push 15
+   144: push 16
+   145: push 0
+   146: api map_setPlayerTo(15, 16, 0)
+   147: push 1
+   148: api map_setPlayerDir(1)
+   149: push "/map/fb-yyys/yyys.s"
+   150: api temp_loadMapScript("/map/fb-yyys/yyys.s")
+   151: goto 224
+   152: api main_getSelect()
+   153: push RC
+   154: push 1
+   155: RB = pop()
+   156: RA = pop()
+   157: if (RA == RB) goto 160
+   158: push 0
+   159: goto 161
+   160: push 1
+   161: RA = pop()
+   162: if (RA == 0) goto 180
+   163: push 66
+   164: push 1
+   165: api event_setLabel(66, 1)
+   166: push 1
+   167: api main_toEffect(1)
+   168: api main_clearScript()
+   169: push "/map/fb-yyys/yyys.ini"
+   170: api map_loadMap("/map/fb-yyys/yyys.ini")
+   171: push 15
+   172: push 16
+   173: push 0
+   174: api map_setPlayerTo(15, 16, 0)
+   175: push 1
+   176: api map_setPlayerDir(1)
+   177: push "/map/fb-yyys/yyys.s"
+   178: api temp_loadMapScript("/map/fb-yyys/yyys.s")
+   179: goto 224
+   180: api main_getSelect()
+   181: push RC
+   182: push 2
+   183: RB = pop()
+   184: RA = pop()
+   185: if (RA == RB) goto 188
+   186: push 0
+   187: goto 189
+   188: push 1
+   189: RA = pop()
+   190: if (RA == 0) goto 208
+   191: push 67
+   192: push 1
+   193: api event_setLabel(67, 1)
+   194: push 1
+   195: api main_toEffect(1)
+   196: api main_clearScript()
+   197: push "/map/fb-rylk/rylk.ini"
+   198: api map_loadMap("/map/fb-rylk/rylk.ini")
+   199: push 9
+   200: push 14
+   201: push 0
+   202: api map_setPlayerTo(9, 14, 0)
+   203: push 1
+   204: api map_setPlayerDir(1)
+   205: push "/map/fb-rylk/rylk.s"
+   206: api temp_loadMapScript("/map/fb-rylk/rylk.s")
+   207: goto 224
+   208: push 68
+   209: push 1
+   210: api event_setLabel(68, 1)
+   211: push 1
+   212: api main_toEffect(1)
+   213: api main_clearScript()
+   214: push "/map/fb-rylk/rylk.ini"
+   215: api map_loadMap("/map/fb-rylk/rylk.ini")
+   216: push 9
+   217: push 14
+   218: push 0
+   219: api map_setPlayerTo(9, 14, 0)
+   220: push 1
+   221: api map_setPlayerDir(1)
+   222: push "/map/fb-rylk/rylk.s"
+   223: api temp_loadMapScript("/map/fb-rylk/rylk.s")
+   224: api main_return()
+   225: return
+}
+

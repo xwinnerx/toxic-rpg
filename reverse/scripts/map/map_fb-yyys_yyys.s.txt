@@ -1,0 +1,120 @@
+// /map/fb-yyys/yyys.s
+// stackSize=0
+
+function main (frame=5, stmts=114) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 0
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push "/music/emd.mid"
+     7: api main_loadMusic(0, 0, "/music/emd.mid")
+     8: push 65
+     9: api event_getLabel(65)
+    10: push RC
+    11: push 1
+    12: RB = pop()
+    13: RA = pop()
+    14: if (RA == RB) goto 17
+    15: push 0
+    16: goto 18
+    17: push 1
+    18: RA = pop()
+    19: if (RA == 0) goto 23
+    20: push "影牙要塞"
+    21: api map_showMapName("影牙要塞")
+    22: goto 25
+    23: push "血色教堂"
+    24: api map_showMapName("血色教堂")
+    25: push 0
+    26: api map_setIsSave(0)
+    27: api main_showMap()
+    28: push 0
+    29: api main_toEffect(0)
+    30: push 1
+    31: api map_setControl(1)
+    32: push 65
+    33: api event_getLabel(65)
+    34: push RC
+    35: push 1
+    36: RB = pop()
+    37: RA = pop()
+    38: if (RA == RB) goto 41
+    39: push 0
+    40: goto 42
+    41: push 1
+    42: RA = pop()
+    43: if (RA == 0) goto 75
+    44: sleep(500 ms)
+    45: push "您需要抵御五波敌人的进攻"
+    46: push 2000
+    47: push 500
+    48: push 0
+    49: api main_toCue("您需要抵御五波敌人的进攻", 2000, 500, 0)
+    50: push 5
+    51: push 15
+    52: push "/map/wcww/fb-wcww.s"
+    53: api map_setRepetition(5, 15, "/map/wcww/fb-wcww.s")
+    54: push 4
+    55: push 8
+    56: push 10
+    57: push 15
+    58: push 4
+    59: api map_setRepetitionId(4, 8, 10, 15, 4)
+    60: push 12
+    61: push 13
+    62: push 1
+    63: push 18
+    64: push 13
+    65: push 1
+    66: push 12
+    67: push 19
+    68: push 0
+    69: push 18
+    70: push 19
+    71: push 0
+    72: push 4
+    73: api map_setRepetitionSite(12, 13, 1, 18, 13, 1, 12, 19, 0, 18, 19, 0, 4)
+    74: goto 113
+    75: sleep(500 ms)
+    76: push "您需要抵御十波敌人的进攻"
+    77: push 2000
+    78: push 500
+    79: push 0
+    80: api main_toCue("您需要抵御十波敌人的进攻", 2000, 500, 0)
+    81: push 10
+    82: push 35
+    83: push "/map/wcww/fb-wcww.s"
+    84: api map_setRepetition(10, 35, "/map/wcww/fb-wcww.s")
+    85: push 4
+    86: push 8
+    87: push 10
+    88: push 19
+    89: push 23
+    90: push 26
+    91: push 6
+    92: api map_setRepetitionId(4, 8, 10, 19, 23, 26, 6)
+    93: push 13
+    94: push 12
+    95: push 1
+    96: push 10
+    97: push 15
+    98: push 3
+    99: push 12
+   100: push 21
+   101: push 0
+   102: push 20
+   103: push 19
+   104: push 2
+   105: push 21
+   106: push 15
+   107: push 2
+   108: push 17
+   109: push 12
+   110: push 1
+   111: push 6
+   112: api map_setRepetitionSite(13, 12, 1, 10, 15, 3, 12, 21, 0, 20, 19, 2, 21, 15, 2, 17, 12, 1, 6)
+   113: return
+}
+

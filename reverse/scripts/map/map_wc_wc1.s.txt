@@ -1,0 +1,1193 @@
+// /map/wc/wc1.s
+// stackSize=0
+
+function main (frame=5, stmts=1187) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 5
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push "王城"
+     7: api map_showMapName(0, 5, "王城")
+     8: push 616
+     9: push 336
+    10: push 0
+    11: api map_addArrowXY(616, 336, 0)
+    12: push 666
+    13: push 336
+    14: push 0
+    15: api map_addArrowXY(666, 336, 0)
+    16: push 0
+    17: api map_setCanAttack(0)
+    18: push 1
+    19: api map_drawPlaerState(1)
+    20: push 9
+    21: api map_getMissionLabel(9)
+    22: push RC
+    23: push 33
+    24: RB = pop()
+    25: RA = pop()
+    26: if (RA < RB) goto 29
+    27: push 0
+    28: goto 30
+    29: push 1
+    30: push 9
+    31: api map_getMissionLabel(1, 9)
+    32: push RC
+    33: push 39
+    34: RB = pop()
+    35: RA = pop()
+    36: if (RA > RB) goto 39
+    37: push 0
+    38: goto 40
+    39: push 1
+    40: RB = pop()
+    41: RA = pop()
+    42: if (RA != 0) goto 46
+    43: if (RB != 0) goto 46
+    44: push 0
+    45: goto 47
+    46: push 1
+    47: RA = pop()
+    48: if (RA == 0) goto 53
+    49: api map_drawSun()
+    50: push "/music/wc.mid"
+    51: api main_loadMusic("/music/wc.mid")
+    52: goto 57
+    53: push 1
+    54: api map_mapToning(1)
+    55: push "/music/sy.mid"
+    56: api main_loadMusic("/music/sy.mid")
+    57: push 1
+    58: push "/npcpic/lrj.sprite"
+    59: push "/npcpic/lrj.png"
+    60: push "/npc/npc_lrj.s"
+    61: push loc[3]
+    62: push 2
+    63: RB = pop()
+    64: RA = pop()
+    65: RA += RB
+    66: push RA
+    67: push loc[4]
+    68: push 19
+    69: RB = pop()
+    70: RA = pop()
+    71: RA += RB
+    72: push RA
+    73: push 0
+    74: api map_addNpc(1, "/npcpic/lrj.sprite", "/npcpic/lrj.png", "/npc/npc_lrj.s", loc[3], 2, RA, loc[4], 19, RA, 0)
+    75: push 2
+    76: push "/npcpic/ncm.sprite"
+    77: push "/npcpic/ncm.png"
+    78: push "/npc/npc_ncm.s"
+    79: push loc[3]
+    80: push 28
+    81: RB = pop()
+    82: RA = pop()
+    83: RA += RB
+    84: push RA
+    85: push loc[4]
+    86: push 25
+    87: RB = pop()
+    88: RA = pop()
+    89: RA += RB
+    90: push RA
+    91: push 3
+    92: api map_addNpc(2, "/npcpic/ncm.sprite", "/npcpic/ncm.png", "/npc/npc_ncm.s", loc[3], 28, RA, loc[4], 25, RA, 3)
+    93: push 3
+    94: push "/npcpic/ldy.sprite"
+    95: push "/npcpic/ldy.png"
+    96: push "/npc/npc_ldy.s"
+    97: push loc[3]
+    98: push 18
+    99: RB = pop()
+   100: RA = pop()
+   101: RA += RB
+   102: push RA
+   103: push loc[4]
+   104: push 17
+   105: RB = pop()
+   106: RA = pop()
+   107: RA += RB
+   108: push RA
+   109: push 2
+   110: api map_addNpc(3, "/npcpic/ldy.sprite", "/npcpic/ldy.png", "/npc/npc_ldy.s", loc[3], 18, RA, loc[4], 17, RA, 2)
+   111: push 5
+   112: push "/npcpic/dgz.sprite"
+   113: push "/npcpic/dgz.png"
+   114: push "/npc/npc_dgz.s"
+   115: push loc[3]
+   116: push 52
+   117: RB = pop()
+   118: RA = pop()
+   119: RA += RB
+   120: push RA
+   121: push loc[4]
+   122: push 13
+   123: RB = pop()
+   124: RA = pop()
+   125: RA += RB
+   126: push RA
+   127: push 2
+   128: api map_addNpc(5, "/npcpic/dgz.sprite", "/npcpic/dgz.png", "/npc/npc_dgz.s", loc[3], 52, RA, loc[4], 13, RA, 2)
+   129: push 11
+   130: push "/npcpic/djdlb.sprite"
+   131: push "/npcpic/djdlb.png"
+   132: push ""
+   133: push loc[3]
+   134: push 35
+   135: RB = pop()
+   136: RA = pop()
+   137: RA += RB
+   138: push RA
+   139: push loc[4]
+   140: push 3
+   141: RB = pop()
+   142: RA = pop()
+   143: RA += RB
+   144: push RA
+   145: push 2
+   146: api map_addNpc(11, "/npcpic/djdlb.sprite", "/npcpic/djdlb.png", "", loc[3], 35, RA, loc[4], 3, RA, 2)
+   147: push 12
+   148: push "/npcpic/zbdlb.sprite"
+   149: push "/npcpic/zbdlb.png"
+   150: push ""
+   151: push loc[3]
+   152: push 29
+   153: RB = pop()
+   154: RA = pop()
+   155: RA += RB
+   156: push RA
+   157: push loc[4]
+   158: push 18
+   159: RB = pop()
+   160: RA = pop()
+   161: RA += RB
+   162: push RA
+   163: push 2
+   164: api map_addNpc(12, "/npcpic/zbdlb.sprite", "/npcpic/zbdlb.png", "", loc[3], 29, RA, loc[4], 18, RA, 2)
+   165: push 13
+   166: push "/npcpic/cksw.sprite"
+   167: push "/npcpic/cksw.png"
+   168: push "/npc/npc_cksw.s"
+   169: push loc[3]
+   170: push 3
+   171: RB = pop()
+   172: RA = pop()
+   173: RA += RB
+   174: push RA
+   175: push loc[4]
+   176: push 11
+   177: RB = pop()
+   178: RA = pop()
+   179: RA += RB
+   180: push RA
+   181: push 2
+   182: api map_addNpc(13, "/npcpic/cksw.sprite", "/npcpic/cksw.png", "/npc/npc_cksw.s", loc[3], 3, RA, loc[4], 11, RA, 2)
+   183: push 14
+   184: push "/npcpic/cdclt.sprite"
+   185: push "/npcpic/cdclt.png"
+   186: push "/npc/npc_cdclt.s"
+   187: push loc[3]
+   188: push 12
+   189: RB = pop()
+   190: RA = pop()
+   191: RA += RB
+   192: push RA
+   193: push loc[4]
+   194: push 25
+   195: RB = pop()
+   196: RA = pop()
+   197: RA += RB
+   198: push RA
+   199: push 2
+   200: api map_addNpc(14, "/npcpic/cdclt.sprite", "/npcpic/cdclt.png", "/npc/npc_cdclt.s", loc[3], 12, RA, loc[4], 25, RA, 2)
+   201: push 15
+   202: push "/npcpic/shibing.sprite"
+   203: push "/npcpic/shibing.png"
+   204: push "/npc/npc_A.s"
+   205: push loc[3]
+   206: push 12
+   207: RB = pop()
+   208: RA = pop()
+   209: RA += RB
+   210: push RA
+   211: push loc[4]
+   212: push 32
+   213: RB = pop()
+   214: RA = pop()
+   215: RA += RB
+   216: push RA
+   217: push 1
+   218: api map_addNpc(15, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "/npc/npc_A.s", loc[3], 12, RA, loc[4], 32, RA, 1)
+   219: push 16
+   220: push "/npcpic/shibing.sprite"
+   221: push "/npcpic/shibing.png"
+   222: push "/npc/npc_B.s"
+   223: push loc[3]
+   224: push 17
+   225: RB = pop()
+   226: RA = pop()
+   227: RA += RB
+   228: push RA
+   229: push loc[4]
+   230: push 32
+   231: RB = pop()
+   232: RA = pop()
+   233: RA += RB
+   234: push RA
+   235: push 1
+   236: api map_addNpc(16, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "/npc/npc_B.s", loc[3], 17, RA, loc[4], 32, RA, 1)
+   237: push 26
+   238: push "/npcpic/cq.sprite"
+   239: push "/npcpic/cq.png"
+   240: push ""
+   241: push loc[3]
+   242: push 18
+   243: RB = pop()
+   244: RA = pop()
+   245: RA += RB
+   246: push RA
+   247: push 16
+   248: RB = pop()
+   249: RA = pop()
+   250: RA *= RB
+   251: push RA
+   252: push 0
+   253: push 0
+   254: push 0
+   255: api map_addBldg(26, "/npcpic/cq.sprite", "/npcpic/cq.png", "", loc[3], 18, RA, 16, RA, 0, 0, 0)
+   256: push 27
+   257: push "/npcpic/cq.sprite"
+   258: push "/npcpic/cq.png"
+   259: push ""
+   260: push 0
+   261: push 2
+   262: RB = pop()
+   263: RA = pop()
+   264: RA = RA - RB
+   265: push RA
+   266: push 16
+   267: RB = pop()
+   268: RA = pop()
+   269: RA *= RB
+   270: push RA
+   271: push 2
+   272: RB = pop()
+   273: RA = pop()
+   274: RA += RB
+   275: push RA
+   276: push 0
+   277: push 1
+   278: push 0
+   279: api map_addBldg(27, "/npcpic/cq.sprite", "/npcpic/cq.png", "", 0, 2, RA, 16, RA, 2, RA, 0, 1, 0)
+   280: push 28
+   281: push "/npcpic/cq.sprite"
+   282: push "/npcpic/cq.png"
+   283: push ""
+   284: push loc[3]
+   285: push 34
+   286: RB = pop()
+   287: RA = pop()
+   288: RA += RB
+   289: push RA
+   290: push 16
+   291: RB = pop()
+   292: RA = pop()
+   293: RA *= RB
+   294: push RA
+   295: push 0
+   296: push 1
+   297: push 0
+   298: api map_addBldg(28, "/npcpic/cq.sprite", "/npcpic/cq.png", "", loc[3], 34, RA, 16, RA, 0, 1, 0)
+   299: push 29
+   300: push "/npcpic/shibing.sprite"
+   301: push "/npcpic/shibing.png"
+   302: push "/npc/npc_gdhw.s"
+   303: push loc[3]
+   304: push 15
+   305: RB = pop()
+   306: RA = pop()
+   307: RA += RB
+   308: push RA
+   309: push loc[4]
+   310: push 1
+   311: RB = pop()
+   312: RA = pop()
+   313: RA += RB
+   314: push RA
+   315: push 1
+   316: api map_addNpc(29, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "/npc/npc_gdhw.s", loc[3], 15, RA, loc[4], 1, RA, 1)
+   317: push 30
+   318: push "/npcpic/shibing.sprite"
+   319: push "/npcpic/shibing.png"
+   320: push "/npc/npc_gdhw1.s"
+   321: push loc[3]
+   322: push 21
+   323: RB = pop()
+   324: RA = pop()
+   325: RA += RB
+   326: push RA
+   327: push loc[4]
+   328: push 1
+   329: RB = pop()
+   330: RA = pop()
+   331: RA += RB
+   332: push RA
+   333: push 1
+   334: api map_addNpc(30, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "/npc/npc_gdhw1.s", loc[3], 21, RA, loc[4], 1, RA, 1)
+   335: push 40
+   336: push "/npcpic/pq.sprite"
+   337: push "/npcpic/pq.png"
+   338: push ""
+   339: push loc[3]
+   340: push 19
+   341: RB = pop()
+   342: RA = pop()
+   343: RA += RB
+   344: push RA
+   345: push loc[4]
+   346: push 13
+   347: RB = pop()
+   348: RA = pop()
+   349: RA += RB
+   350: push RA
+   351: push 1
+   352: api map_addNpc(40, "/npcpic/pq.sprite", "/npcpic/pq.png", "", loc[3], 19, RA, loc[4], 13, RA, 1)
+   353: push 48
+   354: push "/npcpic/csm.sprite"
+   355: push "/npcpic/csm.png"
+   356: push ""
+   357: push 49
+   358: push loc[3]
+   359: RB = pop()
+   360: RA = pop()
+   361: RA += RB
+   362: push RA
+   363: push 9
+   364: push loc[4]
+   365: RB = pop()
+   366: RA = pop()
+   367: RA += RB
+   368: push RA
+   369: push 1
+   370: api map_addNpc(48, "/npcpic/csm.sprite", "/npcpic/csm.png", "", 49, loc[3], RA, 9, loc[4], RA, 1)
+   371: push "/map/wc/baitan1.s"
+   372: push loc[3]
+   373: push 26
+   374: RB = pop()
+   375: RA = pop()
+   376: RA += RB
+   377: push RA
+   378: push loc[4]
+   379: push 20
+   380: RB = pop()
+   381: RA = pop()
+   382: RA += RB
+   383: push RA
+   384: push loc[3]
+   385: push 31
+   386: RB = pop()
+   387: RA = pop()
+   388: RA += RB
+   389: push RA
+   390: push loc[4]
+   391: push 20
+   392: RB = pop()
+   393: RA = pop()
+   394: RA += RB
+   395: push RA
+   396: api map_addMoreScript("/map/wc/baitan1.s", loc[3], 26, RA, loc[4], 20, RA, loc[3], 31, RA, loc[4], 20, RA)
+   397: push "/map/wc/baitan2.s"
+   398: push loc[3]
+   399: push 33
+   400: RB = pop()
+   401: RA = pop()
+   402: RA += RB
+   403: push RA
+   404: push loc[4]
+   405: push 5
+   406: RB = pop()
+   407: RA = pop()
+   408: RA += RB
+   409: push RA
+   410: push loc[3]
+   411: push 36
+   412: RB = pop()
+   413: RA = pop()
+   414: RA += RB
+   415: push RA
+   416: push loc[4]
+   417: push 5
+   418: RB = pop()
+   419: RA = pop()
+   420: RA += RB
+   421: push RA
+   422: api map_addMoreScript("/map/wc/baitan2.s", loc[3], 33, RA, loc[4], 5, RA, loc[3], 36, RA, loc[4], 5, RA)
+   423: push "/map/wc/guanggao.s"
+   424: push loc[3]
+   425: push 10
+   426: RB = pop()
+   427: RA = pop()
+   428: RA += RB
+   429: push RA
+   430: push loc[4]
+   431: push 6
+   432: RB = pop()
+   433: RA = pop()
+   434: RA += RB
+   435: push RA
+   436: push loc[3]
+   437: push 12
+   438: RB = pop()
+   439: RA = pop()
+   440: RA += RB
+   441: push RA
+   442: push loc[4]
+   443: push 6
+   444: RB = pop()
+   445: RA = pop()
+   446: RA += RB
+   447: push RA
+   448: api map_addMoreScript("/map/wc/guanggao.s", loc[3], 10, RA, loc[4], 6, RA, loc[3], 12, RA, loc[4], 6, RA)
+   449: push "/map/wc/door.s"
+   450: push loc[3]
+   451: push 48
+   452: RB = pop()
+   453: RA = pop()
+   454: RA += RB
+   455: push RA
+   456: push loc[4]
+   457: push 10
+   458: RB = pop()
+   459: RA = pop()
+   460: RA += RB
+   461: push RA
+   462: push loc[3]
+   463: push 51
+   464: RB = pop()
+   465: RA = pop()
+   466: RA += RB
+   467: push RA
+   468: push loc[4]
+   469: push 10
+   470: RB = pop()
+   471: RA = pop()
+   472: RA += RB
+   473: push RA
+   474: api map_addMoreScript("/map/wc/door.s", loc[3], 48, RA, loc[4], 10, RA, loc[3], 51, RA, loc[4], 10, RA)
+   475: push "/map/wc/setcamera.s"
+   476: push loc[3]
+   477: push 40
+   478: RB = pop()
+   479: RA = pop()
+   480: RA += RB
+   481: push RA
+   482: push loc[4]
+   483: push 14
+   484: RB = pop()
+   485: RA = pop()
+   486: RA += RB
+   487: push RA
+   488: push loc[3]
+   489: push 40
+   490: RB = pop()
+   491: RA = pop()
+   492: RA += RB
+   493: push RA
+   494: push loc[4]
+   495: push 16
+   496: RB = pop()
+   497: RA = pop()
+   498: RA += RB
+   499: push RA
+   500: api map_addMoreScript("/map/wc/setcamera.s", loc[3], 40, RA, loc[4], 14, RA, loc[3], 40, RA, loc[4], 16, RA)
+   501: push "/npc/touch.s"
+   502: api map_setTouchName("/npc/touch.s")
+   503: push "s0wc01"
+   504: push 15
+   505: push 0
+   506: push 20
+   507: push 0
+   508: api map_addTouchScript("s0wc01", 15, 0, 20, 0)
+   509: push 240
+   510: push 696
+   511: push 0
+   512: api map_addArrowXY(240, 696, 0)
+   513: push 4
+   514: push 4
+   515: push 1
+   516: api map_setNpcSpeed(4, 4, 1)
+   517: push 4
+   518: push 4
+   519: push 2
+   520: api map_setNpcSpeed(4, 4, 2)
+   521: push 1
+   522: push "D5R2D4R5"
+   523: push 0
+   524: push 20
+   525: RB = pop()
+   526: RA = pop()
+   527: RA = RA - RB
+   528: push RA
+   529: push 0
+   530: push 1
+   531: api map_addNpcSaunter(1, "D5R2D4R5", 0, 20, RA, 0, 1)
+   532: push 18
+   533: api event_getLabel(18)
+   534: push RC
+   535: push 1
+   536: RB = pop()
+   537: RA = pop()
+   538: if (RA == RB) goto 541
+   539: push 0
+   540: goto 542
+   541: push 1
+   542: RA = pop()
+   543: if (RA == 0) goto 553
+   544: push 18
+   545: push 2
+   546: api event_setLabel(18, 2)
+   547: push 40
+   548: push 0
+   549: push 55
+   550: push 44
+   551: api map_setCamera(40, 0, 55, 44)
+   552: goto 558
+   553: push 0
+   554: push 0
+   555: push 40
+   556: push 45
+   557: api map_setCamera(0, 0, 40, 45)
+   558: push 13
+   559: api event_getLabel(13)
+   560: push RC
+   561: push 1
+   562: RB = pop()
+   563: RA = pop()
+   564: if (RA == RB) goto 567
+   565: push 0
+   566: goto 568
+   567: push 1
+   568: RA = pop()
+   569: if (RA == 0) goto 610
+   570: push 13
+   571: push 2
+   572: api event_setLabel(13, 2)
+   573: push 4
+   574: push "/npcpic/sgz.sprite"
+   575: push "/npcpic/sgz.png"
+   576: push "/npc/npc_sgz.s"
+   577: push loc[3]
+   578: push 14
+   579: RB = pop()
+   580: RA = pop()
+   581: RA += RB
+   582: push RA
+   583: push loc[4]
+   584: push 27
+   585: RB = pop()
+   586: RA = pop()
+   587: RA += RB
+   588: push RA
+   589: push 1
+   590: api map_addNpc(4, "/npcpic/sgz.sprite", "/npcpic/sgz.png", "/npc/npc_sgz.s", loc[3], 14, RA, loc[4], 27, RA, 1)
+   591: api main_showMap()
+   592: push 0
+   593: api main_toEffect(0)
+   594: push 0
+   595: api map_setControl(0)
+   596: push 0
+   597: api map_setPlayerDir(0)
+   598: push "U7"
+   599: push 1
+   600: push 1
+   601: api map_setPlayerRoute("U7", 1, 1)
+   602: push "士官长：就在你们出去执行任务的时候，咱们帝国推行了新的贸易政策。你可能还不太清楚，现在我带你了解一下吧！每个\2钱包\0最多可以储存\29999金币\0。"
+   603: push 4
+   604: push 4
+   605: api main_say("士官长：就在你们出去执行任务的时候，咱们帝国推行了新的贸易政策。你可能还不太清楚，现在我带你了解一下吧！每个\2钱包\0最多可以储存\29999金币\0。", 4, 4)
+   606: push 12
+   607: push 1
+   608: api event_setLabel(12, 1)
+   609: goto 610
+   610: push 11
+   611: api event_getLabel(11)
+   612: push RC
+   613: push 1
+   614: RB = pop()
+   615: RA = pop()
+   616: if (RA == RB) goto 619
+   617: push 0
+   618: goto 620
+   619: push 1
+   620: RA = pop()
+   621: if (RA == 0) goto 698
+   622: push 11
+   623: push 2
+   624: api event_setLabel(11, 2)
+   625: push "R2U6R9R6"
+   626: push 0
+   627: push 1
+   628: push 4
+   629: api map_setNpcRoute("R2U6R9R6", 0, 1, 4)
+   630: sleep(1500 ms)
+   631: push "/map/wc/teach2.s"
+   632: push loc[3]
+   633: push 29
+   634: RB = pop()
+   635: RA = pop()
+   636: RA += RB
+   637: push RA
+   638: push loc[4]
+   639: push 21
+   640: RB = pop()
+   641: RA = pop()
+   642: RA += RB
+   643: push RA
+   644: push loc[3]
+   645: push 34
+   646: RB = pop()
+   647: RA = pop()
+   648: RA += RB
+   649: push RA
+   650: push loc[4]
+   651: push 23
+   652: RB = pop()
+   653: RA = pop()
+   654: RA += RB
+   655: push RA
+   656: api map_addMoreScript("/map/wc/teach2.s", loc[3], 29, RA, loc[4], 21, RA, loc[3], 34, RA, loc[4], 23, RA)
+   657: push "/map/wc/stop.s"
+   658: push loc[3]
+   659: push 12
+   660: RB = pop()
+   661: RA = pop()
+   662: RA += RB
+   663: push RA
+   664: push loc[4]
+   665: push 38
+   666: RB = pop()
+   667: RA = pop()
+   668: RA += RB
+   669: push RA
+   670: push loc[3]
+   671: push 17
+   672: RB = pop()
+   673: RA = pop()
+   674: RA += RB
+   675: push RA
+   676: push loc[4]
+   677: push 38
+   678: RB = pop()
+   679: RA = pop()
+   680: RA += RB
+   681: push RA
+   682: api map_addMoreScript("/map/wc/stop.s", loc[3], 12, RA, loc[4], 38, RA, loc[3], 17, RA, loc[4], 38, RA)
+   683: push "跟随士官长，前往装备店"
+   684: push 2000
+   685: push 500
+   686: push 0
+   687: api main_toCue("跟随士官长，前往装备店", 2000, 500, 0)
+   688: push 1
+   689: api map_setControl(1)
+   690: push 9
+   691: push "主线任务"
+   692: push "跟随士官长，前往装备店。"
+   693: api map_addMission(9, "主线任务", "跟随士官长，前往装备店。")
+   694: push 9
+   695: push 4
+   696: api map_setMissionNpc(9, 4)
+   697: goto 1012
+   698: push 9
+   699: api map_getMissionLabel(9)
+   700: push RC
+   701: push 33
+   702: RB = pop()
+   703: RA = pop()
+   704: if (RA == RB) goto 707
+   705: push 0
+   706: goto 708
+   707: push 1
+   708: RA = pop()
+   709: if (RA == 0) goto 733
+   710: push 4
+   711: push "/npcpic/sgz.sprite"
+   712: push "/npcpic/sgz.png"
+   713: push "/npc/npc_sgz.s"
+   714: push loc[3]
+   715: push 18
+   716: RB = pop()
+   717: RA = pop()
+   718: RA += RB
+   719: push RA
+   720: push loc[4]
+   721: push 1
+   722: api map_addNpc(4, "/npcpic/sgz.sprite", "/npcpic/sgz.png", "/npc/npc_sgz.s", loc[3], 18, RA, loc[4], 1)
+   723: push 2
+   724: push 0
+   725: api map_setNpcAlive(2, 0)
+   726: push 3
+   727: push 0
+   728: api map_setNpcAlive(3, 0)
+   729: api main_showMap()
+   730: push 0
+   731: api main_toEffect(0)
+   732: goto 1012
+   733: push 9
+   734: api map_getMissionLabel(9)
+   735: push RC
+   736: push 37
+   737: RB = pop()
+   738: RA = pop()
+   739: if (RA >= RB) goto 742
+   740: push 0
+   741: goto 743
+   742: push 1
+   743: push 9
+   744: api map_getMissionLabel(1, 9)
+   745: push RC
+   746: push 39
+   747: RB = pop()
+   748: RA = pop()
+   749: if (RA <= RB) goto 752
+   750: push 0
+   751: goto 753
+   752: push 1
+   753: RB = pop()
+   754: RA = pop()
+   755: if (RA == 0) goto 759
+   756: if (RB == 0) goto 759
+   757: push 1
+   758: goto 760
+   759: push 0
+   760: RA = pop()
+   761: if (RA == 0) goto 766
+   762: api main_showMap()
+   763: push 0
+   764: api main_toEffect(0)
+   765: goto 1012
+   766: push 4
+   767: push "/npcpic/sgz.sprite"
+   768: push "/npcpic/sgz.png"
+   769: push "/npc/npc_sgz.s"
+   770: push loc[3]
+   771: push 18
+   772: RB = pop()
+   773: RA = pop()
+   774: RA += RB
+   775: push RA
+   776: push loc[4]
+   777: push 1
+   778: api map_addNpc(4, "/npcpic/sgz.sprite", "/npcpic/sgz.png", "/npc/npc_sgz.s", loc[3], 18, RA, loc[4], 1)
+   779: push 9
+   780: api map_getMissionLabel(9)
+   781: push RC
+   782: push 12
+   783: RB = pop()
+   784: RA = pop()
+   785: if (RA > RB) goto 788
+   786: push 0
+   787: goto 789
+   788: push 1
+   789: RA = pop()
+   790: if (RA == 0) goto 893
+   791: push 9
+   792: api map_getMissionLabel(9)
+   793: push RC
+   794: push 14
+   795: RB = pop()
+   796: RA = pop()
+   797: if (RA >= RB) goto 800
+   798: push 0
+   799: goto 801
+   800: push 1
+   801: push 9
+   802: api map_getMissionLabel(1, 9)
+   803: push RC
+   804: push 23
+   805: RB = pop()
+   806: RA = pop()
+   807: if (RA <= RB) goto 810
+   808: push 0
+   809: goto 811
+   810: push 1
+   811: RB = pop()
+   812: RA = pop()
+   813: if (RA == 0) goto 817
+   814: if (RB == 0) goto 817
+   815: push 1
+   816: goto 818
+   817: push 0
+   818: RA = pop()
+   819: if (RA == 0) goto 866
+   820: push 6
+   821: api event_getLabel(6)
+   822: push RC
+   823: push 0
+   824: RB = pop()
+   825: RA = pop()
+   826: if (RA == RB) goto 829
+   827: push 0
+   828: goto 830
+   829: push 1
+   830: RA = pop()
+   831: if (RA == 0) goto 835
+   832: push 0
+   833: push 15
+   834: api map_setMissionNpc(0, 15)
+   835: push 9
+   836: api event_getLabel(9)
+   837: push RC
+   838: push 1
+   839: RB = pop()
+   840: RA = pop()
+   841: if (RA == RB) goto 844
+   842: push 0
+   843: goto 845
+   844: push 1
+   845: RA = pop()
+   846: if (RA == 0) goto 850
+   847: push 0
+   848: push 12
+   849: api map_setMissionNpc(0, 12)
+   850: push 10
+   851: api event_getLabel(10)
+   852: push RC
+   853: push 1
+   854: RB = pop()
+   855: RA = pop()
+   856: if (RA == RB) goto 859
+   857: push 0
+   858: goto 860
+   859: push 1
+   860: RA = pop()
+   861: if (RA == 0) goto 865
+   862: push 0
+   863: push 11
+   864: api map_setMissionNpc(0, 11)
+   865: goto 893
+   866: push 9
+   867: api map_getMissionLabel(9)
+   868: push RC
+   869: push 56
+   870: RB = pop()
+   871: RA = pop()
+   872: if (RA >= RB) goto 875
+   873: push 0
+   874: goto 876
+   875: push 1
+   876: RA = pop()
+   877: if (RA == 0) goto 893
+   878: push 5
+   879: api event_getLabel(5)
+   880: push RC
+   881: push 0
+   882: RB = pop()
+   883: RA = pop()
+   884: if (RA == RB) goto 887
+   885: push 0
+   886: goto 888
+   887: push 1
+   888: RA = pop()
+   889: if (RA == 0) goto 893
+   890: push 4
+   891: push 29
+   892: api map_setMissionNpc(4, 29)
+   893: push 0
+   894: api event_getLabel(0)
+   895: push RC
+   896: push 6
+   897: RB = pop()
+   898: RA = pop()
+   899: if (RA >= RB) goto 902
+   900: push 0
+   901: goto 903
+   902: push 1
+   903: push 0
+   904: api event_getLabel(1, 0)
+   905: push RC
+   906: push 12
+   907: RB = pop()
+   908: RA = pop()
+   909: if (RA <= RB) goto 912
+   910: push 0
+   911: goto 913
+   912: push 1
+   913: RB = pop()
+   914: RA = pop()
+   915: if (RA == 0) goto 919
+   916: if (RB == 0) goto 919
+   917: push 1
+   918: goto 920
+   919: push 0
+   920: RA = pop()
+   921: if (RA == 0) goto 967
+   922: push 3
+   923: api event_getLabel(3)
+   924: push RC
+   925: push 0
+   926: RB = pop()
+   927: RA = pop()
+   928: if (RA == RB) goto 931
+   929: push 0
+   930: goto 932
+   931: push 1
+   932: RA = pop()
+   933: if (RA == 0) goto 937
+   934: push 5
+   935: push 5
+   936: api map_setMissionNpc(5, 5)
+   937: push 4
+   938: api event_getLabel(4)
+   939: push RC
+   940: push 0
+   941: RB = pop()
+   942: RA = pop()
+   943: if (RA == RB) goto 946
+   944: push 0
+   945: goto 947
+   946: push 1
+   947: RA = pop()
+   948: if (RA == 0) goto 952
+   949: push 3
+   950: push 2
+   951: api map_setMissionNpc(3, 2)
+   952: push 7
+   953: api event_getLabel(7)
+   954: push RC
+   955: push 0
+   956: RB = pop()
+   957: RA = pop()
+   958: if (RA == RB) goto 961
+   959: push 0
+   960: goto 962
+   961: push 1
+   962: RA = pop()
+   963: if (RA == 0) goto 967
+   964: push 6
+   965: push 1
+   966: api map_setMissionNpc(6, 1)
+   967: push 0
+   968: api event_getLabel(0)
+   969: push RC
+   970: push 24
+   971: RB = pop()
+   972: RA = pop()
+   973: if (RA >= RB) goto 976
+   974: push 0
+   975: goto 977
+   976: push 1
+   977: RA = pop()
+   978: if (RA == 0) goto 1009
+   979: push 8
+   980: api event_getLabel(8)
+   981: push RC
+   982: push 0
+   983: RB = pop()
+   984: RA = pop()
+   985: if (RA == RB) goto 988
+   986: push 0
+   987: goto 989
+   988: push 1
+   989: RA = pop()
+   990: if (RA == 0) goto 994
+   991: push 8
+   992: push 15
+   993: api map_setMissionNpc(8, 15)
+   994: push 70
+   995: api event_getLabel(70)
+   996: push RC
+   997: push 0
+   998: RB = pop()
+   999: RA = pop()
+  1000: if (RA == RB) goto 1003
+  1001: push 0
+  1002: goto 1004
+  1003: push 1
+  1004: RA = pop()
+  1005: if (RA == 0) goto 1009
+  1006: push 7
+  1007: push 30
+  1008: api map_setMissionNpc(7, 30)
+  1009: api main_showMap()
+  1010: push 0
+  1011: api main_toEffect(0)
+  1012: push 34
+  1013: api event_getLabel(34)
+  1014: push RC
+  1015: push 1
+  1016: RB = pop()
+  1017: RA = pop()
+  1018: if (RA == RB) goto 1021
+  1019: push 0
+  1020: goto 1022
+  1021: push 1
+  1022: RA = pop()
+  1023: if (RA == 0) goto 1032
+  1024: push 34
+  1025: push 2
+  1026: api event_setLabel(34, 2)
+  1027: push "与帕尔教授谈谈"
+  1028: push 2000
+  1029: push 500
+  1030: push 0
+  1031: api main_toCue("与帕尔教授谈谈", 2000, 500, 0)
+  1032: push 13
+  1033: api event_getLabel(13)
+  1034: push RC
+  1035: push 3
+  1036: RB = pop()
+  1037: RA = pop()
+  1038: if (RA == RB) goto 1041
+  1039: push 0
+  1040: goto 1042
+  1041: push 1
+  1042: RA = pop()
+  1043: if (RA == 0) goto 1058
+  1044: push 13
+  1045: push 4
+  1046: api event_setLabel(13, 4)
+  1047: push "去城门口找士官长"
+  1048: push 2000
+  1049: push 500
+  1050: push 0
+  1051: api main_toCue("去城门口找士官长", 2000, 500, 0)
+  1052: push 9
+  1053: push 4
+  1054: api map_setMissionNpc(9, 4)
+  1055: push 18
+  1056: push 5
+  1057: api map_setHintSite(18, 5)
+  1058: push 9
+  1059: api map_getMissionLabel(9)
+  1060: push RC
+  1061: push 33
+  1062: RB = pop()
+  1063: RA = pop()
+  1064: if (RA == RB) goto 1067
+  1065: push 0
+  1066: goto 1068
+  1067: push 1
+  1068: RA = pop()
+  1069: if (RA == 0) goto 1143
+  1070: push 0
+  1071: api map_setControl(0)
+  1072: push 4
+  1073: push 9
+  1074: push 32
+  1075: api map_setNpcSite(4, 9, 32)
+  1076: push "阿历克斯：好奇怪……这是王都吗？为什么这么奇怪……"
+  1077: push 0
+  1078: push 1
+  1079: RB = pop()
+  1080: RA = pop()
+  1081: RA = RA - RB
+  1082: push RA
+  1083: push 4
+  1084: api main_say("阿历克斯：好奇怪……这是王都吗？为什么这么奇怪……", 0, 1, RA, 4)
+  1085: push 4
+  1086: push 3
+  1087: api map_setNpcDir(4, 3)
+  1088: push 2
+  1089: api map_setPlayerDir(2)
+  1090: push "L9"
+  1091: push 0
+  1092: push 1
+  1093: api map_setPlayerRoute("L9", 0, 1)
+  1094: push "R5D7"
+  1095: push 1
+  1096: push 1
+  1097: push 4
+  1098: api map_setNpcRoute("R5D7", 1, 1, 4)
+  1099: push "士官长：阿历克斯，这几天你去哪了？最近军队演习事情繁重，你怎么还玩儿起失踪……"
+  1100: push 4
+  1101: push 4
+  1102: api main_say("士官长：阿历克斯，这几天你去哪了？最近军队演习事情繁重，你怎么还玩儿起失踪……", 4, 4)
+  1103: push "阿历克斯：公主……处境很危险！"
+  1104: push 0
+  1105: push 1
+  1106: RB = pop()
+  1107: RA = pop()
+  1108: RA = RA - RB
+  1109: push RA
+  1110: push 4
+  1111: api main_say("阿历克斯：公主……处境很危险！", 0, 1, RA, 4)
+  1112: push "士官长：公主？什么公主？你是不是疯了！咱们国家什么时候来的公主！不和你说了，我还要去视察士兵，先走啦！"
+  1113: push 4
+  1114: push 4
+  1115: api main_say("士官长：公主？什么公主？你是不是疯了！咱们国家什么时候来的公主！不和你说了，我还要去视察士兵，先走啦！", 4, 4)
+  1116: push "D8"
+  1117: push 1
+  1118: push 1
+  1119: push 4
+  1120: api map_setNpcRoute("D8", 1, 1, 4)
+  1121: push "阿历克斯：难道全世界都疯了吗？不可能这里面一定有问题！"
+  1122: push 0
+  1123: push 1
+  1124: RB = pop()
+  1125: RA = pop()
+  1126: RA = RA - RB
+  1127: push RA
+  1128: push 4
+  1129: api main_say("阿历克斯：难道全世界都疯了吗？不可能这里面一定有问题！", 0, 1, RA, 4)
+  1130: push 9
+  1131: push 34
+  1132: push "遗失的记忆|无|和士兵对话，询问还记得什么事情。"
+  1133: api map_setMissionLabel(9, 34, "遗失的记忆|无|和士兵对话，询问还记得什么事情。")
+  1134: push "向士兵询问公主的事情"
+  1135: push 2000
+  1136: push 500
+  1137: push 0
+  1138: api main_toCue("向士兵询问公主的事情", 2000, 500, 0)
+  1139: push 9
+  1140: push 16
+  1141: api map_setMissionNpc(9, 16)
+  1142: goto 1184
+  1143: push 9
+  1144: api map_getMissionLabel(9)
+  1145: push RC
+  1146: push 33
+  1147: RB = pop()
+  1148: RA = pop()
+  1149: if (RA > RB) goto 1152
+  1150: push 0
+  1151: goto 1153
+  1152: push 1
+  1153: push 9
+  1154: api map_getMissionLabel(1, 9)
+  1155: push RC
+  1156: push 43
+  1157: RB = pop()
+  1158: RA = pop()
+  1159: if (RA <= RB) goto 1162
+  1160: push 0
+  1161: goto 1163
+  1162: push 1
+  1163: RB = pop()
+  1164: RA = pop()
+  1165: if (RA == 0) goto 1169
+  1166: if (RB == 0) goto 1169
+  1167: push 1
+  1168: goto 1170
+  1169: push 0
+  1170: RA = pop()
+  1171: if (RA == 0) goto 1173
+  1172: goto 1184
+  1173: push 2
+  1174: push "R7U5R3U2"
+  1175: push 0
+  1176: push 20
+  1177: RB = pop()
+  1178: RA = pop()
+  1179: RA = RA - RB
+  1180: push RA
+  1181: push 0
+  1182: push 1
+  1183: api map_addNpcSaunter(2, "R7U5R3U2", 0, 20, RA, 0, 1)
+  1184: push 1
+  1185: api map_setControl(1)
+  1186: return
+}
+

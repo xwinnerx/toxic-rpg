@@ -1,0 +1,482 @@
+import 'dart:math';
+import 'dart:ui' as ui;
+
+import 'package:flame/components.dart';
+import 'package:flame/events.dart';
+import 'package:flame/game.dart';
+import 'package:flame/text.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import 'engine/timing.dart';
+import 'formats/sprite.dart';
+import 'game/book_scene.dart';
+import 'i18n/prologue_ru.dart';
+import 'game/sprite_renderer.dart';
+import 'game/tile_map.dart';
+import 'game/world.dart';
+import 'menu/menu_model.dart';
+import 'script/s_module.dart';
+import 'script/vm.dart';
+import 'state/game_state.dart';
+import 'state/save_manager.dart';
+import 'state/save_store.dart';
+
+/// The remaster's UI/story typeface — GNU Unifont, a 16px bitmap font (Cyrillic
+/// + CJK) matching the original's device SIZE_SMALL system font. Menu/HUD/book.
+const String kFont = 'Unifont';
+
+void main() {
+  bookFontFamily = kFont; // book/loader text uses the same pixel font
+  runApp(const ToxicRpgApp());
+}
+
+class ToxicRpgApp extends StatelessWidget {
+  const ToxicRpgApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final game = MenuGame();
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        backgroundColor: const Color(0xFF0B0B0F),
+        body: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTapDown: (d) => game.onScreenTap(d.localPosition),
+          child: GameWidget(game: game, autofocus: true),
+        ),
+      ),
+    );
+  }
+}
+
+/// Design resolution = the original MIDP portrait viewport.
+const double _dw = 240, _dh = 320;
+
+const _items = ['Новая игра', 'Управление', 'Об игре', 'Ещё игры', 'Выход'];
+const _headings = {2: 'Об игре', 1: 'Управление'};
+
+/// Boot → menu (M1) → save/load (M2) → prologue Tier-0 (M3): New Game runs the
+/// real begin.s/mainmenu.s/start.s bytecode, then walks the wcww map.
+class MenuGame extends FlameGame with KeyboardEvents {
+  final ScriptEngine engine = ScriptEngine();
+  final GameWorld gameWorld = GameWorld();
+  final FixedStepper stepper = FixedStepper();
+
+  MenuModel? menu;
+  GameState? started;
+  String status = 'загрузка…';
+
+  BookScene? book; // the prologue book/loader/transition (null outside it)
+  SpriteSheet? _startSheet; // start.sprite — the book illustration
+  ui.Image? _startPng;
+  ui.Image? _jindu; // ui/jindu.png — the loader bar track
+  bool inGame = false;
+
+  @override
+  Future<void> onLoad() async {
+    try {
+      final begin = await _loadScript('/gamess/begin.s', 'begin.s');
+      final mainmenu = await _loadScript('/gamess/mainmenu.s', 'mainmenu.s');
+      engine.addModule(mainmenu);
+      registerGameHandlers(engine, gameWorld); // map_*/start.s commands
+      await _loadStartAssets(); // book illustration, ready before New Game
+      menu = MenuModel(engine)
+        ..registerHandlers()
+        ..saves = SaveManager(InMemorySaveStore());
+      menu!.boot(begin);
+      // Dev fast-path: ?scene=map / ?scene=book boot straight into that scene so a
+      // single fresh-load screenshot can capture the live render.
+      final scene = Uri.base.queryParameters['scene'];
+      if (scene == 'map' || scene == 'book') {
+        started = GameState.newGame();
+        final start = await _loadScript('/gamess/start.s', 'start.s');
+        engine.addModule(start);
+        engine.spawn(start, 'main');
+        engine.runToIdle();
+        if (scene == 'book' && gameWorld.lore.isNotEmpty && _startSheet != null) {
+          final ruLore = [for (final p in gameWorld.lore) prologueRu[p] ?? p];
+          book = BookScene.fromLore(_startSheet!, _startPng, ruLore, jindu: _jindu)
+            ..onStoryDone = _enterMap
+            ..onFinished = () {
+              inGame = true;
+              book = null;
+            };
+        } else {
+          await _enterMap();
+          inGame = true;
+        }
+      }
+    } catch (e, st) {
+      status = 'Ошибка загрузки: $e';
+      // ignore: avoid_print
+      print('onLoad failed: $e\n$st');
+    }
+  }
+
+  Future<SModule> _loadScript(String path, String file) async {
+    final data = await rootBundle.load('assets/scripts/gamess/$file');
+    return SModule.parse(
+        path, data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
+  }
+
+  Future<void> _loadStartAssets() async {
+    try {
+      final sd = await rootBundle.load('assets/start.sprite');
+      _startSheet = SpriteSheet.parse(
+          sd.buffer.asUint8List(sd.offsetInBytes, sd.lengthInBytes));
+      _startPng = await _loadImage('assets/start.png');
+      _jindu = await _loadImage('assets/ui/jindu.png');
+    } catch (e) {
+      // Non-fatal: the book falls back to text-only if the illustration is absent.
+      // ignore: avoid_print
+      print('start assets load failed: $e');
+    }
+  }
+
+  Future<ui.Image> _loadImage(String key) async {
+    final d = await rootBundle.load(key);
+    final codec = await ui.instantiateImageCodec(
+        d.buffer.asUint8List(d.offsetInBytes, d.lengthInBytes));
+    return (await codec.getNextFrame()).image;
+  }
+
+  @override
+  void update(double dt) {
+    super.update(dt);
+    book?.update(dt);
+    if (inGame) stepper.advance(dt, gameWorld.updateCamera);
+  }
+
+  // ---- New Game / prologue flow ----
+  Future<void> _startGame() async {
+    final m = menu!;
+    if (m.loadSlot != null) {
+      started = m.saves!.load(m.loadSlot!);
+    } else {
+      started = GameState.newGame();
+      if (m.newGameSlot != null) m.saves!.save(m.newGameSlot!, started!);
+    }
+    // Run start.s: main_setStart (lore) → map_loadMap(wcww) → setPlayerTo(4,27).
+    final start = await _loadScript('/gamess/start.s', 'start.s');
+    engine.addModule(start);
+    engine.spawn(start, 'main');
+    engine.runToIdle();
+    if (gameWorld.lore.isNotEmpty && _startSheet != null) {
+      // Book → preloader → fade, reproducing the original prologue. The lore comes
+      // from start.s in Chinese; show the Russian remaster text.
+      final ruLore = [for (final p in gameWorld.lore) prologueRu[p] ?? p];
+      book = BookScene.fromLore(_startSheet!, _startPng, ruLore, jindu: _jindu)
+        ..onStoryDone = _enterMap // story ends → begin loading the map
+        ..onFinished = () {
+          // Fade complete → hand off to the live map.
+          inGame = true;
+          book = null;
+        };
+    } else {
+      await _enterMap();
+    }
+  }
+
+  /// Load the map. When invoked from the book (spinner showing), notify it so it
+  /// can fade in; otherwise go straight in.
+  Future<void> _enterMap() async {
+    status = 'загрузка карты…';
+    final path = gameWorld.pendingMapPath ?? '/map/wcww/wcww.ini';
+    final parts = path.split('/');
+    final mapId = parts[parts.length - 2]; // /map/<id>/<base>.ini → <id>
+    gameWorld.onMapLoaded(await TileMap.load(mapId));
+    gameWorld.control = true; // Tier-0: stub past wcww.s cinematic → controllable
+    if (book != null) {
+      book!.notifyMapReady(); // spinner → transition (book flips inGame on finish)
+    } else {
+      inGame = true;
+    }
+  }
+
+  // ---- input ----
+  double get _scale => min(size.x / _dw, size.y / _dh);
+  double get _offX => (size.x - _dw * _scale) / 2;
+  double get _offY => (size.y - _dh * _scale) / 2;
+
+  void onScreenTap(Offset pos) {
+    final dx = (pos.dx - _offX) / _scale;
+    final dy = (pos.dy - _offY) / _scale;
+
+    if (inGame) {
+      final psx = gameWorld.player.px - gameWorld.camera.x;
+      final psy = gameWorld.player.py - gameWorld.camera.y;
+      final ddx = dx - psx, ddy = dy - psy;
+      if (ddx.abs() > ddy.abs()) {
+        gameWorld.movePlayer(ddx > 0 ? 1 : -1, 0);
+      } else {
+        gameWorld.movePlayer(0, ddy > 0 ? 1 : -1);
+      }
+      return;
+    }
+    if (book != null) {
+      book!.skip();
+      return;
+    }
+
+    final m = menu;
+    if (m == null) return;
+    switch (m.state) {
+      case 1:
+        m.input(MenuKey.ok);
+        break;
+      case 2:
+        for (var i = 0; i < _items.length; i++) {
+          final y = 120.0 + i * 30;
+          if (dy >= y - 4 && dy <= y + 22) {
+            m.selection = i;
+            m.input(MenuKey.ok);
+            break;
+          }
+        }
+        break;
+      case 3:
+        for (var i = 0; i < m.slotCount; i++) {
+          final y = 90.0 + i * 56;
+          if (dy >= y && dy <= y + 44) {
+            m.slotSelection = i;
+            m.input(MenuKey.ok);
+            break;
+          }
+        }
+        break;
+      case 4:
+        m.input(MenuKey.ok);
+        break;
+      case 5:
+        m.input(dx < _dw / 2 ? MenuKey.softLeft : MenuKey.softRight);
+        break;
+    }
+    if (m.startGame) _startGame();
+  }
+
+  @override
+  KeyEventResult onKeyEvent(KeyEvent event, Set<LogicalKeyboardKey> keysPressed) {
+    if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    final k = event.logicalKey;
+    if (inGame) {
+      if (k == LogicalKeyboardKey.arrowUp) {
+        gameWorld.movePlayer(0, -1);
+      } else if (k == LogicalKeyboardKey.arrowDown) {
+        gameWorld.movePlayer(0, 1);
+      } else if (k == LogicalKeyboardKey.arrowLeft) {
+        gameWorld.movePlayer(-1, 0);
+      } else if (k == LogicalKeyboardKey.arrowRight) {
+        gameWorld.movePlayer(1, 0);
+      }
+      return KeyEventResult.handled;
+    }
+    if (book != null) {
+      book!.skip();
+      return KeyEventResult.handled;
+    }
+    final m = menu;
+    if (m == null) return KeyEventResult.ignored;
+    MenuKey? key;
+    if (k == LogicalKeyboardKey.arrowUp) {
+      key = MenuKey.up;
+    } else if (k == LogicalKeyboardKey.arrowDown) {
+      key = MenuKey.down;
+    } else if (k == LogicalKeyboardKey.enter || k == LogicalKeyboardKey.space) {
+      key = MenuKey.ok;
+    } else if (k == LogicalKeyboardKey.keyC) {
+      key = MenuKey.softRight;
+    } else if (k == LogicalKeyboardKey.escape || k == LogicalKeyboardKey.keyX) {
+      key = MenuKey.softLeft;
+    }
+    if (key == null) return KeyEventResult.ignored;
+    m.input(key);
+    if (m.startGame) _startGame();
+    return KeyEventResult.handled;
+  }
+
+  // ---- rendering ----
+  final _title = _tp(20, const Color(0xFFEBB24A), FontWeight.w800);
+  final _sub = _tp(11, const Color(0xFF9BA0AB), FontWeight.w500);
+  final _item = _tp(15, const Color(0xFFB9BEC9), FontWeight.w600);
+  final _itemSel = _tp(15, const Color(0xFF0B0B0F), FontWeight.w800);
+  final _body = _tp(11, const Color(0xFFC3C8D2), FontWeight.w400);
+  final _hint = _tp(9, const Color(0xFF6E747F), FontWeight.w500);
+
+  static TextPaint _tp(double size, Color c, FontWeight w) => TextPaint(
+      style: TextStyle(
+          fontSize: size,
+          color: c,
+          fontWeight: w,
+          height: 1.25,
+          fontFamily: kFont));
+
+  @override
+  void render(Canvas canvas) {
+    super.render(canvas);
+    canvas.drawRect(Offset.zero & Size(size.x, size.y),
+        Paint()..color = const Color(0xFF0B0B0F));
+    canvas.save();
+    canvas.translate(_offX, _offY);
+    canvas.scale(_scale);
+    canvas.clipRect(const Rect.fromLTWH(0, 0, _dw, _dh));
+    canvas.drawRect(const Rect.fromLTWH(0, 0, _dw, _dh),
+        Paint()..color = const Color(0xFF14161C));
+
+    // Once the mosaic transition has covered the loader, draw the loaded map
+    // underneath so the dissolve reveals it. Story/loading paint over everything.
+    final b = book;
+    final showMapUnderBook = b != null && b.mapVisibleInTransition;
+    if ((inGame || showMapUnderBook) && gameWorld.map != null) {
+      _drawGame(canvas);
+    }
+    if (b != null) {
+      b.render(canvas);
+    } else if (!inGame && menu != null) {
+      _drawMenu(canvas, menu!);
+    } else if (!inGame) {
+      _sub.render(canvas, status, Vector2(12, 150));
+    }
+    canvas.restore();
+  }
+
+  final _gamePaint = Paint()..filterQuality = FilterQuality.none;
+
+  void _drawGame(Canvas canvas) {
+    final map = gameWorld.map!;
+    final cx = gameWorld.camera.x, cy = gameWorld.camera.y;
+    canvas.drawImageRect(
+      map.image,
+      Rect.fromLTWH(cx, cy, _dw, _dh),
+      const Rect.fromLTWH(0, 0, _dw, _dh),
+      _gamePaint,
+    );
+
+    // Objects (trees, decorations) + player, sorted by base-Y so nearer entities
+    // overlap farther ones — the hero can pass behind a tree.
+    final ents = <(double, void Function())>[];
+    for (final o in map.objects) {
+      ents.add((
+        o.y,
+        () => renderSpriteFrame(
+            canvas, o.sheet, o.image, 0, o.x - cx, o.y - cy, _gamePaint)
+      ));
+    }
+    ents.add((
+      gameWorld.player.py,
+      () => _drawPlayer(
+          canvas, gameWorld.player.px - cx, gameWorld.player.py - cy)
+    ));
+    ents.sort((a, b) => a.$1.compareTo(b.$1));
+    for (final e in ents) {
+      e.$2();
+    }
+
+    _hint.render(
+        canvas,
+        'wcww (${gameWorld.player.tileX},${gameWorld.player.tileY}) · Ур. ${started?.level ?? 1}',
+        Vector2(6, 6));
+    _hint.render(canvas, 'тап/стрелки — идти', Vector2(6, _dh - 14));
+  }
+
+  void _drawPlayer(Canvas canvas, double x, double y) {
+    final fill = Paint()..color = const Color(0xFFEBB24A);
+    final line = Paint()
+      ..color = const Color(0xFF14100A)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    final body = RRect.fromRectAndRadius(
+        Rect.fromLTWH(x - 5, y - 13, 10, 11), const Radius.circular(2));
+    canvas.drawRRect(body, fill);
+    canvas.drawRRect(body, line);
+    canvas.drawCircle(Offset(x, y - 16), 4, fill);
+    canvas.drawCircle(Offset(x, y - 16), 4, line);
+  }
+
+  void _drawMenu(Canvas canvas, MenuModel m) {
+    switch (m.state) {
+      case 1:
+        _title.render(canvas, 'Warcraft', Vector2(_dw / 2, 96),
+            anchor: Anchor.center);
+        _title.render(canvas, 'DOTA · Герои', Vector2(_dw / 2, 122),
+            anchor: Anchor.center);
+        _sub.render(canvas, 'нажмите любую клавишу', Vector2(_dw / 2, 210),
+            anchor: Anchor.center);
+        break;
+      case 2:
+        for (var i = 0; i < _items.length; i++) {
+          final y = 120.0 + i * 30;
+          final sel = i == m.selection;
+          if (sel) {
+            canvas.drawRRect(
+                RRect.fromRectAndRadius(
+                    Rect.fromLTWH(28, y - 4, 184, 26), const Radius.circular(5)),
+                Paint()..color = const Color(0xFFEBB24A));
+          }
+          (sel ? _itemSel : _item).render(
+              canvas, _items[i], Vector2(_dw / 2, y + 9),
+              anchor: Anchor.center);
+        }
+        if (m.pendingUrl != null) {
+          _hint.render(canvas, 'ссылка: ${m.pendingUrl}', Vector2(_dw / 2, 300),
+              anchor: Anchor.center);
+        }
+        break;
+      case 3:
+        _sub.render(canvas, 'Выбор слота', Vector2(_dw / 2, 40),
+            anchor: Anchor.center);
+        for (var i = 0; i < m.slotCount; i++) {
+          final y = 90.0 + i * 56;
+          final sel = i == m.slotSelection;
+          canvas.drawRRect(
+              RRect.fromRectAndRadius(
+                  Rect.fromLTWH(24, y, 192, 44), const Radius.circular(6)),
+              Paint()
+                ..color = sel ? const Color(0xFF2A2E38) : const Color(0xFF1C1F27));
+          canvas.drawRRect(
+              RRect.fromRectAndRadius(
+                  Rect.fromLTWH(24, y, 192, 44), const Radius.circular(6)),
+              Paint()
+                ..color = sel ? const Color(0xFFEBB24A) : const Color(0xFF2C313B)
+                ..style = PaintingStyle.stroke
+                ..strokeWidth = 1.5);
+          _item.render(canvas, m.slotText(i), Vector2(_dw / 2, y + 22),
+              anchor: Anchor.center);
+        }
+        _hint.render(canvas, 'C — назад', Vector2(_dw / 2, 300),
+            anchor: Anchor.center);
+        break;
+      case 4:
+        _sub.render(canvas, _headings[m.selection] ?? 'Текст', Vector2(12, 24));
+        _body.render(canvas, _wrap(m.text ?? '', 40), Vector2(12, 48));
+        _hint.render(canvas, 'любая клавиша — назад', Vector2(_dw / 2, 300),
+            anchor: Anchor.center);
+        break;
+      case 5:
+        _item.render(canvas, 'Выйти из игры?', Vector2(_dw / 2, 130),
+            anchor: Anchor.center);
+        _sub.render(canvas, 'X — нет            C — да', Vector2(_dw / 2, 180),
+            anchor: Anchor.center);
+        break;
+    }
+  }
+
+  static String _wrap(String raw, int width) {
+    final s = raw.replaceAll('/n', '\n'); // scripts use "/n" as the newline marker
+    final out = StringBuffer();
+    var col = 0;
+    for (final ch in s.split('')) {
+      if (ch == '\n') {
+        out.write('\n');
+        col = 0;
+        continue;
+      }
+      out.write(ch);
+      if (++col >= width) {
+        out.write('\n');
+        col = 0;
+      }
+    }
+    return out.toString();
+  }
+}

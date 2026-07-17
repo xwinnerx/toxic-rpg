@@ -1,0 +1,59 @@
+// /map/md-mxyd/key.s
+// stackSize=0
+
+function main (frame=3, stmts=53) {
+     0: push 9
+     1: api map_getMissionLabel(9)
+     2: push RC
+     3: push 28
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA == RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 51
+    12: push 3
+    13: push 9
+    14: api main_getPropNum(3, 9)
+    15: push RC
+    16: push 1
+    17: RB = pop()
+    18: RA = pop()
+    19: if (RA >= RB) goto 22
+    20: push 0
+    21: goto 23
+    22: push 1
+    23: RA = pop()
+    24: if (RA == 0) goto 46
+    25: push "失去天启钥匙"
+    26: push 2000
+    27: push 500
+    28: push 0
+    29: api main_toCue("失去天启钥匙", 2000, 500, 0)
+    30: push 104
+    31: push 0
+    32: push 1
+    33: api map_setBldgAction(104, 0, 1)
+    34: sleep(1000 ms)
+    35: push 104
+    36: api map_removeBldg(104)
+    37: push 3
+    38: push 9
+    39: push 1
+    40: api main_removeProp(3, 9, 1)
+    41: push 9
+    42: push 29
+    43: push "未知领域|无|进入未知领域，继续寻找公主的下落！"
+    44: api map_setMissionLabel(9, 29, "未知领域|无|进入未知领域，继续寻找公主的下落！")
+    45: goto 51
+    46: push "您需要搜集一把天启钥匙才能通过此门"
+    47: push 2000
+    48: push 500
+    49: push 0
+    50: api main_toCue("您需要搜集一把天启钥匙才能通过此门", 2000, 500, 0)
+    51: api main_return()
+    52: return
+}
+

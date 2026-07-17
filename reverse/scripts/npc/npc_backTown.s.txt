@@ -1,0 +1,27 @@
+// /npc/backTown.s
+// stackSize=0
+
+function main (frame=3, stmts=21) {
+     0: api main_clearScript()
+     1: push "/map/wc/wc.ini"
+     2: api map_loadMap("/map/wc/wc.ini")
+     3: api map_getBackTown()
+     4: push RC
+     5: RA = pop()
+     6: if (RA == 0) goto 9
+     7: api map_hideEnemy()
+     8: goto 9
+     9: push 18
+    10: push 1
+    11: api event_setLabel(18, 1)
+    12: push 49
+    13: push 17
+    14: push 0
+    15: api map_setPlayerTo(49, 17, 0)
+    16: push 1
+    17: api map_setPlayerDir(1)
+    18: push "/map/wc/wc1.s"
+    19: api temp_loadMapScript("/map/wc/wc1.s")
+    20: return
+}
+

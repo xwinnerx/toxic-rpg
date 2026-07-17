@@ -1,0 +1,138 @@
+// /map/md-gdmc/take.s
+// stackSize=0
+
+function main (frame=3, stmts=132) {
+     0: push 9
+     1: api map_getMissionLabel(9)
+     2: push RC
+     3: push 28
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA == RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 117
+    12: push "请选择您将要迈出的那只脚"
+    13: push "左脚,右脚"
+    14: api main_toSelectSay("请选择您将要迈出的那只脚", "左脚,右脚")
+    15: api main_getSelect()
+    16: push RC
+    17: push 0
+    18: RB = pop()
+    19: RA = pop()
+    20: if (RA == RB) goto 23
+    21: push 0
+    22: goto 24
+    23: push 1
+    24: RA = pop()
+    25: if (RA == 0) goto 101
+    26: push 0
+    27: api map_setIsSave(0)
+    28: push 50
+    29: api map_removeNpc(50)
+    30: push 51
+    31: push 3
+    32: push 0
+    33: api map_setPlayerTo(51, 3, 0)
+    34: push 1
+    35: api map_setControl(1)
+    36: push 9
+    37: push 67
+    38: push 47
+    39: push 1
+    40: push 3
+    41: push 1
+    42: api map_addEnemy(9, 67, 47, 1, 3, 1)
+    43: push 9
+    44: push 68
+    45: push 56
+    46: push 1
+    47: push 2
+    48: push 1
+    49: api map_addEnemy(9, 68, 56, 1, 2, 1)
+    50: push 9
+    51: push 69
+    52: push 48
+    53: push 4
+    54: push 0
+    55: push 1
+    56: api map_addEnemy(9, 69, 48, 4, 0, 1)
+    57: push 13
+    58: push 70
+    59: push 53
+    60: push 4
+    61: push 2
+    62: push 1
+    63: api map_addEnemy(13, 70, 53, 4, 2, 1)
+    64: push 13
+    65: push 71
+    66: push 49
+    67: push 5
+    68: push 0
+    69: push 1
+    70: api map_addEnemy(13, 71, 49, 5, 0, 1)
+    71: push 0
+    72: api map_getEnemyNum(0)
+    73: push RC
+    74: RA = pop()
+    75: if (RA == 0) goto 100
+    76: push 1
+    77: api map_setIsSave(1)
+    78: push 50
+    79: push "/npcpic/csm.sprite"
+    80: push "/npcpic/csm.png"
+    81: push ""
+    82: push 36
+    83: push 45
+    84: push 1
+    85: api map_addNpc(50, "/npcpic/csm.sprite", "/npcpic/csm.png", "", 36, 45, 1)
+    86: push "/map/md-gdmc/take.s"
+    87: push 35
+    88: push 45
+    89: push 37
+    90: push 45
+    91: api map_addMoreScript("/map/md-gdmc/take.s", 35, 45, 37, 45)
+    92: push 36
+    93: push 47
+    94: push 0
+    95: api map_setPlayerTo(36, 47, 0)
+    96: push 0
+    97: api map_setPlayerDir(0)
+    98: push 1
+    99: api map_setControl(1)
+   100: goto 116
+   101: push 50
+   102: api map_removeNpc(50)
+   103: push 0
+   104: push 0
+   105: push 59
+   106: push 59
+   107: api map_setCamera(0, 0, 59, 59)
+   108: push 6
+   109: push 4
+   110: push 0
+   111: api map_setPlayerTo(6, 4, 0)
+   112: push 2
+   113: api map_setPlayerDir(2)
+   114: push 1
+   115: api map_setControl(1)
+   116: goto 130
+   117: push 0
+   118: push 0
+   119: push 59
+   120: push 59
+   121: api map_setCamera(0, 0, 59, 59)
+   122: push 6
+   123: push 4
+   124: push 0
+   125: api map_setPlayerTo(6, 4, 0)
+   126: push 2
+   127: api map_setPlayerDir(2)
+   128: push 1
+   129: api map_setControl(1)
+   130: api main_return()
+   131: return
+}
+

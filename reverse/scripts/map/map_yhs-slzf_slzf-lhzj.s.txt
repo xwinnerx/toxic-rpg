@@ -1,0 +1,23 @@
+// /map/yhs-slzf/slzf-lhzj.s
+// stackSize=0
+
+function main (frame=3, stmts=17) {
+     0: push 3
+     1: api main_toEffect(3)
+     2: api main_clearScript()
+     3: push 18
+     4: push 20
+     5: api map_saveEvent(18, 20)
+     6: push "/map/yhs-lhzj/lhzj.ini"
+     7: api map_loadMap("/map/yhs-lhzj/lhzj.ini")
+     8: push 14
+     9: push 17
+    10: push 0
+    11: api map_setPlayerTo(14, 17, 0)
+    12: push 0
+    13: api map_setPlayerDir(0)
+    14: push "/map/yhs-lhzj/yhs-lhzj.s"
+    15: api temp_loadMapScript("/map/yhs-lhzj/yhs-lhzj.s")
+    16: return
+}
+

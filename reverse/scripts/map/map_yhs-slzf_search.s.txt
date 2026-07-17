@@ -1,0 +1,28 @@
+// /map/yhs-slzf/search.s
+// stackSize=0
+
+function main (frame=3, stmts=22) {
+     0: push "请选择"
+     1: push "购买道具,返回"
+     2: api main_toSelectSay("请选择", "购买道具,返回")
+     3: api main_getSelect()
+     4: push RC
+     5: push 0
+     6: RB = pop()
+     7: RA = pop()
+     8: if (RA == RB) goto 11
+     9: push 0
+    10: goto 12
+    11: push 1
+    12: RA = pop()
+    13: if (RA == 0) goto 20
+    14: push 2
+    15: push 3
+    16: push 3
+    17: push 0
+    18: api main_toBuyMenu(2, 3, 3, 0)
+    19: goto 20
+    20: api main_return()
+    21: return
+}
+

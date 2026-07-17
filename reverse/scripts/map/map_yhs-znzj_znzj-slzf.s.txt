@@ -1,0 +1,55 @@
+// /map/yhs-znzj/znzj-slzf.s
+// stackSize=0
+
+function main (frame=3, stmts=49) {
+     0: push 27
+     1: api event_getLabel(27)
+     2: push RC
+     3: push 1
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA == RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 42
+    12: push 27
+    13: push 2
+    14: api event_setLabel(27, 2)
+    15: push 9
+    16: api map_getMissionLabel(9)
+    17: push RC
+    18: push 47
+    19: RB = pop()
+    20: RA = pop()
+    21: if (RA == RB) goto 24
+    22: push 0
+    23: goto 25
+    24: push 1
+    25: RA = pop()
+    26: if (RA == 0) goto 28
+    27: api map_delectTemp()
+    28: push 3
+    29: api main_toEffect(3)
+    30: api main_clearScript()
+    31: push "/map/yhs-slzf/slzf.ini"
+    32: api map_loadMap("/map/yhs-slzf/slzf.ini")
+    33: push 2
+    34: push 17
+    35: push 0
+    36: api map_setPlayerTo(2, 17, 0)
+    37: push 3
+    38: api map_setPlayerDir(3)
+    39: push "/map/yhs-slzf/yhs-slzf.s"
+    40: api temp_loadMapScript("/map/yhs-slzf/yhs-slzf.s")
+    41: goto 48
+    42: push "请先找到“临”字之石"
+    43: push 2000
+    44: push 500
+    45: push 0
+    46: api main_toCue("请先找到“临”字之石", 2000, 500, 0)
+    47: api main_return()
+    48: return
+}
+

@@ -1,0 +1,57 @@
+// /map/wc/setcamera.s
+// stackSize=0
+
+function main (frame=4, stmts=51) {
+     0: push 0
+     1: api map_setControl(0)
+     2: push 30
+     3: api map_setCameraSpeed(30)
+     4: api map_getPlayerMapX()
+     5: push RC
+     6: RA = pop()
+     7: loc[3] = RA
+     8: push loc[3]
+     9: push 40
+    10: RB = pop()
+    11: RA = pop()
+    12: if (RA < RB) goto 15
+    13: push 0
+    14: goto 16
+    15: push 1
+    16: RA = pop()
+    17: if (RA == 0) goto 36
+    18: push "R2"
+    19: push 1
+    20: push 1
+    21: api map_setPlayerRoute("R2", 1, 1)
+    22: push 3
+    23: api map_setPlayerDir(3)
+    24: push 40
+    25: push 0
+    26: push 55
+    27: push 44
+    28: api map_setCamera(40, 0, 55, 44)
+    29: push "R2"
+    30: push 1
+    31: push 1
+    32: api map_setPlayerRoute("R2", 1, 1)
+    33: push 3
+    34: api map_setPlayerDir(3)
+    35: goto 47
+    36: push "L4"
+    37: push 1
+    38: push 1
+    39: api map_setPlayerRoute("L4", 1, 1)
+    40: push 2
+    41: api map_setPlayerDir(2)
+    42: push 0
+    43: push 0
+    44: push 40
+    45: push 45
+    46: api map_setCamera(0, 0, 40, 45)
+    47: push 1
+    48: api map_setControl(1)
+    49: api main_return()
+    50: return
+}
+

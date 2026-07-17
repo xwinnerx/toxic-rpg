@@ -1,0 +1,249 @@
+// /npc/bigMap.s
+// stackSize=0
+
+function main (frame=4, stmts=243) {
+     0: push "/map_icon0.png"
+     1: push 0
+     2: push "强大帝国的象征！每一个强大国家都拥有一个雄伟的王城！卡德门帝国也不例外，你可以在这里找到你想要买的一切！强大的武器，坚固的铠甲，神奇的药品！如果你是这个国家的朋友你会庆幸，如果是敌人那你就倒霉了！"
+     3: api bm_addMapIcon("/map_icon0.png", 0, "强大帝国的象征！每一个强大国家都拥有一个雄伟的王城！卡德门帝国也不例外，你可以在这里找到你想要买的一切！强大的武器，坚固的铠甲，神奇的药品！如果你是这个国家的朋友你会庆幸，如果是敌人那你就倒霉了！")
+     4: push "/map_icon4.png"
+     5: push 1
+     6: push "恐怖的要塞，位于王城不远处的帕尔斯平原！自从公主绑架事件爆发后越来越多的线索指向地精要塞！这群地精也逐渐展示恐怖的实力，尤其是一大群地精再加上它们的“猎犬”咕噜以后那将相当恐怖！"
+     7: api bm_addMapIcon("/map_icon4.png", 1, "恐怖的要塞，位于王城不远处的帕尔斯平原！自从公主绑架事件爆发后越来越多的线索指向地精要塞！这群地精也逐渐展示恐怖的实力，尤其是一大群地精再加上它们的“猎犬”咕噜以后那将相当恐怖！")
+     8: push 0
+     9: api event_getLabel(0)
+    10: push RC
+    11: push 7
+    12: RB = pop()
+    13: RA = pop()
+    14: if (RA >= RB) goto 17
+    15: push 0
+    16: goto 18
+    17: push 1
+    18: RA = pop()
+    19: if (RA == 0) goto 24
+    20: push "/map_icon1.png"
+    21: push 2
+    22: push "不死族一直存在于丧尸墓地，不知什么时候起丧。丧尸墓地的不死族越来越多，而且具有很强的攻击性！小心那些只剩下骨头架子的法师，如果你认为你的皮肤有钢铁那么厚的话你可以选择惹它们！除非你脑子坏掉，否则不要惹多个骷髅法师！"
+    23: api bm_addMapIcon("/map_icon1.png", 2, "不死族一直存在于丧尸墓地，不知什么时候起丧。丧尸墓地的不死族越来越多，而且具有很强的攻击性！小心那些只剩下骨头架子的法师，如果你认为你的皮肤有钢铁那么厚的话你可以选择惹它们！除非你脑子坏掉，否则不要惹多个骷髅法师！")
+    24: push 0
+    25: api event_getLabel(0)
+    26: push RC
+    27: push 13
+    28: RB = pop()
+    29: RA = pop()
+    30: if (RA >= RB) goto 33
+    31: push 0
+    32: goto 34
+    33: push 1
+    34: RA = pop()
+    35: if (RA == 0) goto 40
+    36: push "/map_icon3.png"
+    37: push 3
+    38: push "古老的寺庙，传说中是由一群东方龙族后裔建立的！因为不知明原因所遗弃，由于最近樱花寺附近出现多起凶杀案！帝国军暂时封锁该地区，有人看到过一群穿着奇怪衣服的男子进入过该地区！"
+    39: api bm_addMapIcon("/map_icon3.png", 3, "古老的寺庙，传说中是由一群东方龙族后裔建立的！因为不知明原因所遗弃，由于最近樱花寺附近出现多起凶杀案！帝国军暂时封锁该地区，有人看到过一群穿着奇怪衣服的男子进入过该地区！")
+    40: push 0
+    41: api event_getLabel(0)
+    42: push RC
+    43: push 19
+    44: RB = pop()
+    45: RA = pop()
+    46: if (RA >= RB) goto 49
+    47: push 0
+    48: goto 50
+    49: push 1
+    50: RA = pop()
+    51: if (RA == 0) goto 56
+    52: push "/map_icon5.png"
+    53: push 4
+    54: push "上古之声和黑暗之神大战之地，现属于帝国领土！由于最近出现的突发情况，该岛进出道路全部被封锁！恶魔岛现在属于全封闭状态，而且该岛的恶魔一族有可能正在慢慢崛起！并且有人看到过一群身穿斗篷手拿镰刀的神秘人出现！"
+    55: api bm_addMapIcon("/map_icon5.png", 4, "上古之声和黑暗之神大战之地，现属于帝国领土！由于最近出现的突发情况，该岛进出道路全部被封锁！恶魔岛现在属于全封闭状态，而且该岛的恶魔一族有可能正在慢慢崛起！并且有人看到过一群身穿斗篷手拿镰刀的神秘人出现！")
+    56: push 0
+    57: api event_getLabel(0)
+    58: push RC
+    59: push 25
+    60: RB = pop()
+    61: RA = pop()
+    62: if (RA >= RB) goto 65
+    63: push 0
+    64: goto 66
+    65: push 1
+    66: RA = pop()
+    67: if (RA == 0) goto 72
+    68: push "/map_icon2.png"
+    69: push 5
+    70: push "一座充满诡异气息的古堡，一座废弃的古堡！从卡德门大陆诞生初期就存在于帕尔多山丘之上！似乎拥有一层强大的魔法罩！阴森的古堡，诡异的魔物！成为卡德门大陆上最危险的地方！"
+    71: api bm_addMapIcon("/map_icon2.png", 5, "一座充满诡异气息的古堡，一座废弃的古堡！从卡德门大陆诞生初期就存在于帕尔多山丘之上！似乎拥有一层强大的魔法罩！阴森的古堡，诡异的魔物！成为卡德门大陆上最危险的地方！")
+    72: api main_toBigMap()
+    73: api bm_getMapIndex()
+    74: push RC
+    75: RA = pop()
+    76: loc[3] = RA
+    77: api main_clearScript(RC)
+    78: push loc[3]
+    79: push 0
+    80: RB = pop()
+    81: RA = pop()
+    82: if (RA == RB) goto 85
+    83: push 0
+    84: goto 86
+    85: push 1
+    86: RA = pop()
+    87: if (RA == 0) goto 98
+    88: push "/map/wc/wc.ini"
+    89: api map_loadMap("/map/wc/wc.ini")
+    90: push 14
+    91: push 37
+    92: push 0
+    93: api map_setPlayerTo(14, 37, 0)
+    94: push 0
+    95: api map_setPlayerDir(0)
+    96: push "/map/wc/wc1.s"
+    97: api temp_loadMapScript("/map/wc/wc1.s")
+    98: push loc[3]
+    99: push 1
+   100: RB = pop()
+   101: RA = pop()
+   102: if (RA == RB) goto 105
+   103: push 0
+   104: goto 106
+   105: push 1
+   106: RA = pop()
+   107: if (RA == 0) goto 116
+   108: push "/map/ys-dm/dm.ini"
+   109: api map_loadMap("/map/ys-dm/dm.ini")
+   110: push 7
+   111: push 27
+   112: push 0
+   113: api map_setPlayerTo(7, 27, 0)
+   114: push "/map/ys-dm/ys-dm.s"
+   115: api temp_loadMapScript("/map/ys-dm/ys-dm.s")
+   116: push loc[3]
+   117: push 2
+   118: RB = pop()
+   119: RA = pop()
+   120: if (RA == RB) goto 123
+   121: push 0
+   122: goto 124
+   123: push 1
+   124: RA = pop()
+   125: if (RA == 0) goto 167
+   126: push 9
+   127: api map_getMissionLabel(9)
+   128: push RC
+   129: push 26
+   130: RB = pop()
+   131: RA = pop()
+   132: if (RA == RB) goto 135
+   133: push 0
+   134: goto 136
+   135: push 1
+   136: push 9
+   137: api map_getMissionLabel(1, 9)
+   138: push RC
+   139: push 27
+   140: RB = pop()
+   141: RA = pop()
+   142: if (RA == RB) goto 145
+   143: push 0
+   144: goto 146
+   145: push 1
+   146: RB = pop()
+   147: RA = pop()
+   148: if (RA != 0) goto 152
+   149: if (RB != 0) goto 152
+   150: push 0
+   151: goto 153
+   152: push 1
+   153: RA = pop()
+   154: if (RA == 0) goto 157
+   155: push 0
+   156: api map_setLoadEnemy(0)
+   157: push "/map/md-gdmc/gdmc.ini"
+   158: api map_loadMap("/map/md-gdmc/gdmc.ini")
+   159: push 2
+   160: push 17
+   161: push 0
+   162: api map_setPlayerTo(2, 17, 0)
+   163: push 3
+   164: api map_setPlayerDir(3)
+   165: push "/map/md-gdmc/md-gdmc.s"
+   166: api temp_loadMapScript("/map/md-gdmc/md-gdmc.s")
+   167: push loc[3]
+   168: push 3
+   169: RB = pop()
+   170: RA = pop()
+   171: if (RA == RB) goto 174
+   172: push 0
+   173: goto 175
+   174: push 1
+   175: RA = pop()
+   176: if (RA == 0) goto 187
+   177: push "/map/yhs-xg/xg.ini"
+   178: api map_loadMap("/map/yhs-xg/xg.ini")
+   179: push 2
+   180: push 34
+   181: push 0
+   182: api map_setPlayerTo(2, 34, 0)
+   183: push 3
+   184: api map_setPlayerDir(3)
+   185: push "/map/yhs-xg/yhs-xg.s"
+   186: api temp_loadMapScript("/map/yhs-xg/yhs-xg.s")
+   187: push loc[3]
+   188: push 4
+   189: RB = pop()
+   190: RA = pop()
+   191: if (RA == RB) goto 194
+   192: push 0
+   193: goto 195
+   194: push 1
+   195: RA = pop()
+   196: if (RA == 0) goto 221
+   197: push 9
+   198: api map_getMissionLabel(9)
+   199: push RC
+   200: push 55
+   201: RB = pop()
+   202: RA = pop()
+   203: if (RA == RB) goto 206
+   204: push 0
+   205: goto 207
+   206: push 1
+   207: RA = pop()
+   208: if (RA == 0) goto 211
+   209: push 0
+   210: api map_setLoadEnemy(0)
+   211: push "/map/emd-emst/emst.ini"
+   212: api map_loadMap("/map/emd-emst/emst.ini")
+   213: push 8
+   214: push 48
+   215: push 0
+   216: api map_setPlayerTo(8, 48, 0)
+   217: push 0
+   218: api map_setPlayerDir(0)
+   219: push "/map/emd-emst/emd-emst.s"
+   220: api temp_loadMapScript("/map/emd-emst/emd-emst.s")
+   221: push loc[3]
+   222: push 5
+   223: RB = pop()
+   224: RA = pop()
+   225: if (RA == RB) goto 228
+   226: push 0
+   227: goto 229
+   228: push 1
+   229: RA = pop()
+   230: if (RA == 0) goto 241
+   231: push "/map/xxgys-xtzm/xtzm.ini"
+   232: api map_loadMap("/map/xxgys-xtzm/xtzm.ini")
+   233: push 3
+   234: push 8
+   235: push 0
+   236: api map_setPlayerTo(3, 8, 0)
+   237: push 3
+   238: api map_setPlayerDir(3)
+   239: push "/map/xxgys-xtzm/xxgys-xtzm.s"
+   240: api temp_loadMapScript("/map/xxgys-xtzm/xxgys-xtzm.s")
+   241: api main_return()
+   242: return
+}
+

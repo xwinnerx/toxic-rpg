@@ -1,0 +1,737 @@
+// /npc/npc_A.s
+// stackSize=0
+
+function touch (frame=3, stmts=731) {
+     0: push 9
+     1: api map_getMissionLabel(9)
+     2: push RC
+     3: push 14
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA < RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 17
+    12: push "士兵：阿历克斯队长，请小心！最近地精要塞那群家伙很猖狂！"
+    13: push 15
+    14: push 4
+    15: api main_say("士兵：阿历克斯队长，请小心！最近地精要塞那群家伙很猖狂！", 15, 4)
+    16: goto 729
+    17: push 9
+    18: api map_getMissionLabel(9)
+    19: push RC
+    20: push 34
+    21: RB = pop()
+    22: RA = pop()
+    23: if (RA == RB) goto 26
+    24: push 0
+    25: goto 27
+    26: push 1
+    27: RA = pop()
+    28: if (RA == 0) goto 39
+    29: push "士兵：您好，阿历克斯队长……公主？什么公主？失踪又是怎么回事？您没事吧！咱们国家从来没有什么公主！只有国王陛下以及女皇。"
+    30: push 15
+    31: push 4
+    32: api main_say("士兵：您好，阿历克斯队长……公主？什么公主？失踪又是怎么回事？您没事吧！咱们国家从来没有什么公主！只有国王陛下以及女皇。", 15, 4)
+    33: push "找另一个士兵打听情况"
+    34: push 2000
+    35: push 500
+    36: push 0
+    37: api main_toCue("找另一个士兵打听情况", 2000, 500, 0)
+    38: goto 729
+    39: push 0
+    40: api map_getMissionLabel(0)
+    41: push RC
+    42: push 0
+    43: RB = pop()
+    44: RA = pop()
+    45: if (RA == RB) goto 48
+    46: push 0
+    47: goto 49
+    48: push 1
+    49: RA = pop()
+    50: if (RA == 0) goto 103
+    51: push "士兵：先生，我想请求您帮我个忙。我的武器，昨天丢在铁匠铺了，今天早上站岗的时候我才发现，你看我现在手里拿着这根破扫把，如果被别的守卫看到，我的职位不保，所以请你能否去跑趟腿，去铁匠那里帮我拿回来。"
+    52: push 15
+    53: push 4
+    54: api main_say("士兵：先生，我想请求您帮我个忙。我的武器，昨天丢在铁匠铺了，今天早上站岗的时候我才发现，你看我现在手里拿着这根破扫把，如果被别的守卫看到，我的职位不保，所以请你能否去跑趟腿，去铁匠那里帮我拿回来。", 15, 4)
+    55: push "接受任务吗？"
+    56: push "是,否"
+    57: api main_toSelectSay("接受任务吗？", "是,否")
+    58: api main_getSelect()
+    59: push RC
+    60: push 0
+    61: RB = pop()
+    62: RA = pop()
+    63: if (RA == RB) goto 66
+    64: push 0
+    65: goto 67
+    66: push 1
+    67: RA = pop()
+    68: if (RA == 0) goto 98
+    69: push 0
+    70: push 0
+    71: api map_setMissionNpc(0, 0)
+    72: push 0
+    73: push 12
+    74: api map_setMissionNpc(0, 12)
+    75: push 9
+    76: push 1
+    77: api event_setLabel(9, 1)
+    78: push 6
+    79: push 1
+    80: api event_setLabel(6, 1)
+    81: push 30
+    82: push 1
+    83: api event_setLabel(30, 1)
+    84: push "太感谢您啦，万分感谢。"
+    85: push 15
+    86: push 5
+    87: api main_say("太感谢您啦，万分感谢。", 15, 5)
+    88: push "寻找装备店主"
+    89: push 2000
+    90: push 500
+    91: push 0
+    92: api main_toCue("寻找装备店主", 2000, 500, 0)
+    93: push 0
+    94: push "遗失的武器"
+    95: push "寻找装备店主"
+    96: api map_addMission(0, "遗失的武器", "寻找装备店主")
+    97: goto 102
+    98: push "士兵：不会吧……看来我的职位不保！"
+    99: push 15
+   100: push 1
+   101: api main_say("士兵：不会吧……看来我的职位不保！", 15, 1)
+   102: goto 729
+   103: push 0
+   104: api map_getMissionLabel(0)
+   105: push RC
+   106: push 0
+   107: RB = pop()
+   108: RA = pop()
+   109: if (RA > RB) goto 112
+   110: push 0
+   111: goto 113
+   112: push 1
+   113: push 0
+   114: api map_getMissionLabel(1, 0)
+   115: push RC
+   116: push 5
+   117: RB = pop()
+   118: RA = pop()
+   119: if (RA < RB) goto 122
+   120: push 0
+   121: goto 123
+   122: push 1
+   123: RB = pop()
+   124: RA = pop()
+   125: if (RA == 0) goto 129
+   126: if (RB == 0) goto 129
+   127: push 1
+   128: goto 130
+   129: push 0
+   130: RA = pop()
+   131: if (RA == 0) goto 137
+   132: push "士兵：阿历克斯队长，你找到那把剑了吗？"
+   133: push 15
+   134: push 3
+   135: api main_say("士兵：阿历克斯队长，你找到那把剑了吗？", 15, 3)
+   136: goto 729
+   137: push 0
+   138: api map_getMissionLabel(0)
+   139: push RC
+   140: push 5
+   141: RB = pop()
+   142: RA = pop()
+   143: if (RA == RB) goto 146
+   144: push 0
+   145: goto 147
+   146: push 1
+   147: RA = pop()
+   148: if (RA == 0) goto 177
+   149: push 0
+   150: push 0
+   151: api map_setMissionNpc(0, 0)
+   152: push "士兵：就是这把武器，这把武器可是追随着我走过的了多少个春秋，好了我要站岗了，谢谢你，拿着这些吧，就算是我对你的答谢吧！"
+   153: push 15
+   154: push 4
+   155: api main_say("士兵：就是这把武器，这把武器可是追随着我走过的了多少个春秋，好了我要站岗了，谢谢你，拿着这些吧，就算是我对你的答谢吧！", 15, 4)
+   156: push 300
+   157: api main_addMoney(300)
+   158: push "获得300金币"
+   159: push 2000
+   160: push 500
+   161: push 1
+   162: api main_toCue("获得300金币", 2000, 500, 1)
+   163: push 0
+   164: api map_setOnlyMission(0)
+   165: push 0
+   166: api map_removeMission(0)
+   167: push 1
+   168: push 15
+   169: api map_setMissionNpc(1, 15)
+   170: push 30
+   171: push 2
+   172: api event_setLabel(30, 2)
+   173: push 31
+   174: push 1
+   175: api event_setLabel(31, 1)
+   176: goto 729
+   177: push 1
+   178: api map_getMissionLabel(1)
+   179: push RC
+   180: push 0
+   181: RB = pop()
+   182: RA = pop()
+   183: if (RA == RB) goto 186
+   184: push 0
+   185: goto 187
+   186: push 1
+   187: RA = pop()
+   188: if (RA == 0) goto 251
+   189: push "士兵：嘿，我的朋友你来一趟，我想求你点事情。我的……兄长已经有一段时间没回家了，我的家人都很担心他的安危。前几天，我收到消息一群地精抓住了一名男子，准备这几天当做祭品，祭天而用。我不知道那是不是我的兄长，但是我现在还抱着一丝希望，我想请您去\3地精要塞\0调查下，好吗？"
+   190: push 15
+   191: push 3
+   192: api main_say("士兵：嘿，我的朋友你来一趟，我想求你点事情。我的……兄长已经有一段时间没回家了，我的家人都很担心他的安危。前几天，我收到消息一群地精抓住了一名男子，准备这几天当做祭品，祭天而用。我不知道那是不是我的兄长，但是我现在还抱着一丝希望，我想请您去\3地精要塞\0调查下，好吗？", 15, 3)
+   193: push "接受任务吗？"
+   194: push "是,否"
+   195: api main_toSelectSay("接受任务吗？", "是,否")
+   196: api main_getSelect()
+   197: push RC
+   198: push 0
+   199: RB = pop()
+   200: RA = pop()
+   201: if (RA == RB) goto 204
+   202: push 0
+   203: goto 205
+   204: push 1
+   205: RA = pop()
+   206: if (RA == 0) goto 235
+   207: push 1
+   208: push 0
+   209: api map_setMissionNpc(1, 0)
+   210: push 6
+   211: push 1
+   212: api event_setLabel(6, 1)
+   213: push 31
+   214: push 2
+   215: api event_setLabel(31, 2)
+   216: push "前往地精要塞，调查可疑的踝骸骨"
+   217: push 2000
+   218: push 500
+   219: push 0
+   220: api main_toCue("前往地精要塞，调查可疑的踝骸骨", 2000, 500, 0)
+   221: push 1
+   222: push "兄长失踪"
+   223: push "前往地精要塞，调查可疑的踝骸骨。"
+   224: api map_addMission(1, "兄长失踪", "前往地精要塞，调查可疑的踝骸骨。")
+   225: push "士兵：\3地精要塞\0就在城堡附近，我希望您现在就启程。请小心一点，我听说那群地精可是相当危险的，所以想请您小心，这点东西也许帮得上你，拿着吧我的朋友。"
+   226: push 15
+   227: push 4
+   228: api main_say("士兵：\3地精要塞\0就在城堡附近，我希望您现在就启程。请小心一点，我听说那群地精可是相当危险的，所以想请您小心，这点东西也许帮得上你，拿着吧我的朋友。", 15, 4)
+   229: push 2
+   230: push 8
+   231: push 0
+   232: push 3
+   233: api main_gainProp(2, 8, 0, 3)
+   234: goto 250
+   235: api main_getSelect()
+   236: push RC
+   237: push 1
+   238: RB = pop()
+   239: RA = pop()
+   240: if (RA == RB) goto 243
+   241: push 0
+   242: goto 244
+   243: push 1
+   244: RA = pop()
+   245: if (RA == 0) goto 250
+   246: push "士兵：看来你也无法帮助我，不过记住，那些地精永远不能相信，愿圣光保佑你。"
+   247: push 15
+   248: push 4
+   249: api main_say("士兵：看来你也无法帮助我，不过记住，那些地精永远不能相信，愿圣光保佑你。", 15, 4)
+   250: goto 729
+   251: push 1
+   252: api map_getMissionLabel(1)
+   253: push RC
+   254: push 1
+   255: RB = pop()
+   256: RA = pop()
+   257: if (RA == RB) goto 260
+   258: push 0
+   259: goto 261
+   260: push 1
+   261: RA = pop()
+   262: if (RA == 0) goto 268
+   263: push "士兵：怎么样？找到我的兄长了吗？"
+   264: push 15
+   265: push 3
+   266: api main_say("士兵：怎么样？找到我的兄长了吗？", 15, 3)
+   267: goto 729
+   268: push 1
+   269: api map_getMissionLabel(1)
+   270: push RC
+   271: push 2
+   272: RB = pop()
+   273: RA = pop()
+   274: if (RA == RB) goto 277
+   275: push 0
+   276: goto 278
+   277: push 1
+   278: RA = pop()
+   279: if (RA == 0) goto 331
+   280: push 1
+   281: push 0
+   282: api map_setMissionNpc(1, 0)
+   283: push 500
+   284: api main_addMoney(500)
+   285: push 0
+   286: push 18
+   287: push 0
+   288: push 1
+   289: api main_gainProp(0, 18, 0, 1)
+   290: push 18
+   291: push 1
+   292: api map_addEquipPro(18, 1)
+   293: push 1
+   294: push 3
+   295: push 0
+   296: push 1
+   297: api main_gainProp(1, 3, 0, 1)
+   298: push "士兵：我的朋友，你的脸色似乎不太好难道……这封信就是我哥哥的遗物吧……那群混蛋地精，我明白生气现在没有用，不过我现在很感谢你……拿着吧，这些东西我已经没有拥有的必要了，你能否等下再来一趟，还有件事情求您。"
+   299: push 15
+   300: push 4
+   301: api main_say("士兵：我的朋友，你的脸色似乎不太好难道……这封信就是我哥哥的遗物吧……那群混蛋地精，我明白生气现在没有用，不过我现在很感谢你……拿着吧，这些东西我已经没有拥有的必要了，你能否等下再来一趟，还有件事情求您。", 15, 4)
+   302: push "获得500金币"
+   303: push 2000
+   304: push 500
+   305: push 0
+   306: api main_toCue("获得500金币", 2000, 500, 0)
+   307: push "青铜剑"
+   308: push 2000
+   309: push 500
+   310: push 0
+   311: api main_toCue("青铜剑", 2000, 500, 0)
+   312: push "战斗铠甲"
+   313: push 2000
+   314: push 500
+   315: push 0
+   316: api main_toCue("战斗铠甲", 2000, 500, 0)
+   317: push 1
+   318: api map_setOnlyMission(1)
+   319: push 1
+   320: api map_removeMission(1)
+   321: push 2
+   322: push 15
+   323: api map_setMissionNpc(2, 15)
+   324: push 31
+   325: push 3
+   326: api event_setLabel(31, 3)
+   327: push 32
+   328: push 1
+   329: api event_setLabel(32, 1)
+   330: goto 729
+   331: push 2
+   332: api map_getMissionLabel(2)
+   333: push RC
+   334: push 0
+   335: RB = pop()
+   336: RA = pop()
+   337: if (RA == RB) goto 340
+   338: push 0
+   339: goto 341
+   340: push 1
+   341: RA = pop()
+   342: if (RA == 0) goto 397
+   343: push "士兵：我亲爱的朋友，你已经帮了我一个大忙，但是我还有一个请求希望您帮我完成，昨天我听神父说，如果被邪魔杀死的人是无法获得救赎上天堂的。想要得到救赎，唯一的办法就是找到杀死他的家伙或者同类来祭奠他，才能获得天堂的救赎。所以我想求你帮我这个忙，杀掉5只地精，然后用它们的头骨来祭祀我的兄长，不知道可不可以？"
+   344: push 15
+   345: push 3
+   346: api main_say("士兵：我亲爱的朋友，你已经帮了我一个大忙，但是我还有一个请求希望您帮我完成，昨天我听神父说，如果被邪魔杀死的人是无法获得救赎上天堂的。想要得到救赎，唯一的办法就是找到杀死他的家伙或者同类来祭奠他，才能获得天堂的救赎。所以我想求你帮我这个忙，杀掉5只地精，然后用它们的头骨来祭祀我的兄长，不知道可不可以？", 15, 3)
+   347: push "接受任务吗？"
+   348: push "是,否"
+   349: api main_toSelectSay("接受任务吗？", "是,否")
+   350: api main_getSelect()
+   351: push RC
+   352: push 0
+   353: RB = pop()
+   354: RA = pop()
+   355: if (RA == RB) goto 358
+   356: push 0
+   357: goto 359
+   358: push 1
+   359: RA = pop()
+   360: if (RA == 0) goto 392
+   361: push 2
+   362: push 0
+   363: api map_setMissionNpc(2, 0)
+   364: push 32
+   365: push 2
+   366: api event_setLabel(32, 2)
+   367: push "士兵：先生您答应了，真是太感谢了，我兄长的灵魂会在天上保佑您的。"
+   368: push 15
+   369: push 5
+   370: api main_say("士兵：先生您答应了，真是太感谢了，我兄长的灵魂会在天上保佑您的。", 15, 5)
+   371: push 2
+   372: push "弟弟的愤怒"
+   373: push "击杀地精，获得五块地精头骨（@01/05）"
+   374: api map_addMission(2, "弟弟的愤怒", "击杀地精，获得五块地精头骨（@01/05）")
+   375: push 2
+   376: push 2
+   377: push "弟弟的愤怒|士兵|前往地精要塞，击杀地精获得五块地精头骨（@01/05）"
+   378: api map_setMissionLabel(2, 2, "弟弟的愤怒|士兵|前往地精要塞，击杀地精获得五块地精头骨（@01/05）")
+   379: push "前往地精要塞，击杀地精获得五块地精头骨"
+   380: push 2000
+   381: push 500
+   382: push 0
+   383: api main_toCue("前往地精要塞，击杀地精获得五块地精头骨", 2000, 500, 0)
+   384: push 2
+   385: push 1
+   386: push 5
+   387: api map_addMissionProp(2, 1, 5)
+   388: push 2
+   389: push "slsb3"
+   390: api map_setMissionScript(2, "slsb3")
+   391: goto 396
+   392: push "士兵：是吗？就算您不答应也没有关系的，我还是很感谢您，让我心里悬空的那块石头落地了。"
+   393: push 15
+   394: push 4
+   395: api main_say("士兵：是吗？就算您不答应也没有关系的，我还是很感谢您，让我心里悬空的那块石头落地了。", 15, 4)
+   396: goto 729
+   397: push 2
+   398: api map_getMissionLabel(2)
+   399: push RC
+   400: push 2
+   401: RB = pop()
+   402: RA = pop()
+   403: if (RA == RB) goto 406
+   404: push 0
+   405: goto 407
+   406: push 1
+   407: RA = pop()
+   408: if (RA == 0) goto 414
+   409: push "士兵：先生，怎么样那些该死的地精有没有把您怎么样了？收集够了吗？"
+   410: push 15
+   411: push 3
+   412: api main_say("士兵：先生，怎么样那些该死的地精有没有把您怎么样了？收集够了吗？", 15, 3)
+   413: goto 729
+   414: push 2
+   415: api map_getMissionLabel(2)
+   416: push RC
+   417: push 3
+   418: RB = pop()
+   419: RA = pop()
+   420: if (RA == RB) goto 423
+   421: push 0
+   422: goto 424
+   423: push 1
+   424: RA = pop()
+   425: if (RA == 0) goto 483
+   426: push 2
+   427: push 0
+   428: api map_setMissionNpc(2, 0)
+   429: push 3
+   430: push 1
+   431: api main_getPropNum(3, 1)
+   432: push RC
+   433: push 5
+   434: RB = pop()
+   435: RA = pop()
+   436: if (RA >= RB) goto 439
+   437: push 0
+   438: goto 440
+   439: push 1
+   440: RA = pop()
+   441: if (RA == 0) goto 478
+   442: push 32
+   443: push 3
+   444: api event_setLabel(32, 3)
+   445: push "士兵：对，就是这些，这些混蛋的头骨，我真想知道这些混蛋脑袋被剑刺穿时候的表情，一定非常好笑。不过英雄我真的万分感谢你，谢谢。"
+   446: push 15
+   447: push 4
+   448: api main_say("士兵：对，就是这些，这些混蛋的头骨，我真想知道这些混蛋脑袋被剑刺穿时候的表情，一定非常好笑。不过英雄我真的万分感谢你，谢谢。", 15, 4)
+   449: push 1
+   450: push 5
+   451: push 0
+   452: push 1
+   453: api main_gainProp(1, 5, 0, 1)
+   454: push 0
+   455: push 9
+   456: push 0
+   457: push 1
+   458: api main_gainProp(0, 9, 0, 1)
+   459: push "暗杀铠甲"
+   460: push 2000
+   461: push 500
+   462: push 0
+   463: api main_toCue("暗杀铠甲", 2000, 500, 0)
+   464: push "不朽之长剑"
+   465: push 2000
+   466: push 500
+   467: push 0
+   468: api main_toCue("不朽之长剑", 2000, 500, 0)
+   469: push 3
+   470: push 1
+   471: push 5
+   472: api main_removeProp(3, 1, 5)
+   473: push 2
+   474: api map_setOnlyMission(2)
+   475: push 2
+   476: api map_removeMission(2)
+   477: goto 482
+   478: push "士兵：你身上不够五个地精头骨，再去搜集吧！"
+   479: push 15
+   480: push 4
+   481: api main_say("士兵：你身上不够五个地精头骨，再去搜集吧！", 15, 4)
+   482: goto 729
+   483: push 0
+   484: api event_getLabel(0)
+   485: push RC
+   486: push 3
+   487: RB = pop()
+   488: RA = pop()
+   489: if (RA <= RB) goto 492
+   490: push 0
+   491: goto 493
+   492: push 1
+   493: RA = pop()
+   494: if (RA == 0) goto 500
+   495: push "士兵：阿历克斯队长，请小心！最近地精要塞那群家伙很猖狂！"
+   496: push 15
+   497: push 4
+   498: api main_say("士兵：阿历克斯队长，请小心！最近地精要塞那群家伙很猖狂！", 15, 4)
+   499: goto 729
+   500: push 0
+   501: api event_getLabel(0)
+   502: push RC
+   503: push 6
+   504: RB = pop()
+   505: RA = pop()
+   506: if (RA >= RB) goto 509
+   507: push 0
+   508: goto 510
+   509: push 1
+   510: push 0
+   511: api event_getLabel(1, 0)
+   512: push RC
+   513: push 12
+   514: RB = pop()
+   515: RA = pop()
+   516: if (RA < RB) goto 519
+   517: push 0
+   518: goto 520
+   519: push 1
+   520: RB = pop()
+   521: RA = pop()
+   522: if (RA == 0) goto 526
+   523: if (RB == 0) goto 526
+   524: push 1
+   525: goto 527
+   526: push 0
+   527: RA = pop()
+   528: if (RA == 0) goto 534
+   529: push "士兵：阿历克斯队长，给您透露一个小道消息！听说最近丧尸墓地那群不死族的数量突然增多，而且许多骸骨法师也在其中！小心一点！"
+   530: push 15
+   531: push 4
+   532: api main_say("士兵：阿历克斯队长，给您透露一个小道消息！听说最近丧尸墓地那群不死族的数量突然增多，而且许多骸骨法师也在其中！小心一点！", 15, 4)
+   533: goto 729
+   534: push 0
+   535: api event_getLabel(0)
+   536: push RC
+   537: push 12
+   538: RB = pop()
+   539: RA = pop()
+   540: if (RA >= RB) goto 543
+   541: push 0
+   542: goto 544
+   543: push 1
+   544: push 0
+   545: api event_getLabel(1, 0)
+   546: push RC
+   547: push 18
+   548: RB = pop()
+   549: RA = pop()
+   550: if (RA < RB) goto 553
+   551: push 0
+   552: goto 554
+   553: push 1
+   554: RB = pop()
+   555: RA = pop()
+   556: if (RA == 0) goto 560
+   557: if (RB == 0) goto 560
+   558: push 1
+   559: goto 561
+   560: push 0
+   561: RA = pop()
+   562: if (RA == 0) goto 568
+   563: push "士兵：（……最近的军事活动越来越频繁，难道真的要发动战争吗？天哪……我可不想死！）"
+   564: push 15
+   565: push 4
+   566: api main_say("士兵：（……最近的军事活动越来越频繁，难道真的要发动战争吗？天哪……我可不想死！）", 15, 4)
+   567: goto 729
+   568: push 0
+   569: api event_getLabel(0)
+   570: push RC
+   571: push 18
+   572: RB = pop()
+   573: RA = pop()
+   574: if (RA >= RB) goto 577
+   575: push 0
+   576: goto 578
+   577: push 1
+   578: push 0
+   579: api event_getLabel(1, 0)
+   580: push RC
+   581: push 24
+   582: RB = pop()
+   583: RA = pop()
+   584: if (RA < RB) goto 587
+   585: push 0
+   586: goto 588
+   587: push 1
+   588: RB = pop()
+   589: RA = pop()
+   590: if (RA == 0) goto 594
+   591: if (RB == 0) goto 594
+   592: push 1
+   593: goto 595
+   594: push 0
+   595: RA = pop()
+   596: if (RA == 0) goto 602
+   597: push "士兵：昨天一群魔物竟然袭击了我们位于恶魔岛附近的海上岗哨，大陆上的魔物从来没有这么狂暴过！难道要有大事发生了！"
+   598: push 15
+   599: push 4
+   600: api main_say("士兵：昨天一群魔物竟然袭击了我们位于恶魔岛附近的海上岗哨，大陆上的魔物从来没有这么狂暴过！难道要有大事发生了！", 15, 4)
+   601: goto 729
+   602: push 8
+   603: api map_getMissionLabel(8)
+   604: push RC
+   605: push 0
+   606: RB = pop()
+   607: RA = pop()
+   608: if (RA == RB) goto 611
+   609: push 0
+   610: goto 612
+   611: push 1
+   612: RA = pop()
+   613: if (RA == 0) goto 664
+   614: push "士兵：阿历克斯队长，我的部下有好多人变成堕落骑士了，我现在很恐慌！您可以帮我一个忙吗？"
+   615: push 15
+   616: push 4
+   617: api main_say("士兵：阿历克斯队长，我的部下有好多人变成堕落骑士了，我现在很恐慌！您可以帮我一个忙吗？", 15, 4)
+   618: push "接受任务吗？"
+   619: push "是,否"
+   620: api main_toSelectSay("接受任务吗？", "是,否")
+   621: api main_getSelect()
+   622: push RC
+   623: push 0
+   624: RB = pop()
+   625: RA = pop()
+   626: if (RA == RB) goto 629
+   627: push 0
+   628: goto 630
+   629: push 1
+   630: RA = pop()
+   631: if (RA == 0) goto 659
+   632: push 8
+   633: push 1
+   634: api event_setLabel(8, 1)
+   635: push 8
+   636: push 0
+   637: api map_setMissionNpc(8, 0)
+   638: push "士兵：阿历克斯队长，我很感谢您，您帮了我们大忙，请您记住只要您的心中不抛弃神，那么神的怀抱永远向您敞开。"
+   639: push 15
+   640: push 4
+   641: api main_say("士兵：阿历克斯队长，我很感谢您，您帮了我们大忙，请您记住只要您的心中不抛弃神，那么神的怀抱永远向您敞开。", 15, 4)
+   642: push 8
+   643: push "堕落骑士"
+   644: push "前往吸血鬼要塞，击杀五名堕落骑士。"
+   645: api map_addMission(8, "堕落骑士", "前往吸血鬼要塞，击杀五名堕落骑士。")
+   646: push 8
+   647: push 2
+   648: push "堕落骑士|士兵|前往吸血鬼要塞，击杀五名堕落骑士（#433343536/05）。"
+   649: api map_setMissionLabel(8, 2, "堕落骑士|士兵|前往吸血鬼要塞，击杀五名堕落骑士（#433343536/05）。")
+   650: push "前往吸血鬼要塞，击杀五名堕落骑士"
+   651: push 2000
+   652: push 500
+   653: push 0
+   654: api main_toCue("前往吸血鬼要塞，击杀五名堕落骑士", 2000, 500, 0)
+   655: push 8
+   656: push "sldlqs"
+   657: api map_setMissionScript(8, "sldlqs")
+   658: goto 663
+   659: push "士兵：没关系的先生，这种任务不是一般人能接受得了的，记住圣光的力量会保佑那些相信神的人，愿圣光的力量保佑你。"
+   660: push 15
+   661: push 4
+   662: api main_say("士兵：没关系的先生，这种任务不是一般人能接受得了的，记住圣光的力量会保佑那些相信神的人，愿圣光的力量保佑你。", 15, 4)
+   663: goto 729
+   664: push 8
+   665: api map_getMissionLabel(8)
+   666: push RC
+   667: push 2
+   668: RB = pop()
+   669: RA = pop()
+   670: if (RA == RB) goto 673
+   671: push 0
+   672: goto 674
+   673: push 1
+   674: RA = pop()
+   675: if (RA == 0) goto 681
+   676: push "士兵：先生，您没有受伤吧，记住不要勉强，圣光的力量永远照耀与你。"
+   677: push 15
+   678: push 4
+   679: api main_say("士兵：先生，您没有受伤吧，记住不要勉强，圣光的力量永远照耀与你。", 15, 4)
+   680: goto 729
+   681: push 8
+   682: api map_getMissionLabel(8)
+   683: push RC
+   684: push 3
+   685: RB = pop()
+   686: RA = pop()
+   687: if (RA == RB) goto 690
+   688: push 0
+   689: goto 691
+   690: push 1
+   691: RA = pop()
+   692: if (RA == 0) goto 725
+   693: push 8
+   694: push 0
+   695: api map_setMissionNpc(8, 0)
+   696: push "士兵：先生，您拯救了他们，也恢复了我们圣殿骑士团的荣誉，就在刚才我感觉到了那几名圣骑士的气息，他们的气息已经不是散发出那种带有死亡的味道，而是光明充满生命的味道，我知道他们已经回到主的怀抱了。"
+   697: push 15
+   698: push 4
+   699: api main_say("士兵：先生，您拯救了他们，也恢复了我们圣殿骑士团的荣誉，就在刚才我感觉到了那几名圣骑士的气息，他们的气息已经不是散发出那种带有死亡的味道，而是光明充满生命的味道，我知道他们已经回到主的怀抱了。", 15, 4)
+   700: push 0
+   701: push 40
+   702: push 0
+   703: push 1
+   704: api main_gainProp(0, 40, 0, 1)
+   705: push 1
+   706: push 7
+   707: push 0
+   708: push 1
+   709: api main_gainProp(1, 7, 0, 1)
+   710: push "太阳剑"
+   711: push 2000
+   712: push 500
+   713: push 0
+   714: api main_toCue("太阳剑", 2000, 500, 0)
+   715: push "死神铠甲"
+   716: push 2000
+   717: push 500
+   718: push 0
+   719: api main_toCue("死神铠甲", 2000, 500, 0)
+   720: push 8
+   721: api map_setOnlyMission(8)
+   722: push 8
+   723: api map_removeMission(8)
+   724: goto 729
+   725: push "士兵：你发现那座城堡了吗？就在海加尔山那里！一夜之间就出现了……太诡异了！"
+   726: push 15
+   727: push 4
+   728: api main_say("士兵：你发现那座城堡了吗？就在海加尔山那里！一夜之间就出现了……太诡异了！", 15, 4)
+   729: api main_return()
+   730: return
+}
+

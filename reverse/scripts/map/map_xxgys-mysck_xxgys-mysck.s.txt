@@ -1,0 +1,279 @@
+// /map/xxgys-mysck/xxgys-mysck.s
+// stackSize=0
+
+function main (frame=5, stmts=273) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 0
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push "/music/xxgys.mid"
+     7: api main_loadMusic(0, 0, "/music/xxgys.mid")
+     8: push "命运三岔口"
+     9: api map_showMapName("命运三岔口")
+    10: push 1
+    11: api map_mapToning(1)
+    12: push 488
+    13: push 624
+    14: push 0
+    15: api map_addArrowXY(488, 624, 0)
+    16: push 168
+    17: push 624
+    18: push 0
+    19: api map_addArrowXY(168, 624, 0)
+    20: push 536
+    21: push 16
+    22: push 0
+    23: api map_addArrowXY(536, 16, 0)
+    24: push 136
+    25: push 16
+    26: push 1
+    27: api map_addArrowXY(136, 16, 1)
+    28: push 7
+    29: push "/huozhu.sprite"
+    30: push "/huozhu.png"
+    31: push 9
+    32: push 39
+    33: push 11
+    34: push 39
+    35: push 1
+    36: push 624
+    37: api map_addFireArea(7, "/huozhu.sprite", "/huozhu.png", 9, 39, 11, 39, 1, 624)
+    38: push 8
+    39: push "/huozhu.sprite"
+    40: push "/huozhu.png"
+    41: push 32
+    42: push 0
+    43: push 34
+    44: push 0
+    45: push 1
+    46: push 16
+    47: api map_addFireArea(8, "/huozhu.sprite", "/huozhu.png", 32, 0, 34, 0, 1, 16)
+    48: push 9
+    49: push "/huozhu.sprite"
+    50: push "/huozhu.png"
+    51: push 7
+    52: push 0
+    53: push 9
+    54: push 0
+    55: push 1
+    56: push 16
+    57: api map_addFireArea(9, "/huozhu.sprite", "/huozhu.png", 7, 0, 9, 0, 1, 16)
+    58: push 10
+    59: push "/huozhu.sprite"
+    60: push "/huozhu.png"
+    61: push 29
+    62: push 39
+    63: push 31
+    64: push 39
+    65: push 1
+    66: push 638
+    67: api map_addFireArea(10, "/huozhu.sprite", "/huozhu.png", 29, 39, 31, 39, 1, 638)
+    68: push 100
+    69: api event_getLabel(100)
+    70: push RC
+    71: push 6
+    72: RB = pop()
+    73: RA = pop()
+    74: if (RA < RB) goto 77
+    75: push 0
+    76: goto 78
+    77: push 1
+    78: RA = pop()
+    79: if (RA == 0) goto 88
+    80: push 7
+    81: push "/npcpic/smir.sprite"
+    82: push "/npcpic/smir.png"
+    83: push "/npc/npc_smir.s"
+    84: push 6
+    85: push 16
+    86: push 2
+    87: api map_addNpc(7, "/npcpic/smir.sprite", "/npcpic/smir.png", "/npc/npc_smir.s", 6, 16, 2)
+    88: api main_showMap()
+    89: push 0
+    90: api main_toEffect(0)
+    91: push 1
+    92: api map_setControl(1)
+    93: push 9
+    94: api map_getMissionLabel(9)
+    95: push RC
+    96: push 71
+    97: RB = pop()
+    98: RA = pop()
+    99: if (RA == RB) goto 102
+   100: push 0
+   101: goto 103
+   102: push 1
+   103: RA = pop()
+   104: if (RA == 0) goto 126
+   105: push 7
+   106: api map_removeBldg(7)
+   107: push "去颤抖之间寻找幕后主使德库拉"
+   108: push 2000
+   109: push 500
+   110: push 0
+   111: api main_toCue("去颤抖之间寻找幕后主使德库拉", 2000, 500, 0)
+   112: push 9
+   113: push 72
+   114: push "猎人或者猎物|无|进入颤抖之间，寻找幕后主使德库拉。"
+   115: api map_setMissionLabel(9, 72, "猎人或者猎物|无|进入颤抖之间，寻找幕后主使德库拉。")
+   116: push 10
+   117: push 40
+   118: api map_setHintSite(10, 40)
+   119: push "s3slzf06"
+   120: push 9
+   121: push 38
+   122: push 11
+   123: push 38
+   124: api map_addTouchScript("s3slzf06", 9, 38, 11, 38)
+   125: goto 272
+   126: push 9
+   127: api map_getMissionLabel(9)
+   128: push RC
+   129: push 72
+   130: RB = pop()
+   131: RA = pop()
+   132: if (RA == RB) goto 135
+   133: push 0
+   134: goto 136
+   135: push 1
+   136: RA = pop()
+   137: if (RA == 0) goto 150
+   138: push 7
+   139: api map_removeBldg(7)
+   140: push 10
+   141: push 40
+   142: api map_setHintSite(10, 40)
+   143: push "s3slzf06"
+   144: push 9
+   145: push 38
+   146: push 11
+   147: push 38
+   148: api map_addTouchScript("s3slzf06", 9, 38, 11, 38)
+   149: goto 272
+   150: push 9
+   151: api map_getMissionLabel(9)
+   152: push RC
+   153: push 73
+   154: RB = pop()
+   155: RA = pop()
+   156: if (RA == RB) goto 159
+   157: push 0
+   158: goto 160
+   159: push 1
+   160: RA = pop()
+   161: if (RA == 0) goto 182
+   162: push 8
+   163: api map_removeBldg(8)
+   164: push "去颤耸之间寻找幕后主使德库拉"
+   165: push 2000
+   166: push 500
+   167: push 0
+   168: api main_toCue("去颤耸之间寻找幕后主使德库拉", 2000, 500, 0)
+   169: push 9
+   170: push 74
+   171: push "好猎人|无|进入颤耸之间，寻找幕后主使德库拉。|杀掉特定怪物。"
+   172: api map_setMissionLabel(9, 74, "好猎人|无|进入颤耸之间，寻找幕后主使德库拉。|杀掉特定怪物。")
+   173: push 33
+   174: push 0
+   175: push 1
+   176: RB = pop()
+   177: RA = pop()
+   178: RA = RA - RB
+   179: push RA
+   180: api map_setHintSite(33, 0, 1, RA)
+   181: goto 272
+   182: push 9
+   183: api map_getMissionLabel(9)
+   184: push RC
+   185: push 74
+   186: RB = pop()
+   187: RA = pop()
+   188: if (RA == RB) goto 191
+   189: push 0
+   190: goto 192
+   191: push 1
+   192: RA = pop()
+   193: if (RA == 0) goto 205
+   194: push 8
+   195: api map_removeBldg(8)
+   196: push 33
+   197: push 0
+   198: push 1
+   199: RB = pop()
+   200: RA = pop()
+   201: RA = RA - RB
+   202: push RA
+   203: api map_setHintSite(33, 0, 1, RA)
+   204: goto 272
+   205: push 9
+   206: api map_getMissionLabel(9)
+   207: push RC
+   208: push 75
+   209: RB = pop()
+   210: RA = pop()
+   211: if (RA == RB) goto 214
+   212: push 0
+   213: goto 215
+   214: push 1
+   215: RA = pop()
+   216: if (RA == 0) goto 243
+   217: push 9
+   218: api map_removeBldg(9)
+   219: push "去原点之屋毁灭幕后主使德库拉"
+   220: push 2000
+   221: push 500
+   222: push 0
+   223: api main_toCue("去原点之屋毁灭幕后主使德库拉", 2000, 500, 0)
+   224: push 9
+   225: push 76
+   226: push "最后的战役|士官长|去原点之屋毁灭幕后主使德库拉。"
+   227: api map_setMissionLabel(9, 76, "最后的战役|士官长|去原点之屋毁灭幕后主使德库拉。")
+   228: push 8
+   229: push 0
+   230: push 1
+   231: RB = pop()
+   232: RA = pop()
+   233: RA = RA - RB
+   234: push RA
+   235: api map_setHintSite(8, 0, 1, RA)
+   236: push "s3slzf06"
+   237: push 7
+   238: push 1
+   239: push 9
+   240: push 1
+   241: api map_addTouchScript("s3slzf06", 7, 1, 9, 1)
+   242: goto 272
+   243: push 9
+   244: api map_getMissionLabel(9)
+   245: push RC
+   246: push 76
+   247: RB = pop()
+   248: RA = pop()
+   249: if (RA == RB) goto 252
+   250: push 0
+   251: goto 253
+   252: push 1
+   253: RA = pop()
+   254: if (RA == 0) goto 272
+   255: push 9
+   256: api map_removeBldg(9)
+   257: push 8
+   258: push 0
+   259: push 1
+   260: RB = pop()
+   261: RA = pop()
+   262: RA = RA - RB
+   263: push RA
+   264: api map_setHintSite(8, 0, 1, RA)
+   265: push "s3slzf06"
+   266: push 7
+   267: push 1
+   268: push 9
+   269: push 1
+   270: api map_addTouchScript("s3slzf06", 7, 1, 9, 1)
+   271: goto 272
+   272: return
+}
+

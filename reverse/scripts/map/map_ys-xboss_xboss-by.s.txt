@@ -1,0 +1,47 @@
+// /map/ys-xboss/xboss-by.s
+// stackSize=0
+
+function main (frame=3, stmts=41) {
+     0: push 9
+     1: api map_getMissionLabel(9)
+     2: push RC
+     3: push 19
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA >= RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: push 48
+    11: api event_getLabel(1, 48)
+    12: push RC
+    13: push 1
+    14: RB = pop()
+    15: RA = pop()
+    16: if (RA == RB) goto 19
+    17: push 0
+    18: goto 20
+    19: push 1
+    20: RB = pop()
+    21: RA = pop()
+    22: if (RA != 0) goto 26
+    23: if (RB != 0) goto 26
+    24: push 0
+    25: goto 27
+    26: push 1
+    27: RA = pop()
+    28: if (RA == 0) goto 39
+    29: api main_clearScript()
+    30: push "/map/ys-by/by.ini"
+    31: api map_loadMap("/map/ys-by/by.ini")
+    32: push 19
+    33: push 2
+    34: push 0
+    35: api map_setPlayerTo(19, 2, 0)
+    36: push "/map/ys-by/ys-by.s"
+    37: api temp_loadMapScript("/map/ys-by/ys-by.s")
+    38: goto 40
+    39: api main_return()
+    40: return
+}
+

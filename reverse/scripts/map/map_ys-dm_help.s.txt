@@ -1,0 +1,32 @@
+// /map/ys-dm/help.s
+// stackSize=0
+
+function main (frame=3, stmts=26) {
+     0: push 0
+     1: api map_setControl(0)
+     2: push 120
+     3: push 255
+     4: api map_searchWay(120, 255)
+     5: push "队长：……是增援吗？……什么就……就你一个人……这是我临死之前的愿望……\2找到幸存的同伴\0……一定……一定要小心狂暴的……"
+     6: push 31
+     7: push 4
+     8: api main_say("队长：……是增援吗？……什么就……就你一个人……这是我临死之前的愿望……\2找到幸存的同伴\0……一定……一定要小心狂暴的……", 31, 4)
+     9: push 9
+    10: push 15
+    11: push "幸存者|无|前往兵营，寻找残余士兵。"
+    12: api map_setMissionLabel(9, 15, "幸存者|无|前往兵营，寻找残余士兵。")
+    13: push "寻找残余成员"
+    14: push 2000
+    15: push 500
+    16: push 0
+    17: api main_toCue("寻找残余成员", 2000, 500, 0)
+    18: push "/map/ys-dm/help.s"
+    19: api map_delectScriptTile("/map/ys-dm/help.s")
+    20: push 1
+    21: api map_setControl(1)
+    22: push 1
+    23: api map_isEnemyRun(1)
+    24: api main_return()
+    25: return
+}
+

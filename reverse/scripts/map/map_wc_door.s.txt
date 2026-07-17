@@ -1,0 +1,46 @@
+// /map/wc/door.s
+// stackSize=0
+
+function main (frame=3, stmts=40) {
+     0: api map_getBackTown()
+     1: push RC
+     2: RA = pop()
+     3: if (RA == 0) goto 38
+     4: push "是否返回使用回城卷轴前的关卡？"
+     5: push "是,否"
+     6: api main_toSelectSay("是否返回使用回城卷轴前的关卡？", "是,否")
+     7: api main_getSelect()
+     8: push RC
+     9: push 0
+    10: RB = pop()
+    11: RA = pop()
+    12: if (RA == RB) goto 15
+    13: push 0
+    14: goto 16
+    15: push 1
+    16: RA = pop()
+    17: if (RA == 0) goto 38
+    18: api main_clearScript()
+    19: api map_getBackMap()
+    20: push RC
+    21: api map_loadMap(RC)
+    22: api map_getBackPlayerX()
+    23: push RC
+    24: api map_getBackPlayerY(RC)
+    25: push RC
+    26: api map_setPlayerSite(RC)
+    27: api map_getBackPlayerDir()
+    28: push RC
+    29: api map_setPlayerDir(RC)
+    30: push 0
+    31: api map_setIsBackTown(0)
+    32: push 1
+    33: api map_setControl(1)
+    34: api map_getBackMapKsox()
+    35: push RC
+    36: api temp_loadMapScript(RC)
+    37: goto 38
+    38: api main_return()
+    39: return
+}
+

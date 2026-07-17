@@ -1,0 +1,479 @@
+// /npc/npc_ncm.s
+// stackSize=0
+
+function touch (frame=3, stmts=473) {
+     0: push 0
+     1: api event_getLabel(0)
+     2: push RC
+     3: push 3
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA <= RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 17
+    12: push "尤莉卡：你没听过我的名字吗？我可是整片大陆上消息最灵通的女人！想要打听消息，就拿金币！"
+    13: push 2
+    14: push 4
+    15: api main_say("尤莉卡：你没听过我的名字吗？我可是整片大陆上消息最灵通的女人！想要打听消息，就拿金币！", 2, 4)
+    16: goto 471
+    17: push 3
+    18: api map_getMissionLabel(3)
+    19: push RC
+    20: push 3
+    21: RB = pop()
+    22: RA = pop()
+    23: if (RA == RB) goto 26
+    24: push 0
+    25: goto 27
+    26: push 1
+    27: RA = pop()
+    28: if (RA == 0) goto 86
+    29: push 3
+    30: push 0
+    31: api map_setMissionNpc(3, 0)
+    32: push 3
+    33: push 2
+    34: api main_getPropNum(3, 2)
+    35: push RC
+    36: push 5
+    37: RB = pop()
+    38: RA = pop()
+    39: if (RA >= RB) goto 42
+    40: push 0
+    41: goto 43
+    42: push 1
+    43: RA = pop()
+    44: if (RA == 0) goto 81
+    45: push "尤莉卡：（天知道那些炼金师要这些东西干什么……）恩，你确实很勇敢！这些是应该得到的！不过我得到比这些更多哈哈哈哈！"
+    46: push 2
+    47: push 0
+    48: api main_say("尤莉卡：（天知道那些炼金师要这些东西干什么……）恩，你确实很勇敢！这些是应该得到的！不过我得到比这些更多哈哈哈哈！", 2, 0)
+    49: push 1500
+    50: api main_addMoney(1500)
+    51: push 1
+    52: push 6
+    53: push 0
+    54: push 1
+    55: api main_gainProp(1, 6, 0, 1)
+    56: push "获得1500金币"
+    57: push 2000
+    58: push 500
+    59: push 1
+    60: api main_toCue("获得1500金币", 2000, 500, 1)
+    61: push "圣光之铠"
+    62: push 2000
+    63: push 500
+    64: push 1
+    65: api main_toCue("圣光之铠", 2000, 500, 1)
+    66: push 3
+    67: push 2
+    68: push 5
+    69: api main_removeProp(3, 2, 5)
+    70: push 3
+    71: api map_setOnlyMission(3)
+    72: push 3
+    73: api map_removeMission(3)
+    74: push 4
+    75: push 2
+    76: api event_setLabel(4, 2)
+    77: push 54
+    78: push 2
+    79: api event_setLabel(54, 2)
+    80: goto 85
+    81: push "尤莉卡：你身上不够五个丧尸头骨，再去搜集吧！"
+    82: push 2
+    83: push 4
+    84: api main_say("尤莉卡：你身上不够五个丧尸头骨，再去搜集吧！", 2, 4)
+    85: goto 471
+    86: push 9
+    87: api map_getMissionLabel(9)
+    88: push RC
+    89: push 36
+    90: RB = pop()
+    91: RA = pop()
+    92: if (RA == RB) goto 95
+    93: push 0
+    94: goto 96
+    95: push 1
+    96: RA = pop()
+    97: if (RA == 0) goto 223
+    98: push 50
+    99: api event_getLabel(50)
+   100: push RC
+   101: push 0
+   102: RB = pop()
+   103: RA = pop()
+   104: if (RA == RB) goto 107
+   105: push 0
+   106: goto 108
+   107: push 1
+   108: RA = pop()
+   109: if (RA == 0) goto 138
+   110: push 50
+   111: push 1
+   112: api event_setLabel(50, 1)
+   113: push 9
+   114: push 0
+   115: api map_setMissionNpc(9, 0)
+   116: push "尤莉卡：你好，请问有什么事情吗？公主？什么公主？对不起，我不知道你在说什么！如果没什么事情的话，我要忙了！请回！"
+   117: push 2
+   118: push 4
+   119: api main_say("尤莉卡：你好，请问有什么事情吗？公主？什么公主？对不起，我不知道你在说什么！如果没什么事情的话，我要忙了！请回！", 2, 4)
+   120: push "尤莉卡：等一下！你是叫阿历克斯吗？额……今天早上，有一个怪家伙说要我把这封信交给你……喂，没有点表示吗？把你身上的2000金币给我，不然话我绝对不会把信给你！"
+   121: push 2
+   122: push 4
+   123: api main_say("尤莉卡：等一下！你是叫阿历克斯吗？额……今天早上，有一个怪家伙说要我把这封信交给你……喂，没有点表示吗？把你身上的2000金币给我，不然话我绝对不会把信给你！", 2, 4)
+   124: push "尤莉卡：想清楚再和我说话，我感觉那封信对你似乎很重要！"
+   125: push 2
+   126: push 4
+   127: api main_say("尤莉卡：想清楚再和我说话，我感觉那封信对你似乎很重要！", 2, 4)
+   128: push "阿历克斯：（该死的丫头，如果不是王城内我早把你砍了）2000吗？我考虑下……"
+   129: push 0
+   130: push 1
+   131: RB = pop()
+   132: RA = pop()
+   133: RA = RA - RB
+   134: push RA
+   135: push 4
+   136: api main_say("阿历克斯：（该死的丫头，如果不是王城内我早把你砍了）2000吗？我考虑下……", 0, 1, RA, 4)
+   137: goto 142
+   138: push "尤莉卡：卷轴对你来说很有用，你要想清楚。"
+   139: push 2
+   140: push 4
+   141: api main_say("尤莉卡：卷轴对你来说很有用，你要想清楚。", 2, 4)
+   142: push "请选择"
+   143: push "给钱,帮尤莉卡做事情"
+   144: api main_toSelectSay("请选择", "给钱,帮尤莉卡做事情")
+   145: api main_getSelect()
+   146: push RC
+   147: push 0
+   148: RB = pop()
+   149: RA = pop()
+   150: if (RA == RB) goto 153
+   151: push 0
+   152: goto 154
+   153: push 1
+   154: RA = pop()
+   155: if (RA == 0) goto 203
+   156: push "尤莉卡：你要给我2000金币才行。"
+   157: push 2
+   158: push 4
+   159: api main_say("尤莉卡：你要给我2000金币才行。", 2, 4)
+   160: api main_getMoney()
+   161: push RC
+   162: push 2000
+   163: RB = pop()
+   164: RA = pop()
+   165: if (RA >= RB) goto 168
+   166: push 0
+   167: goto 169
+   168: push 1
+   169: RA = pop()
+   170: if (RA == 0) goto 194
+   171: push 2000
+   172: api main_minusMoney(2000)
+   173: push "尤莉卡：对，是这些钱！那么卷轴给你，呵呵！"
+   174: push 2
+   175: push 4
+   176: api main_say("尤莉卡：对，是这些钱！那么卷轴给你，呵呵！", 2, 4)
+   177: push "阿历克斯，打开羊皮纸卷……"
+   178: push 2000
+   179: push 500
+   180: push 0
+   181: api main_toCue("阿历克斯，打开羊皮纸卷……", 2000, 500, 0)
+   182: push "阿历克斯/n我相信你已经拿到这封信了/n你一定很奇怪/n为什么大家都是失忆/n想要找到答案就来黑暗的最深处找我/n执行者NO.0敬上"
+   183: api main_subtitles("阿历克斯/n我相信你已经拿到这封信了/n你一定很奇怪/n为什么大家都是失忆/n想要找到答案就来黑暗的最深处找我/n执行者NO.0敬上")
+   184: push 9
+   185: push 38
+   186: push "黑暗执行者|无|去丧尸墓地找出执行者。"
+   187: api map_setMissionLabel(9, 38, "黑暗执行者|无|去丧尸墓地找出执行者。")
+   188: push "去丧尸墓地找出执行者"
+   189: push 2000
+   190: push 500
+   191: push 0
+   192: api main_toCue("去丧尸墓地找出执行者", 2000, 500, 0)
+   193: goto 202
+   194: push "尤莉卡：不好意思，你的钱不够。"
+   195: push 2
+   196: push 4
+   197: api main_say("尤莉卡：不好意思，你的钱不够。", 2, 4)
+   198: push "尤莉卡：卷轴对你来说很有用，你想清楚再来找我。"
+   199: push 2
+   200: push 4
+   201: api main_say("尤莉卡：卷轴对你来说很有用，你想清楚再来找我。", 2, 4)
+   202: goto 222
+   203: push 9
+   204: push 0
+   205: api map_setMissionNpc(9, 0)
+   206: push "尤莉卡：我需要五本亡灵魔法书！你懂得！"
+   207: push 2
+   208: push 4
+   209: api main_say("尤莉卡：我需要五本亡灵魔法书！你懂得！", 2, 4)
+   210: push "帮尤莉卡搜集五本亡灵魔法书"
+   211: push 2000
+   212: push 500
+   213: push 0
+   214: api main_toCue("帮尤莉卡搜集五本亡灵魔法书", 2000, 500, 0)
+   215: push 9
+   216: push 37
+   217: push "尤莉卡的收集|无|帮尤莉卡搜集@04/05亡灵魔法书|任务完成，把收集到的亡灵魔法书交给尤莉卡。"
+   218: api map_setMissionLabel(9, 37, "尤莉卡的收集|无|帮尤莉卡搜集@04/05亡灵魔法书|任务完成，把收集到的亡灵魔法书交给尤莉卡。")
+   219: push 9
+   220: push "mldjtg"
+   221: api map_setMissionScript(9, "mldjtg")
+   222: goto 471
+   223: push 9
+   224: api map_getMissionLabel(9)
+   225: push RC
+   226: push 37
+   227: RB = pop()
+   228: RA = pop()
+   229: if (RA == RB) goto 232
+   230: push 0
+   231: goto 233
+   232: push 1
+   233: RA = pop()
+   234: if (RA == 0) goto 284
+   235: push 3
+   236: push 4
+   237: api main_getPropNum(3, 4)
+   238: push RC
+   239: push 5
+   240: RB = pop()
+   241: RA = pop()
+   242: if (RA >= RB) goto 245
+   243: push 0
+   244: goto 246
+   245: push 1
+   246: RA = pop()
+   247: if (RA == 0) goto 279
+   248: push 9
+   249: push 0
+   250: api map_setMissionNpc(9, 0)
+   251: push 3
+   252: push 4
+   253: push 5
+   254: api main_removeProp(3, 4, 5)
+   255: push "尤莉卡：不错嘛！那么本姑娘大人有大量，就把卷轴给你吧！"
+   256: push 2
+   257: push 4
+   258: api main_say("尤莉卡：不错嘛！那么本姑娘大人有大量，就把卷轴给你吧！", 2, 4)
+   259: push "阿历克斯，打开羊皮纸卷……"
+   260: push 2000
+   261: push 500
+   262: push 0
+   263: api main_toCue("阿历克斯，打开羊皮纸卷……", 2000, 500, 0)
+   264: push "阿历克斯/n我相信你已经拿到这封信了/n你一定很奇怪/n为什么大家都是失忆/n想要找到答案就来黑暗的最深处找我/n执行者NO.0敬上"
+   265: api main_subtitles("阿历克斯/n我相信你已经拿到这封信了/n你一定很奇怪/n为什么大家都是失忆/n想要找到答案就来黑暗的最深处找我/n执行者NO.0敬上")
+   266: push 9
+   267: push 38
+   268: push "黑暗执行者|无|去丧尸墓地找出执行者。"
+   269: api map_setMissionLabel(9, 38, "黑暗执行者|无|去丧尸墓地找出执行者。")
+   270: push "去丧尸墓地找出执行者"
+   271: push 2000
+   272: push 500
+   273: push 0
+   274: api main_toCue("去丧尸墓地找出执行者", 2000, 500, 0)
+   275: push 3
+   276: push 2
+   277: api map_setMissionNpc(3, 2)
+   278: goto 283
+   279: push "尤莉卡：没有找到吗？本小姐可快等的不耐烦啦！"
+   280: push 2
+   281: push 4
+   282: api main_say("尤莉卡：没有找到吗？本小姐可快等的不耐烦啦！", 2, 4)
+   283: goto 471
+   284: push 3
+   285: api map_getMissionLabel(3)
+   286: push RC
+   287: push 0
+   288: RB = pop()
+   289: RA = pop()
+   290: if (RA == RB) goto 293
+   291: push 0
+   292: goto 294
+   293: push 1
+   294: RA = pop()
+   295: if (RA == 0) goto 348
+   296: push "尤莉卡：我这里有一单生意！你想接吗？很简单，你只不过是跑到丧尸墓地用武器把那些野蛮并且肮脏的丧尸切成两半，把他们的头骨给我就可以！简单吧！"
+   297: push 2
+   298: push 4
+   299: api main_say("尤莉卡：我这里有一单生意！你想接吗？很简单，你只不过是跑到丧尸墓地用武器把那些野蛮并且肮脏的丧尸切成两半，把他们的头骨给我就可以！简单吧！", 2, 4)
+   300: push "接受任务吗？"
+   301: push "是,否"
+   302: api main_toSelectSay("接受任务吗？", "是,否")
+   303: api main_getSelect()
+   304: push RC
+   305: push 0
+   306: RB = pop()
+   307: RA = pop()
+   308: if (RA == RB) goto 311
+   309: push 0
+   310: goto 312
+   311: push 1
+   312: RA = pop()
+   313: if (RA == 0) goto 343
+   314: push 3
+   315: push 0
+   316: api map_setMissionNpc(3, 0)
+   317: push 4
+   318: push 1
+   319: api event_setLabel(4, 1)
+   320: push 54
+   321: push 1
+   322: api event_setLabel(54, 1)
+   323: push "尤莉卡：你是我见过接任务人里面最干脆的！这种任务对于你这个战士来说应该是啦！快去快回吧！"
+   324: push 2
+   325: push 4
+   326: api main_say("尤莉卡：你是我见过接任务人里面最干脆的！这种任务对于你这个战士来说应该是啦！快去快回吧！", 2, 4)
+   327: push 3
+   328: push "黑暗的交易"
+   329: push "前往丧尸墓地，击杀丧尸获得头骨"
+   330: api map_addMission(3, "黑暗的交易", "前往丧尸墓地，击杀丧尸获得头骨")
+   331: push 3
+   332: push 2
+   333: push "黑暗的交易|尤莉卡|前往丧尸墓地，击杀丧尸获得头骨（@02/05）。"
+   334: api map_setMissionLabel(3, 2, "黑暗的交易|尤莉卡|前往丧尸墓地，击杀丧尸获得头骨（@02/05）。")
+   335: push 3
+   336: push 2
+   337: push 5
+   338: api map_addMissionProp(3, 2, 5)
+   339: push 3
+   340: push "slssyc"
+   341: api map_setMissionScript(3, "slssyc")
+   342: goto 347
+   343: push "尤莉卡：哼，我就知道！像你这种外强中干的角色是不会接这种任务的！"
+   344: push 2
+   345: push 1
+   346: api main_say("尤莉卡：哼，我就知道！像你这种外强中干的角色是不会接这种任务的！", 2, 1)
+   347: goto 471
+   348: push 3
+   349: api map_getMissionLabel(3)
+   350: push RC
+   351: push 2
+   352: RB = pop()
+   353: RA = pop()
+   354: if (RA == RB) goto 357
+   355: push 0
+   356: goto 358
+   357: push 1
+   358: RA = pop()
+   359: if (RA == 0) goto 365
+   360: push "尤莉卡：英雄怎么样了，还没有搜集完毕吗？难道你还恐惧那些腐烂的骸骨吗？"
+   361: push 2
+   362: push 4
+   363: api main_say("尤莉卡：英雄怎么样了，还没有搜集完毕吗？难道你还恐惧那些腐烂的骸骨吗？", 2, 4)
+   364: goto 471
+   365: push 0
+   366: api event_getLabel(0)
+   367: push RC
+   368: push 6
+   369: RB = pop()
+   370: RA = pop()
+   371: if (RA >= RB) goto 374
+   372: push 0
+   373: goto 375
+   374: push 1
+   375: push 0
+   376: api event_getLabel(1, 0)
+   377: push RC
+   378: push 12
+   379: RB = pop()
+   380: RA = pop()
+   381: if (RA < RB) goto 384
+   382: push 0
+   383: goto 385
+   384: push 1
+   385: RB = pop()
+   386: RA = pop()
+   387: if (RA == 0) goto 391
+   388: if (RB == 0) goto 391
+   389: push 1
+   390: goto 392
+   391: push 0
+   392: RA = pop()
+   393: if (RA == 0) goto 399
+   394: push "尤莉卡：天底下没有免费的午餐，阿历克斯！哈哈哈哈，不用那么惊讶！我说过我的消息最灵通，如果你想去丧尸墓地的话可要小心喽！嘿嘿！"
+   395: push 2
+   396: push 4
+   397: api main_say("尤莉卡：天底下没有免费的午餐，阿历克斯！哈哈哈哈，不用那么惊讶！我说过我的消息最灵通，如果你想去丧尸墓地的话可要小心喽！嘿嘿！", 2, 4)
+   398: goto 471
+   399: push 0
+   400: api event_getLabel(0)
+   401: push RC
+   402: push 12
+   403: RB = pop()
+   404: RA = pop()
+   405: if (RA >= RB) goto 408
+   406: push 0
+   407: goto 409
+   408: push 1
+   409: push 0
+   410: api event_getLabel(1, 0)
+   411: push RC
+   412: push 18
+   413: RB = pop()
+   414: RA = pop()
+   415: if (RA < RB) goto 418
+   416: push 0
+   417: goto 419
+   418: push 1
+   419: RB = pop()
+   420: RA = pop()
+   421: if (RA == 0) goto 425
+   422: if (RB == 0) goto 425
+   423: push 1
+   424: goto 426
+   425: push 0
+   426: RA = pop()
+   427: if (RA == 0) goto 433
+   428: push "尤莉卡：还记得我吧！谢谢你上次那两千枚金币，嘿嘿！用高价换回一些情报有的时候很重要！"
+   429: push 2
+   430: push 4
+   431: api main_say("尤莉卡：还记得我吧！谢谢你上次那两千枚金币，嘿嘿！用高价换回一些情报有的时候很重要！", 2, 4)
+   432: goto 471
+   433: push 0
+   434: api event_getLabel(0)
+   435: push RC
+   436: push 18
+   437: RB = pop()
+   438: RA = pop()
+   439: if (RA >= RB) goto 442
+   440: push 0
+   441: goto 443
+   442: push 1
+   443: push 0
+   444: api event_getLabel(1, 0)
+   445: push RC
+   446: push 24
+   447: RB = pop()
+   448: RA = pop()
+   449: if (RA < RB) goto 452
+   450: push 0
+   451: goto 453
+   452: push 1
+   453: RB = pop()
+   454: RA = pop()
+   455: if (RA == 0) goto 459
+   456: if (RB == 0) goto 459
+   457: push 1
+   458: goto 460
+   459: push 0
+   460: RA = pop()
+   461: if (RA == 0) goto 467
+   462: push "尤莉卡：你很棒嘛！可以打败东方猎兵团，想知道迷雾城堡的事情吗……喂，给你便宜点……别走啊！"
+   463: push 2
+   464: push 4
+   465: api main_say("尤莉卡：你很棒嘛！可以打败东方猎兵团，想知道迷雾城堡的事情吗……喂，给你便宜点……别走啊！", 2, 4)
+   466: goto 471
+   467: push "尤莉卡：我要赶紧离开这片大陆了，大灾变就要开始了！如果你不相信就算了！"
+   468: push 2
+   469: push 4
+   470: api main_say("尤莉卡：我要赶紧离开这片大陆了，大灾变就要开始了！如果你不相信就算了！", 2, 4)
+   471: api main_return()
+   472: return
+}
+

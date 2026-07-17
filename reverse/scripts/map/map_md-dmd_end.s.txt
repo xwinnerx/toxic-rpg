@@ -1,0 +1,381 @@
+// /map/md-dmd/end.s
+// stackSize=0
+
+function main (frame=3, stmts=375) {
+     0: push 0
+     1: api map_setControl(0)
+     2: push "/map/md-dmd/end.s"
+     3: api map_delectScriptTile("/map/md-dmd/end.s")
+     4: push "R3"
+     5: push 1
+     6: push 1
+     7: api map_setPlayerRoute("R3", 1, 1)
+     8: push 110
+     9: push "/huozhu.sprite"
+    10: push "/huozhu.png"
+    11: push ""
+    12: push 916
+    13: push 488
+    14: push 1
+    15: push 1
+    16: api map_addBldg(110, "/huozhu.sprite", "/huozhu.png", "", 916, 488, 1, 1)
+    17: push 110
+    18: push "/huozhu.sprite"
+    19: push "/huozhu.png"
+    20: push ""
+    21: push 916
+    22: push 504
+    23: push 1
+    24: push 1
+    25: api map_addBldg(110, "/huozhu.sprite", "/huozhu.png", "", 916, 504, 1, 1)
+    26: push 110
+    27: push "/huozhu.sprite"
+    28: push "/huozhu.png"
+    29: push ""
+    30: push 916
+    31: push 520
+    32: push 1
+    33: push 1
+    34: api map_addBldg(110, "/huozhu.sprite", "/huozhu.png", "", 916, 520, 1, 1)
+    35: push 111
+    36: push "/huozhu.sprite"
+    37: push "/huozhu.png"
+    38: push ""
+    39: push 556
+    40: push 488
+    41: push 1
+    42: push 1
+    43: api map_addBldg(111, "/huozhu.sprite", "/huozhu.png", "", 556, 488, 1, 1)
+    44: push 111
+    45: push "/huozhu.sprite"
+    46: push "/huozhu.png"
+    47: push ""
+    48: push 556
+    49: push 504
+    50: push 1
+    51: push 1
+    52: api map_addBldg(111, "/huozhu.sprite", "/huozhu.png", "", 556, 504, 1, 1)
+    53: push 111
+    54: push "/huozhu.sprite"
+    55: push "/huozhu.png"
+    56: push ""
+    57: push 556
+    58: push 520
+    59: push 1
+    60: push 1
+    61: api map_addBldg(111, "/huozhu.sprite", "/huozhu.png", "", 556, 520, 1, 1)
+    62: push 34
+    63: push 13
+    64: push 58
+    65: push 39
+    66: api map_setCamera(34, 13, 58, 39)
+    67: push 9
+    68: api map_getMissionLabel(9)
+    69: push RC
+    70: push 39
+    71: RB = pop()
+    72: RA = pop()
+    73: if (RA == RB) goto 76
+    74: push 0
+    75: goto 77
+    76: push 1
+    77: RA = pop()
+    78: if (RA == 0) goto 88
+    79: push "执行者：现在我们来看看！我掌握的数据和你的实战哪个更加管用！"
+    80: push 0
+    81: push 1
+    82: RB = pop()
+    83: RA = pop()
+    84: RA = RA - RB
+    85: push RA
+    86: push 4
+    87: api main_say("执行者：现在我们来看看！我掌握的数据和你的实战哪个更加管用！", 0, 1, RA, 4)
+    88: push 1
+    89: api map_setRunBoss(1)
+    90: push 1
+    91: api map_setControl(1)
+    92: push 42
+    93: push 0
+    94: api map_getEnemyHp(42, 0)
+    95: push RC
+    96: RA = pop()
+    97: if (RA == 0) goto 328
+    98: push 9
+    99: api map_getMissionLabel(9)
+   100: push RC
+   101: push 39
+   102: RB = pop()
+   103: RA = pop()
+   104: if (RA == RB) goto 107
+   105: push 0
+   106: goto 108
+   107: push 1
+   108: RA = pop()
+   109: if (RA == 0) goto 328
+   110: push 0
+   111: api map_setControl(0)
+   112: push 105
+   113: api map_removeBldg(105)
+   114: push "执行者：天启之光……尘埃之光……汝凡夫不会明白！天启骑士团真正的目的！"
+   115: push 0
+   116: push 1
+   117: RB = pop()
+   118: RA = pop()
+   119: RA = RA - RB
+   120: push RA
+   121: push 4
+   122: api main_say("执行者：天启之光……尘埃之光……汝凡夫不会明白！天启骑士团真正的目的！", 0, 1, RA, 4)
+   123: push 1
+   124: push 1
+   125: push 160
+   126: push 5
+   127: api map_setBlackScreen(1, 1, 160, 5)
+   128: push 46
+   129: push 32
+   130: push 0
+   131: api map_setPlayerTo(46, 32, 0)
+   132: push 0
+   133: api map_setPlayerDir(0)
+   134: sleep(500 ms)
+   135: api map_hideEnemy()
+   136: push 1
+   137: push 0
+   138: push 110
+   139: push 5
+   140: api map_setBlackScreen(1, 0, 110, 5)
+   141: push 112
+   142: push "/gongzhu.sprite"
+   143: push "/gongzhu.png"
+   144: push ""
+   145: push 744
+   146: push 300
+   147: push 0
+   148: push 1998
+   149: api map_addBldg(112, "/gongzhu.sprite", "/gongzhu.png", "", 744, 300, 0, 1998)
+   150: push 46
+   151: push 21
+   152: api map_setMapView(46, 21)
+   153: push 112
+   154: push 744
+   155: push 406
+   156: push 4
+   157: push 0
+   158: api map_setBldgTarget(112, 744, 406, 4, 0)
+   159: push 46
+   160: push 33
+   161: api map_setMapView(46, 33)
+   162: push "阿历克斯：弱小的家伙……"
+   163: push 0
+   164: push 0
+   165: api main_say("阿历克斯：弱小的家伙……", 0, 0)
+   166: push "阿历克斯：公主殿下！！！！原来你没事啦！"
+   167: push 0
+   168: push 1
+   169: RB = pop()
+   170: RA = pop()
+   171: RA = RA - RB
+   172: push RA
+   173: push 4
+   174: api main_say("阿历克斯：公主殿下！！！！原来你没事啦！", 0, 1, RA, 4)
+   175: push "西西公主：你……你是父王派来的勇士吗？我们快点离开吧……"
+   176: push 0
+   177: push 1
+   178: RB = pop()
+   179: RA = pop()
+   180: RA = RA - RB
+   181: push RA
+   182: push 4
+   183: api main_say("西西公主：你……你是父王派来的勇士吗？我们快点离开吧……", 0, 1, RA, 4)
+   184: push 65
+   185: push "/npcpic/dkl.sprite"
+   186: push "/npcpic/dkl.png"
+   187: push ""
+   188: push 44
+   189: push 27
+   190: push 1
+   191: api map_addNpc(65, "/npcpic/dkl.sprite", "/npcpic/dkl.png", "", 44, 27, 1)
+   192: push 65
+   193: push 2000
+   194: api map_setNpcLayout(65, 2000)
+   195: push 4
+   196: push 0
+   197: push 0
+   198: push 65
+   199: api map_setNpcCartoon(4, 0, 0, 65)
+   200: sleep(500 ms)
+   201: push 65
+   202: push 0
+   203: api map_setNpcNextAction(65, 0)
+   204: push "U2"
+   205: push 1
+   206: push 1
+   207: api map_setPlayerRoute("U2", 1, 1)
+   208: push "德库拉：欢迎，阿历克斯！公主我现在不会还给你们！她，还有用！我的小公主，你可不能现在被救回去哦！"
+   209: push 0
+   210: push 1
+   211: RB = pop()
+   212: RA = pop()
+   213: RA = RA - RB
+   214: push RA
+   215: push 4
+   216: api main_say("德库拉：欢迎，阿历克斯！公主我现在不会还给你们！她，还有用！我的小公主，你可不能现在被救回去哦！", 0, 1, RA, 4)
+   217: push "阿历克斯：哼，原来一直是你这个家伙在捣鬼，还不快接受圣光的裁决！"
+   218: push 0
+   219: push 1
+   220: RB = pop()
+   221: RA = pop()
+   222: RA = RA - RB
+   223: push RA
+   224: push 4
+   225: api main_say("阿历克斯：哼，原来一直是你这个家伙在捣鬼，还不快接受圣光的裁决！", 0, 1, RA, 4)
+   226: push 7
+   227: push 65
+   228: api map_setNpcAction(7, 65)
+   229: push 113
+   230: push "/bianfu.sprite"
+   231: push "/bianfu.png"
+   232: push ""
+   233: push 744
+   234: push 406
+   235: push 8
+   236: push 1999
+   237: api map_addBldg(113, "/bianfu.sprite", "/bianfu.png", "", 744, 406, 8, 1999)
+   238: push 112
+   239: push 0
+   240: push 1
+   241: api map_setBldgAction(112, 0, 1)
+   242: sleep(2000 ms)
+   243: push 113
+   244: push 780
+   245: push 390
+   246: push 4
+   247: push 1
+   248: api map_setBldgTarget(113, 780, 390, 4, 1)
+   249: push 112
+   250: push 780
+   251: push 390
+   252: push 4
+   253: push 0
+   254: api map_setBldgTarget(112, 780, 390, 4, 0)
+   255: sleep(500 ms)
+   256: push 0
+   257: push 65
+   258: api map_setNpcAction(0, 65)
+   259: push "德库拉：哦，阿历克斯！很不错嘛！这个东西作为奖励！哈哈哈哈！"
+   260: push 0
+   261: push 1
+   262: RB = pop()
+   263: RA = pop()
+   264: RA = RA - RB
+   265: push RA
+   266: push 4
+   267: api main_say("德库拉：哦，阿历克斯！很不错嘛！这个东西作为奖励！哈哈哈哈！", 0, 1, RA, 4)
+   268: push 113
+   269: push 849
+   270: push 319
+   271: push 4
+   272: push 1
+   273: api map_setBldgTarget(113, 849, 319, 4, 1)
+   274: push 112
+   275: push 849
+   276: push 319
+   277: push 4
+   278: push 0
+   279: api map_setBldgTarget(112, 849, 319, 4, 0)
+   280: push 5
+   281: push 0
+   282: push 0
+   283: push 65
+   284: api map_setNpcCartoon(5, 0, 0, 65)
+   285: sleep(800 ms)
+   286: push 65
+   287: api map_removeNpc(65)
+   288: push 112
+   289: api map_removeBldg(112)
+   290: push 113
+   291: api map_removeBldg(113)
+   292: push 0
+   293: api map_setViewToPlayer(0)
+   294: push "阿历克斯：混蛋！这是……"
+   295: push 0
+   296: push 1
+   297: RB = pop()
+   298: RA = pop()
+   299: RA = RA - RB
+   300: push RA
+   301: push 4
+   302: api main_say("阿历克斯：混蛋！这是……", 0, 1, RA, 4)
+   303: push "获得血色晶体碎片"
+   304: push 2000
+   305: push 500
+   306: push 0
+   307: api main_toCue("获得血色晶体碎片", 2000, 500, 0)
+   308: push 1
+   309: push 0
+   310: push 50
+   311: push 5
+   312: api map_setBlackScreen(1, 0, 50, 5)
+   313: push 9
+   314: push 40
+   315: push "黑暗执行者|无|把公主的消息报告给士官长。"
+   316: api map_setMissionLabel(9, 40, "黑暗执行者|无|把公主的消息报告给士官长。")
+   317: push "把公主的消息报告给士官长"
+   318: push 2000
+   319: push 500
+   320: push 0
+   321: api main_toCue("把公主的消息报告给士官长", 2000, 500, 0)
+   322: push 9
+   323: push 4
+   324: api map_setMissionNpc(9, 4)
+   325: push 0
+   326: push 12
+   327: api event_setLabel(0, 12)
+   328: push 1
+   329: api map_setControl(1)
+   330: push 91
+   331: push "/npcpic/dbox.sprite"
+   332: push "/npcpic/dbox.png"
+   333: push 672
+   334: push 460
+   335: api map_addBossBox(91, "/npcpic/dbox.sprite", "/npcpic/dbox.png", 672, 460)
+   336: push 500
+   337: api map_addBossMoney(500)
+   338: push 6
+   339: push 125
+   340: push 7
+   341: push 95
+   342: push 2
+   343: api map_addBossPhysic(6, 125, 7, 95, 2)
+   344: push 24
+   345: push 350
+   346: push 25
+   347: push 300
+   348: push 26
+   349: push 260
+   350: push 3
+   351: api map_addBossWeapon(24, 350, 25, 300, 26, 260, 3)
+   352: push 29
+   353: push 240
+   354: push 30
+   355: push 150
+   356: push 2
+   357: api map_addBossRecovery(29, 240, 30, 150, 2)
+   358: sleep(1000 ms)
+   359: push 87
+   360: push "/npcpic/csm.sprite"
+   361: push "/npcpic/csm.png"
+   362: push ""
+   363: push 42
+   364: push 24
+   365: push 1
+   366: api map_addNpc(87, "/npcpic/csm.sprite", "/npcpic/csm.png", "", 42, 24, 1)
+   367: push "/map/wc/back.s"
+   368: push 41
+   369: push 24
+   370: push 43
+   371: push 24
+   372: api map_addMoreScript("/map/wc/back.s", 41, 24, 43, 24)
+   373: api main_return()
+   374: return
+}
+

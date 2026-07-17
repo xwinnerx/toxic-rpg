@@ -1,0 +1,1651 @@
+// /gamess/sms.s
+// stackSize=0
+
+function init (frame=3, stmts=20) {
+     0: push "自动恢复"
+     1: push 7
+     2: push "武器专家"
+     3: push 6
+     4: push "双倍礼包"
+     5: push 4
+     6: push "神兵利器"
+     7: push 3
+     8: push "升级背包"
+     9: push 2
+    10: push "金钱礼包"
+    11: push 1
+    12: push "增强属性"
+    13: push 0
+    14: push 7
+    15: api note_setNoteOption("自动恢复", 7, "武器专家", 6, "双倍礼包", 4, "神兵利器", 3, "升级背包", 2, "金钱礼包", 1, "增强属性", 0, 7)
+    16: push 0
+    17: push 9
+    18: api main_toNoteMenu(0, 9)
+    19: return
+}
+
+function main (frame=11, stmts=649) {
+     0: api note_getSelect()
+     1: push RC
+     2: RA = pop()
+     3: loc[3] = RA
+     4: push 9
+     5: api map_getMissionLabel(RC, 9)
+     6: push RC
+     7: push 12
+     8: RB = pop()
+     9: RA = pop()
+    10: if (RA < RB) goto 13
+    11: push 0
+    12: goto 14
+    13: push 1
+    14: RA = pop()
+    15: if (RA == 0) goto 73
+    16: push loc[3]
+    17: push 2
+    18: RB = pop()
+    19: RA = pop()
+    20: if (RA == RB) goto 23
+    21: push 0
+    22: goto 24
+    23: push 1
+    24: push 35
+    25: api event_getLabel(1, 35)
+    26: push RC
+    27: push 1
+    28: RB = pop()
+    29: RA = pop()
+    30: if (RA == RB) goto 33
+    31: push 0
+    32: goto 34
+    33: push 1
+    34: RB = pop()
+    35: RA = pop()
+    36: if (RA == 0) goto 40
+    37: if (RB == 0) goto 40
+    38: push 1
+    39: goto 41
+    40: push 0
+    41: RA = pop()
+    42: if (RA == 0) goto 67
+    43: push 35
+    44: push 2
+    45: api event_setLabel(35, 2)
+    46: push 1
+    47: api main_addGameNum(1)
+    48: push 9
+    49: push 5
+    50: api map_setMissionNpc(9, 5)
+    51: push "背包升级成功。菜单中点击\2圣经\0选择\2升级背包\0功能可继续升级。"
+    52: push 0
+    53: push 1
+    54: RB = pop()
+    55: RA = pop()
+    56: RA = RA - RB
+    57: push RA
+    58: push 4
+    59: api main_say("背包升级成功。菜单中点击\2圣经\0选择\2升级背包\0功能可继续升级。", 0, 1, RA, 4)
+    60: push 19
+    61: api map_setMenuKey(19)
+    62: push 19
+    63: api map_setMenuKey(19)
+    64: push 1
+    65: api map_setControl(1)
+    66: goto 72
+    67: push "教学时，不能使用短信功能"
+    68: push 2000
+    69: push 500
+    70: push 1
+    71: api main_toCue("教学时，不能使用短信功能", 2000, 500, 1)
+    72: goto 648
+    73: push 76
+    74: api event_getLabel(76)
+    75: push RC
+    76: push 1
+    77: RB = pop()
+    78: RA = pop()
+    79: if (RA == RB) goto 82
+    80: push 0
+    81: goto 83
+    82: push 1
+    83: RA = pop()
+    84: if (RA == 0) goto 91
+    85: push "暂不能使用短信功能"
+    86: push 2000
+    87: push 500
+    88: push 1
+    89: api main_toCue("暂不能使用短信功能", 2000, 500, 1)
+    90: goto 648
+    91: push ""
+    92: RA = pop()
+    93: loc[4] = RA
+    94: push 12
+    95: api event_getSaveLabel("", 12)
+    96: push RC
+    97: push 0
+    98: RB = pop()
+    99: RA = pop()
+   100: if (RA != RB) goto 103
+   101: push 0
+   102: goto 104
+   103: push 1
+   104: RA = pop()
+   105: if (RA == 0) goto 109
+   106: push "已成功发送1条短信，还需发送1条短信。"
+   107: RA = pop()
+   108: loc[4] = RA
+   109: push "/n您将选择使用由北京北纬通信提供的全能助理业务，信息费2元/条，继续点播开始享受服务，返回则不扣费。客服电话：4007361098。"
+   110: RA = pop()
+   111: loc[5] = RA
+   112: push loc[3]
+   113: push 0
+   114: RB = pop()
+   115: RA = pop()
+   116: if (RA == RB) goto 119
+   117: push 0
+   118: goto 120
+   119: push 1
+   120: RA = pop()
+   121: if (RA == 0) goto 153
+   122: push 0
+   123: push 24
+   124: push "2元增加20点|4元增加60点"
+   125: push "获得20点属性点！资费2元。"
+   126: push loc[5]
+   127: RB = pop()
+   128: RA = pop()
+   129: RA += RB
+   130: push RA
+   131: push "|"
+   132: RB = pop()
+   133: RA = pop()
+   134: RA += RB
+   135: push RA
+   136: push loc[4]
+   137: RB = pop()
+   138: RA = pop()
+   139: RA += RB
+   140: push RA
+   141: push "获得60点属性点！资费4元，需发送短信2条。"
+   142: RB = pop()
+   143: RA = pop()
+   144: RA += RB
+   145: push RA
+   146: push loc[5]
+   147: RB = pop()
+   148: RA = pop()
+   149: RA += RB
+   150: push RA
+   151: api note_setNoteInfo(0, 24, "2元增加20点|4元增加60点", "获得20点属性点！资费2元。", loc[5], RA, "|", RA, loc[4], RA, "获得60点属性点！资费4元，需发送短信2条。", RA, loc[5], RA)
+   152: goto 648
+   153: push loc[3]
+   154: push 1
+   155: RB = pop()
+   156: RA = pop()
+   157: if (RA == RB) goto 160
+   158: push 0
+   159: goto 161
+   160: push 1
+   161: RA = pop()
+   162: if (RA == 0) goto 194
+   163: push 1
+   164: push 24
+   165: push "2元30000金钱|4元99999金钱"
+   166: push "获得30000金钱，并开通钱袋上限功能！资费2元。"
+   167: push loc[5]
+   168: RB = pop()
+   169: RA = pop()
+   170: RA += RB
+   171: push RA
+   172: push "|"
+   173: RB = pop()
+   174: RA = pop()
+   175: RA += RB
+   176: push RA
+   177: push loc[4]
+   178: RB = pop()
+   179: RA = pop()
+   180: RA += RB
+   181: push RA
+   182: push "获得99999金钱，并开通钱袋上限功能，资费4元，需发送短信2条。"
+   183: RB = pop()
+   184: RA = pop()
+   185: RA += RB
+   186: push RA
+   187: push loc[5]
+   188: RB = pop()
+   189: RA = pop()
+   190: RA += RB
+   191: push RA
+   192: api note_setNoteInfo(1, 24, "2元30000金钱|4元99999金钱", "获得30000金钱，并开通钱袋上限功能！资费2元。", loc[5], RA, "|", RA, loc[4], RA, "获得99999金钱，并开通钱袋上限功能，资费4元，需发送短信2条。", RA, loc[5], RA)
+   193: goto 648
+   194: push loc[3]
+   195: push 2
+   196: RB = pop()
+   197: RA = pop()
+   198: if (RA == RB) goto 201
+   199: push 0
+   200: goto 202
+   201: push 1
+   202: RA = pop()
+   203: if (RA == 0) goto 254
+   204: api main_gridNum()
+   205: push RC
+   206: RA = pop()
+   207: loc[6] = RA
+   208: push loc[6]
+   209: push 5
+   210: RB = pop()
+   211: RA = pop()
+   212: if (RA <= RB) goto 215
+   213: push 0
+   214: goto 216
+   215: push 1
+   216: RA = pop()
+   217: if (RA == 0) goto 250
+   218: push loc[6]
+   219: push 2
+   220: RB = pop()
+   221: RA = pop()
+   222: if (RA <= RB) goto 225
+   223: push 0
+   224: goto 226
+   225: push 1
+   226: RA = pop()
+   227: if (RA == 0) goto 239
+   228: push 2
+   229: push 2
+   230: push ""
+   231: push "让你的背包扩大18格！资费2元。"
+   232: push loc[5]
+   233: RB = pop()
+   234: RA = pop()
+   235: RA += RB
+   236: push RA
+   237: api note_setNoteInfo(2, 2, "", "让你的背包扩大18格！资费2元。", loc[5], RA)
+   238: goto 249
+   239: push 2
+   240: push 2
+   241: push ""
+   242: push "让你的背包扩大24格！资费2元。"
+   243: push loc[5]
+   244: RB = pop()
+   245: RA = pop()
+   246: RA += RB
+   247: push RA
+   248: api note_setNoteInfo(2, 2, "", "让你的背包扩大24格！资费2元。", loc[5], RA)
+   249: goto 253
+   250: push "背包已达上限"
+   251: push 1
+   252: api note_setCue("背包已达上限", 1)
+   253: goto 648
+   254: push loc[3]
+   255: push 3
+   256: RB = pop()
+   257: RA = pop()
+   258: if (RA == RB) goto 261
+   259: push 0
+   260: goto 262
+   261: push 1
+   262: RA = pop()
+   263: if (RA == 0) goto 493
+   264: push 100
+   265: api event_getLabel(100)
+   266: push RC
+   267: RA = pop()
+   268: loc[7] = RA
+   269: push loc[7]
+   270: push 6
+   271: RB = pop()
+   272: RA = pop()
+   273: if (RA == RB) goto 276
+   274: push 0
+   275: goto 277
+   276: push 1
+   277: RA = pop()
+   278: if (RA == 0) goto 283
+   279: push "已获得最高神器"
+   280: push 1
+   281: api note_setCue("已获得最高神器", 1)
+   282: goto 492
+   283: push 0
+   284: api event_getLabel(0)
+   285: push RC
+   286: RA = pop()
+   287: loc[8] = RA
+   288: push loc[7]
+   289: push 5
+   290: RB = pop()
+   291: RA = pop()
+   292: if (RA == RB) goto 295
+   293: push 0
+   294: goto 296
+   295: push 1
+   296: push loc[8]
+   297: push 24
+   298: RB = pop()
+   299: RA = pop()
+   300: if (RA >= RB) goto 303
+   301: push 0
+   302: goto 304
+   303: push 1
+   304: RB = pop()
+   305: RA = pop()
+   306: if (RA != 0) goto 310
+   307: if (RB != 0) goto 310
+   308: push 0
+   309: goto 311
+   310: push 1
+   311: RA = pop()
+   312: if (RA == 0) goto 320
+   313: push 100
+   314: push 5
+   315: api event_setLabel(100, 5)
+   316: push "上古圣剑"
+   317: RA = pop()
+   318: loc[9] = RA
+   319: goto 467
+   320: push loc[7]
+   321: push 4
+   322: RB = pop()
+   323: RA = pop()
+   324: if (RA == RB) goto 327
+   325: push 0
+   326: goto 328
+   327: push 1
+   328: push loc[8]
+   329: push 18
+   330: RB = pop()
+   331: RA = pop()
+   332: if (RA >= RB) goto 335
+   333: push 0
+   334: goto 336
+   335: push 1
+   336: push loc[8]
+   337: push 24
+   338: RB = pop()
+   339: RA = pop()
+   340: if (RA < RB) goto 343
+   341: push 0
+   342: goto 344
+   343: push 1
+   344: RB = pop()
+   345: RA = pop()
+   346: if (RA == 0) goto 350
+   347: if (RB == 0) goto 350
+   348: push 1
+   349: goto 351
+   350: push 0
+   351: RB = pop()
+   352: RA = pop()
+   353: if (RA != 0) goto 357
+   354: if (RB != 0) goto 357
+   355: push 0
+   356: goto 358
+   357: push 1
+   358: RA = pop()
+   359: if (RA == 0) goto 367
+   360: push 100
+   361: push 4
+   362: api event_setLabel(100, 4)
+   363: push "野蛮重剑"
+   364: RA = pop()
+   365: loc[9] = RA
+   366: goto 467
+   367: push loc[7]
+   368: push 3
+   369: RB = pop()
+   370: RA = pop()
+   371: if (RA == RB) goto 374
+   372: push 0
+   373: goto 375
+   374: push 1
+   375: push loc[8]
+   376: push 12
+   377: RB = pop()
+   378: RA = pop()
+   379: if (RA >= RB) goto 382
+   380: push 0
+   381: goto 383
+   382: push 1
+   383: push loc[8]
+   384: push 18
+   385: RB = pop()
+   386: RA = pop()
+   387: if (RA < RB) goto 390
+   388: push 0
+   389: goto 391
+   390: push 1
+   391: RB = pop()
+   392: RA = pop()
+   393: if (RA == 0) goto 397
+   394: if (RB == 0) goto 397
+   395: push 1
+   396: goto 398
+   397: push 0
+   398: RB = pop()
+   399: RA = pop()
+   400: if (RA != 0) goto 404
+   401: if (RB != 0) goto 404
+   402: push 0
+   403: goto 405
+   404: push 1
+   405: RA = pop()
+   406: if (RA == 0) goto 414
+   407: push 100
+   408: push 3
+   409: api event_setLabel(100, 3)
+   410: push "天丛云剑"
+   411: RA = pop()
+   412: loc[9] = RA
+   413: goto 467
+   414: push loc[7]
+   415: push 2
+   416: RB = pop()
+   417: RA = pop()
+   418: if (RA == RB) goto 421
+   419: push 0
+   420: goto 422
+   421: push 1
+   422: push loc[8]
+   423: push 6
+   424: RB = pop()
+   425: RA = pop()
+   426: if (RA >= RB) goto 429
+   427: push 0
+   428: goto 430
+   429: push 1
+   430: push loc[8]
+   431: push 12
+   432: RB = pop()
+   433: RA = pop()
+   434: if (RA < RB) goto 437
+   435: push 0
+   436: goto 438
+   437: push 1
+   438: RB = pop()
+   439: RA = pop()
+   440: if (RA == 0) goto 444
+   441: if (RB == 0) goto 444
+   442: push 1
+   443: goto 445
+   444: push 0
+   445: RB = pop()
+   446: RA = pop()
+   447: if (RA != 0) goto 451
+   448: if (RB != 0) goto 451
+   449: push 0
+   450: goto 452
+   451: push 1
+   452: RA = pop()
+   453: if (RA == 0) goto 461
+   454: push 100
+   455: push 2
+   456: api event_setLabel(100, 2)
+   457: push "灰烬使者"
+   458: RA = pop()
+   459: loc[9] = RA
+   460: goto 467
+   461: push 100
+   462: push 1
+   463: api event_setLabel(100, 1)
+   464: push "光明之剑"
+   465: RA = pop()
+   466: loc[9] = RA
+   467: push 100
+   468: api event_getLabel("光明之剑", 100)
+   469: push RC
+   470: RA = pop()
+   471: loc[10] = RA
+   472: push 3
+   473: push 2
+   474: push ""
+   475: push "获得神器"
+   476: push loc[9]
+   477: RB = pop()
+   478: RA = pop()
+   479: RA += RB
+   480: push RA
+   481: push "和高级防具一件！资费2元。"
+   482: RB = pop()
+   483: RA = pop()
+   484: RA += RB
+   485: push RA
+   486: push loc[5]
+   487: RB = pop()
+   488: RA = pop()
+   489: RA += RB
+   490: push RA
+   491: api note_setNoteInfo(RC, 3, 2, "", "获得神器", loc[9], RA, "和高级防具一件！资费2元。", RA, loc[5], RA)
+   492: goto 648
+   493: push loc[3]
+   494: push 4
+   495: RB = pop()
+   496: RA = pop()
+   497: if (RA == RB) goto 500
+   498: push 0
+   499: goto 501
+   500: push 1
+   501: RA = pop()
+   502: if (RA == 0) goto 529
+   503: api main_getMoneyMultiple()
+   504: push RC
+   505: push 2
+   506: RB = pop()
+   507: RA = pop()
+   508: if (RA == RB) goto 511
+   509: push 0
+   510: goto 512
+   511: push 1
+   512: RA = pop()
+   513: if (RA == 0) goto 518
+   514: push "已开通双倍礼包"
+   515: push 1
+   516: api note_setCue("已开通双倍礼包", 1)
+   517: goto 528
+   518: push 4
+   519: push 2
+   520: push ""
+   521: push "赠送你双倍（金钱、经验、掉落），资费4元，需发送短信2条。"
+   522: push loc[5]
+   523: RB = pop()
+   524: RA = pop()
+   525: RA += RB
+   526: push RA
+   527: api note_setNoteInfo(4, 2, "", "赠送你双倍（金钱、经验、掉落），资费4元，需发送短信2条。", loc[5], RA)
+   528: goto 648
+   529: push loc[3]
+   530: push 5
+   531: RB = pop()
+   532: RA = pop()
+   533: if (RA == RB) goto 536
+   534: push 0
+   535: goto 537
+   536: push 1
+   537: RA = pop()
+   538: if (RA == 0) goto 570
+   539: push 5
+   540: push 24
+   541: push "2元正版验证|4元大礼包"
+   542: push "赠送您，自动使用恢复药剂。资费2元。"
+   543: push loc[5]
+   544: RB = pop()
+   545: RA = pop()
+   546: RA += RB
+   547: push RA
+   548: push "|"
+   549: RB = pop()
+   550: RA = pop()
+   551: RA += RB
+   552: push RA
+   553: push loc[4]
+   554: RB = pop()
+   555: RA = pop()
+   556: RA += RB
+   557: push RA
+   558: push "赠送您自动使用恢复药剂，双倍礼包（增加双倍爆率，金钱，经验）。资费4元，需发送短信2条。"
+   559: RB = pop()
+   560: RA = pop()
+   561: RA += RB
+   562: push RA
+   563: push loc[5]
+   564: RB = pop()
+   565: RA = pop()
+   566: RA += RB
+   567: push RA
+   568: api note_setNoteInfo(5, 24, "2元正版验证|4元大礼包", "赠送您，自动使用恢复药剂。资费2元。", loc[5], RA, "|", RA, loc[4], RA, "赠送您自动使用恢复药剂，双倍礼包（增加双倍爆率，金钱，经验）。资费4元，需发送短信2条。", RA, loc[5], RA)
+   569: goto 648
+   570: push loc[3]
+   571: push 6
+   572: RB = pop()
+   573: RA = pop()
+   574: if (RA == RB) goto 577
+   575: push 0
+   576: goto 578
+   577: push 1
+   578: RA = pop()
+   579: if (RA == 0) goto 599
+   580: api main_getEquipMax()
+   581: push RC
+   582: RA = pop()
+   583: if (RA == 0) goto 588
+   584: push "已开通武器专家"
+   585: push 1
+   586: api note_setCue("已开通武器专家", 1)
+   587: goto 598
+   588: push 6
+   589: push 2
+   590: push ""
+   591: push "所有武器初始等级均为五级，资费2元。"
+   592: push loc[5]
+   593: RB = pop()
+   594: RA = pop()
+   595: RA += RB
+   596: push RA
+   597: api note_setNoteInfo(6, 2, "", "所有武器初始等级均为五级，资费2元。", loc[5], RA)
+   598: goto 648
+   599: push loc[3]
+   600: push 7
+   601: RB = pop()
+   602: RA = pop()
+   603: if (RA == RB) goto 606
+   604: push 0
+   605: goto 607
+   606: push 1
+   607: RA = pop()
+   608: if (RA == 0) goto 628
+   609: api main_getRevert()
+   610: push RC
+   611: RA = pop()
+   612: if (RA == 0) goto 617
+   613: push "已开通自动恢复"
+   614: push 1
+   615: api note_setCue("已开通自动恢复", 1)
+   616: goto 627
+   617: push 7
+   618: push 2
+   619: push ""
+   620: push "当您的生命或者魔法小于百分之二十后将自动吃下背包中的补给品，资费2元。"
+   621: push loc[5]
+   622: RB = pop()
+   623: RA = pop()
+   624: RA += RB
+   625: push RA
+   626: api note_setNoteInfo(7, 2, "", "当您的生命或者魔法小于百分之二十后将自动吃下背包中的补给品，资费2元。", loc[5], RA)
+   627: goto 648
+   628: push loc[3]
+   629: push 10
+   630: RB = pop()
+   631: RA = pop()
+   632: if (RA == RB) goto 635
+   633: push 0
+   634: goto 636
+   635: push 1
+   636: RA = pop()
+   637: if (RA == 0) goto 648
+   638: push 10
+   639: push 2
+   640: push ""
+   641: push "原地满状态复活，免费提升等级3级，资费2元。"
+   642: push loc[5]
+   643: RB = pop()
+   644: RA = pop()
+   645: RA += RB
+   646: push RA
+   647: api note_setNoteInfo(10, 2, "", "原地满状态复活，免费提升等级3级，资费2元。", loc[5], RA)
+   648: return
+}
+
+function send (frame=20, stmts=970) {
+     0: api note_getNoteState()
+     1: push RC
+     2: RA = pop()
+     3: loc[4] = RA
+     4: push 1
+     5: RA = pop()
+     6: loc[5] = RA
+     7: api note_getNoteSelect(RC, 1)
+     8: push RC
+     9: RA = pop()
+    10: loc[6] = RA
+    11: push 0
+    12: RA = pop()
+    13: loc[7] = RA
+    14: push loc[4]
+    15: push 4
+    16: RB = pop()
+    17: RA = pop()
+    18: if (RA == RB) goto 21
+    19: push 0
+    20: goto 22
+    21: push 1
+    22: RA = pop()
+    23: if (RA == 0) goto 25
+    24: goto 217
+    25: push loc[4]
+    26: push 1
+    27: RB = pop()
+    28: RA = pop()
+    29: if (RA == RB) goto 32
+    30: push 0
+    31: goto 33
+    32: push 1
+    33: RA = pop()
+    34: if (RA == 0) goto 168
+    35: api main_getMoney()
+    36: push RC
+    37: RA = pop()
+    38: loc[8] = RA
+    39: api main_getMoneyMax(RC)
+    40: push RC
+    41: RA = pop()
+    42: loc[9] = RA
+    43: push loc[6]
+    44: push 0
+    45: RB = pop()
+    46: RA = pop()
+    47: if (RA == RB) goto 50
+    48: push 0
+    49: goto 51
+    50: push 1
+    51: RA = pop()
+    52: if (RA == 0) goto 118
+    53: push 0
+    54: RA = pop()
+    55: loc[10] = RA
+    56: api main_getMinMoney(0)
+    57: push RC
+    58: RA = pop()
+    59: loc[11] = RA
+    60: push loc[11]
+    61: push 30000
+    62: RB = pop()
+    63: RA = pop()
+    64: RA += RB
+    65: push RA
+    66: push 34463
+    67: RB = pop()
+    68: RA = pop()
+    69: if (RA > RB) goto 72
+    70: push 0
+    71: goto 73
+    72: push 1
+    73: RA = pop()
+    74: if (RA == 0) goto 78
+    75: push 1
+    76: RA = pop()
+    77: loc[10] = RA
+    78: api main_getPropSurplus(1)
+    79: push RC
+    80: push loc[10]
+    81: RB = pop()
+    82: RA = pop()
+    83: if (RA < RB) goto 86
+    84: push 0
+    85: goto 87
+    86: push 1
+    87: RA = pop()
+    88: if (RA == 0) goto 96
+    89: push 1
+    90: RA = pop()
+    91: loc[7] = RA
+    92: push 0
+    93: RA = pop()
+    94: loc[5] = RA
+    95: goto 117
+    96: push loc[8]
+    97: push 30000
+    98: RB = pop()
+    99: RA = pop()
+   100: RA += RB
+   101: push RA
+   102: push loc[9]
+   103: RB = pop()
+   104: RA = pop()
+   105: if (RA > RB) goto 108
+   106: push 0
+   107: goto 109
+   108: push 1
+   109: RA = pop()
+   110: if (RA == 0) goto 117
+   111: push "背包金钱已达上限"
+   112: push 1
+   113: api note_setCue("背包金钱已达上限", 1)
+   114: push 0
+   115: RA = pop()
+   116: loc[5] = RA
+   117: goto 167
+   118: push loc[6]
+   119: push 1
+   120: RB = pop()
+   121: RA = pop()
+   122: if (RA == RB) goto 125
+   123: push 0
+   124: goto 126
+   125: push 1
+   126: RA = pop()
+   127: if (RA == 0) goto 167
+   128: api main_getPropSurplus()
+   129: push RC
+   130: push 1
+   131: RB = pop()
+   132: RA = pop()
+   133: if (RA < RB) goto 136
+   134: push 0
+   135: goto 137
+   136: push 1
+   137: RA = pop()
+   138: if (RA == 0) goto 146
+   139: push 1
+   140: RA = pop()
+   141: loc[7] = RA
+   142: push 0
+   143: RA = pop()
+   144: loc[5] = RA
+   145: goto 167
+   146: push loc[8]
+   147: push 34463
+   148: RB = pop()
+   149: RA = pop()
+   150: RA += RB
+   151: push RA
+   152: push loc[9]
+   153: RB = pop()
+   154: RA = pop()
+   155: if (RA > RB) goto 158
+   156: push 0
+   157: goto 159
+   158: push 1
+   159: RA = pop()
+   160: if (RA == 0) goto 167
+   161: push "背包金钱已达上限"
+   162: push 1
+   163: api note_setCue("背包金钱已达上限", 1)
+   164: push 0
+   165: RA = pop()
+   166: loc[5] = RA
+   167: goto 217
+   168: push loc[4]
+   169: push 3
+   170: RB = pop()
+   171: RA = pop()
+   172: if (RA == RB) goto 175
+   173: push 0
+   174: goto 176
+   175: push 1
+   176: RA = pop()
+   177: if (RA == 0) goto 217
+   178: api note_getIsBuyNote()
+   179: push RC
+   180: RA = pop()
+   181: if (RA == 0) goto 200
+   182: api main_getPropSurplus()
+   183: push RC
+   184: push 1
+   185: RB = pop()
+   186: RA = pop()
+   187: if (RA < RB) goto 190
+   188: push 0
+   189: goto 191
+   190: push 1
+   191: RA = pop()
+   192: if (RA == 0) goto 199
+   193: push 1
+   194: RA = pop()
+   195: loc[7] = RA
+   196: push 0
+   197: RA = pop()
+   198: loc[5] = RA
+   199: goto 217
+   200: api main_getPropSurplus()
+   201: push RC
+   202: push 2
+   203: RB = pop()
+   204: RA = pop()
+   205: if (RA < RB) goto 208
+   206: push 0
+   207: goto 209
+   208: push 1
+   209: RA = pop()
+   210: if (RA == 0) goto 217
+   211: push 1
+   212: RA = pop()
+   213: loc[7] = RA
+   214: push 0
+   215: RA = pop()
+   216: loc[5] = RA
+   217: push loc[7]
+   218: RA = pop()
+   219: if (RA == 0) goto 264
+   220: push "您的物品栏不够"
+   221: push 1
+   222: api note_setCue("您的物品栏不够", 1)
+   223: api main_gridNum()
+   224: push RC
+   225: RA = pop()
+   226: loc[12] = RA
+   227: push loc[12]
+   228: push 5
+   229: RB = pop()
+   230: RA = pop()
+   231: if (RA <= RB) goto 234
+   232: push 0
+   233: goto 235
+   234: push 1
+   235: RA = pop()
+   236: if (RA == 0) goto 264
+   237: api note_getReturnState()
+   238: push RC
+   239: RA = pop()
+   240: loc[13] = RA
+   241: push loc[12]
+   242: push 2
+   243: RB = pop()
+   244: RA = pop()
+   245: if (RA <= RB) goto 248
+   246: push 0
+   247: goto 249
+   248: push 1
+   249: RA = pop()
+   250: if (RA == 0) goto 257
+   251: push 2
+   252: push 2
+   253: push ""
+   254: push "想大就大，让你的背包扩大18格！资费2元，需发送短信1条，2元/条（不含通信费）。/n客服电话：（010）88202921"
+   255: api note_setNoteInfo(2, 2, "", "想大就大，让你的背包扩大18格！资费2元，需发送短信1条，2元/条（不含通信费）。/n客服电话：（010）88202921")
+   256: goto 262
+   257: push 2
+   258: push 2
+   259: push ""
+   260: push "想大就大，让你的背包扩大24格！资费2元，需发送短信1条，2元/条（不含通信费）。/n客服电话：（010）88202921"
+   261: api note_setNoteInfo(2, 2, "", "想大就大，让你的背包扩大24格！资费2元，需发送短信1条，2元/条（不含通信费）。/n客服电话：（010）88202921")
+   262: push loc[13]
+   263: api note_setReturnState(loc[13])
+   264: push 0
+   265: RA = pop()
+   266: loc[3] = RA
+   267: push loc[5]
+   268: RA = pop()
+   269: if (RA == 0) goto 313
+   270: push loc[4]
+   271: push 10
+   272: RB = pop()
+   273: RA = pop()
+   274: if (RA < RB) goto 277
+   275: push 0
+   276: goto 278
+   277: push 1
+   278: RA = pop()
+   279: if (RA == 0) goto 289
+   280: push "0"
+   281: push loc[4]
+   282: RB = pop()
+   283: RA = pop()
+   284: RA += RB
+   285: push RA
+   286: RA = pop()
+   287: loc[14] = RA
+   288: goto 292
+   289: push loc[4]
+   290: RA = pop()
+   291: loc[14] = RA
+   292: push "sms://106610985"
+   293: push "J 247G009C"
+   294: push "002"
+   295: RB = pop()
+   296: RA = pop()
+   297: RA += RB
+   298: push RA
+   299: push "P"
+   300: RB = pop()
+   301: RA = pop()
+   302: RA += RB
+   303: push RA
+   304: push loc[14]
+   305: RB = pop()
+   306: RA = pop()
+   307: RA += RB
+   308: push RA
+   309: api note_sendSms(loc[4], "sms://106610985", "J 247G009C", "002", RA, "P", RA, loc[14], RA)
+   310: push RC
+   311: RA = pop()
+   312: loc[3] = RA
+   313: push 1
+   314: RA = pop()
+   315: loc[15] = RA
+   316: push "/n您将选择使用由北京北纬通信提供的全能助理业务，信息费2元/条，继续点播开始享受服务，返回则不扣费。客服电话：4007361098。"
+   317: RA = pop()
+   318: loc[16] = RA
+   319: push loc[3]
+   320: RA = pop()
+   321: if (RA == 0) goto 963
+   322: push "发送成功"
+   323: push 1
+   324: api note_setCue("发送成功", 1)
+   325: push loc[4]
+   326: push 0
+   327: RB = pop()
+   328: RA = pop()
+   329: if (RA == RB) goto 332
+   330: push 0
+   331: goto 333
+   332: push 1
+   333: RA = pop()
+   334: if (RA == 0) goto 401
+   335: api note_getNoteSelect()
+   336: push RC
+   337: push 0
+   338: RB = pop()
+   339: RA = pop()
+   340: if (RA == RB) goto 343
+   341: push 0
+   342: goto 344
+   343: push 1
+   344: RA = pop()
+   345: if (RA == 0) goto 352
+   346: push 20
+   347: api map_addPlayerAttribute(20)
+   348: push "获得20属性点"
+   349: push 1
+   350: api note_setCue("获得20属性点", 1)
+   351: goto 400
+   352: push 12
+   353: api event_getSaveLabel(12)
+   354: push RC
+   355: push 0
+   356: RB = pop()
+   357: RA = pop()
+   358: if (RA == RB) goto 361
+   359: push 0
+   360: goto 362
+   361: push 1
+   362: RA = pop()
+   363: if (RA == 0) goto 392
+   364: push 12
+   365: push 1
+   366: api event_setSaveLabel(12, 1)
+   367: push "2元增加20点|4元增加60点"
+   368: push "获得20点属性点！资费2元"
+   369: push loc[16]
+   370: RB = pop()
+   371: RA = pop()
+   372: RA += RB
+   373: push RA
+   374: push "|已成功发送1条短信，还需发送1条短信。获得60点属性点，资费4元。"
+   375: RB = pop()
+   376: RA = pop()
+   377: RA += RB
+   378: push RA
+   379: push loc[16]
+   380: RB = pop()
+   381: RA = pop()
+   382: RA += RB
+   383: push RA
+   384: api note_updateInfo("2元增加20点|4元增加60点", "获得20点属性点！资费2元", loc[16], RA, "|已成功发送1条短信，还需发送1条短信。获得60点属性点，资费4元。", RA, loc[16], RA)
+   385: push 0
+   386: RA = pop()
+   387: loc[15] = RA
+   388: push "已成功付费2元，请继续付费2元。此付费信息已记录"
+   389: push 1
+   390: api note_setCue(0, "已成功付费2元，请继续付费2元。此付费信息已记录", 1)
+   391: goto 400
+   392: push 12
+   393: push 0
+   394: api event_setSaveLabel(12, 0)
+   395: push 60
+   396: api map_addPlayerAttribute(60)
+   397: push "获得60属性点"
+   398: push 1
+   399: api note_setCue("获得60属性点", 1)
+   400: goto 939
+   401: push loc[4]
+   402: push 1
+   403: RB = pop()
+   404: RA = pop()
+   405: if (RA == RB) goto 408
+   406: push 0
+   407: goto 409
+   408: push 1
+   409: RA = pop()
+   410: if (RA == 0) goto 496
+   411: api main_getMoneyLimit()
+   412: push RC
+   413: api main_getNum(RC)
+   414: push RC
+   415: RB = pop()
+   416: RA = pop()
+   417: if (RA != RB) goto 420
+   418: push 0
+   419: goto 421
+   420: push 1
+   421: RA = pop()
+   422: if (RA == 0) goto 429
+   423: api main_getNum()
+   424: push RC
+   425: api main_setMoneyLimit(RC)
+   426: push "钱袋上限扩充为99999"
+   427: push 1
+   428: api note_setCue("钱袋上限扩充为99999", 1)
+   429: api note_getNoteSelect()
+   430: push RC
+   431: push 0
+   432: RB = pop()
+   433: RA = pop()
+   434: if (RA == RB) goto 437
+   435: push 0
+   436: goto 438
+   437: push 1
+   438: RA = pop()
+   439: if (RA == 0) goto 446
+   440: push 30000
+   441: api main_addMoney(30000)
+   442: push "获得金钱30000"
+   443: push 1
+   444: api note_setCue("获得金钱30000", 1)
+   445: goto 495
+   446: push 12
+   447: api event_getSaveLabel(12)
+   448: push RC
+   449: push 0
+   450: RB = pop()
+   451: RA = pop()
+   452: if (RA == RB) goto 455
+   453: push 0
+   454: goto 456
+   455: push 1
+   456: RA = pop()
+   457: if (RA == 0) goto 486
+   458: push 12
+   459: push 1
+   460: api event_setSaveLabel(12, 1)
+   461: push "2元30000金钱|4元99999金钱"
+   462: push "获得30000金钱，并开通钱袋上限功能，资费2元。"
+   463: push loc[16]
+   464: RB = pop()
+   465: RA = pop()
+   466: RA += RB
+   467: push RA
+   468: push "|已成功发送1条短信，还需发送1条短信。获得99999金钱，并开通钱袋上限功能，资费4元，需发送短信2条。"
+   469: RB = pop()
+   470: RA = pop()
+   471: RA += RB
+   472: push RA
+   473: push loc[16]
+   474: RB = pop()
+   475: RA = pop()
+   476: RA += RB
+   477: push RA
+   478: api note_updateInfo("2元30000金钱|4元99999金钱", "获得30000金钱，并开通钱袋上限功能，资费2元。", loc[16], RA, "|已成功发送1条短信，还需发送1条短信。获得99999金钱，并开通钱袋上限功能，资费4元，需发送短信2条。", RA, loc[16], RA)
+   479: push 0
+   480: RA = pop()
+   481: loc[15] = RA
+   482: push "已成功付费2元，请继续付费2元。此付费信息已记录"
+   483: push 1
+   484: api note_setCue(0, "已成功付费2元，请继续付费2元。此付费信息已记录", 1)
+   485: goto 495
+   486: push 12
+   487: push 0
+   488: api event_setSaveLabel(12, 0)
+   489: api main_getNum()
+   490: push RC
+   491: api main_addMoney(RC)
+   492: push "获得金钱99999"
+   493: push 1
+   494: api note_setCue("获得金钱99999", 1)
+   495: goto 939
+   496: push loc[4]
+   497: push 2
+   498: RB = pop()
+   499: RA = pop()
+   500: if (RA == RB) goto 503
+   501: push 0
+   502: goto 504
+   503: push 1
+   504: RA = pop()
+   505: if (RA == 0) goto 538
+   506: api main_gridNum()
+   507: push RC
+   508: RA = pop()
+   509: loc[17] = RA
+   510: push loc[17]
+   511: push 2
+   512: RB = pop()
+   513: RA = pop()
+   514: if (RA <= RB) goto 517
+   515: push 0
+   516: goto 518
+   517: push 1
+   518: RA = pop()
+   519: if (RA == 0) goto 529
+   520: push 3
+   521: api main_enlargeProp(3)
+   522: push "获得18格背包"
+   523: push 1
+   524: api note_setCue("获得18格背包", 1)
+   525: push "感谢您使用扩充背包系统，您在下次扩充为24格"
+   526: push 1
+   527: api note_setCue("感谢您使用扩充背包系统，您在下次扩充为24格", 1)
+   528: goto 537
+   529: push 4
+   530: api main_enlargeProp(4)
+   531: push "获得24格背包"
+   532: push 1
+   533: api note_setCue("获得24格背包", 1)
+   534: push "感谢您的使用，您的背包已经达到上限祝您游戏愉快"
+   535: push 1
+   536: api note_setCue("感谢您的使用，您的背包已经达到上限祝您游戏愉快", 1)
+   537: goto 939
+   538: push loc[4]
+   539: push 3
+   540: RB = pop()
+   541: RA = pop()
+   542: if (RA == RB) goto 545
+   543: push 0
+   544: goto 546
+   545: push 1
+   546: RA = pop()
+   547: if (RA == 0) goto 723
+   548: api note_getIsBuyNote()
+   549: push RC
+   550: RA = pop()
+   551: if (RA == 0) goto 566
+   552: api note_getBuyEquipName()
+   553: push RC
+   554: RA = pop()
+   555: loc[18] = RA
+   556: api note_addBuyEquip(RC)
+   557: push "获得"
+   558: push loc[18]
+   559: RB = pop()
+   560: RA = pop()
+   561: RA += RB
+   562: push RA
+   563: push 1
+   564: api note_setCue("获得", loc[18], RA, 1)
+   565: goto 722
+   566: push 100
+   567: api event_getLabel(100)
+   568: push RC
+   569: RA = pop()
+   570: loc[19] = RA
+   571: push loc[19]
+   572: push 5
+   573: RB = pop()
+   574: RA = pop()
+   575: if (RA == RB) goto 578
+   576: push 0
+   577: goto 579
+   578: push 1
+   579: RA = pop()
+   580: if (RA == 0) goto 603
+   581: push 100
+   582: push 6
+   583: api event_setLabel(100, 6)
+   584: push 0
+   585: push 61
+   586: push 3
+   587: push 5
+   588: api main_addEquip(0, 61, 3, 5)
+   589: push 1
+   590: push 52
+   591: push 1
+   592: push 0
+   593: api main_addEquip(1, 52, 1, 0)
+   594: push "获得上古圣剑"
+   595: push 1
+   596: api note_setCue("获得上古圣剑", 1)
+   597: push "获得远祖之铠"
+   598: push 1
+   599: api note_setCue("获得远祖之铠", 1)
+   600: push 7
+   601: api map_removeNpc(7)
+   602: goto 722
+   603: push loc[19]
+   604: push 4
+   605: RB = pop()
+   606: RA = pop()
+   607: if (RA == RB) goto 610
+   608: push 0
+   609: goto 611
+   610: push 1
+   611: RA = pop()
+   612: if (RA == 0) goto 633
+   613: push 100
+   614: push 5
+   615: api event_setLabel(100, 5)
+   616: push 0
+   617: push 60
+   618: push 3
+   619: push 5
+   620: api main_addEquip(0, 60, 3, 5)
+   621: push 1
+   622: push 51
+   623: push 1
+   624: push 0
+   625: api main_addEquip(1, 51, 1, 0)
+   626: push "获得野蛮重剑"
+   627: push 1
+   628: api note_setCue("获得野蛮重剑", 1)
+   629: push "获得暗影战铠"
+   630: push 1
+   631: api note_setCue("获得暗影战铠", 1)
+   632: goto 722
+   633: push loc[19]
+   634: push 3
+   635: RB = pop()
+   636: RA = pop()
+   637: if (RA == RB) goto 640
+   638: push 0
+   639: goto 641
+   640: push 1
+   641: RA = pop()
+   642: if (RA == 0) goto 663
+   643: push 100
+   644: push 4
+   645: api event_setLabel(100, 4)
+   646: push 0
+   647: push 59
+   648: push 3
+   649: push 5
+   650: api main_addEquip(0, 59, 3, 5)
+   651: push 1
+   652: push 39
+   653: push 1
+   654: push 0
+   655: api main_addEquip(1, 39, 1, 0)
+   656: push "获得天丛云剑"
+   657: push 1
+   658: api note_setCue("获得天丛云剑", 1)
+   659: push "获得大蛇鳞甲"
+   660: push 1
+   661: api note_setCue("获得大蛇鳞甲", 1)
+   662: goto 722
+   663: push loc[19]
+   664: push 2
+   665: RB = pop()
+   666: RA = pop()
+   667: if (RA == RB) goto 670
+   668: push 0
+   669: goto 671
+   670: push 1
+   671: RA = pop()
+   672: if (RA == 0) goto 693
+   673: push 100
+   674: push 3
+   675: api event_setLabel(100, 3)
+   676: push 0
+   677: push 58
+   678: push 3
+   679: push 5
+   680: api main_addEquip(0, 58, 3, 5)
+   681: push 1
+   682: push 31
+   683: push 1
+   684: push 0
+   685: api main_addEquip(1, 31, 1, 0)
+   686: push "获得灰烬使者"
+   687: push 1
+   688: api note_setCue("获得灰烬使者", 1)
+   689: push "获得翼龙之铠"
+   690: push 1
+   691: api note_setCue("获得翼龙之铠", 1)
+   692: goto 722
+   693: push loc[19]
+   694: push 1
+   695: RB = pop()
+   696: RA = pop()
+   697: if (RA == RB) goto 700
+   698: push 0
+   699: goto 701
+   700: push 1
+   701: RA = pop()
+   702: if (RA == 0) goto 722
+   703: push 100
+   704: push 2
+   705: api event_setLabel(100, 2)
+   706: push 0
+   707: push 57
+   708: push 3
+   709: push 5
+   710: api main_addEquip(0, 57, 3, 5)
+   711: push 1
+   712: push 32
+   713: push 1
+   714: push 0
+   715: api main_addEquip(1, 32, 1, 0)
+   716: push "获得光明之剑"
+   717: push 1
+   718: api note_setCue("获得光明之剑", 1)
+   719: push "获得英雄铠甲"
+   720: push 1
+   721: api note_setCue("获得英雄铠甲", 1)
+   722: goto 939
+   723: push loc[4]
+   724: push 4
+   725: RB = pop()
+   726: RA = pop()
+   727: if (RA == RB) goto 730
+   728: push 0
+   729: goto 731
+   730: push 1
+   731: RA = pop()
+   732: if (RA == 0) goto 768
+   733: push 12
+   734: api event_getSaveLabel(12)
+   735: push RC
+   736: push 0
+   737: RB = pop()
+   738: RA = pop()
+   739: if (RA == RB) goto 742
+   740: push 0
+   741: goto 743
+   742: push 1
+   743: RA = pop()
+   744: if (RA == 0) goto 755
+   745: push 12
+   746: push 1
+   747: api event_setSaveLabel(12, 1)
+   748: push 0
+   749: RA = pop()
+   750: loc[15] = RA
+   751: push "已成功付费2元，请继续付费2元。此付费信息已记录"
+   752: push 1
+   753: api note_setCue(0, "已成功付费2元，请继续付费2元。此付费信息已记录", 1)
+   754: goto 767
+   755: push 12
+   756: push 0
+   757: api event_setSaveLabel(12, 0)
+   758: push 2
+   759: api main_setMoneyMultiple(2)
+   760: push 2
+   761: api main_setExpMultiple(2)
+   762: push 2
+   763: api main_setDropMultiple(2)
+   764: push "开通双倍礼包"
+   765: push 1
+   766: api note_setCue("开通双倍礼包", 1)
+   767: goto 939
+   768: push loc[4]
+   769: push 5
+   770: RB = pop()
+   771: RA = pop()
+   772: if (RA == RB) goto 775
+   773: push 0
+   774: goto 776
+   775: push 1
+   776: RA = pop()
+   777: if (RA == 0) goto 888
+   778: api note_getNoteSelect()
+   779: push RC
+   780: push 0
+   781: RB = pop()
+   782: RA = pop()
+   783: if (RA == RB) goto 786
+   784: push 0
+   785: goto 787
+   786: push 1
+   787: RA = pop()
+   788: if (RA == 0) goto 810
+   789: push 1
+   790: push 1
+   791: api event_setSaveLabel(1, 1)
+   792: push 1
+   793: api main_setRevert(1)
+   794: push "成功开通所有关卡"
+   795: push 2000
+   796: push 500
+   797: push 1
+   798: api main_toCue("成功开通所有关卡", 2000, 500, 1)
+   799: push "成功开启自动恢复功能"
+   800: push 2000
+   801: push 500
+   802: push 0
+   803: api main_toCue("成功开启自动恢复功能", 2000, 500, 0)
+   804: push "祝您游戏愉快"
+   805: push 2000
+   806: push 500
+   807: push 0
+   808: api main_toCue("祝您游戏愉快", 2000, 500, 0)
+   809: goto 887
+   810: push 12
+   811: api event_getSaveLabel(12)
+   812: push RC
+   813: push 0
+   814: RB = pop()
+   815: RA = pop()
+   816: if (RA == RB) goto 819
+   817: push 0
+   818: goto 820
+   819: push 1
+   820: RA = pop()
+   821: if (RA == 0) goto 853
+   822: push 12
+   823: push 1
+   824: api event_setSaveLabel(12, 1)
+   825: push "2元正版验证|4元大礼包"
+   826: push "赠送您自动使用恢复药剂，资费2元"
+   827: push loc[16]
+   828: RB = pop()
+   829: RA = pop()
+   830: RA += RB
+   831: push RA
+   832: push "|已成功发送1条短信，还需发送1条短信。赠送您自动使用恢复药剂，双倍礼包（增加双倍爆率，金钱，经验），资费4元。"
+   833: RB = pop()
+   834: RA = pop()
+   835: RA += RB
+   836: push RA
+   837: push loc[16]
+   838: RB = pop()
+   839: RA = pop()
+   840: RA += RB
+   841: push RA
+   842: api note_updateInfo("2元正版验证|4元大礼包", "赠送您自动使用恢复药剂，资费2元", loc[16], RA, "|已成功发送1条短信，还需发送1条短信。赠送您自动使用恢复药剂，双倍礼包（增加双倍爆率，金钱，经验），资费4元。", RA, loc[16], RA)
+   843: push 0
+   844: RA = pop()
+   845: loc[15] = RA
+   846: push "已成功付费2元，请继续付费2元。此付费信息已记录"
+   847: push 1
+   848: api note_setCue(0, "已成功付费2元，请继续付费2元。此付费信息已记录", 1)
+   849: push 101
+   850: push 1
+   851: api event_setLabel(101, 1)
+   852: goto 887
+   853: push 12
+   854: push 0
+   855: api event_setSaveLabel(12, 0)
+   856: push 1
+   857: push 1
+   858: api event_setSaveLabel(1, 1)
+   859: push 2
+   860: api main_setMoneyMultiple(2)
+   861: push 2
+   862: api main_setExpMultiple(2)
+   863: push 2
+   864: api main_setDropMultiple(2)
+   865: push 1
+   866: api main_setRevert(1)
+   867: push "成功开通所有关卡"
+   868: push 2000
+   869: push 500
+   870: push 1
+   871: api main_toCue("成功开通所有关卡", 2000, 500, 1)
+   872: push "成功开启自动恢复功能"
+   873: push 2000
+   874: push 500
+   875: push 0
+   876: api main_toCue("成功开启自动恢复功能", 2000, 500, 0)
+   877: push "成功开启双倍礼包"
+   878: push 2000
+   879: push 500
+   880: push 0
+   881: api main_toCue("成功开启双倍礼包", 2000, 500, 0)
+   882: push "祝您游戏愉快"
+   883: push 2000
+   884: push 500
+   885: push 0
+   886: api main_toCue("祝您游戏愉快", 2000, 500, 0)
+   887: goto 939
+   888: push loc[4]
+   889: push 6
+   890: RB = pop()
+   891: RA = pop()
+   892: if (RA == RB) goto 895
+   893: push 0
+   894: goto 896
+   895: push 1
+   896: RA = pop()
+   897: if (RA == 0) goto 904
+   898: push 1
+   899: api main_setEquipMax(1)
+   900: push "开通武器专家功能"
+   901: push 1
+   902: api note_setCue("开通武器专家功能", 1)
+   903: goto 939
+   904: push loc[4]
+   905: push 7
+   906: RB = pop()
+   907: RA = pop()
+   908: if (RA == RB) goto 911
+   909: push 0
+   910: goto 912
+   911: push 1
+   912: RA = pop()
+   913: if (RA == 0) goto 920
+   914: push 1
+   915: api main_setRevert(1)
+   916: push "开通自动恢复功能"
+   917: push 1
+   918: api note_setCue("开通自动恢复功能", 1)
+   919: goto 939
+   920: push loc[4]
+   921: push 10
+   922: RB = pop()
+   923: RA = pop()
+   924: if (RA == RB) goto 927
+   925: push 0
+   926: goto 928
+   927: push 1
+   928: RA = pop()
+   929: if (RA == 0) goto 939
+   930: push 1
+   931: api note_setRevival(1)
+   932: push "复活成功"
+   933: push 2000
+   934: push 500
+   935: push 1
+   936: api main_toCue("复活成功", 2000, 500, 1)
+   937: push 3
+   938: api map_upgrade(3)
+   939: push loc[4]
+   940: push 10
+   941: RB = pop()
+   942: RA = pop()
+   943: if (RA != RB) goto 946
+   944: push 0
+   945: goto 947
+   946: push 1
+   947: RA = pop()
+   948: if (RA == 0) goto 958
+   949: api map_getIsSave()
+   950: push RC
+   951: RA = pop()
+   952: if (RA == 0) goto 958
+   953: push 2
+   954: api map_saveRMS(2)
+   955: push "已自动存在第三档"
+   956: push 1
+   957: api note_setCue("已自动存在第三档", 1)
+   958: push loc[15]
+   959: RA = pop()
+   960: if (RA == 0) goto 962
+   961: api note_return()
+   962: goto 969
+   963: push loc[5]
+   964: RA = pop()
+   965: if (RA == 0) goto 969
+   966: push "发送失败"
+   967: push 1
+   968: api note_setCue("发送失败", 1)
+   969: return
+}
+

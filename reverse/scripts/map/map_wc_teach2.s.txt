@@ -1,0 +1,44 @@
+// /map/wc/teach2.s
+// stackSize=0
+
+function main (frame=3, stmts=38) {
+     0: push 12
+     1: api event_getLabel(12)
+     2: push RC
+     3: push 1
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA == RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 36
+    12: push 9
+    13: push 0
+    14: api map_setMissionNpc(9, 0)
+    15: push "士官长：这是新来的\2装备商人\0，你去熟悉熟悉贸易方法，我在这里等你。快去快回！"
+    16: push 4
+    17: push 4
+    18: api main_say("士官长：这是新来的\2装备商人\0，你去熟悉熟悉贸易方法，我在这里等你。快去快回！", 4, 4)
+    19: push 12
+    20: push 2
+    21: api event_setLabel(12, 2)
+    22: push "/map/wc/teach2.s"
+    23: api map_delectScriptTile("/map/wc/teach2.s")
+    24: push "去装备商人那里熟悉贸易方法"
+    25: push 2000
+    26: push 500
+    27: push 0
+    28: api main_toCue("去装备商人那里熟悉贸易方法", 2000, 500, 0)
+    29: push 9
+    30: push 12
+    31: api map_setMissionNpc(9, 12)
+    32: push 9
+    33: push 2
+    34: push "主城教学|士官长|去装备商人那里熟悉贸易方法。"
+    35: api map_setMissionLabel(9, 2, "主城教学|士官长|去装备商人那里熟悉贸易方法。")
+    36: api main_return()
+    37: return
+}
+

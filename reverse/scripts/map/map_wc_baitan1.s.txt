@@ -1,0 +1,402 @@
+// /map/wc/baitan1.s
+// stackSize=0
+
+function main (frame=7, stmts=396) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 5
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push 12
+     7: api event_getLabel(0, 5, 12)
+     8: push RC
+     9: push 2
+    10: RB = pop()
+    11: RA = pop()
+    12: if (RA == RB) goto 15
+    13: push 0
+    14: goto 16
+    15: push 1
+    16: RA = pop()
+    17: if (RA == 0) goto 136
+    18: push 12
+    19: push 3
+    20: api event_setLabel(12, 3)
+    21: push 9
+    22: push 0
+    23: api map_setMissionNpc(9, 0)
+    24: push 0
+    25: api map_setControl(0)
+    26: push "/map/wc/teach4.s"
+    27: push loc[3]
+    28: push 33
+    29: RB = pop()
+    30: RA = pop()
+    31: RA += RB
+    32: push RA
+    33: push loc[4]
+    34: push 6
+    35: RB = pop()
+    36: RA = pop()
+    37: RA += RB
+    38: push RA
+    39: push loc[3]
+    40: push 37
+    41: RB = pop()
+    42: RA = pop()
+    43: RA += RB
+    44: push RA
+    45: push loc[4]
+    46: push 9
+    47: RB = pop()
+    48: RA = pop()
+    49: RA += RB
+    50: push RA
+    51: api map_addMoreScript("/map/wc/teach4.s", loc[3], 33, RA, loc[4], 6, RA, loc[3], 37, RA, loc[4], 9, RA)
+    52: push "装备店老板：你是来买东西的吗？你难道不知道已经更改贸易方法了吗？我用魔法给你演示一遍吧！"
+    53: push 12
+    54: push 4
+    55: api main_say("装备店老板：你是来买东西的吗？你难道不知道已经更改贸易方法了吗？我用魔法给你演示一遍吧！", 12, 4)
+    56: api main_saveProp()
+    57: push 800
+    58: api main_addMoney(800)
+    59: push "装备店老板：在你选择要买商品后会调出买卖菜单。"
+    60: push 12
+    61: push 4
+    62: api main_say("装备店老板：在你选择要买商品后会调出买卖菜单。", 12, 4)
+    63: push 5
+    64: push 1
+    65: push 1
+    66: push 1
+    67: api main_toBuyMenu(5, 1, 1, 1)
+    68: push "装备店老板：接着，按数字“2”键，把\2选择框\0移到\2商店栏\0。"
+    69: push 12
+    70: push 4
+    71: api main_say("装备店老板：接着，按数字“2”键，把\2选择框\0移到\2商店栏\0。", 12, 4)
+    72: push 13
+    73: api map_setMenuKey(13)
+    74: push "装备店老板：比如，你想购买第二把武器，则需按数字“6”键把\2选择框\0移到\2该武器\0处。"
+    75: push 12
+    76: push 4
+    77: api main_say("装备店老板：比如，你想购买第二把武器，则需按数字“6”键把\2选择框\0移到\2该武器\0处。", 12, 4)
+    78: push 16
+    79: api map_setMenuKey(16)
+    80: push "装备店老板：此时会显示该武器的\2出售价格\0。然后，按数字“5”键\2选中\0这把武器。"
+    81: push 12
+    82: push 4
+    83: api main_say("装备店老板：此时会显示该武器的\2出售价格\0。然后，按数字“5”键\2选中\0这把武器。", 12, 4)
+    84: push 17
+    85: api map_setMenuKey(17)
+    86: push "装备店老板：此时会弹出控制菜单，选择\2“购买”\0，再按数字“5”键确定购买。"
+    87: push 12
+    88: push 4
+    89: api main_say("装备店老板：此时会弹出控制菜单，选择\2“购买”\0，再按数字“5”键确定购买。", 12, 4)
+    90: push 17
+    91: api map_setMenuKey(17)
+    92: push "装备店老板：最后，你所要购买的那把武器就放进\2背包\0里了。"
+    93: push 12
+    94: push 4
+    95: api main_say("装备店老板：最后，你所要购买的那把武器就放进\2背包\0里了。", 12, 4)
+    96: push "装备店老板：欢迎你常光临本店。"
+    97: push 12
+    98: push 4
+    99: api main_say("装备店老板：欢迎你常光临本店。", 12, 4)
+   100: push 19
+   101: api map_setMenuKey(19)
+   102: api main_revertProp()
+   103: push 4
+   104: push 2
+   105: api map_setNpcDir(4, 2)
+   106: push 3
+   107: api map_setPlayerDir(3)
+   108: push "士官长：现在明白新的贸易制度了吗？……什么？！还不明白！败给你了！走吧，我们再去\2道具店\0给你演示一遍！"
+   109: push 4
+   110: push 4
+   111: api main_say("士官长：现在明白新的贸易制度了吗？……什么？！还不明白！败给你了！走吧，我们再去\2道具店\0给你演示一遍！", 4, 4)
+   112: push 4
+   113: push 1
+   114: api map_setNpcDir(4, 1)
+   115: push "R4U9U5"
+   116: push 0
+   117: push 1
+   118: push 4
+   119: api map_setNpcRoute("R4U9U5", 0, 1, 4)
+   120: push 9
+   121: push 4
+   122: api map_setMissionNpc(9, 4)
+   123: push 9
+   124: push 3
+   125: push "主城教学|士官长|跟随士官长，前往道具店。"
+   126: api map_setMissionLabel(9, 3, "主城教学|士官长|跟随士官长，前往道具店。")
+   127: sleep(1500 ms)
+   128: push 1
+   129: api map_setControl(1)
+   130: push "跟随士官长，前往道具店"
+   131: push 2000
+   132: push 500
+   133: push 0
+   134: api main_toCue("跟随士官长，前往道具店", 2000, 500, 0)
+   135: goto 394
+   136: push 0
+   137: api map_getMissionLabel(0)
+   138: push RC
+   139: push 1
+   140: RB = pop()
+   141: RA = pop()
+   142: if (RA == RB) goto 145
+   143: push 0
+   144: goto 146
+   145: push 1
+   146: RA = pop()
+   147: if (RA == 0) goto 174
+   148: push 10
+   149: push 1
+   150: api event_setLabel(10, 1)
+   151: push 9
+   152: push 2
+   153: api event_setLabel(9, 2)
+   154: push 0
+   155: push 0
+   156: api map_setMissionNpc(0, 0)
+   157: push 0
+   158: push 11
+   159: api map_setMissionNpc(0, 11)
+   160: push "装备店老板：你是为了那个小子那把剑而来吧，等会我找一下……昨天和道具店老板喝酒那把剑好像……好像输给道具店老板了，不好意思啦。你看我就是个漂亮的女铁匠，你也不好意思发飙对吧。所以你去找道具店老板说说吧。"
+   161: push 12
+   162: push 4
+   163: api main_say("装备店老板：你是为了那个小子那把剑而来吧，等会我找一下……昨天和道具店老板喝酒那把剑好像……好像输给道具店老板了，不好意思啦。你看我就是个漂亮的女铁匠，你也不好意思发飙对吧。所以你去找道具店老板说说吧。", 12, 4)
+   164: push "寻找道具店主"
+   165: push 2000
+   166: push 500
+   167: push 0
+   168: api main_toCue("寻找道具店主", 2000, 500, 0)
+   169: push 0
+   170: push 2
+   171: push "遗失的武器|装备店老板|寻找道具店主"
+   172: api map_setMissionLabel(0, 2, "遗失的武器|装备店老板|寻找道具店主")
+   173: goto 394
+   174: push 9
+   175: api map_getMissionLabel(9)
+   176: push RC
+   177: push 7
+   178: RB = pop()
+   179: RA = pop()
+   180: if (RA == RB) goto 183
+   181: push 0
+   182: goto 184
+   183: push 1
+   184: RA = pop()
+   185: if (RA == 0) goto 189
+   186: push 9
+   187: push 0
+   188: api map_setMissionNpc(9, 0)
+   189: push "装备店老板：欢迎光临，请问您需要什么武器或者装甲！我们这里的装备全都是精品，可以为您抵挡一切邪恶生物的攻击！也可以杀掉一切挡在您面前的邪恶生灵！"
+   190: push 12
+   191: push 4
+   192: api main_say("装备店老板：欢迎光临，请问您需要什么武器或者装甲！我们这里的装备全都是精品，可以为您抵挡一切邪恶生物的攻击！也可以杀掉一切挡在您面前的邪恶生灵！", 12, 4)
+   193: push "要买卖吗？"
+   194: push "买卖,取消"
+   195: api main_toSelectSay("要买卖吗？", "买卖,取消")
+   196: api main_getSelect()
+   197: push RC
+   198: push 0
+   199: RB = pop()
+   200: RA = pop()
+   201: if (RA == RB) goto 204
+   202: push 0
+   203: goto 205
+   204: push 1
+   205: RA = pop()
+   206: if (RA == 0) goto 390
+   207: api main_getMoney()
+   208: push RC
+   209: RA = pop()
+   210: loc[5] = RA
+   211: push 0
+   212: api event_getLabel(RC, 0)
+   213: push RC
+   214: push 6
+   215: RB = pop()
+   216: RA = pop()
+   217: if (RA < RB) goto 220
+   218: push 0
+   219: goto 221
+   220: push 1
+   221: RA = pop()
+   222: if (RA == 0) goto 229
+   223: push 5
+   224: push 1
+   225: push 1
+   226: push 0
+   227: api main_toBuyMenu(5, 1, 1, 0)
+   228: goto 339
+   229: push 0
+   230: api event_getLabel(0)
+   231: push RC
+   232: push 6
+   233: RB = pop()
+   234: RA = pop()
+   235: if (RA >= RB) goto 238
+   236: push 0
+   237: goto 239
+   238: push 1
+   239: push 0
+   240: api event_getLabel(1, 0)
+   241: push RC
+   242: push 12
+   243: RB = pop()
+   244: RA = pop()
+   245: if (RA < RB) goto 248
+   246: push 0
+   247: goto 249
+   248: push 1
+   249: RB = pop()
+   250: RA = pop()
+   251: if (RA == 0) goto 255
+   252: if (RB == 0) goto 255
+   253: push 1
+   254: goto 256
+   255: push 0
+   256: RA = pop()
+   257: if (RA == 0) goto 264
+   258: push 5
+   259: push 2
+   260: push 2
+   261: push 0
+   262: api main_toBuyMenu(5, 2, 2, 0)
+   263: goto 339
+   264: push 0
+   265: api event_getLabel(0)
+   266: push RC
+   267: push 12
+   268: RB = pop()
+   269: RA = pop()
+   270: if (RA >= RB) goto 273
+   271: push 0
+   272: goto 274
+   273: push 1
+   274: push 0
+   275: api event_getLabel(1, 0)
+   276: push RC
+   277: push 18
+   278: RB = pop()
+   279: RA = pop()
+   280: if (RA < RB) goto 283
+   281: push 0
+   282: goto 284
+   283: push 1
+   284: RB = pop()
+   285: RA = pop()
+   286: if (RA == 0) goto 290
+   287: if (RB == 0) goto 290
+   288: push 1
+   289: goto 291
+   290: push 0
+   291: RA = pop()
+   292: if (RA == 0) goto 299
+   293: push 5
+   294: push 3
+   295: push 3
+   296: push 0
+   297: api main_toBuyMenu(5, 3, 3, 0)
+   298: goto 339
+   299: push 0
+   300: api event_getLabel(0)
+   301: push RC
+   302: push 18
+   303: RB = pop()
+   304: RA = pop()
+   305: if (RA >= RB) goto 308
+   306: push 0
+   307: goto 309
+   308: push 1
+   309: push 0
+   310: api event_getLabel(1, 0)
+   311: push RC
+   312: push 24
+   313: RB = pop()
+   314: RA = pop()
+   315: if (RA < RB) goto 318
+   316: push 0
+   317: goto 319
+   318: push 1
+   319: RB = pop()
+   320: RA = pop()
+   321: if (RA == 0) goto 325
+   322: if (RB == 0) goto 325
+   323: push 1
+   324: goto 326
+   325: push 0
+   326: RA = pop()
+   327: if (RA == 0) goto 334
+   328: push 5
+   329: push 4
+   330: push 4
+   331: push 0
+   332: api main_toBuyMenu(5, 4, 4, 0)
+   333: goto 339
+   334: push 5
+   335: push 5
+   336: push 5
+   337: push 0
+   338: api main_toBuyMenu(5, 5, 5, 0)
+   339: api main_getMoney()
+   340: push RC
+   341: RA = pop()
+   342: loc[6] = RA
+   343: push loc[6]
+   344: push loc[5]
+   345: RB = pop()
+   346: RA = pop()
+   347: if (RA < RB) goto 350
+   348: push 0
+   349: goto 351
+   350: push 1
+   351: RA = pop()
+   352: if (RA == 0) goto 382
+   353: push 9
+   354: api map_getMissionLabel(9)
+   355: push RC
+   356: push 7
+   357: RB = pop()
+   358: RA = pop()
+   359: if (RA == RB) goto 362
+   360: push 0
+   361: goto 363
+   362: push 1
+   363: RA = pop()
+   364: if (RA == 0) goto 377
+   365: push 9
+   366: push 4
+   367: api map_setMissionNpc(9, 4)
+   368: push 9
+   369: push 8
+   370: push "第一把剑|士官长|回去把剑交给士官长。"
+   371: api map_setMissionLabel(9, 8, "第一把剑|士官长|回去把剑交给士官长。")
+   372: push "回去禀报士官长"
+   373: push 2000
+   374: push 500
+   375: push 0
+   376: api main_toCue("回去禀报士官长", 2000, 500, 0)
+   377: push "装备店老板：这些装备一定可以让您成长为一代伟大的除魔英雄！"
+   378: push 12
+   379: push 4
+   380: api main_say("装备店老板：这些装备一定可以让您成长为一代伟大的除魔英雄！", 12, 4)
+   381: goto 389
+   382: push 9
+   383: push 4
+   384: api map_setMissionNpc(9, 4)
+   385: push "装备店老板：谢谢您的光临！"
+   386: push 12
+   387: push 4
+   388: api main_say("装备店老板：谢谢您的光临！", 12, 4)
+   389: goto 394
+   390: push "装备店老板：谢谢您的光临！"
+   391: push 12
+   392: push 4
+   393: api main_say("装备店老板：谢谢您的光临！", 12, 4)
+   394: api main_return()
+   395: return
+}
+

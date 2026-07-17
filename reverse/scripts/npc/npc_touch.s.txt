@@ -1,0 +1,4145 @@
+// /npc/touch.s
+// stackSize=0
+
+function main (frame=3, stmts=1) {
+     0: return
+}
+
+function s0wc01 (frame=3, stmts=7) {
+     0: push "陛下寝宫，不得入内。"
+     1: push 2000
+     2: push 500
+     3: push 0
+     4: api main_toCue("陛下寝宫，不得入内。", 2000, 500, 0)
+     5: api main_return()
+     6: return
+}
+
+function s3slzf01 (frame=3, stmts=94) {
+     0: push "s3slzf01"
+     1: api map_delectTouchScript("s3slzf01")
+     2: push "缺少……之字/n所在之间/n轮回之房/n停于下层/n寻找之字/n……于房/n补充之体/n安抚……石……"
+     3: api main_subtitles("缺少……之字/n所在之间/n轮回之房/n停于下层/n寻找之字/n……于房/n补充之体/n安抚……石……")
+     4: push "阿历克斯：又是谜题！没办法，调查下这个破石台吧！"
+     5: push 0
+     6: push 1
+     7: RB = pop()
+     8: RA = pop()
+     9: RA = RA - RB
+    10: push RA
+    11: push 4
+    12: api main_say("阿历克斯：又是谜题！没办法，调查下这个破石台吧！", 0, 1, RA, 4)
+    13: push 3
+    14: api map_setPlayerLook(3)
+    15: push "阿历克斯：一句诗？"
+    16: push 0
+    17: push 1
+    18: RB = pop()
+    19: RA = pop()
+    20: RA = RA - RB
+    21: push RA
+    22: push 4
+    23: api main_say("阿历克斯：一句诗？", 0, 1, RA, 4)
+    24: push "阿历克斯：(  )兵斗(    )，(  )阵列(  )行"
+    25: push 0
+    26: push 1
+    27: RB = pop()
+    28: RA = pop()
+    29: RA = RA - RB
+    30: push RA
+    31: push 4
+    32: api main_say("阿历克斯：(  )兵斗(    )，(  )阵列(  )行", 0, 1, RA, 4)
+    33: push "阿历克斯：似乎缺少四个东西！也就是说找到缺少的四个东西就可以开启下层通路！但是补充之体是什么？"
+    34: push 0
+    35: push 1
+    36: RB = pop()
+    37: RA = pop()
+    38: RA = RA - RB
+    39: push RA
+    40: push 4
+    41: api main_say("阿历克斯：似乎缺少四个东西！也就是说找到缺少的四个东西就可以开启下层通路！但是补充之体是什么？", 0, 1, RA, 4)
+    42: api map_closePlayerLook()
+    43: push "接受任务吗？"
+    44: push "调查,购买道具"
+    45: api main_toSelectSay("接受任务吗？", "调查,购买道具")
+    46: api main_getSelect()
+    47: push RC
+    48: push 0
+    49: RB = pop()
+    50: RA = pop()
+    51: if (RA == RB) goto 54
+    52: push 0
+    53: goto 55
+    54: push 1
+    55: RA = pop()
+    56: if (RA == 0) goto 58
+    57: goto 72
+    58: push 2
+    59: push 3
+    60: push 3
+    61: push 0
+    62: api main_toBuyMenu(2, 3, 3, 0)
+    63: push "阿历克斯：……真人性化！看来以后还可以在这里买道具……"
+    64: push 0
+    65: push 1
+    66: RB = pop()
+    67: RA = pop()
+    68: RA = RA - RB
+    69: push RA
+    70: push 4
+    71: api main_say("阿历克斯：……真人性化！看来以后还可以在这里买道具……", 0, 1, RA, 4)
+    72: push 4
+    73: api map_removeBldg(4)
+    74: push "s3slzf06"
+    75: push 16
+    76: push 38
+    77: push 19
+    78: push 38
+    79: api map_addTouchScript("s3slzf06", 16, 38, 19, 38)
+    80: push "去智者之房寻找“者”字之石"
+    81: push 2000
+    82: push 500
+    83: push 0
+    84: api main_toCue("去智者之房寻找“者”字之石", 2000, 500, 0)
+    85: push 9
+    86: push 44
+    87: push "文字游戏|无|去智者之房寻找“者”字之石，才可以离开本关。"
+    88: api map_setMissionLabel(9, 44, "文字游戏|无|去智者之房寻找“者”字之石，才可以离开本关。")
+    89: push 18
+    90: push 43
+    91: api map_setHintSite(18, 43)
+    92: api main_return()
+    93: return
+}
+
+function s3slzf02 (frame=3, stmts=49) {
+     0: push "s3slzf02"
+     1: api map_delectTouchScript("s3slzf02")
+     2: push "请选择"
+     3: push "(  )兵斗( 者 )，(  )阵列(  )行,(者)兵斗(    )，(  )阵列(  )行,(  )兵斗(    )，( 者)阵列( )行,(  )兵斗(    )，(  )阵列(者)行"
+     4: api main_toSelectSay("请选择", "(  )兵斗( 者 )，(  )阵列(  )行,(者)兵斗(    )，(  )阵列(  )行,(  )兵斗(    )，( 者)阵列( )行,(  )兵斗(    )，(  )阵列(者)行")
+     5: api main_getSelect()
+     6: push RC
+     7: push 0
+     8: RB = pop()
+     9: RA = pop()
+    10: if (RA == RB) goto 13
+    11: push 0
+    12: goto 14
+    13: push 1
+    14: RA = pop()
+    15: if (RA == 0) goto 46
+    16: push 105
+    17: push 1
+    18: push 2
+    19: api map_setBldgAction(105, 1, 2)
+    20: push 2
+    21: api map_removeBldg(2)
+    22: push "s3slzf06"
+    23: push 1
+    24: push 16
+    25: push 1
+    26: push 20
+    27: api map_addTouchScript("s3slzf06", 1, 16, 1, 20)
+    28: push "不错嘛！接下来去灾难之间寻找“临”字之石"
+    29: push 2000
+    30: push 500
+    31: push 0
+    32: api main_toCue("不错嘛！接下来去灾难之间寻找“临”字之石", 2000, 500, 0)
+    33: push 9
+    34: push 46
+    35: push "文字游戏|无|去灾难之间寻找“临”字之石，才可以离开本关。"
+    36: api map_setMissionLabel(9, 46, "文字游戏|无|去灾难之间寻找“临”字之石，才可以离开本关。")
+    37: push 0
+    38: push 6
+    39: RB = pop()
+    40: RA = pop()
+    41: RA = RA - RB
+    42: push RA
+    43: push 17
+    44: api map_setHintSite(0, 6, RA, 17)
+    45: goto 47
+    46: call func#7()
+    47: api main_return()
+    48: return
+}
+
+function s3slzf03 (frame=3, stmts=44) {
+     0: push "s3slzf03"
+     1: api map_delectTouchScript("s3slzf03")
+     2: push "请选择"
+     3: push "(  )兵斗者，(  )阵列(临)行,(  )兵斗者，(临)阵列(  )行,(临)兵斗者，(  )阵列(  )行"
+     4: api main_toSelectSay("请选择", "(  )兵斗者，(  )阵列(临)行,(  )兵斗者，(临)阵列(  )行,(临)兵斗者，(  )阵列(  )行")
+     5: api main_getSelect()
+     6: push RC
+     7: push 2
+     8: RB = pop()
+     9: RA = pop()
+    10: if (RA == RB) goto 13
+    11: push 0
+    12: goto 14
+    13: push 1
+    14: RA = pop()
+    15: if (RA == 0) goto 41
+    16: push 105
+    17: push 2
+    18: push 3
+    19: api map_setBldgAction(105, 2, 3)
+    20: push 3
+    21: api map_removeBldg(3)
+    22: push "s3slzf06"
+    23: push 38
+    24: push 16
+    25: push 38
+    26: push 19
+    27: api map_addTouchScript("s3slzf06", 38, 16, 38, 19)
+    28: push "不错嘛！接下来去战争之间寻找“前”字之石"
+    29: push 2000
+    30: push 500
+    31: push 0
+    32: api main_toCue("不错嘛！接下来去战争之间寻找“前”字之石", 2000, 500, 0)
+    33: push 9
+    34: push 48
+    35: push "文字游戏|无|去战争之间寻找“前”字之石，才可以离开本关。"
+    36: api map_setMissionLabel(9, 48, "文字游戏|无|去战争之间寻找“前”字之石，才可以离开本关。")
+    37: push 43
+    38: push 17
+    39: api map_setHintSite(43, 17)
+    40: goto 42
+    41: call func#7()
+    42: api main_return()
+    43: return
+}
+
+function s3slzf04 (frame=3, stmts=49) {
+     0: push "s3slzf04"
+     1: api map_delectTouchScript("s3slzf04")
+     2: push "请选择"
+     3: push "临兵斗者，(前)阵列(  )行,临兵斗者，(  )阵列(前)行"
+     4: api main_toSelectSay("请选择", "临兵斗者，(前)阵列(  )行,临兵斗者，(  )阵列(前)行")
+     5: api main_getSelect()
+     6: push RC
+     7: push 1
+     8: RB = pop()
+     9: RA = pop()
+    10: if (RA == RB) goto 13
+    11: push 0
+    12: goto 14
+    13: push 1
+    14: RA = pop()
+    15: if (RA == 0) goto 46
+    16: push 105
+    17: push 3
+    18: push 4
+    19: api map_setBldgAction(105, 3, 4)
+    20: push 1
+    21: api map_removeBldg(1)
+    22: push "s3slzf06"
+    23: push 16
+    24: push 1
+    25: push 19
+    26: push 1
+    27: api map_addTouchScript("s3slzf06", 16, 1, 19, 1)
+    28: push "不错嘛！接下来去兵者之间寻找“皆”字之石"
+    29: push 2000
+    30: push 500
+    31: push 0
+    32: api main_toCue("不错嘛！接下来去兵者之间寻找“皆”字之石", 2000, 500, 0)
+    33: push 9
+    34: push 50
+    35: push "文字游戏|无|去兵者之间寻找“皆”字之石，才可以离开本关。"
+    36: api map_setMissionLabel(9, 50, "文字游戏|无|去兵者之间寻找“皆”字之石，才可以离开本关。")
+    37: push 18
+    38: push 0
+    39: push 5
+    40: RB = pop()
+    41: RA = pop()
+    42: RA = RA - RB
+    43: push RA
+    44: api map_setHintSite(18, 0, 5, RA)
+    45: goto 47
+    46: call func#7()
+    47: api main_return()
+    48: return
+}
+
+function s3slzf05 (frame=3, stmts=37) {
+     0: push "s3slzf05"
+     1: api map_delectTouchScript("s3slzf05")
+     2: push 105
+     3: push 4
+     4: push 5
+     5: api map_setBldgAction(105, 4, 5)
+     6: sleep(1000 ms)
+     7: push 105
+     8: push 5
+     9: push 6
+    10: api map_setBldgAction(105, 5, 6)
+    11: sleep(1000 ms)
+    12: push 105
+    13: api map_removeBldg(105)
+    14: push "神秘之声：成功镶嵌四字之石。"
+    15: push 0
+    16: push 1
+    17: RB = pop()
+    18: RA = pop()
+    19: RA = RA - RB
+    20: push RA
+    21: push 4
+    22: api main_say("神秘之声：成功镶嵌四字之石。", 0, 1, RA, 4)
+    23: push "成功镶嵌四字之石，开启轮回之间，营救教授"
+    24: push 2000
+    25: push 500
+    26: push 0
+    27: api main_toCue("成功镶嵌四字之石，开启轮回之间，营救教授", 2000, 500, 0)
+    28: push 9
+    29: push 52
+    30: push "最后的营救|士官长| 进入轮回之房，杀死八歧大蛇，救出帕尔教授"
+    31: api map_setMissionLabel(9, 52, "最后的营救|士官长| 进入轮回之房，杀死八歧大蛇，救出帕尔教授")
+    32: push 18
+    33: push 17
+    34: api map_setHintSite(18, 17)
+    35: api main_return()
+    36: return
+}
+
+function killenemy (frame=3, stmts=124) {
+     0: push 0
+     1: api map_setIsSave(0)
+     2: push "神秘之声：镶嵌错误之石，现释放毁灭之力！"
+     3: push 0
+     4: push 1
+     5: RB = pop()
+     6: RA = pop()
+     7: RA = RA - RB
+     8: push RA
+     9: push 4
+    10: api main_say("神秘之声：镶嵌错误之石，现释放毁灭之力！", 0, 1, RA, 4)
+    11: push "消灭当前所有敌人，再次镶嵌宝石"
+    12: push 2000
+    13: push 500
+    14: push 0
+    15: api main_toCue("消灭当前所有敌人，再次镶嵌宝石", 2000, 500, 0)
+    16: push 1
+    17: api map_setControl(1)
+    18: push 18
+    19: push 132
+    20: push 12
+    21: push 27
+    22: push 3
+    23: push 1
+    24: api map_addEnemy(18, 132, 12, 27, 3, 1)
+    25: push 19
+    26: push 133
+    27: push 14
+    28: push 25
+    29: push 1
+    30: push 1
+    31: api map_addEnemy(19, 133, 14, 25, 1, 1)
+    32: push 20
+    33: push 134
+    34: push 22
+    35: push 25
+    36: push 2
+    37: push 1
+    38: api map_addEnemy(20, 134, 22, 25, 2, 1)
+    39: push 23
+    40: push 135
+    41: push 18
+    42: push 29
+    43: push 0
+    44: push 1
+    45: api map_addEnemy(23, 135, 18, 29, 0, 1)
+    46: push 18
+    47: push 136
+    48: push 23
+    49: push 27
+    50: push 2
+    51: push 1
+    52: api map_addEnemy(18, 136, 23, 27, 2, 1)
+    53: push 0
+    54: api map_getEnemyNum(0)
+    55: push RC
+    56: RA = pop()
+    57: if (RA == 0) goto 117
+    58: push 9
+    59: api map_getMissionLabel(9)
+    60: push RC
+    61: push 45
+    62: RB = pop()
+    63: RA = pop()
+    64: if (RA == RB) goto 67
+    65: push 0
+    66: goto 68
+    67: push 1
+    68: RA = pop()
+    69: if (RA == 0) goto 77
+    70: push "s3slzf02"
+    71: push 17
+    72: push 23
+    73: push 19
+    74: push 23
+    75: api map_addTouchScript("s3slzf02", 17, 23, 19, 23)
+    76: goto 115
+    77: push 9
+    78: api map_getMissionLabel(9)
+    79: push RC
+    80: push 47
+    81: RB = pop()
+    82: RA = pop()
+    83: if (RA == RB) goto 86
+    84: push 0
+    85: goto 87
+    86: push 1
+    87: RA = pop()
+    88: if (RA == 0) goto 96
+    89: push "s3slzf03"
+    90: push 17
+    91: push 23
+    92: push 19
+    93: push 23
+    94: api map_addTouchScript("s3slzf03", 17, 23, 19, 23)
+    95: goto 115
+    96: push 9
+    97: api map_getMissionLabel(9)
+    98: push RC
+    99: push 49
+   100: RB = pop()
+   101: RA = pop()
+   102: if (RA == RB) goto 105
+   103: push 0
+   104: goto 106
+   105: push 1
+   106: RA = pop()
+   107: if (RA == 0) goto 115
+   108: push "s3slzf04"
+   109: push 17
+   110: push 23
+   111: push 19
+   112: push 23
+   113: api map_addTouchScript("s3slzf04", 17, 23, 19, 23)
+   114: goto 115
+   115: push 1
+   116: api map_setIsSave(1)
+   117: push "前往石台再次镶嵌宝石"
+   118: push 2000
+   119: push 500
+   120: push 0
+   121: api main_toCue("前往石台再次镶嵌宝石", 2000, 500, 0)
+   122: api main_return()
+   123: return
+}
+
+function s3slzf06 (frame=3, stmts=9) {
+     0: push "s3slzf06"
+     1: api map_delectTouchScript("s3slzf06")
+     2: push "您即将踏进的房间不能存档"
+     3: push 2000
+     4: push 500
+     5: push 0
+     6: api main_toCue("您即将踏进的房间不能存档", 2000, 500, 0)
+     7: api main_return()
+     8: return
+}
+
+function s3zzzf01 (frame=3, stmts=32) {
+     0: push "s3zzzf01"
+     1: api map_delectTouchScript("s3zzzf01")
+     2: push 21
+     3: push 151
+     4: push 2
+     5: push 18
+     6: push 0
+     7: push 1
+     8: api map_addEnemy(21, 151, 2, 18, 0, 1)
+     9: push 22
+    10: push 152
+    11: push 4
+    12: push 18
+    13: push 0
+    14: push 1
+    15: api map_addEnemy(22, 152, 4, 18, 0, 1)
+    16: push 23
+    17: push 153
+    18: push 6
+    19: push 18
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(23, 153, 6, 18, 0, 1)
+    23: push 24
+    24: push 154
+    25: push 8
+    26: push 18
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(24, 154, 8, 18, 0, 1)
+    30: api main_return()
+    31: return
+}
+
+function s3zzzf02 (frame=3, stmts=18) {
+     0: push "s3zzzf02"
+     1: api map_delectTouchScript("s3zzzf02")
+     2: push 17
+     3: push 155
+     4: push 13
+     5: push 25
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(17, 155, 13, 25, 3, 1)
+     9: push 18
+    10: push 156
+    11: push 20
+    12: push 25
+    13: push 2
+    14: push 1
+    15: api map_addEnemy(18, 156, 20, 25, 2, 1)
+    16: api main_return()
+    17: return
+}
+
+function s3zzzf03 (frame=3, stmts=46) {
+     0: push "s3zzzf03"
+     1: api map_delectTouchScript("s3zzzf03")
+     2: push 22
+     3: push 157
+     4: push 33
+     5: push 25
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(22, 157, 33, 25, 1, 1)
+     9: push 18
+    10: push 158
+    11: push 32
+    12: push 28
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(18, 158, 32, 28, 1, 1)
+    16: push 18
+    17: push 159
+    18: push 35
+    19: push 28
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(18, 159, 35, 28, 1, 1)
+    23: push 19
+    24: push 160
+    25: push 32
+    26: push 35
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(19, 160, 32, 35, 0, 1)
+    30: push 20
+    31: push 161
+    32: push 35
+    33: push 35
+    34: push 0
+    35: push 1
+    36: api map_addEnemy(20, 161, 35, 35, 0, 1)
+    37: push 23
+    38: push 162
+    39: push 34
+    40: push 37
+    41: push 0
+    42: push 1
+    43: api map_addEnemy(23, 162, 34, 37, 0, 1)
+    44: api main_return()
+    45: return
+}
+
+function s3zzzf04 (frame=3, stmts=53) {
+     0: push "s3zzzf04"
+     1: api map_delectTouchScript("s3zzzf04")
+     2: push 22
+     3: push 163
+     4: push 25
+     5: push 7
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(22, 163, 25, 7, 1, 1)
+     9: push 22
+    10: push 164
+    11: push 32
+    12: push 7
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(22, 164, 32, 7, 1, 1)
+    16: push 23
+    17: push 165
+    18: push 38
+    19: push 7
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(23, 165, 38, 7, 1, 1)
+    23: push 24
+    24: push 166
+    25: push 46
+    26: push 7
+    27: push 1
+    28: push 1
+    29: api map_addEnemy(24, 166, 46, 7, 1, 1)
+    30: push 18
+    31: push 167
+    32: push 28
+    33: push 9
+    34: push 1
+    35: push 1
+    36: api map_addEnemy(18, 167, 28, 9, 1, 1)
+    37: push 19
+    38: push 168
+    39: push 35
+    40: push 9
+    41: push 1
+    42: push 1
+    43: api map_addEnemy(19, 168, 35, 9, 1, 1)
+    44: push 20
+    45: push 169
+    46: push 43
+    47: push 9
+    48: push 1
+    49: push 1
+    50: api map_addEnemy(20, 169, 43, 9, 1, 1)
+    51: api main_return()
+    52: return
+}
+
+function s3zzzf05 (frame=3, stmts=46) {
+     0: push "s3zzzf05"
+     1: api map_delectTouchScript("s3zzzf05")
+     2: push 22
+     3: push 170
+     4: push 5
+     5: push 50
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(22, 170, 5, 50, 1, 1)
+     9: push 18
+    10: push 171
+    11: push 4
+    12: push 52
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(18, 171, 4, 52, 1, 1)
+    16: push 18
+    17: push 172
+    18: push 7
+    19: push 52
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(18, 172, 7, 52, 1, 1)
+    23: push 19
+    24: push 173
+    25: push 4
+    26: push 58
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(19, 173, 4, 58, 0, 1)
+    30: push 20
+    31: push 174
+    32: push 7
+    33: push 58
+    34: push 0
+    35: push 1
+    36: api map_addEnemy(20, 174, 7, 58, 0, 1)
+    37: push 23
+    38: push 175
+    39: push 6
+    40: push 60
+    41: push 0
+    42: push 1
+    43: api map_addEnemy(23, 175, 6, 60, 0, 1)
+    44: api main_return()
+    45: return
+}
+
+function s3zzzf06 (frame=3, stmts=18) {
+     0: push "s3zzzf06"
+     1: api map_delectTouchScript("s3zzzf06")
+     2: push 19
+     3: push 176
+     4: push 18
+     5: push 65
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(19, 176, 18, 65, 3, 1)
+     9: push 19
+    10: push 177
+    11: push 18
+    12: push 67
+    13: push 3
+    14: push 1
+    15: api map_addEnemy(19, 177, 18, 67, 3, 1)
+    16: api main_return()
+    17: return
+}
+
+function s3zzzf07 (frame=3, stmts=18) {
+     0: push "s3zzzf07"
+     1: api map_delectTouchScript("s3zzzf07")
+     2: push 19
+     3: push 176
+     4: push 18
+     5: push 65
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(19, 176, 18, 65, 3, 1)
+     9: push 19
+    10: push 177
+    11: push 18
+    12: push 67
+    13: push 3
+    14: push 1
+    15: api map_addEnemy(19, 177, 18, 67, 3, 1)
+    16: api main_return()
+    17: return
+}
+
+function s3zzzf08 (frame=3, stmts=32) {
+     0: push "s3zzzf08"
+     1: api map_delectTouchScript("s3zzzf08")
+     2: push 22
+     3: push 178
+     4: push 39
+     5: push 72
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(22, 178, 39, 72, 1, 1)
+     9: push 22
+    10: push 179
+    11: push 41
+    12: push 72
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(22, 179, 41, 72, 1, 1)
+    16: push 23
+    17: push 180
+    18: push 39
+    19: push 78
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(23, 180, 39, 78, 0, 1)
+    23: push 23
+    24: push 181
+    25: push 41
+    26: push 78
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(23, 181, 41, 78, 0, 1)
+    30: api main_return()
+    31: return
+}
+
+function s3zzzf09 (frame=3, stmts=46) {
+     0: push "s3zzzf09"
+     1: api map_delectTouchScript("s3zzzf09")
+     2: push 19
+     3: push 182
+     4: push 27
+     5: push 83
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(19, 182, 27, 83, 3, 1)
+     9: push 19
+    10: push 183
+    11: push 35
+    12: push 83
+    13: push 2
+    14: push 1
+    15: api map_addEnemy(19, 183, 35, 83, 2, 1)
+    16: push 22
+    17: push 184
+    18: push 25
+    19: push 82
+    20: push 3
+    21: push 1
+    22: api map_addEnemy(22, 184, 25, 82, 3, 1)
+    23: push 22
+    24: push 185
+    25: push 25
+    26: push 84
+    27: push 3
+    28: push 1
+    29: api map_addEnemy(22, 185, 25, 84, 3, 1)
+    30: push 23
+    31: push 186
+    32: push 37
+    33: push 82
+    34: push 2
+    35: push 1
+    36: api map_addEnemy(23, 186, 37, 82, 2, 1)
+    37: push 23
+    38: push 187
+    39: push 37
+    40: push 84
+    41: push 2
+    42: push 1
+    43: api map_addEnemy(23, 187, 37, 84, 2, 1)
+    44: api main_return()
+    45: return
+}
+
+function s3zzzf10 (frame=3, stmts=99) {
+     0: push "s3zzzf10"
+     1: api map_delectTouchScript("s3zzzf10")
+     2: push "s3zzzf05"
+     3: push 4
+     4: push 56
+     5: push 7
+     6: push 56
+     7: api map_addTouchScript("s3zzzf05", 4, 56, 7, 56)
+     8: push "s3zzzf06"
+     9: push 22
+    10: push 65
+    11: push 22
+    12: push 68
+    13: api map_addTouchScript("s3zzzf06", 22, 65, 22, 68)
+    14: push "s3zzzf07"
+    15: push 33
+    16: push 65
+    17: push 33
+    18: push 68
+    19: api map_addTouchScript("s3zzzf07", 33, 65, 33, 68)
+    20: push "s3zzzf08"
+    21: push 39
+    22: push 76
+    23: push 41
+    24: push 76
+    25: api map_addTouchScript("s3zzzf08", 39, 76, 41, 76)
+    26: push "s3zzzf09"
+    27: push 31
+    28: push 82
+    29: push 31
+    30: push 85
+    31: api map_addTouchScript("s3zzzf09", 31, 82, 31, 85)
+    32: push 9
+    33: api map_getMissionLabel(9)
+    34: push RC
+    35: push 45
+    36: RB = pop()
+    37: RA = pop()
+    38: if (RA == RB) goto 41
+    39: push 0
+    40: goto 42
+    41: push 1
+    42: RA = pop()
+    43: if (RA == 0) goto 93
+    44: push 16
+    45: push 89
+    46: api map_setMapView(16, 89)
+    47: push "猎兵战士：来了吗？阿历克斯，在下东方猎兵团暗杀梯队对长！让我们好好体验砍杀的快感吧！"
+    48: push 0
+    49: push 1
+    50: RB = pop()
+    51: RA = pop()
+    52: RA = RA - RB
+    53: push RA
+    54: push 4
+    55: api main_say("猎兵战士：来了吗？阿历克斯，在下东方猎兵团暗杀梯队对长！让我们好好体验砍杀的快感吧！", 0, 1, RA, 4)
+    56: push 0
+    57: api map_setViewToPlayer(0)
+    58: push 1
+    59: api map_setControl(1)
+    60: push 58
+    61: push 0
+    62: api map_getEnemyHp(58, 0)
+    63: push RC
+    64: RA = pop()
+    65: if (RA == 0) goto 92
+    66: push 26
+    67: push 1
+    68: api event_setLabel(26, 1)
+    69: push 1
+    70: api map_clearEnemy(1)
+    71: push 2
+    72: api map_clearEnemy(2)
+    73: push "获得“者”字宝石"
+    74: push 2000
+    75: push 500
+    76: push 0
+    77: api main_toCue("获得“者”字宝石", 2000, 500, 0)
+    78: push "神秘之声：开启忏悔之门。"
+    79: push 3
+    80: push 4
+    81: api main_say("神秘之声：开启忏悔之门。", 3, 4)
+    82: push "返回四轮之房镶嵌“者”字宝石"
+    83: push 2000
+    84: push 500
+    85: push 0
+    86: api main_toCue("返回四轮之房镶嵌“者”字宝石", 2000, 500, 0)
+    87: push 9
+    88: push 1
+    89: api map_setMissionFinish(9, 1)
+    90: push 12
+    91: api map_removeBldg(12)
+    92: goto 97
+    93: push 1
+    94: api map_clearEnemy(1)
+    95: push 2
+    96: api map_clearEnemy(2)
+    97: api main_return()
+    98: return
+}
+
+function s3zzzf11 (frame=3, stmts=1) {
+     0: return
+}
+
+function s3znzj01 (frame=3, stmts=32) {
+     0: push "s3znzj01"
+     1: api map_delectTouchScript("s3znzj01")
+     2: push 19
+     3: push 188
+     4: push 62
+     5: push 45
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(19, 188, 62, 45, 1, 1)
+     9: push 19
+    10: push 189
+    11: push 62
+    12: push 50
+    13: push 0
+    14: push 1
+    15: api map_addEnemy(19, 189, 62, 50, 0, 1)
+    16: push 22
+    17: push 190
+    18: push 61
+    19: push 52
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(22, 190, 61, 52, 0, 1)
+    23: push 23
+    24: push 191
+    25: push 64
+    26: push 52
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(23, 191, 64, 52, 0, 1)
+    30: api main_return()
+    31: return
+}
+
+function s3znzj02 (frame=3, stmts=32) {
+     0: push "s3znzj02"
+     1: api map_delectTouchScript("s3znzj02")
+     2: push 19
+     3: push 192
+     4: push 60
+     5: push 58
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(19, 192, 60, 58, 1, 1)
+     9: push 19
+    10: push 193
+    11: push 65
+    12: push 58
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(19, 193, 65, 58, 1, 1)
+    16: push 23
+    17: push 194
+    18: push 60
+    19: push 68
+    20: push 3
+    21: push 1
+    22: api map_addEnemy(23, 194, 60, 68, 3, 1)
+    23: push 23
+    24: push 195
+    25: push 65
+    26: push 68
+    27: push 2
+    28: push 1
+    29: api map_addEnemy(23, 195, 65, 68, 2, 1)
+    30: api main_return()
+    31: return
+}
+
+function s3znzj03 (frame=3, stmts=46) {
+     0: push "s3znzj03"
+     1: api map_delectTouchScript("s3znzj03")
+     2: push 22
+     3: push 196
+     4: push 64
+     5: push 74
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(22, 196, 64, 74, 1, 1)
+     9: push 19
+    10: push 197
+    11: push 63
+    12: push 79
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(19, 197, 63, 79, 1, 1)
+    16: push 19
+    17: push 198
+    18: push 65
+    19: push 79
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(19, 198, 65, 79, 1, 1)
+    23: push 19
+    24: push 199
+    25: push 63
+    26: push 84
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(19, 199, 63, 84, 0, 1)
+    30: push 19
+    31: push 200
+    32: push 65
+    33: push 84
+    34: push 0
+    35: push 1
+    36: api map_addEnemy(19, 200, 65, 84, 0, 1)
+    37: push 23
+    38: push 201
+    39: push 64
+    40: push 88
+    41: push 0
+    42: push 1
+    43: api map_addEnemy(23, 201, 64, 88, 0, 1)
+    44: api main_return()
+    45: return
+}
+
+function s3znzj04 (frame=3, stmts=25) {
+     0: push "s3znzj04"
+     1: api map_delectTouchScript("s3znzj04")
+     2: push 22
+     3: push 202
+     4: push 73
+     5: push 100
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(22, 202, 73, 100, 1, 1)
+     9: push 23
+    10: push 203
+    11: push 72
+    12: push 106
+    13: push 0
+    14: push 1
+    15: api map_addEnemy(23, 203, 72, 106, 0, 1)
+    16: push 22
+    17: push 204
+    18: push 75
+    19: push 106
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(22, 204, 75, 106, 0, 1)
+    23: api main_return()
+    24: return
+}
+
+function s3znzj05 (frame=3, stmts=46) {
+     0: push "s3znzj05"
+     1: api map_delectTouchScript("s3znzj05")
+     2: push 17
+     3: push 205
+     4: push 45
+     5: push 93
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(17, 205, 45, 93, 3, 1)
+     9: push 18
+    10: push 206
+    11: push 45
+    12: push 95
+    13: push 3
+    14: push 1
+    15: api map_addEnemy(18, 206, 45, 95, 3, 1)
+    16: push 19
+    17: push 207
+    18: push 45
+    19: push 97
+    20: push 3
+    21: push 1
+    22: api map_addEnemy(19, 207, 45, 97, 3, 1)
+    23: push 20
+    24: push 208
+    25: push 55
+    26: push 93
+    27: push 2
+    28: push 1
+    29: api map_addEnemy(20, 208, 55, 93, 2, 1)
+    30: push 18
+    31: push 209
+    32: push 55
+    33: push 95
+    34: push 2
+    35: push 1
+    36: api map_addEnemy(18, 209, 55, 95, 2, 1)
+    37: push 18
+    38: push 210
+    39: push 55
+    40: push 97
+    41: push 2
+    42: push 1
+    43: api map_addEnemy(18, 210, 55, 97, 2, 1)
+    44: api main_return()
+    45: return
+}
+
+function s3znzj06 (frame=3, stmts=32) {
+     0: push "s3znzj06"
+     1: api map_delectTouchScript("s3znzj06")
+     2: push 22
+     3: push 211
+     4: push 35
+     5: push 82
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(22, 211, 35, 82, 1, 1)
+     9: push 24
+    10: push 212
+    11: push 37
+    12: push 82
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(24, 212, 37, 82, 1, 1)
+    16: push 19
+    17: push 213
+    18: push 35
+    19: push 89
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(19, 213, 35, 89, 0, 1)
+    23: push 19
+    24: push 214
+    25: push 37
+    26: push 89
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(19, 214, 37, 89, 0, 1)
+    30: api main_return()
+    31: return
+}
+
+function s3znzj07 (frame=3, stmts=18) {
+     0: push "s3znzj07"
+     1: api map_delectTouchScript("s3znzj07")
+     2: push 18
+     3: push 215
+     4: push 32
+     5: push 74
+     6: push 2
+     7: push 1
+     8: api map_addEnemy(18, 215, 32, 74, 2, 1)
+     9: push 20
+    10: push 216
+    11: push 32
+    12: push 76
+    13: push 2
+    14: push 1
+    15: api map_addEnemy(20, 216, 32, 76, 2, 1)
+    16: api main_return()
+    17: return
+}
+
+function s3znzj08 (frame=3, stmts=25) {
+     0: push "s3znzj08"
+     1: api map_delectTouchScript("s3znzj08")
+     2: push 18
+     3: push 218
+     4: push 12
+     5: push 74
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(18, 218, 12, 74, 3, 1)
+     9: push 20
+    10: push 219
+    11: push 12
+    12: push 77
+    13: push 3
+    14: push 1
+    15: api map_addEnemy(20, 219, 12, 77, 3, 1)
+    16: push 19
+    17: push 220
+    18: push 22
+    19: push 75
+    20: push 2
+    21: push 1
+    22: api map_addEnemy(19, 220, 22, 75, 2, 1)
+    23: api main_return()
+    24: return
+}
+
+function s3znzj09 (frame=3, stmts=18) {
+     0: push "s3znzj09"
+     1: api map_delectTouchScript("s3znzj09")
+     2: push 21
+     3: push 211
+     4: push 7
+     5: push 56
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(21, 211, 7, 56, 1, 1)
+     9: push 24
+    10: push 222
+    11: push 7
+    12: push 71
+    13: push 0
+    14: push 1
+    15: api map_addEnemy(24, 222, 7, 71, 0, 1)
+    16: api main_return()
+    17: return
+}
+
+function s3znzj10 (frame=3, stmts=32) {
+     0: push "s3znzj10"
+     1: api map_delectTouchScript("s3znzj10")
+     2: push 17
+     3: push 223
+     4: push 18
+     5: push 52
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(17, 223, 18, 52, 3, 1)
+     9: push 18
+    10: push 224
+    11: push 18
+    12: push 54
+    13: push 3
+    14: push 1
+    15: api map_addEnemy(18, 224, 18, 54, 3, 1)
+    16: push 19
+    17: push 225
+    18: push 26
+    19: push 52
+    20: push 2
+    21: push 1
+    22: api map_addEnemy(19, 225, 26, 52, 2, 1)
+    23: push 20
+    24: push 226
+    25: push 26
+    26: push 54
+    27: push 2
+    28: push 1
+    29: api map_addEnemy(20, 226, 26, 54, 2, 1)
+    30: api main_return()
+    31: return
+}
+
+function s3znzj11 (frame=3, stmts=39) {
+     0: push "s3znzj11"
+     1: api map_delectTouchScript("s3znzj11")
+     2: push 24
+     3: push 227
+     4: push 30
+     5: push 36
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(24, 227, 30, 36, 1, 1)
+     9: push 18
+    10: push 228
+    11: push 29
+    12: push 38
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(18, 228, 29, 38, 1, 1)
+    16: push 19
+    17: push 229
+    18: push 31
+    19: push 38
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(19, 229, 31, 38, 1, 1)
+    23: push 22
+    24: push 230
+    25: push 29
+    26: push 46
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(22, 230, 29, 46, 0, 1)
+    30: push 23
+    31: push 231
+    32: push 31
+    33: push 46
+    34: push 0
+    35: push 1
+    36: api map_addEnemy(23, 231, 31, 46, 0, 1)
+    37: api main_return()
+    38: return
+}
+
+function s3znzj12 (frame=3, stmts=46) {
+     0: push "s3znzj12"
+     1: api map_delectTouchScript("s3znzj12")
+     2: push 18
+     3: push 232
+     4: push 38
+     5: push 20
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(18, 232, 38, 20, 1, 1)
+     9: push 19
+    10: push 233
+    11: push 40
+    12: push 20
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(19, 233, 40, 20, 1, 1)
+    16: push 20
+    17: push 234
+    18: push 42
+    19: push 20
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(20, 234, 42, 20, 1, 1)
+    23: push 18
+    24: push 235
+    25: push 38
+    26: push 28
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(18, 235, 38, 28, 0, 1)
+    30: push 19
+    31: push 236
+    32: push 40
+    33: push 28
+    34: push 0
+    35: push 1
+    36: api map_addEnemy(19, 236, 40, 28, 0, 1)
+    37: push 20
+    38: push 237
+    39: push 42
+    40: push 28
+    41: push 0
+    42: push 1
+    43: api map_addEnemy(20, 237, 42, 28, 0, 1)
+    44: api main_return()
+    45: return
+}
+
+function s3znzj13 (frame=3, stmts=32) {
+     0: push "s3znzj13"
+     1: api map_delectTouchScript("s3znzj13")
+     2: push 20
+     3: push 238
+     4: push 50
+     5: push 9
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(20, 238, 50, 9, 3, 1)
+     9: push 20
+    10: push 239
+    11: push 50
+    12: push 11
+    13: push 3
+    14: push 1
+    15: api map_addEnemy(20, 239, 50, 11, 3, 1)
+    16: push 24
+    17: push 240
+    18: push 57
+    19: push 9
+    20: push 2
+    21: push 1
+    22: api map_addEnemy(24, 240, 57, 9, 2, 1)
+    23: push 24
+    24: push 241
+    25: push 57
+    26: push 11
+    27: push 2
+    28: push 1
+    29: api map_addEnemy(24, 241, 57, 11, 2, 1)
+    30: api main_return()
+    31: return
+}
+
+function s3znzj14 (frame=3, stmts=161) {
+     0: push "s3znzj14"
+     1: api map_delectTouchScript("s3znzj14")
+     2: push 9
+     3: api map_getMissionLabel(9)
+     4: push RC
+     5: push 47
+     6: RB = pop()
+     7: RA = pop()
+     8: if (RA == RB) goto 11
+     9: push 0
+    10: goto 12
+    11: push 1
+    12: RA = pop()
+    13: if (RA == 0) goto 78
+    14: push 58
+    15: push 0
+    16: push 80
+    17: push 30
+    18: api map_setCamera(58, 0, 80, 30)
+    19: push 1
+    20: api map_setControl(1)
+    21: push 58
+    22: push 30
+    23: api map_getEnemyHp(58, 30)
+    24: push RC
+    25: RA = pop()
+    26: if (RA == 0) goto 77
+    27: push 27
+    28: push 1
+    29: api event_setLabel(27, 1)
+    30: push 0
+    31: api map_setControl(0)
+    32: push "获得“临”字宝石"
+    33: push 2000
+    34: push 500
+    35: push 0
+    36: api main_toCue("获得“临”字宝石", 2000, 500, 0)
+    37: push "返回四轮之房镶嵌“临”字宝石"
+    38: push 2000
+    39: push 500
+    40: push 0
+    41: api main_toCue("返回四轮之房镶嵌“临”字宝石", 2000, 500, 0)
+    42: push 9
+    43: push 1
+    44: api map_setMissionFinish(9, 1)
+    45: push 20
+    46: api map_tremorScreen(20)
+    47: push "暗杀队长：这间屋子会在180秒内坍塌，不想死的话就快点跑出去！我们还会见面的！阿历克斯！"
+    48: push 0
+    49: push 1
+    50: RB = pop()
+    51: RA = pop()
+    52: RA = RA - RB
+    53: push RA
+    54: push 4
+    55: api main_say("暗杀队长：这间屋子会在180秒内坍塌，不想死的话就快点跑出去！我们还会见面的！阿历克斯！", 0, 1, RA, 4)
+    56: push 0
+    57: push 0
+    58: push 85
+    59: push 122
+    60: api map_setCamera(0, 0, 85, 122)
+    61: push 1
+    62: api map_clearEnemy(1)
+    63: push 2
+    64: api map_clearEnemy(2)
+    65: push 3
+    66: api map_clearEnemy(3)
+    67: push 76
+    68: push 42
+    69: api map_setMapView(76, 42)
+    70: sleep(500 ms)
+    71: push 0
+    72: api map_setViewToPlayer(0)
+    73: push 1
+    74: api map_setControl(1)
+    75: push 13
+    76: api map_removeBldg(13)
+    77: goto 82
+    78: push 1
+    79: api map_clearEnemy(1)
+    80: push 2
+    81: api map_clearEnemy(2)
+    82: push "s3znzj91"
+    83: push 55
+    84: push 9
+    85: push 55
+    86: push 12
+    87: api map_addTouchScript("s3znzj91", 55, 9, 55, 12)
+    88: push "s3znzj92"
+    89: push 38
+    90: push 20
+    91: push 42
+    92: push 20
+    93: api map_addTouchScript("s3znzj92", 38, 20, 42, 20)
+    94: push "s3znzj93"
+    95: push 29
+    96: push 43
+    97: push 31
+    98: push 43
+    99: api map_addTouchScript("s3znzj93", 29, 43, 31, 43)
+   100: push "s3znzj94"
+   101: push 20
+   102: push 52
+   103: push 20
+   104: push 55
+   105: api map_addTouchScript("s3znzj94", 20, 52, 20, 55)
+   106: push "s3znzj95"
+   107: push 6
+   108: push 63
+   109: push 8
+   110: push 63
+   111: api map_addTouchScript("s3znzj95", 6, 63, 8, 63)
+   112: push "s3znzj96"
+   113: push 17
+   114: push 74
+   115: push 17
+   116: push 78
+   117: api map_addTouchScript("s3znzj96", 17, 74, 17, 78)
+   118: push "s3znzj97"
+   119: push 58
+   120: push 93
+   121: push 58
+   122: push 98
+   123: api map_addTouchScript("s3znzj97", 58, 93, 58, 98)
+   124: push "s3znzj98"
+   125: push 63
+   126: push 73
+   127: push 65
+   128: push 73
+   129: api map_addTouchScript("s3znzj98", 63, 73, 65, 73)
+   130: push "s3znzj99"
+   131: push 61
+   132: push 51
+   133: push 64
+   134: push 51
+   135: api map_addTouchScript("s3znzj99", 61, 51, 64, 51)
+   136: push 9
+   137: api map_getMissionLabel(9)
+   138: push RC
+   139: push 47
+   140: RB = pop()
+   141: RA = pop()
+   142: if (RA == RB) goto 145
+   143: push 0
+   144: goto 146
+   145: push 1
+   146: RA = pop()
+   147: if (RA == 0) goto 159
+   148: push 3
+   149: push 60
+   150: push 3
+   151: api map_cycleTremor(3, 60, 3)
+   152: push 180
+   153: api map_setWantTime(180)
+   154: push 64
+   155: push 10
+   156: api map_saveEvent(64, 10)
+   157: push 0
+   158: api map_setIsSave(0)
+   159: api main_return()
+   160: return
+}
+
+function s3znzj91 (frame=3, stmts=18) {
+     0: push "s3znzj91"
+     1: api map_delectTouchScript("s3znzj91")
+     2: push 21
+     3: push 263
+     4: push 47
+     5: push 9
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(21, 263, 47, 9, 3, 1)
+     9: push 22
+    10: push 264
+    11: push 47
+    12: push 11
+    13: push 3
+    14: push 1
+    15: api map_addEnemy(22, 264, 47, 11, 3, 1)
+    16: api main_return()
+    17: return
+}
+
+function s3znzj92 (frame=3, stmts=25) {
+     0: push "s3znzj92"
+     1: api map_delectTouchScript("s3znzj92")
+     2: push 18
+     3: push 265
+     4: push 38
+     5: push 24
+     6: push 0
+     7: push 1
+     8: api map_addEnemy(18, 265, 38, 24, 0, 1)
+     9: push 19
+    10: push 266
+    11: push 40
+    12: push 24
+    13: push 0
+    14: push 1
+    15: api map_addEnemy(19, 266, 40, 24, 0, 1)
+    16: push 18
+    17: push 267
+    18: push 42
+    19: push 24
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(18, 267, 42, 24, 0, 1)
+    23: api main_return()
+    24: return
+}
+
+function s3znzj93 (frame=3, stmts=25) {
+     0: push "s3znzj93"
+     1: api map_delectTouchScript("s3znzj93")
+     2: push 18
+     3: push 268
+     4: push 29
+     5: push 39
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(18, 268, 29, 39, 1, 1)
+     9: push 19
+    10: push 269
+    11: push 31
+    12: push 39
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(19, 269, 31, 39, 1, 1)
+    16: push 23
+    17: push 270
+    18: push 30
+    19: push 46
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(23, 270, 30, 46, 0, 1)
+    23: api main_return()
+    24: return
+}
+
+function s3znzj94 (frame=3, stmts=32) {
+     0: push "s3znzj94"
+     1: api map_delectTouchScript("s3znzj94")
+     2: push 21
+     3: push 271
+     4: push 16
+     5: push 52
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(21, 271, 16, 52, 3, 1)
+     9: push 22
+    10: push 272
+    11: push 16
+    12: push 54
+    13: push 3
+    14: push 1
+    15: api map_addEnemy(22, 272, 16, 54, 3, 1)
+    16: push 24
+    17: push 274
+    18: push 13
+    19: push 52
+    20: push 3
+    21: push 1
+    22: api map_addEnemy(24, 274, 13, 52, 3, 1)
+    23: push 23
+    24: push 275
+    25: push 13
+    26: push 54
+    27: push 3
+    28: push 1
+    29: api map_addEnemy(23, 275, 13, 54, 3, 1)
+    30: api main_return()
+    31: return
+}
+
+function s3znzj95 (frame=3, stmts=25) {
+     0: push "s3znzj95"
+     1: api map_delectTouchScript("s3znzj95")
+     2: push 18
+     3: push 276
+     4: push 7
+     5: push 65
+     6: push 0
+     7: push 1
+     8: api map_addEnemy(18, 276, 7, 65, 0, 1)
+     9: push 19
+    10: push 277
+    11: push 6
+    12: push 68
+    13: push 0
+    14: push 1
+    15: api map_addEnemy(19, 277, 6, 68, 0, 1)
+    16: push 20
+    17: push 278
+    18: push 8
+    19: push 68
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(20, 278, 8, 68, 0, 1)
+    23: api main_return()
+    24: return
+}
+
+function s3znzj96 (frame=3, stmts=32) {
+     0: push "s3znzj96"
+     1: api map_delectTouchScript("s3znzj96")
+     2: push 18
+     3: push 279
+     4: push 21
+     5: push 74
+     6: push 2
+     7: push 1
+     8: api map_addEnemy(18, 279, 21, 74, 2, 1)
+     9: push 19
+    10: push 280
+    11: push 21
+    12: push 76
+    13: push 2
+    14: push 1
+    15: api map_addEnemy(19, 280, 21, 76, 2, 1)
+    16: push 22
+    17: push 282
+    18: push 24
+    19: push 74
+    20: push 2
+    21: push 1
+    22: api map_addEnemy(22, 282, 24, 74, 2, 1)
+    23: push 23
+    24: push 283
+    25: push 24
+    26: push 76
+    27: push 2
+    28: push 1
+    29: api map_addEnemy(23, 283, 24, 76, 2, 1)
+    30: api main_return()
+    31: return
+}
+
+function s3znzj97 (frame=3, stmts=46) {
+     0: push "s3znzj97"
+     1: api map_delectTouchScript("s3znzj97")
+     2: push 21
+     3: push 284
+     4: push 64
+     5: push 93
+     6: push 2
+     7: push 1
+     8: api map_addEnemy(21, 284, 64, 93, 2, 1)
+     9: push 22
+    10: push 285
+    11: push 64
+    12: push 95
+    13: push 2
+    14: push 1
+    15: api map_addEnemy(22, 285, 64, 95, 2, 1)
+    16: push 23
+    17: push 286
+    18: push 64
+    19: push 97
+    20: push 2
+    21: push 1
+    22: api map_addEnemy(23, 286, 64, 97, 2, 1)
+    23: push 22
+    24: push 287
+    25: push 69
+    26: push 94
+    27: push 2
+    28: push 1
+    29: api map_addEnemy(22, 287, 69, 94, 2, 1)
+    30: push 23
+    31: push 288
+    32: push 69
+    33: push 96
+    34: push 2
+    35: push 1
+    36: api map_addEnemy(23, 288, 69, 96, 2, 1)
+    37: push 24
+    38: push 289
+    39: push 72
+    40: push 95
+    41: push 2
+    42: push 1
+    43: api map_addEnemy(24, 289, 72, 95, 2, 1)
+    44: api main_return()
+    45: return
+}
+
+function s3znzj98 (frame=3, stmts=39) {
+     0: push "s3znzj98"
+     1: api map_delectTouchScript("s3znzj98")
+     2: push 24
+     3: push 290
+     4: push 60
+     5: push 67
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(24, 290, 60, 67, 1, 1)
+     9: push 22
+    10: push 291
+    11: push 64
+    12: push 67
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(22, 291, 64, 67, 1, 1)
+    16: push 23
+    17: push 292
+    18: push 68
+    19: push 67
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(23, 292, 68, 67, 1, 1)
+    23: push 22
+    24: push 293
+    25: push 62
+    26: push 68
+    27: push 1
+    28: push 1
+    29: api map_addEnemy(22, 293, 62, 68, 1, 1)
+    30: push 23
+    31: push 294
+    32: push 66
+    33: push 68
+    34: push 1
+    35: push 1
+    36: api map_addEnemy(23, 294, 66, 68, 1, 1)
+    37: api main_return()
+    38: return
+}
+
+function s3znzj99 (frame=3, stmts=18) {
+     0: push "s3znzj99"
+     1: api map_delectTouchScript("s3znzj99")
+     2: push 20
+     3: push 295
+     4: push 61
+     5: push 47
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(20, 295, 61, 47, 1, 1)
+     9: push 20
+    10: push 296
+    11: push 64
+    12: push 47
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(20, 296, 64, 47, 1, 1)
+    16: api main_return()
+    17: return
+}
+
+function s3zzzj01 (frame=3, stmts=39) {
+     0: push "s3zzzj01"
+     1: api map_delectTouchScript("s3zzzj01")
+     2: push 18
+     3: push 297
+     4: push 4
+     5: push 24
+     6: push 0
+     7: push 1
+     8: api map_addEnemy(18, 297, 4, 24, 0, 1)
+     9: push 19
+    10: push 298
+    11: push 7
+    12: push 24
+    13: push 0
+    14: push 1
+    15: api map_addEnemy(19, 298, 7, 24, 0, 1)
+    16: push 20
+    17: push 299
+    18: push 5
+    19: push 26
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(20, 299, 5, 26, 0, 1)
+    23: push 22
+    24: push 300
+    25: push 4
+    26: push 28
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(22, 300, 4, 28, 0, 1)
+    30: push 24
+    31: push 301
+    32: push 7
+    33: push 28
+    34: push 0
+    35: push 1
+    36: api map_addEnemy(24, 301, 7, 28, 0, 1)
+    37: api main_return()
+    38: return
+}
+
+function s3zzzj02 (frame=3, stmts=46) {
+     0: push "s3zzzj02"
+     1: api map_delectTouchScript("s3zzzj02")
+     2: push 22
+     3: push 302
+     4: push 26
+     5: push 42
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(22, 302, 26, 42, 3, 1)
+     9: push 19
+    10: push 303
+    11: push 28
+    12: push 41
+    13: push 3
+    14: push 1
+    15: api map_addEnemy(19, 303, 28, 41, 3, 1)
+    16: push 20
+    17: push 304
+    18: push 28
+    19: push 43
+    20: push 3
+    21: push 1
+    22: api map_addEnemy(20, 304, 28, 43, 3, 1)
+    23: push 19
+    24: push 305
+    25: push 40
+    26: push 40
+    27: push 2
+    28: push 1
+    29: api map_addEnemy(19, 305, 40, 40, 2, 1)
+    30: push 20
+    31: push 306
+    32: push 40
+    33: push 43
+    34: push 2
+    35: push 1
+    36: api map_addEnemy(20, 306, 40, 43, 2, 1)
+    37: push 24
+    38: push 307
+    39: push 42
+    40: push 41
+    41: push 2
+    42: push 1
+    43: api map_addEnemy(24, 307, 42, 41, 2, 1)
+    44: api main_return()
+    45: return
+}
+
+function s3zzzj03 (frame=3, stmts=39) {
+     0: push "s3zzzj03"
+     1: api map_delectTouchScript("s3zzzj03")
+     2: push 19
+     3: push 308
+     4: push 5
+     5: push 47
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(19, 308, 5, 47, 3, 1)
+     9: push 19
+    10: push 309
+    11: push 11
+    12: push 47
+    13: push 0
+    14: push 1
+    15: api map_addEnemy(19, 309, 11, 47, 0, 1)
+    16: push 20
+    17: push 310
+    18: push 18
+    19: push 48
+    20: push 2
+    21: push 1
+    22: api map_addEnemy(20, 310, 18, 48, 2, 1)
+    23: push 22
+    24: push 311
+    25: push 9
+    26: push 51
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(22, 311, 9, 51, 0, 1)
+    30: push 24
+    31: push 312
+    32: push 13
+    33: push 51
+    34: push 0
+    35: push 1
+    36: api map_addEnemy(24, 312, 13, 51, 0, 1)
+    37: api main_return()
+    38: return
+}
+
+function s3zzzj04 (frame=3, stmts=39) {
+     0: push "s3zzzj04"
+     1: api map_delectTouchScript("s3zzzj04")
+     2: push 21
+     3: push 313
+     4: push 8
+     5: push 59
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(21, 313, 8, 59, 1, 1)
+     9: push 24
+    10: push 314
+    11: push 10
+    12: push 59
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(24, 314, 10, 59, 1, 1)
+    16: push 23
+    17: push 315
+    18: push 8
+    19: push 66
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(23, 315, 8, 66, 0, 1)
+    23: push 22
+    24: push 316
+    25: push 10
+    26: push 66
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(22, 316, 10, 66, 0, 1)
+    30: push 21
+    31: push 317
+    32: push 9
+    33: push 68
+    34: push 0
+    35: push 1
+    36: api map_addEnemy(21, 317, 9, 68, 0, 1)
+    37: api main_return()
+    38: return
+}
+
+function s3zzzj05 (frame=3, stmts=25) {
+     0: push "s3zzzj05"
+     1: api map_delectTouchScript("s3zzzj05")
+     2: push 21
+     3: push 318
+     4: push 7
+     5: push 76
+     6: push 0
+     7: push 1
+     8: api map_addEnemy(21, 318, 7, 76, 0, 1)
+     9: push 24
+    10: push 319
+    11: push 9
+    12: push 76
+    13: push 0
+    14: push 1
+    15: api map_addEnemy(24, 319, 9, 76, 0, 1)
+    16: push 23
+    17: push 320
+    18: push 11
+    19: push 76
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(23, 320, 11, 76, 0, 1)
+    23: api main_return()
+    24: return
+}
+
+function s3zzzj06 (frame=3, stmts=46) {
+     0: push "s3zzzj06"
+     1: api map_delectTouchScript("s3zzzj06")
+     2: push 20
+     3: push 321
+     4: push 57
+     5: push 26
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(20, 321, 57, 26, 1, 1)
+     9: push 19
+    10: push 322
+    11: push 59
+    12: push 26
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(19, 322, 59, 26, 1, 1)
+    16: push 18
+    17: push 323
+    18: push 58
+    19: push 24
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(18, 323, 58, 24, 1, 1)
+    23: push 21
+    24: push 324
+    25: push 57
+    26: push 32
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(21, 324, 57, 32, 0, 1)
+    30: push 22
+    31: push 325
+    32: push 59
+    33: push 32
+    34: push 0
+    35: push 1
+    36: api map_addEnemy(22, 325, 59, 32, 0, 1)
+    37: push 23
+    38: push 326
+    39: push 58
+    40: push 34
+    41: push 0
+    42: push 1
+    43: api map_addEnemy(23, 326, 58, 34, 0, 1)
+    44: api main_return()
+    45: return
+}
+
+function s3zzzj07 (frame=3, stmts=53) {
+     0: push "s3zzzj07"
+     1: api map_delectTouchScript("s3zzzj07")
+     2: push 20
+     3: push 327
+     4: push 62
+     5: push 7
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(20, 327, 62, 7, 3, 1)
+     9: push 19
+    10: push 328
+    11: push 63
+    12: push 9
+    13: push 3
+    14: push 1
+    15: api map_addEnemy(19, 328, 63, 9, 3, 1)
+    16: push 18
+    17: push 329
+    18: push 64
+    19: push 11
+    20: push 3
+    21: push 1
+    22: api map_addEnemy(18, 329, 64, 11, 3, 1)
+    23: push 19
+    24: push 330
+    25: push 67
+    26: push 13
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(19, 330, 67, 13, 0, 1)
+    30: push 18
+    31: push 331
+    32: push 71
+    33: push 12
+    34: push 2
+    35: push 1
+    36: api map_addEnemy(18, 331, 71, 12, 2, 1)
+    37: push 20
+    38: push 332
+    39: push 72
+    40: push 10
+    41: push 2
+    42: push 1
+    43: api map_addEnemy(20, 332, 72, 10, 2, 1)
+    44: push 19
+    45: push 333
+    46: push 71
+    47: push 7
+    48: push 2
+    49: push 1
+    50: api map_addEnemy(19, 333, 71, 7, 2, 1)
+    51: api main_return()
+    52: return
+}
+
+function s3zzzj08 (frame=3, stmts=46) {
+     0: push "s3zzzj08"
+     1: api map_delectTouchScript("s3zzzj08")
+     2: push 21
+     3: push 334
+     4: push 46
+     5: push 13
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(21, 334, 46, 13, 3, 1)
+     9: push 22
+    10: push 335
+    11: push 44
+    12: push 10
+    13: push 3
+    14: push 1
+    15: api map_addEnemy(22, 335, 44, 10, 3, 1)
+    16: push 23
+    17: push 336
+    18: push 47
+    19: push 7
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(23, 336, 47, 7, 1, 1)
+    23: push 24
+    24: push 337
+    25: push 52
+    26: push 7
+    27: push 1
+    28: push 1
+    29: api map_addEnemy(24, 337, 52, 7, 1, 1)
+    30: push 22
+    31: push 338
+    32: push 54
+    33: push 10
+    34: push 2
+    35: push 1
+    36: api map_addEnemy(22, 338, 54, 10, 2, 1)
+    37: push 21
+    38: push 339
+    39: push 52
+    40: push 13
+    41: push 2
+    42: push 1
+    43: api map_addEnemy(21, 339, 52, 13, 2, 1)
+    44: api main_return()
+    45: return
+}
+
+function s3zzzj09 (frame=3, stmts=46) {
+     0: push "s3zzzj09"
+     1: api map_delectTouchScript("s3zzzj09")
+     2: push 18
+     3: push 340
+     4: push 14
+     5: push 91
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(18, 340, 14, 91, 1, 1)
+     9: push 19
+    10: push 341
+    11: push 16
+    12: push 91
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(19, 341, 16, 91, 1, 1)
+    16: push 20
+    17: push 342
+    18: push 15
+    19: push 89
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(20, 342, 15, 89, 1, 1)
+    23: push 18
+    24: push 343
+    25: push 14
+    26: push 96
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(18, 343, 14, 96, 0, 1)
+    30: push 19
+    31: push 344
+    32: push 16
+    33: push 96
+    34: push 0
+    35: push 1
+    36: api map_addEnemy(19, 344, 16, 96, 0, 1)
+    37: push 20
+    38: push 345
+    39: push 15
+    40: push 98
+    41: push 0
+    42: push 1
+    43: api map_addEnemy(20, 345, 15, 98, 0, 1)
+    44: api main_return()
+    45: return
+}
+
+function s3zzzj10 (frame=3, stmts=46) {
+     0: push "s3zzzj10"
+     1: api map_delectTouchScript("s3zzzj10")
+     2: push 21
+     3: push 346
+     4: push 32
+     5: push 101
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(21, 346, 32, 101, 3, 1)
+     9: push 22
+    10: push 347
+    11: push 29
+    12: push 100
+    13: push 3
+    14: push 1
+    15: api map_addEnemy(22, 347, 29, 100, 3, 1)
+    16: push 23
+    17: push 348
+    18: push 29
+    19: push 102
+    20: push 3
+    21: push 1
+    22: api map_addEnemy(23, 348, 29, 102, 3, 1)
+    23: push 24
+    24: push 349
+    25: push 39
+    26: push 101
+    27: push 2
+    28: push 1
+    29: api map_addEnemy(24, 349, 39, 101, 2, 1)
+    30: push 24
+    31: push 350
+    32: push 42
+    33: push 100
+    34: push 2
+    35: push 1
+    36: api map_addEnemy(24, 350, 42, 100, 2, 1)
+    37: push 24
+    38: push 351
+    39: push 42
+    40: push 102
+    41: push 2
+    42: push 1
+    43: api map_addEnemy(24, 351, 42, 102, 2, 1)
+    44: api main_return()
+    45: return
+}
+
+function s3zzzj11 (frame=3, stmts=60) {
+     0: push "s3zzzj11"
+     1: api map_delectTouchScript("s3zzzj11")
+     2: push 21
+     3: push 352
+     4: push 47
+     5: push 87
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(21, 352, 47, 87, 1, 1)
+     9: push 22
+    10: push 353
+    11: push 46
+    12: push 89
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(22, 353, 46, 89, 1, 1)
+    16: push 23
+    17: push 354
+    18: push 48
+    19: push 89
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(23, 354, 48, 89, 1, 1)
+    23: push 18
+    24: push 355
+    25: push 44
+    26: push 91
+    27: push 3
+    28: push 1
+    29: api map_addEnemy(18, 355, 44, 91, 3, 1)
+    30: push 19
+    31: push 356
+    32: push 50
+    33: push 91
+    34: push 2
+    35: push 1
+    36: api map_addEnemy(19, 356, 50, 91, 2, 1)
+    37: push 20
+    38: push 357
+    39: push 47
+    40: push 93
+    41: push 0
+    42: push 1
+    43: api map_addEnemy(20, 357, 47, 93, 0, 1)
+    44: push 20
+    45: push 358
+    46: push 45
+    47: push 95
+    48: push 3
+    49: push 1
+    50: api map_addEnemy(20, 358, 45, 95, 3, 1)
+    51: push 17
+    52: push 359
+    53: push 50
+    54: push 95
+    55: push 3
+    56: push 1
+    57: api map_addEnemy(17, 359, 50, 95, 3, 1)
+    58: api main_return()
+    59: return
+}
+
+function s3zzzj12 (frame=3, stmts=39) {
+     0: push "s3zzzj12"
+     1: api map_delectTouchScript("s3zzzj12")
+     2: push 21
+     3: push 360
+     4: push 55
+     5: push 108
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(21, 360, 55, 108, 3, 1)
+     9: push 22
+    10: push 361
+    11: push 57
+    12: push 110
+    13: push 0
+    14: push 1
+    15: api map_addEnemy(22, 361, 57, 110, 0, 1)
+    16: push 23
+    17: push 362
+    18: push 59
+    19: push 112
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(23, 362, 59, 112, 0, 1)
+    23: push 23
+    24: push 363
+    25: push 51
+    26: push 110
+    27: push 3
+    28: push 1
+    29: api map_addEnemy(23, 363, 51, 110, 3, 1)
+    30: push 23
+    31: push 364
+    32: push 53
+    33: push 112
+    34: push 3
+    35: push 1
+    36: api map_addEnemy(23, 364, 53, 112, 3, 1)
+    37: api main_return()
+    38: return
+}
+
+function s3zzzj13 (frame=3, stmts=32) {
+     0: push "s3zzzj13"
+     1: api map_delectTouchScript("s3zzzj13")
+     2: push 18
+     3: push 365
+     4: push 76
+     5: push 101
+     6: push 2
+     7: push 1
+     8: api map_addEnemy(18, 365, 76, 101, 2, 1)
+     9: push 19
+    10: push 366
+    11: push 78
+    12: push 100
+    13: push 2
+    14: push 1
+    15: api map_addEnemy(19, 366, 78, 100, 2, 1)
+    16: push 20
+    17: push 367
+    18: push 78
+    19: push 103
+    20: push 2
+    21: push 1
+    22: api map_addEnemy(20, 367, 78, 103, 2, 1)
+    23: push 19
+    24: push 368
+    25: push 80
+    26: push 102
+    27: push 2
+    28: push 1
+    29: api map_addEnemy(19, 368, 80, 102, 2, 1)
+    30: api main_return()
+    31: return
+}
+
+function s3zzzj14 (frame=3, stmts=32) {
+     0: push "s3zzzj14"
+     1: api map_delectTouchScript("s3zzzj14")
+     2: push 18
+     3: push 369
+     4: push 90
+     5: push 72
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(18, 369, 90, 72, 1, 1)
+     9: push 19
+    10: push 370
+    11: push 92
+    12: push 72
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(19, 370, 92, 72, 1, 1)
+    16: push 20
+    17: push 371
+    18: push 90
+    19: push 78
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(20, 371, 90, 78, 0, 1)
+    23: push 19
+    24: push 372
+    25: push 92
+    26: push 78
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(19, 372, 92, 78, 0, 1)
+    30: api main_return()
+    31: return
+}
+
+function s3zzzj15 (frame=3, stmts=46) {
+     0: push "s3zzzj15"
+     1: api map_delectTouchScript("s3zzzj15")
+     2: push 18
+     3: push 373
+     4: push 97
+     5: push 59
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(18, 373, 97, 59, 3, 1)
+     9: push 19
+    10: push 374
+    11: push 97
+    12: push 61
+    13: push 3
+    14: push 1
+    15: api map_addEnemy(19, 374, 97, 61, 3, 1)
+    16: push 20
+    17: push 375
+    18: push 95
+    19: push 60
+    20: push 3
+    21: push 1
+    22: api map_addEnemy(20, 375, 95, 60, 3, 1)
+    23: push 19
+    24: push 376
+    25: push 105
+    26: push 59
+    27: push 2
+    28: push 1
+    29: api map_addEnemy(19, 376, 105, 59, 2, 1)
+    30: push 20
+    31: push 375
+    32: push 105
+    33: push 61
+    34: push 2
+    35: push 1
+    36: api map_addEnemy(20, 375, 105, 61, 2, 1)
+    37: push 19
+    38: push 376
+    39: push 107
+    40: push 60
+    41: push 2
+    42: push 1
+    43: api map_addEnemy(19, 376, 107, 60, 2, 1)
+    44: api main_return()
+    45: return
+}
+
+function s3zzzj16 (frame=3, stmts=39) {
+     0: push "s3zzzj16"
+     1: api map_delectTouchScript("s3zzzj16")
+     2: push 21
+     3: push 377
+     4: push 114
+     5: push 48
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(21, 377, 114, 48, 1, 1)
+     9: push 22
+    10: push 378
+    11: push 113
+    12: push 46
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(22, 378, 113, 46, 1, 1)
+    16: push 23
+    17: push 379
+    18: push 115
+    19: push 46
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(23, 379, 115, 46, 1, 1)
+    23: push 24
+    24: push 380
+    25: push 114
+    26: push 44
+    27: push 1
+    28: push 1
+    29: api map_addEnemy(24, 380, 114, 44, 1, 1)
+    30: push 22
+    31: push 381
+    32: push 114
+    33: push 55
+    34: push 0
+    35: push 1
+    36: api map_addEnemy(22, 381, 114, 55, 0, 1)
+    37: api main_return()
+    38: return
+}
+
+function s3zzzj17 (frame=3, stmts=25) {
+     0: push "s3zzzj17"
+     1: api map_delectTouchScript("s3zzzj17")
+     2: push 21
+     3: push 382
+     4: push 45
+     5: push 129
+     6: push 0
+     7: push 1
+     8: api map_addEnemy(21, 382, 45, 129, 0, 1)
+     9: push 22
+    10: push 383
+    11: push 47
+    12: push 129
+    13: push 0
+    14: push 1
+    15: api map_addEnemy(22, 383, 47, 129, 0, 1)
+    16: push 23
+    17: push 384
+    18: push 46
+    19: push 131
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(23, 384, 46, 131, 0, 1)
+    23: api main_return()
+    24: return
+}
+
+function s3zzzj18 (frame=3, stmts=42) {
+     0: push "s3zzzj18"
+     1: api map_delectTouchScript("s3zzzj18")
+     2: push 1
+     3: api map_setControl(1)
+     4: push 9
+     5: api map_getMissionLabel(9)
+     6: push RC
+     7: push 49
+     8: RB = pop()
+     9: RA = pop()
+    10: if (RA == RB) goto 13
+    11: push 0
+    12: goto 14
+    13: push 1
+    14: RA = pop()
+    15: if (RA == 0) goto 40
+    16: push 61
+    17: push 0
+    18: api map_getEnemyHp(61, 0)
+    19: push RC
+    20: RA = pop()
+    21: if (RA == 0) goto 35
+    22: push "获得“前”字宝石"
+    23: push 2000
+    24: push 500
+    25: push 0
+    26: api main_toCue("获得“前”字宝石", 2000, 500, 0)
+    27: push "返回四轮之房镶嵌“前”字宝石"
+    28: push 2000
+    29: push 500
+    30: push 0
+    31: api main_toCue("返回四轮之房镶嵌“前”字宝石", 2000, 500, 0)
+    32: push 9
+    33: push 1
+    34: api map_setMissionFinish(9, 1)
+    35: push 28
+    36: push 1
+    37: api event_setLabel(28, 1)
+    38: push 14
+    39: api map_removeBldg(14)
+    40: api main_return()
+    41: return
+}
+
+function s3bzzj01 (frame=3, stmts=53) {
+     0: push "s3bzzj01"
+     1: api map_delectTouchScript("s3bzzj01")
+     2: push 18
+     3: push 385
+     4: push 11
+     5: push 77
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(18, 385, 11, 77, 1, 1)
+     9: push 18
+    10: push 386
+    11: push 13
+    12: push 73
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(18, 386, 13, 73, 1, 1)
+    16: push 19
+    17: push 387
+    18: push 15
+    19: push 75
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(19, 387, 15, 75, 1, 1)
+    23: push 19
+    24: push 388
+    25: push 17
+    26: push 77
+    27: push 1
+    28: push 1
+    29: api map_addEnemy(19, 388, 17, 77, 1, 1)
+    30: push 20
+    31: push 389
+    32: push 15
+    33: push 72
+    34: push 1
+    35: push 1
+    36: api map_addEnemy(20, 389, 15, 72, 1, 1)
+    37: push 20
+    38: push 390
+    39: push 17
+    40: push 74
+    41: push 1
+    42: push 1
+    43: api map_addEnemy(20, 390, 17, 74, 1, 1)
+    44: push 18
+    45: push 391
+    46: push 19
+    47: push 76
+    48: push 1
+    49: push 1
+    50: api map_addEnemy(18, 391, 19, 76, 1, 1)
+    51: api main_return()
+    52: return
+}
+
+function s3bzzj02 (frame=3, stmts=60) {
+     0: push "s3bzzj02"
+     1: api map_delectTouchScript("s3bzzj02")
+     2: push 18
+     3: push 392
+     4: push 42
+     5: push 70
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(18, 392, 42, 70, 1, 1)
+     9: push 20
+    10: push 393
+    11: push 43
+    12: push 72
+    13: push 2
+    14: push 1
+    15: api map_addEnemy(20, 393, 43, 72, 2, 1)
+    16: push 19
+    17: push 394
+    18: push 44
+    19: push 74
+    20: push 2
+    21: push 1
+    22: api map_addEnemy(19, 394, 44, 74, 2, 1)
+    23: push 19
+    24: push 395
+    25: push 43
+    26: push 76
+    27: push 2
+    28: push 1
+    29: api map_addEnemy(19, 395, 43, 76, 2, 1)
+    30: push 20
+    31: push 396
+    32: push 42
+    33: push 78
+    34: push 0
+    35: push 1
+    36: api map_addEnemy(20, 396, 42, 78, 0, 1)
+    37: push 22
+    38: push 397
+    39: push 46
+    40: push 71
+    41: push 2
+    42: push 1
+    43: api map_addEnemy(22, 397, 46, 71, 2, 1)
+    44: push 23
+    45: push 398
+    46: push 48
+    47: push 74
+    48: push 2
+    49: push 1
+    50: api map_addEnemy(23, 398, 48, 74, 2, 1)
+    51: push 24
+    52: push 399
+    53: push 46
+    54: push 77
+    55: push 2
+    56: push 1
+    57: api map_addEnemy(24, 399, 46, 77, 2, 1)
+    58: api main_return()
+    59: return
+}
+
+function s3bzzj03 (frame=3, stmts=46) {
+     0: push "s3bzzj03"
+     1: api map_delectTouchScript("s3bzzj03")
+     2: push 22
+     3: push 400
+     4: push 46
+     5: push 95
+     6: push 3
+     7: push 1
+     8: api map_addEnemy(22, 400, 46, 95, 3, 1)
+     9: push 23
+    10: push 401
+    11: push 48
+    12: push 94
+    13: push 3
+    14: push 1
+    15: api map_addEnemy(23, 401, 48, 94, 3, 1)
+    16: push 23
+    17: push 402
+    18: push 48
+    19: push 96
+    20: push 3
+    21: push 1
+    22: api map_addEnemy(23, 402, 48, 96, 3, 1)
+    23: push 19
+    24: push 403
+    25: push 59
+    26: push 94
+    27: push 2
+    28: push 1
+    29: api map_addEnemy(19, 403, 59, 94, 2, 1)
+    30: push 20
+    31: push 404
+    32: push 59
+    33: push 96
+    34: push 2
+    35: push 1
+    36: api map_addEnemy(20, 404, 59, 96, 2, 1)
+    37: push 17
+    38: push 405
+    39: push 61
+    40: push 95
+    41: push 2
+    42: push 1
+    43: api map_addEnemy(17, 405, 61, 95, 2, 1)
+    44: api main_return()
+    45: return
+}
+
+function s3bzzj04 (frame=3, stmts=25) {
+     0: push "s3bzzj04"
+     1: api map_delectTouchScript("s3bzzj04")
+     2: push 22
+     3: push 406
+     4: push 85
+     5: push 77
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(22, 406, 85, 77, 1, 1)
+     9: push 23
+    10: push 407
+    11: push 88
+    12: push 77
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(23, 407, 88, 77, 1, 1)
+    16: push 23
+    17: push 408
+    18: push 86
+    19: push 75
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(23, 408, 86, 75, 1, 1)
+    23: api main_return()
+    24: return
+}
+
+function s3bzzj05 (frame=3, stmts=39) {
+     0: push "s3bzzj05"
+     1: api map_delectTouchScript("s3bzzj05")
+     2: push 22
+     3: push 409
+     4: push 85
+     5: push 55
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(22, 409, 85, 55, 1, 1)
+     9: push 23
+    10: push 410
+    11: push 88
+    12: push 55
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(23, 410, 88, 55, 1, 1)
+    16: push 23
+    17: push 411
+    18: push 87
+    19: push 53
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(23, 411, 87, 53, 1, 1)
+    23: push 22
+    24: push 412
+    25: push 85
+    26: push 51
+    27: push 1
+    28: push 1
+    29: api map_addEnemy(22, 412, 85, 51, 1, 1)
+    30: push 24
+    31: push 413
+    32: push 88
+    33: push 51
+    34: push 2
+    35: push 1
+    36: api map_addEnemy(24, 413, 88, 51, 2, 1)
+    37: api main_return()
+    38: return
+}
+
+function s3bzzj06 (frame=3, stmts=39) {
+     0: push "s3bzzj06"
+     1: api map_delectTouchScript("s3bzzj06")
+     2: push 22
+     3: push 414
+     4: push 85
+     5: push 55
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(22, 414, 85, 55, 1, 1)
+     9: push 23
+    10: push 415
+    11: push 88
+    12: push 55
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(23, 415, 88, 55, 1, 1)
+    16: push 23
+    17: push 416
+    18: push 87
+    19: push 53
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(23, 416, 87, 53, 1, 1)
+    23: push 22
+    24: push 417
+    25: push 85
+    26: push 51
+    27: push 1
+    28: push 1
+    29: api map_addEnemy(22, 417, 85, 51, 1, 1)
+    30: push 24
+    31: push 418
+    32: push 88
+    33: push 51
+    34: push 2
+    35: push 1
+    36: api map_addEnemy(24, 418, 88, 51, 2, 1)
+    37: api main_return()
+    38: return
+}
+
+function s3bzzj07 (frame=3, stmts=44) {
+     0: push "s3bzzj07"
+     1: api map_delectTouchScript("s3bzzj07")
+     2: push 22
+     3: push 419
+     4: push 42
+     5: push 24
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(22, 419, 42, 24, 1, 1)
+     9: push 23
+    10: push 420
+    11: push 44
+    12: push 24
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(23, 420, 44, 24, 1, 1)
+    16: push 23
+    17: push 421
+    18: push 41
+    19: push 22
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(23, 421, 41, 22, 1, 1)
+    23: push 22
+    24: push 422
+    25: push 43
+    26: push 22
+    27: push 1
+    28: push 1
+    29: api map_addEnemy(22, 422, 43, 22, 1, 1)
+    30: push 24
+    31: push 423
+    32: push 45
+    33: push 22
+    34: push 1
+    35: push 1
+    36: api map_addEnemy(24, 423, 45, 22, 1, 1)
+    37: push "消灭前方所有敌人"
+    38: push 2000
+    39: push 500
+    40: push 0
+    41: api main_toCue("消灭前方所有敌人", 2000, 500, 0)
+    42: api main_return()
+    43: return
+}
+
+function s3bzzj08 (frame=3, stmts=41) {
+     0: push "s3bzzj08"
+     1: api map_delectTouchScript("s3bzzj08")
+     2: push "s3bzzj09"
+     3: api map_delectTouchScript("s3bzzj09")
+     4: push 18
+     5: push 424
+     6: push 37
+     7: push 11
+     8: push 3
+     9: push 1
+    10: api map_addEnemy(18, 424, 37, 11, 3, 1)
+    11: push 19
+    12: push 425
+    13: push 40
+    14: push 10
+    15: push 1
+    16: push 1
+    17: api map_addEnemy(19, 425, 40, 10, 1, 1)
+    18: push 20
+    19: push 426
+    20: push 42
+    21: push 9
+    22: push 1
+    23: push 1
+    24: api map_addEnemy(20, 426, 42, 9, 1, 1)
+    25: push 17
+    26: push 427
+    27: push 44
+    28: push 10
+    29: push 1
+    30: push 1
+    31: api map_addEnemy(17, 427, 44, 10, 1, 1)
+    32: push 19
+    33: push 428
+    34: push 47
+    35: push 11
+    36: push 2
+    37: push 1
+    38: api map_addEnemy(19, 428, 47, 11, 2, 1)
+    39: api main_return()
+    40: return
+}
+
+function s3bzzj09 (frame=3, stmts=25) {
+     0: push 29
+     1: api event_getLabel(29)
+     2: push RC
+     3: push 0
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA == RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 18
+    12: push "目前还不能开启此门"
+    13: push 2000
+    14: push 500
+    15: push 0
+    16: api main_toCue("目前还不能开启此门", 2000, 500, 0)
+    17: goto 23
+    18: push "请先开启时间机关"
+    19: push 2000
+    20: push 500
+    21: push 0
+    22: api main_toCue("请先开启时间机关", 2000, 500, 0)
+    23: api main_return()
+    24: return
+}
+
+function s3bzzj10 (frame=3, stmts=219) {
+     0: push 0
+     1: api map_setIsSave(0)
+     2: push "请选择"
+     3: push "开启机关,不开启"
+     4: api main_toSelectSay("请选择", "开启机关,不开启")
+     5: push 12
+     6: push 40
+     7: api map_saveEvent(12, 40)
+     8: api main_getSelect()
+     9: push RC
+    10: push 0
+    11: RB = pop()
+    12: RA = pop()
+    13: if (RA == RB) goto 16
+    14: push 0
+    15: goto 17
+    16: push 1
+    17: RA = pop()
+    18: if (RA == 0) goto 217
+    19: push 122
+    20: api map_removeBldg(122)
+    21: push 120
+    22: api map_setWantTime(120)
+    23: push 0
+    24: push 0
+    25: push 90
+    26: push 100
+    27: api map_setCamera(0, 0, 90, 100)
+    28: push 1
+    29: api map_clearEnemy(1)
+    30: push 2
+    31: api map_clearEnemy(2)
+    32: push "s3bzzj10"
+    33: api map_delectTouchScript("s3bzzj10")
+    34: push "s3bzzj09"
+    35: api map_delectTouchScript("s3bzzj09")
+    36: push "s3bzzj11"
+    37: push 85
+    38: push 58
+    39: push 88
+    40: push 58
+    41: api map_addTouchScript("s3bzzj11", 85, 58, 88, 58)
+    42: push "s3bzzj12"
+    43: push 85
+    44: push 81
+    45: push 88
+    46: push 81
+    47: api map_addTouchScript("s3bzzj12", 85, 81, 88, 81)
+    48: push 22
+    49: push 429
+    50: push 11
+    51: push 85
+    52: push 0
+    53: push 1
+    54: api map_addEnemy(22, 429, 11, 85, 0, 1)
+    55: push 23
+    56: push 430
+    57: push 13
+    58: push 85
+    59: push 0
+    60: push 1
+    61: api map_addEnemy(23, 430, 13, 85, 0, 1)
+    62: push 24
+    63: push 431
+    64: push 12
+    65: push 87
+    66: push 0
+    67: push 1
+    68: api map_addEnemy(24, 431, 12, 87, 0, 1)
+    69: push 21
+    70: push 432
+    71: push 22
+    72: push 73
+    73: push 3
+    74: push 1
+    75: api map_addEnemy(21, 432, 22, 73, 3, 1)
+    76: push 22
+    77: push 433
+    78: push 22
+    79: push 75
+    80: push 3
+    81: push 1
+    82: api map_addEnemy(22, 433, 22, 75, 3, 1)
+    83: push 23
+    84: push 434
+    85: push 22
+    86: push 78
+    87: push 0
+    88: push 1
+    89: api map_addEnemy(23, 434, 22, 78, 0, 1)
+    90: push 24
+    91: push 435
+    92: push 19
+    93: push 75
+    94: push 3
+    95: push 1
+    96: api map_addEnemy(24, 435, 19, 75, 3, 1)
+    97: push 22
+    98: push 436
+    99: push 19
+   100: push 77
+   101: push 3
+   102: push 1
+   103: api map_addEnemy(22, 436, 19, 77, 3, 1)
+   104: push 23
+   105: push 437
+   106: push 19
+   107: push 79
+   108: push 3
+   109: push 1
+   110: api map_addEnemy(23, 437, 19, 79, 3, 1)
+   111: push 24
+   112: push 438
+   113: push 44
+   114: push 75
+   115: push 1
+   116: push 1
+   117: api map_addEnemy(24, 438, 44, 75, 1, 1)
+   118: push 21
+   119: push 439
+   120: push 48
+   121: push 75
+   122: push 1
+   123: push 1
+   124: api map_addEnemy(21, 439, 48, 75, 1, 1)
+   125: push 17
+   126: push 440
+   127: push 42
+   128: push 78
+   129: push 1
+   130: push 1
+   131: api map_addEnemy(17, 440, 42, 78, 1, 1)
+   132: push 18
+   133: push 441
+   134: push 46
+   135: push 78
+   136: push 1
+   137: push 1
+   138: api map_addEnemy(18, 441, 46, 78, 1, 1)
+   139: push 19
+   140: push 442
+   141: push 50
+   142: push 78
+   143: push 1
+   144: push 1
+   145: api map_addEnemy(19, 442, 50, 78, 1, 1)
+   146: push 20
+   147: push 443
+   148: push 44
+   149: push 81
+   150: push 1
+   151: push 1
+   152: api map_addEnemy(20, 443, 44, 81, 1, 1)
+   153: push 19
+   154: push 444
+   155: push 48
+   156: push 81
+   157: push 1
+   158: push 1
+   159: api map_addEnemy(19, 444, 48, 81, 1, 1)
+   160: push 19
+   161: push 445
+   162: push 68
+   163: push 88
+   164: push 3
+   165: push 1
+   166: api map_addEnemy(19, 445, 68, 88, 3, 1)
+   167: push 20
+   168: push 446
+   169: push 68
+   170: push 92
+   171: push 3
+   172: push 1
+   173: api map_addEnemy(20, 446, 68, 92, 3, 1)
+   174: push 19
+   175: push 447
+   176: push 70
+   177: push 90
+   178: push 3
+   179: push 1
+   180: api map_addEnemy(19, 447, 70, 90, 3, 1)
+   181: push 22
+   182: push 448
+   183: push 63
+   184: push 41
+   185: push 2
+   186: push 1
+   187: api map_addEnemy(22, 448, 63, 41, 2, 1)
+   188: push 24
+   189: push 449
+   190: push 63
+   191: push 43
+   192: push 2
+   193: push 1
+   194: api map_addEnemy(24, 449, 63, 43, 2, 1)
+   195: push 21
+   196: push 450
+   197: push 43
+   198: push 41
+   199: push 2
+   200: push 1
+   201: api map_addEnemy(21, 450, 43, 41, 2, 1)
+   202: push 22
+   203: push 451
+   204: push 43
+   205: push 44
+   206: push 2
+   207: push 1
+   208: api map_addEnemy(22, 451, 43, 44, 2, 1)
+   209: push 23
+   210: push 452
+   211: push 40
+   212: push 42
+   213: push 2
+   214: push 1
+   215: api map_addEnemy(23, 452, 40, 42, 2, 1)
+   216: goto 217
+   217: api main_return()
+   218: return
+}
+
+function s3bzzj11 (frame=3, stmts=32) {
+     0: push "s3bzzj11"
+     1: api map_delectTouchScript("s3bzzj11")
+     2: push 18
+     3: push 453
+     4: push 85
+     5: push 52
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(18, 453, 85, 52, 1, 1)
+     9: push 19
+    10: push 454
+    11: push 88
+    12: push 52
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(19, 454, 88, 52, 1, 1)
+    16: push 20
+    17: push 455
+    18: push 85
+    19: push 62
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(20, 455, 85, 62, 0, 1)
+    23: push 19
+    24: push 456
+    25: push 88
+    26: push 62
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(19, 456, 88, 62, 0, 1)
+    30: api main_return()
+    31: return
+}
+
+function s3bzzj12 (frame=3, stmts=46) {
+     0: push "s3bzzj12"
+     1: api map_delectTouchScript("s3bzzj12")
+     2: push 18
+     3: push 457
+     4: push 85
+     5: push 76
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(18, 457, 85, 76, 1, 1)
+     9: push 19
+    10: push 458
+    11: push 88
+    12: push 76
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(19, 458, 88, 76, 1, 1)
+    16: push 20
+    17: push 459
+    18: push 86
+    19: push 74
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(20, 459, 86, 74, 1, 1)
+    23: push 19
+    24: push 460
+    25: push 85
+    26: push 83
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(19, 460, 85, 83, 0, 1)
+    30: push 20
+    31: push 461
+    32: push 88
+    33: push 83
+    34: push 0
+    35: push 1
+    36: api map_addEnemy(20, 461, 88, 83, 0, 1)
+    37: push 19
+    38: push 462
+    39: push 87
+    40: push 85
+    41: push 0
+    42: push 1
+    43: api map_addEnemy(19, 462, 87, 85, 0, 1)
+    44: api main_return()
+    45: return
+}
+
+function s3bzzj13 (frame=3, stmts=140) {
+     0: push "s3bzzj13"
+     1: api map_delectTouchScript("s3bzzj13")
+     2: push 1
+     3: api map_setControl(1)
+     4: push 9
+     5: api map_getMissionLabel(9)
+     6: push RC
+     7: push 51
+     8: RB = pop()
+     9: RA = pop()
+    10: if (RA == RB) goto 13
+    11: push 0
+    12: goto 14
+    13: push 1
+    14: RA = pop()
+    15: if (RA == 0) goto 132
+    16: push 16
+    17: push 47
+    18: api map_setMapView(16, 47)
+    19: sleep(500 ms)
+    20: push 0
+    21: api map_setViewToPlayer(0)
+    22: push 61
+    23: push 0
+    24: api map_getEnemyHp(61, 0)
+    25: push RC
+    26: RA = pop()
+    27: if (RA == 0) goto 131
+    28: push 0
+    29: api map_setControl(0)
+    30: push 29
+    31: push 1
+    32: api event_setLabel(29, 1)
+    33: push 122
+    34: push "/djts.sprite"
+    35: push "/djts.png"
+    36: push ""
+    37: push 209
+    38: push 619
+    39: push 0
+    40: push 1
+    41: api map_addBldg(122, "/djts.sprite", "/djts.png", "", 209, 619, 0, 1)
+    42: push "获得“皆”字宝石"
+    43: push 2000
+    44: push 500
+    45: push 0
+    46: api main_toCue("获得“皆”字宝石", 2000, 500, 0)
+    47: push "返回四轮之房镶嵌“皆”字宝石"
+    48: push 2000
+    49: push 500
+    50: push 0
+    51: api main_toCue("返回四轮之房镶嵌“皆”字宝石", 2000, 500, 0)
+    52: push 9
+    53: push 1
+    54: api map_setMissionFinish(9, 1)
+    55: push "s3bzzj10"
+    56: push 13
+    57: push 38
+    58: push 16
+    59: push 41
+    60: api map_addTouchScript("s3bzzj10", 13, 38, 16, 41)
+    61: push "s3bzzj09"
+    62: push 28
+    63: push 41
+    64: push 28
+    65: push 45
+    66: api map_addTouchScript("s3bzzj09", 28, 41, 28, 45)
+    67: push 1
+    68: api map_clearEnemy(1)
+    69: push 2
+    70: api map_clearEnemy(2)
+    71: push 14
+    72: push 38
+    73: api map_setMapView(14, 38)
+    74: sleep(1000 ms)
+    75: push 15
+    76: api map_removeBldg(15)
+    77: push 0
+    78: api map_setViewToPlayer(0)
+    79: push 0
+    80: push 28
+    81: push 28
+    82: push 61
+    83: api map_setCamera(0, 28, 28, 61)
+    84: push "神秘之声：开启时间机关。"
+    85: push 0
+    86: push 1
+    87: RB = pop()
+    88: RA = pop()
+    89: RA = RA - RB
+    90: push RA
+    91: push 4
+    92: api main_say("神秘之声：开启时间机关。", 0, 1, RA, 4)
+    93: push "神秘之声：离开本房间。"
+    94: push 0
+    95: push 1
+    96: RB = pop()
+    97: RA = pop()
+    98: RA = RA - RB
+    99: push RA
+   100: push 4
+   101: api main_say("神秘之声：离开本房间。", 0, 1, RA, 4)
+   102: push "神秘之声：时间机关归零。"
+   103: push 0
+   104: push 1
+   105: RB = pop()
+   106: RA = pop()
+   107: RA = RA - RB
+   108: push RA
+   109: push 4
+   110: api main_say("神秘之声：时间机关归零。", 0, 1, RA, 4)
+   111: push "神秘之声：从新开始。"
+   112: push 0
+   113: push 1
+   114: RB = pop()
+   115: RA = pop()
+   116: RA = RA - RB
+   117: push RA
+   118: push 4
+   119: api main_say("神秘之声：从新开始。", 0, 1, RA, 4)
+   120: push "神秘之声：倒计时归零，从新再来！现在游戏开始！"
+   121: push 0
+   122: push 1
+   123: RB = pop()
+   124: RA = pop()
+   125: RA = RA - RB
+   126: push RA
+   127: push 4
+   128: api main_say("神秘之声：倒计时归零，从新再来！现在游戏开始！", 0, 1, RA, 4)
+   129: push 1
+   130: api map_setControl(1)
+   131: goto 138
+   132: push 1
+   133: api map_setControl(1)
+   134: push 1
+   135: api map_clearEnemy(1)
+   136: push 2
+   137: api map_clearEnemy(2)
+   138: api main_return()
+   139: return
+}
+
+function s4emst01 (frame=3, stmts=20) {
+     0: push "s4emst01"
+     1: api map_delectTouchScript("s4emst01")
+     2: push 0
+     3: api map_setControl(0)
+     4: push 200
+     5: push 666
+     6: api map_searchWay(200, 666)
+     7: push "士兵：额……你还活着吗？我可能快要死了……快点走吧，溶洞已经被独角鬼和食尸鬼一族占领……我们失败了！如果你还想夺回圣剑……就需要从另外一处地方绕进溶洞……小心！"
+     8: push 80
+     9: push 4
+    10: api main_say("士兵：额……你还活着吗？我可能快要死了……快点走吧，溶洞已经被独角鬼和食尸鬼一族占领……我们失败了！如果你还想夺回圣剑……就需要从另外一处地方绕进溶洞……小心！", 80, 4)
+    11: push 9
+    12: push 58
+    13: push "夺银剑，杀巨龙|士官长|前往血色之地，寻找红色巨龙，拿回银之剑。"
+    14: api map_setMissionLabel(9, 58, "夺银剑，杀巨龙|士官长|前往血色之地，寻找红色巨龙，拿回银之剑。")
+    15: push 1
+    16: api map_setControl(1)
+    17: api map_showEnemy()
+    18: api main_return()
+    19: return
+}
+
+function s4dyrd01 (frame=3, stmts=113) {
+     0: push "s4dyrd01"
+     1: api map_delectTouchScript("s4dyrd01")
+     2: push 0
+     3: api map_setControl(0)
+     4: push "D9D3"
+     5: push 1
+     6: push 1
+     7: api map_setPlayerRoute("D9D3", 1, 1)
+     8: push 81
+     9: push "/npcpic/dkl.sprite"
+    10: push "/npcpic/dkl.png"
+    11: push ""
+    12: push 53
+    13: push 51
+    14: push 0
+    15: api map_addNpc(81, "/npcpic/dkl.sprite", "/npcpic/dkl.png", "", 53, 51, 0)
+    16: push 4
+    17: push 0
+    18: push 0
+    19: push 81
+    20: api map_setNpcCartoon(4, 0, 0, 81)
+    21: sleep(500 ms)
+    22: push 0
+    23: api map_setPlayerDir(0)
+    24: push 81
+    25: push 0
+    26: api map_setNpcNextAction(81, 0)
+    27: sleep(500 ms)
+    28: push 81
+    29: push 0
+    30: api map_setViewToNpc(81, 0)
+    31: push "德库拉：欢迎光临！阿历克斯，我就知道你可以到这里来！我相信你已经见过我的新宠物了，哼哼哼！公主体内的封印已经开启，如果你想杀掉我！就来我的城堡找我吧！"
+    32: push 0
+    33: push 1
+    34: RB = pop()
+    35: RA = pop()
+    36: RA = RA - RB
+    37: push RA
+    38: push 4
+    39: api main_say("德库拉：欢迎光临！阿历克斯，我就知道你可以到这里来！我相信你已经见过我的新宠物了，哼哼哼！公主体内的封印已经开启，如果你想杀掉我！就来我的城堡找我吧！", 0, 1, RA, 4)
+    40: push 5
+    41: push 0
+    42: push 0
+    43: push 81
+    44: api map_setNpcCartoon(5, 0, 0, 81)
+    45: sleep(800 ms)
+    46: push 81
+    47: api map_removeNpc(81)
+    48: push 0
+    49: api map_setViewToPlayer(0)
+    50: push 1
+    51: api map_setControl(1)
+    52: push 9
+    53: push 1
+    54: api map_setMissionFinish(9, 1)
+    55: push 25
+    56: push 479
+    57: push 52
+    58: push 52
+    59: push 1
+    60: push 1
+    61: api map_addEnemy(25, 479, 52, 52, 1, 1)
+    62: push 25
+    63: push 480
+    64: push 48
+    65: push 54
+    66: push 3
+    67: push 1
+    68: api map_addEnemy(25, 480, 48, 54, 3, 1)
+    69: push 29
+    70: push 481
+    71: push 48
+    72: push 59
+    73: push 3
+    74: push 1
+    75: api map_addEnemy(29, 481, 48, 59, 3, 1)
+    76: push 25
+    77: push 482
+    78: push 52
+    79: push 62
+    80: push 0
+    81: push 1
+    82: api map_addEnemy(25, 482, 52, 62, 0, 1)
+    83: push 29
+    84: push 483
+    85: push 56
+    86: push 62
+    87: push 0
+    88: push 1
+    89: api map_addEnemy(29, 483, 56, 62, 0, 1)
+    90: push 25
+    91: push 484
+    92: push 58
+    93: push 58
+    94: push 2
+    95: push 1
+    96: api map_addEnemy(25, 484, 58, 58, 2, 1)
+    97: push 29
+    98: push 485
+    99: push 57
+   100: push 53
+   101: push 2
+   102: push 1
+   103: api map_addEnemy(29, 485, 57, 53, 2, 1)
+   104: push 9
+   105: push 60
+   106: push "熔岩之路|士官长|进入炼狱溶洞，寻找银之剑的下落。"
+   107: api map_setMissionLabel(9, 60, "熔岩之路|士官长|进入炼狱溶洞，寻找银之剑的下落。")
+   108: push 77
+   109: push 61
+   110: api map_setHintSite(77, 61)
+   111: api main_return()
+   112: return
+}
+
+function kenemy (frame=4, stmts=42) {
+     0: loc[3] = pop()
+     1: push 25
+     2: push 468
+     3: push 52
+     4: push 52
+     5: push 1
+     6: push 1
+     7: api map_addEnemy(25, 468, 52, 52, 1, 1)
+     8: push 25
+     9: push 469
+    10: push 49
+    11: push 55
+    12: push 3
+    13: push 1
+    14: api map_addEnemy(25, 469, 49, 55, 3, 1)
+    15: push 29
+    16: push 470
+    17: push 48
+    18: push 58
+    19: push 3
+    20: push 1
+    21: api map_addEnemy(29, 470, 48, 58, 3, 1)
+    22: push 25
+    23: push 471
+    24: push 54
+    25: push 62
+    26: push 3
+    27: push 1
+    28: api map_addEnemy(25, 471, 54, 62, 3, 1)
+    29: push 29
+    30: push 472
+    31: push 59
+    32: push 57
+    33: push 2
+    34: push 1
+    35: api map_addEnemy(29, 472, 59, 57, 2, 1)
+    36: push loc[3]
+    37: api map_getEnemyNum(loc[3])
+    38: push RC
+    39: RA = pop()
+    40: if (RA == 0) goto 41
+    41: return
+}
+
+function kenemy1 (frame=4, stmts=49) {
+     0: loc[3] = pop()
+     1: push 25
+     2: push 473
+     3: push 51
+     4: push 52
+     5: push 1
+     6: push 1
+     7: api map_addEnemy(25, 473, 51, 52, 1, 1)
+     8: push 25
+     9: push 474
+    10: push 48
+    11: push 56
+    12: push 3
+    13: push 1
+    14: api map_addEnemy(25, 474, 48, 56, 3, 1)
+    15: push 29
+    16: push 475
+    17: push 51
+    18: push 62
+    19: push 0
+    20: push 1
+    21: api map_addEnemy(29, 475, 51, 62, 0, 1)
+    22: push 25
+    23: push 476
+    24: push 57
+    25: push 62
+    26: push 0
+    27: push 1
+    28: api map_addEnemy(25, 476, 57, 62, 0, 1)
+    29: push 29
+    30: push 477
+    31: push 58
+    32: push 55
+    33: push 2
+    34: push 1
+    35: api map_addEnemy(29, 477, 58, 55, 2, 1)
+    36: push 29
+    37: push 478
+    38: push 55
+    39: push 52
+    40: push 1
+    41: push 1
+    42: api map_addEnemy(29, 478, 55, 52, 1, 1)
+    43: push loc[3]
+    44: api map_getEnemyNum(loc[3])
+    45: push RC
+    46: RA = pop()
+    47: if (RA == 0) goto 48
+    48: return
+}
+
+function kenemy2 (frame=4, stmts=56) {
+     0: loc[3] = pop()
+     1: push 25
+     2: push 479
+     3: push 52
+     4: push 52
+     5: push 1
+     6: push 1
+     7: api map_addEnemy(25, 479, 52, 52, 1, 1)
+     8: push 25
+     9: push 480
+    10: push 48
+    11: push 54
+    12: push 3
+    13: push 1
+    14: api map_addEnemy(25, 480, 48, 54, 3, 1)
+    15: push 29
+    16: push 481
+    17: push 48
+    18: push 59
+    19: push 3
+    20: push 1
+    21: api map_addEnemy(29, 481, 48, 59, 3, 1)
+    22: push 25
+    23: push 482
+    24: push 52
+    25: push 62
+    26: push 0
+    27: push 1
+    28: api map_addEnemy(25, 482, 52, 62, 0, 1)
+    29: push 29
+    30: push 483
+    31: push 56
+    32: push 62
+    33: push 0
+    34: push 1
+    35: api map_addEnemy(29, 483, 56, 62, 0, 1)
+    36: push 25
+    37: push 484
+    38: push 58
+    39: push 58
+    40: push 2
+    41: push 1
+    42: api map_addEnemy(25, 484, 58, 58, 2, 1)
+    43: push 29
+    44: push 485
+    45: push 57
+    46: push 53
+    47: push 2
+    48: push 1
+    49: api map_addEnemy(29, 485, 57, 53, 2, 1)
+    50: push loc[3]
+    51: api map_getEnemyNum(loc[3])
+    52: push RC
+    53: RA = pop()
+    54: if (RA == 0) goto 55
+    55: return
+}
+
+function s4lyrd01 (frame=3, stmts=38) {
+     0: push "s4lyrd01"
+     1: api map_delectTouchScript("s4lyrd01")
+     2: push 1
+     3: api map_setControl(1)
+     4: push 67
+     5: push 0
+     6: api map_getEnemyHp(67, 0)
+     7: push RC
+     8: RA = pop()
+     9: if (RA == 0) goto 36
+    10: push "得到神秘金币，回城交给士官长"
+    11: push 2000
+    12: push 500
+    13: push 0
+    14: api main_toCue("得到神秘金币，回城交给士官长", 2000, 500, 0)
+    15: push 9
+    16: push 62
+    17: push "神秘金币|士官长|这个金币很古怪，可能士官长了解这里面的情况，回城问问士官长！"
+    18: api map_setMissionLabel(9, 62, "神秘金币|士官长|这个金币很古怪，可能士官长了解这里面的情况，回城问问士官长！")
+    19: push 82
+    20: push "/npcpic/csm.sprite"
+    21: push "/npcpic/csm.png"
+    22: push ""
+    23: push 4
+    24: push 56
+    25: push 0
+    26: api map_addNpc(82, "/npcpic/csm.sprite", "/npcpic/csm.png", "", 4, 56, 0)
+    27: push "/map/wc/back.s"
+    28: push 3
+    29: push 57
+    30: push 5
+    31: push 57
+    32: api map_addMoreScript("/map/wc/back.s", 3, 57, 5, 57)
+    33: push 9
+    34: push 4
+    35: api map_setMissionNpc(9, 4)
+    36: api main_return()
+    37: return
+}
+
+function s5xtzm01 (frame=4, stmts=97) {
+     0: push "s5xtzm01"
+     1: api map_delectTouchScript("s5xtzm01")
+     2: push 0
+     3: api map_setControl(0)
+     4: push 85
+     5: push "/sis.sprite"
+     6: push "/sis.png"
+     7: push ""
+     8: push 42
+     9: push 77
+    10: push 3
+    11: api map_addNpc(85, "/sis.sprite", "/sis.png", "", 42, 77, 3)
+    12: push 727
+    13: push 1209
+    14: api map_searchWay(727, 1209)
+    15: push 31
+    16: push 64
+    17: push 56
+    18: push 87
+    19: api map_setCamera(31, 64, 56, 87)
+    20: push "镰刀死神：阿历克斯，我在这里等待多时！你们这些弱小的人类竟然想要反抗我们这些魔界的生物，你这是在自寻死路！"
+    21: push 85
+    22: push 4
+    23: api main_say("镰刀死神：阿历克斯，我在这里等待多时！你们这些弱小的人类竟然想要反抗我们这些魔界的生物，你这是在自寻死路！", 85, 4)
+    24: push "镰刀死神：放心，我是高贵的死神！不会和你这种低贱的家伙动手，就让我的奴仆为你超度吧！哈哈哈哈！"
+    25: push 85
+    26: push 4
+    27: api main_say("镰刀死神：放心，我是高贵的死神！不会和你这种低贱的家伙动手，就让我的奴仆为你超度吧！哈哈哈哈！", 85, 4)
+    28: push 9
+    29: push 1
+    30: api map_setMissionFinish(9, 1)
+    31: push 1
+    32: api map_setControl(1)
+    33: api map_getNowEnemyNum()
+    34: push RC
+    35: RA = pop()
+    36: loc[3] = RA
+    37: push 37
+    38: push 495
+    39: push 46
+    40: push 71
+    41: push 1
+    42: push 1
+    43: api map_addEnemy(RC, 37, 495, 46, 71, 1, 1)
+    44: push 37
+    45: push 496
+    46: push 41
+    47: push 74
+    48: push 3
+    49: push 1
+    50: api map_addEnemy(37, 496, 41, 74, 3, 1)
+    51: push 37
+    52: push 497
+    53: push 42
+    54: push 79
+    55: push 0
+    56: push 1
+    57: api map_addEnemy(37, 497, 42, 79, 0, 1)
+    58: push 37
+    59: push 498
+    60: push 45
+    61: push 81
+    62: push 0
+    63: push 1
+    64: api map_addEnemy(37, 498, 45, 81, 0, 1)
+    65: push 37
+    66: push 499
+    67: push 50
+    68: push 79
+    69: push 2
+    70: push 1
+    71: api map_addEnemy(37, 499, 50, 79, 2, 1)
+    72: push 37
+    73: push 500
+    74: push 52
+    75: push 75
+    76: push 2
+    77: push 1
+    78: api map_addEnemy(37, 500, 52, 75, 2, 1)
+    79: push 85
+    80: api map_removeNpc(85)
+    81: push loc[3]
+    82: api map_getEnemyNum(loc[3])
+    83: push RC
+    84: RA = pop()
+    85: if (RA == 0) goto 95
+    86: push 9
+    87: push 69
+    88: push "幕后主使|士官长|前往尘埃之间，寻找下一房间的通道。"
+    89: api map_setMissionLabel(9, 69, "幕后主使|士官长|前往尘埃之间，寻找下一房间的通道。")
+    90: push 0
+    91: push 0
+    92: push 100
+    93: push 100
+    94: api map_setCamera(0, 0, 100, 100)
+    95: api main_return()
+    96: return
+}
+
+function s5cazj01 (frame=3, stmts=32) {
+     0: push "s5cazj01"
+     1: api map_delectTouchScript("s5cazj01")
+     2: push 38
+     3: push 532
+     4: push 3
+     5: push 12
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(38, 532, 3, 12, 1, 1)
+     9: push 38
+    10: push 533
+    11: push 5
+    12: push 12
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(38, 533, 5, 12, 1, 1)
+    16: push 38
+    17: push 534
+    18: push 3
+    19: push 21
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(38, 534, 3, 21, 0, 1)
+    23: push 38
+    24: push 535
+    25: push 5
+    26: push 21
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(38, 535, 5, 21, 0, 1)
+    30: api main_return()
+    31: return
+}
+
+function s5cazj02 (frame=3, stmts=25) {
+     0: push "s5cazj02"
+     1: api map_delectTouchScript("s5cazj02")
+     2: push 38
+     3: push 536
+     4: push 4
+     5: push 33
+     6: push 0
+     7: push 1
+     8: api map_addEnemy(38, 536, 4, 33, 0, 1)
+     9: push 38
+    10: push 537
+    11: push 3
+    12: push 35
+    13: push 0
+    14: push 1
+    15: api map_addEnemy(38, 537, 3, 35, 0, 1)
+    16: push 38
+    17: push 538
+    18: push 5
+    19: push 35
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(38, 538, 5, 35, 0, 1)
+    23: api main_return()
+    24: return
+}
+
+function s5cazj03 (frame=3, stmts=25) {
+     0: push "s5cazj03"
+     1: api map_delectTouchScript("s5cazj03")
+     2: push 38
+     3: push 539
+     4: push 2
+     5: push 52
+     6: push 0
+     7: push 1
+     8: api map_addEnemy(38, 539, 2, 52, 0, 1)
+     9: push 38
+    10: push 540
+    11: push 4
+    12: push 52
+    13: push 0
+    14: push 1
+    15: api map_addEnemy(38, 540, 4, 52, 0, 1)
+    16: push 38
+    17: push 541
+    18: push 6
+    19: push 52
+    20: push 0
+    21: push 1
+    22: api map_addEnemy(38, 541, 6, 52, 0, 1)
+    23: api main_return()
+    24: return
+}
+
+function s5cazj04 (frame=3, stmts=32) {
+     0: push "s5cazj04"
+     1: api map_delectTouchScript("s5cazj04")
+     2: push 34
+     3: push 542
+     4: push 31
+     5: push 59
+     6: push 0
+     7: push 1
+     8: api map_addEnemy(34, 542, 31, 59, 0, 1)
+     9: push 34
+    10: push 543
+    11: push 29
+    12: push 50
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(34, 543, 29, 50, 1, 1)
+    16: push 34
+    17: push 544
+    18: push 33
+    19: push 50
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(34, 544, 33, 50, 1, 1)
+    23: push 34
+    24: push 545
+    25: push 31
+    26: push 52
+    27: push 1
+    28: push 1
+    29: api map_addEnemy(34, 545, 31, 52, 1, 1)
+    30: api main_return()
+    31: return
+}
+
+function s5cazj05 (frame=3, stmts=46) {
+     0: push "s5cazj05"
+     1: api map_delectTouchScript("s5cazj05")
+     2: push 34
+     3: push 546
+     4: push 29
+     5: push 29
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(34, 546, 29, 29, 1, 1)
+     9: push 34
+    10: push 547
+    11: push 31
+    12: push 29
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(34, 547, 31, 29, 1, 1)
+    16: push 34
+    17: push 548
+    18: push 33
+    19: push 29
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(34, 548, 33, 29, 1, 1)
+    23: push 34
+    24: push 549
+    25: push 29
+    26: push 36
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(34, 549, 29, 36, 0, 1)
+    30: push 34
+    31: push 550
+    32: push 31
+    33: push 36
+    34: push 0
+    35: push 1
+    36: api map_addEnemy(34, 550, 31, 36, 0, 1)
+    37: push 34
+    38: push 551
+    39: push 33
+    40: push 36
+    41: push 0
+    42: push 1
+    43: api map_addEnemy(34, 551, 33, 36, 0, 1)
+    44: api main_return()
+    45: return
+}
+
+function s5cazj06 (frame=3, stmts=39) {
+     0: push "s5cazj06"
+     1: api map_delectTouchScript("s5cazj06")
+     2: push 34
+     3: push 552
+     4: push 29
+     5: push 6
+     6: push 1
+     7: push 1
+     8: api map_addEnemy(34, 552, 29, 6, 1, 1)
+     9: push 34
+    10: push 553
+    11: push 31
+    12: push 6
+    13: push 1
+    14: push 1
+    15: api map_addEnemy(34, 553, 31, 6, 1, 1)
+    16: push 34
+    17: push 554
+    18: push 33
+    19: push 6
+    20: push 1
+    21: push 1
+    22: api map_addEnemy(34, 554, 33, 6, 1, 1)
+    23: push 38
+    24: push 555
+    25: push 30
+    26: push 13
+    27: push 0
+    28: push 1
+    29: api map_addEnemy(38, 555, 30, 13, 0, 1)
+    30: push 38
+    31: push 556
+    32: push 32
+    33: push 13
+    34: push 0
+    35: push 1
+    36: api map_addEnemy(38, 556, 32, 13, 0, 1)
+    37: api main_return()
+    38: return
+}
+
+function s5cdzj01 (frame=3, stmts=48) {
+     0: push "s5cdzj01"
+     1: api map_delectTouchScript("s5cdzj01")
+     2: push 0
+     3: api map_setControl(0)
+     4: push "D9D8"
+     5: push 1
+     6: push 1
+     7: api map_setPlayerRoute("D9D8", 1, 1)
+     8: push 3
+     9: api map_setPlayerDir(3)
+    10: push "八歧大蛇：我们又见了！我知道，哪怕在地狱中我都想和你再战斗一次！上次你可以把我打败，但是现在呢！"
+    11: push 0
+    12: push 1
+    13: RB = pop()
+    14: RA = pop()
+    15: RA = RA - RB
+    16: push RA
+    17: push 4
+    18: api main_say("八歧大蛇：我们又见了！我知道，哪怕在地狱中我都想和你再战斗一次！上次你可以把我打败，但是现在呢！", 0, 1, RA, 4)
+    19: push 0
+    20: push 37
+    21: push 40
+    22: push 62
+    23: api map_setCamera(0, 37, 40, 62)
+    24: push 1
+    25: api map_isEnemyRun(1)
+    26: push 1
+    27: api map_setControl(1)
+    28: push 82
+    29: push 0
+    30: api map_getEnemyHp(82, 0)
+    31: push RC
+    32: RA = pop()
+    33: if (RA == 0) goto 46
+    34: push 82
+    35: api map_removeEnemy(82)
+    36: push 0
+    37: push 0
+    38: push 40
+    39: push 62
+    40: api map_setCamera(0, 0, 40, 62)
+    41: push 5
+    42: api map_removeBldg(5)
+    43: push 15
+    44: push 0
+    45: api map_setHintSite(15, 0)
+    46: api main_return()
+    47: return
+}
+

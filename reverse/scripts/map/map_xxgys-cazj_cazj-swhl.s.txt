@@ -1,0 +1,63 @@
+// /map/xxgys-cazj/cazj-swhl.s
+// stackSize=0
+
+function main (frame=3, stmts=57) {
+     0: push 9
+     1: api map_getMissionLabel(9)
+     2: push RC
+     3: push 70
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA == RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: push 9
+    11: api map_getMissionLabel(1, 9)
+    12: push RC
+    13: push 71
+    14: RB = pop()
+    15: RA = pop()
+    16: if (RA == RB) goto 19
+    17: push 0
+    18: goto 20
+    19: push 1
+    20: RB = pop()
+    21: RA = pop()
+    22: if (RA != 0) goto 26
+    23: if (RB != 0) goto 26
+    24: push 0
+    25: goto 27
+    26: push 1
+    27: RA = pop()
+    28: if (RA == 0) goto 43
+    29: push 1
+    30: api main_toEffect(1)
+    31: api main_clearScript()
+    32: push "/map/xxgys-swhl/swhl.ini"
+    33: api map_loadMap("/map/xxgys-swhl/swhl.ini")
+    34: push 20
+    35: push 7
+    36: push 0
+    37: api map_setPlayerTo(20, 7, 0)
+    38: push 2
+    39: api map_setPlayerDir(2)
+    40: push "/map/xxgys-swhl/xxgys-swhl.s"
+    41: api temp_loadMapScript("/map/xxgys-swhl/xxgys-swhl.s")
+    42: goto 56
+    43: push 1
+    44: api main_toEffect(1)
+    45: api main_clearScript()
+    46: push "/map/xxgys-mysck/mysck.ini"
+    47: api map_loadMap("/map/xxgys-mysck/mysck.ini")
+    48: push 30
+    49: push 37
+    50: push 0
+    51: api map_setPlayerTo(30, 37, 0)
+    52: push 0
+    53: api map_setPlayerDir(0)
+    54: push "/map/xxgys-mysck/xxgys-mysck.s"
+    55: api temp_loadMapScript("/map/xxgys-mysck/xxgys-mysck.s")
+    56: return
+}
+

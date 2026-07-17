@@ -1,0 +1,84 @@
+// /map/md-mxyd/md-mxyd.s
+// stackSize=0
+
+function main (frame=3, stmts=78) {
+     0: push "/music/ssdx.mid"
+     1: api main_loadMusic("/music/ssdx.mid")
+     2: push "墓穴甬道"
+     3: api map_showMapName("墓穴甬道")
+     4: push 16
+     5: push 112
+     6: push 0
+     7: api map_addArrowXY(16, 112, 0)
+     8: push 416
+     9: push 944
+    10: push 0
+    11: api map_addArrowXY(416, 944, 0)
+    12: api main_showMap()
+    13: push 0
+    14: api main_toEffect(0)
+    15: push 9
+    16: api map_getMissionLabel(9)
+    17: push RC
+    18: push 28
+    19: RB = pop()
+    20: RA = pop()
+    21: if (RA == RB) goto 24
+    22: push 0
+    23: goto 25
+    24: push 1
+    25: RA = pop()
+    26: if (RA == 0) goto 75
+    27: push 104
+    28: push "/npcpic/men.sprite"
+    29: push "/npcpic/men.png"
+    30: push "/map/md-mxyd/key.s"
+    31: push 400
+    32: push 846
+    33: push 0
+    34: push 846
+    35: api map_addBldg(104, "/npcpic/men.sprite", "/npcpic/men.png", "/map/md-mxyd/key.s", 400, 846, 0, 846)
+    36: push 75
+    37: api map_isHaveEnemy(75)
+    38: push RC
+    39: push 0
+    40: RB = pop()
+    41: RA = pop()
+    42: if (RA == RB) goto 45
+    43: push 0
+    44: goto 46
+    45: push 1
+    46: RA = pop()
+    47: if (RA == 0) goto 71
+    48: push 3
+    49: push 9
+    50: api main_getPropNum(3, 9)
+    51: push RC
+    52: push 0
+    53: RB = pop()
+    54: RA = pop()
+    55: if (RA == RB) goto 58
+    56: push 0
+    57: goto 59
+    58: push 1
+    59: RA = pop()
+    60: if (RA == 0) goto 71
+    61: push 55
+    62: push 75
+    63: push 63
+    64: push 36
+    65: push 2
+    66: push 0
+    67: api map_addEnemy(55, 75, 63, 36, 2, 0)
+    68: push 75
+    69: push 9
+    70: api map_setMissionEnemy(75, 9)
+    71: push "阿历克斯：神祗之路吗？难道就是这里？这里住的神品味可真差，弑神的感觉一定很爽！"
+    72: push 3
+    73: push 4
+    74: api main_say("阿历克斯：神祗之路吗？难道就是这里？这里住的神品味可真差，弑神的感觉一定很爽！", 3, 4)
+    75: push 1
+    76: api map_setControl(1)
+    77: return
+}
+

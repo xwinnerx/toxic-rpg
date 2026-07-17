@@ -1,0 +1,94 @@
+// /map/ys-xboss/rylkback.s
+// stackSize=0
+
+function main (frame=5, stmts=88) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 0
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push "/music/djys.mid"
+     7: api main_loadMusic(0, 0, "/music/djys.mid")
+     8: push "谜之庭院"
+     9: api map_showMapName("谜之庭院")
+    10: api main_showMap()
+    11: push 0
+    12: api main_toEffect(0)
+    13: push 1
+    14: api map_setControl(1)
+    15: push "谜之剑：主人，体验完毕。"
+    16: push 0
+    17: push 1
+    18: RB = pop()
+    19: RA = pop()
+    20: RA = RA - RB
+    21: push RA
+    22: push 4
+    23: api main_say("谜之剑：主人，体验完毕。", 0, 1, RA, 4)
+    24: sleep(500 ms)
+    25: push 45
+    26: push "/npcpic/csm.sprite"
+    27: push "/npcpic/csm.png"
+    28: push ""
+    29: push 8
+    30: push loc[3]
+    31: RB = pop()
+    32: RA = pop()
+    33: RA += RB
+    34: push RA
+    35: push 9
+    36: push loc[4]
+    37: RB = pop()
+    38: RA = pop()
+    39: RA += RB
+    40: push RA
+    41: push 1
+    42: api map_addNpc(45, "/npcpic/csm.sprite", "/npcpic/csm.png", "", 8, loc[3], RA, 9, loc[4], RA, 1)
+    43: push "/map/ys-xboss/back.s"
+    44: push loc[3]
+    45: push 7
+    46: RB = pop()
+    47: RA = pop()
+    48: RA += RB
+    49: push RA
+    50: push loc[4]
+    51: push 10
+    52: RB = pop()
+    53: RA = pop()
+    54: RA += RB
+    55: push RA
+    56: push loc[3]
+    57: push 8
+    58: RB = pop()
+    59: RA = pop()
+    60: RA += RB
+    61: push RA
+    62: push loc[4]
+    63: push 10
+    64: RB = pop()
+    65: RA = pop()
+    66: RA += RB
+    67: push RA
+    68: api map_addMoreScript("/map/ys-xboss/back.s", loc[3], 7, RA, loc[4], 10, RA, loc[3], 8, RA, loc[4], 10, RA)
+    69: push 76
+    70: push 2
+    71: api event_setLabel(76, 2)
+    72: push 9
+    73: push 1
+    74: api map_setMissionFinish(9, 1)
+    75: push "回去禀告士官长战况，看看还有什么任务！"
+    76: push 2000
+    77: push 500
+    78: push 0
+    79: api main_toCue("回去禀告士官长战况，看看还有什么任务！", 2000, 500, 0)
+    80: push 9
+    81: push 18
+    82: push "战士的怒火|士官长|回城禀告士官长，先遣队的情况"
+    83: api map_setMissionLabel(9, 18, "战士的怒火|士官长|回城禀告士官长，先遣队的情况")
+    84: push 9
+    85: push 4
+    86: api map_setMissionNpc(9, 4)
+    87: return
+}
+

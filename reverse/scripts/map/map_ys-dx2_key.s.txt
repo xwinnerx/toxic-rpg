@@ -1,0 +1,148 @@
+// /map/ys-dx2/key.s
+// stackSize=0
+
+function main (frame=3, stmts=142) {
+     0: push 3
+     1: push 6
+     2: api main_getPropNum(3, 6)
+     3: push RC
+     4: push 1
+     5: RB = pop()
+     6: RA = pop()
+     7: if (RA >= RB) goto 10
+     8: push 0
+     9: goto 11
+    10: push 1
+    11: push 3
+    12: push 7
+    13: api main_getPropNum(1, 3, 7)
+    14: push RC
+    15: push 1
+    16: RB = pop()
+    17: RA = pop()
+    18: if (RA >= RB) goto 21
+    19: push 0
+    20: goto 22
+    21: push 1
+    22: RB = pop()
+    23: RA = pop()
+    24: if (RA == 0) goto 28
+    25: if (RB == 0) goto 28
+    26: push 1
+    27: goto 29
+    28: push 0
+    29: RA = pop()
+    30: if (RA == 0) goto 97
+    31: push "失去金色钥匙和银色钥匙"
+    32: push 2000
+    33: push 500
+    34: push 0
+    35: api main_toCue("失去金色钥匙和银色钥匙", 2000, 500, 0)
+    36: push 36
+    37: push 1
+    38: api event_setLabel(36, 1)
+    39: push 101
+    40: push 0
+    41: push 1
+    42: api map_setBldgAction(101, 0, 1)
+    43: sleep(1000 ms)
+    44: push 101
+    45: api map_removeBldg(101)
+    46: push 3
+    47: push 6
+    48: push 1
+    49: api main_removeProp(3, 6, 1)
+    50: push 3
+    51: push 7
+    52: push 1
+    53: api main_removeProp(3, 7, 1)
+    54: push 4
+    55: push 31
+    56: push 25
+    57: push 32
+    58: push 3
+    59: push 1
+    60: api map_addEnemy(4, 31, 25, 32, 3, 1)
+    61: push 4
+    62: push 32
+    63: push 38
+    64: push 31
+    65: push 2
+    66: push 1
+    67: api map_addEnemy(4, 32, 38, 31, 2, 1)
+    68: push 7
+    69: push 33
+    70: push 32
+    71: push 35
+    72: push 0
+    73: push 1
+    74: api map_addEnemy(7, 33, 32, 35, 0, 1)
+    75: push 7
+    76: push 34
+    77: push 26
+    78: push 35
+    79: push 3
+    80: push 1
+    81: api map_addEnemy(7, 34, 26, 35, 3, 1)
+    82: push 7
+    83: push 35
+    84: push 31
+    85: push 37
+    86: push 0
+    87: push 1
+    88: api map_addEnemy(7, 35, 31, 37, 0, 1)
+    89: push 4
+    90: push 36
+    91: push 37
+    92: push 36
+    93: push 0
+    94: push 1
+    95: api map_addEnemy(4, 36, 37, 36, 0, 1)
+    96: goto 140
+    97: push 3
+    98: push 6
+    99: api main_getPropNum(3, 6)
+   100: push RC
+   101: push 1
+   102: RB = pop()
+   103: RA = pop()
+   104: if (RA == RB) goto 107
+   105: push 0
+   106: goto 108
+   107: push 1
+   108: RA = pop()
+   109: if (RA == 0) goto 116
+   110: push "您还需要一个银色钥匙才能开启此门"
+   111: push 2000
+   112: push 500
+   113: push 0
+   114: api main_toCue("您还需要一个银色钥匙才能开启此门", 2000, 500, 0)
+   115: goto 140
+   116: push 3
+   117: push 7
+   118: api main_getPropNum(3, 7)
+   119: push RC
+   120: push 1
+   121: RB = pop()
+   122: RA = pop()
+   123: if (RA == RB) goto 126
+   124: push 0
+   125: goto 127
+   126: push 1
+   127: RA = pop()
+   128: if (RA == 0) goto 135
+   129: push "您还需要一个金色钥匙才能开启此门"
+   130: push 2000
+   131: push 500
+   132: push 0
+   133: api main_toCue("您还需要一个金色钥匙才能开启此门", 2000, 500, 0)
+   134: goto 140
+   135: push "您需要一个金色钥匙和一个银色钥匙才能开启此门"
+   136: push 2000
+   137: push 500
+   138: push 0
+   139: api main_toCue("您需要一个金色钥匙和一个银色钥匙才能开启此门", 2000, 500, 0)
+   140: api main_return()
+   141: return
+}
+

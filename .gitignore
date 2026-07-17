@@ -1,0 +1,17 @@
+# Flutter / Dart build & tooling caches
+game/build/
+game/.dart_tool/
+game/.flutter-plugins
+game/.flutter-plugins-dependencies
+**/.dart_tool/
+**/build/
+
+# IDE / editor
+.idea/
+.vscode/
+*.iml
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,74 @@
+// /map/wcww/wcww-wc.s
+// stackSize=0
+
+function main (frame=3, stmts=68) {
+     0: push 72
+     1: api event_getLabel(72)
+     2: push RC
+     3: push 0
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA == RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 54
+    12: push 72
+    13: push 1
+    14: api event_setLabel(72, 1)
+    15: push "是否进入城内新手任务？"
+    16: push "是,否"
+    17: api main_toSelectSay("是否进入城内新手任务？", "是,否")
+    18: api main_getSelect()
+    19: push RC
+    20: push 0
+    21: RB = pop()
+    22: RA = pop()
+    23: if (RA == RB) goto 26
+    24: push 0
+    25: goto 27
+    26: push 1
+    27: RA = pop()
+    28: if (RA == 0) goto 30
+    29: goto 53
+    30: push 11
+    31: push 2
+    32: api event_setLabel(11, 2)
+    33: push 13
+    34: push 3
+    35: api event_setLabel(13, 3)
+    36: push 72
+    37: push 2
+    38: api event_setLabel(72, 2)
+    39: push 74
+    40: push 1
+    41: api event_setLabel(74, 1)
+    42: push 12
+    43: push 7
+    44: api event_setLabel(12, 7)
+    45: push 9
+    46: push "主线任务"
+    47: push "跟随士官长，前往装备店。"
+    48: api map_addMission(9, "主线任务", "跟随士官长，前往装备店。")
+    49: push 9
+    50: push 11
+    51: push "新手报到|无|去王城门口找士官长。"
+    52: api map_setMissionLabel(9, 11, "新手报到|无|去王城门口找士官长。")
+    53: goto 54
+    54: api main_clearScript()
+    55: push 1
+    56: api main_toEffect(1)
+    57: push "/map/wc/wc.ini"
+    58: api map_loadMap("/map/wc/wc.ini")
+    59: push 14
+    60: push 41
+    61: push 0
+    62: api map_setPlayerTo(14, 41, 0)
+    63: push 0
+    64: api map_setPlayerDir(0)
+    65: push "/map/wc/wc1.s"
+    66: api temp_loadMapScript("/map/wc/wc1.s")
+    67: return
+}
+

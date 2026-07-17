@@ -1,0 +1,707 @@
+// /map/md-gdmc/md-gdmc.s
+// stackSize=0
+
+function main (frame=5, stmts=692) {
+     0: push "/music/gdmc.mid"
+     1: api main_loadMusic("/music/gdmc.mid")
+     2: push "古代墓场"
+     3: api map_showMapName("古代墓场")
+     4: push 16
+     5: push 66
+     6: push 0
+     7: api map_addArrowXY(16, 66, 0)
+     8: push 0
+     9: push 10
+    10: push 59
+    11: push 59
+    12: api map_setCamera(0, 10, 59, 59)
+    13: api main_showMap()
+    14: push 0
+    15: api main_toEffect(0)
+    16: push 1
+    17: api map_setControl(1)
+    18: push 9
+    19: api map_getMissionLabel(9)
+    20: push RC
+    21: push 23
+    22: RB = pop()
+    23: RA = pop()
+    24: if (RA == RB) goto 27
+    25: push 0
+    26: goto 28
+    27: push 1
+    28: RA = pop()
+    29: if (RA == 0) goto 448
+    30: push 41
+    31: api event_getLabel(41)
+    32: push RC
+    33: push 0
+    34: RB = pop()
+    35: RA = pop()
+    36: if (RA == RB) goto 39
+    37: push 0
+    38: goto 40
+    39: push 1
+    40: RA = pop()
+    41: if (RA == 0) goto 210
+    42: push 6
+    43: api event_getLabel(6)
+    44: push RC
+    45: push 0
+    46: RB = pop()
+    47: RA = pop()
+    48: if (RA == RB) goto 51
+    49: push 0
+    50: goto 52
+    51: push 1
+    52: RA = pop()
+    53: if (RA == 0) goto 72
+    54: push 6
+    55: push 1
+    56: api event_setLabel(6, 1)
+    57: push 41
+    58: push 1
+    59: api event_setLabel(41, 1)
+    60: push "士兵处的第一关所有任务已取消"
+    61: push 2000
+    62: push 500
+    63: push 0
+    64: api main_toCue("士兵处的第一关所有任务已取消", 2000, 500, 0)
+    65: push 0
+    66: call func#1(0)
+    67: push 1
+    68: call func#1(1)
+    69: push 2
+    70: call func#1(2)
+    71: goto 210
+    72: push 30
+    73: api event_getLabel(30)
+    74: push RC
+    75: push 1
+    76: RB = pop()
+    77: RA = pop()
+    78: if (RA == RB) goto 81
+    79: push 0
+    80: goto 82
+    81: push 1
+    82: RA = pop()
+    83: if (RA == 0) goto 102
+    84: push 6
+    85: push 1
+    86: api event_setLabel(6, 1)
+    87: push 41
+    88: push 1
+    89: api event_setLabel(41, 1)
+    90: push "“遗失的武器”任务无法完成，已删除"
+    91: push 2000
+    92: push 500
+    93: push 0
+    94: api main_toCue("“遗失的武器”任务无法完成，已删除", 2000, 500, 0)
+    95: push 0
+    96: call func#1(0)
+    97: push 1
+    98: call func#1(1)
+    99: push 2
+   100: call func#1(2)
+   101: goto 210
+   102: push 31
+   103: api event_getLabel(31)
+   104: push RC
+   105: push 1
+   106: RB = pop()
+   107: RA = pop()
+   108: if (RA == RB) goto 111
+   109: push 0
+   110: goto 112
+   111: push 1
+   112: RA = pop()
+   113: if (RA == 0) goto 130
+   114: push 6
+   115: push 1
+   116: api event_setLabel(6, 1)
+   117: push 41
+   118: push 1
+   119: api event_setLabel(41, 1)
+   120: push "士兵处的“兄长失踪”任务已取消"
+   121: push 2000
+   122: push 500
+   123: push 0
+   124: api main_toCue("士兵处的“兄长失踪”任务已取消", 2000, 500, 0)
+   125: push 1
+   126: call func#1(1)
+   127: push 2
+   128: call func#1(2)
+   129: goto 210
+   130: push 31
+   131: api event_getLabel(31)
+   132: push RC
+   133: push 2
+   134: RB = pop()
+   135: RA = pop()
+   136: if (RA == RB) goto 139
+   137: push 0
+   138: goto 140
+   139: push 1
+   140: RA = pop()
+   141: if (RA == 0) goto 158
+   142: push 6
+   143: push 1
+   144: api event_setLabel(6, 1)
+   145: push 41
+   146: push 1
+   147: api event_setLabel(41, 1)
+   148: push "“兄长失踪”任务无法完成，已删除"
+   149: push 2000
+   150: push 500
+   151: push 0
+   152: api main_toCue("“兄长失踪”任务无法完成，已删除", 2000, 500, 0)
+   153: push 1
+   154: call func#1(1)
+   155: push 2
+   156: call func#1(2)
+   157: goto 210
+   158: push 32
+   159: api event_getLabel(32)
+   160: push RC
+   161: push 1
+   162: RB = pop()
+   163: RA = pop()
+   164: if (RA == RB) goto 167
+   165: push 0
+   166: goto 168
+   167: push 1
+   168: RA = pop()
+   169: if (RA == 0) goto 184
+   170: push 6
+   171: push 1
+   172: api event_setLabel(6, 1)
+   173: push 41
+   174: push 1
+   175: api event_setLabel(41, 1)
+   176: push "士兵处的“兄长失踪（续）”任务已取消"
+   177: push 2000
+   178: push 500
+   179: push 0
+   180: api main_toCue("士兵处的“兄长失踪（续）”任务已取消", 2000, 500, 0)
+   181: push 2
+   182: call func#1(2)
+   183: goto 210
+   184: push 32
+   185: api event_getLabel(32)
+   186: push RC
+   187: push 2
+   188: RB = pop()
+   189: RA = pop()
+   190: if (RA == RB) goto 193
+   191: push 0
+   192: goto 194
+   193: push 1
+   194: RA = pop()
+   195: if (RA == 0) goto 210
+   196: push 6
+   197: push 1
+   198: api event_setLabel(6, 1)
+   199: push 41
+   200: push 1
+   201: api event_setLabel(41, 1)
+   202: push "“兄长失踪（续）”任务无法完成，已删除"
+   203: push 2000
+   204: push 500
+   205: push 0
+   206: api main_toCue("“兄长失踪（续）”任务无法完成，已删除", 2000, 500, 0)
+   207: push 2
+   208: call func#1(2)
+   209: goto 210
+   210: push 3
+   211: push 5
+   212: api main_getPropNum(3, 5)
+   213: push RC
+   214: RA = pop()
+   215: loc[3] = RA
+   216: push 0
+   217: RA = pop()
+   218: loc[4] = RA
+   219: push 72
+   220: api map_isHaveEnemy(RC, 0, 72)
+   221: push RC
+   222: push 0
+   223: RB = pop()
+   224: RA = pop()
+   225: if (RA == RB) goto 228
+   226: push 0
+   227: goto 229
+   228: push 1
+   229: RA = pop()
+   230: if (RA == 0) goto 255
+   231: push loc[3]
+   232: push 0
+   233: RB = pop()
+   234: RA = pop()
+   235: if (RA == RB) goto 238
+   236: push 0
+   237: goto 239
+   238: push 1
+   239: RA = pop()
+   240: if (RA == 0) goto 254
+   241: push 1
+   242: RA = pop()
+   243: loc[4] = RA
+   244: push 56
+   245: push 72
+   246: push 11
+   247: push 51
+   248: push 0
+   249: push 1
+   250: api map_addEnemy(1, 56, 72, 11, 51, 0, 1)
+   251: push 72
+   252: push 5
+   253: api map_setMissionEnemy(72, 5)
+   254: goto 258
+   255: push 1
+   256: RA = pop()
+   257: loc[4] = RA
+   258: push 73
+   259: api map_isHaveEnemy(1, 73)
+   260: push RC
+   261: push 0
+   262: RB = pop()
+   263: RA = pop()
+   264: if (RA == RB) goto 267
+   265: push 0
+   266: goto 268
+   267: push 1
+   268: RA = pop()
+   269: if (RA == 0) goto 338
+   270: push loc[3]
+   271: push 0
+   272: RB = pop()
+   273: RA = pop()
+   274: if (RA == RB) goto 277
+   275: push 0
+   276: goto 278
+   277: push 1
+   278: push loc[3]
+   279: push 1
+   280: RB = pop()
+   281: RA = pop()
+   282: if (RA == RB) goto 285
+   283: push 0
+   284: goto 286
+   285: push 1
+   286: push loc[4]
+   287: push 0
+   288: RB = pop()
+   289: RA = pop()
+   290: if (RA == RB) goto 293
+   291: push 0
+   292: goto 294
+   293: push 1
+   294: RB = pop()
+   295: RA = pop()
+   296: if (RA == 0) goto 300
+   297: if (RB == 0) goto 300
+   298: push 1
+   299: goto 301
+   300: push 0
+   301: RB = pop()
+   302: RA = pop()
+   303: if (RA != 0) goto 307
+   304: if (RB != 0) goto 307
+   305: push 0
+   306: goto 308
+   307: push 1
+   308: RA = pop()
+   309: if (RA == 0) goto 337
+   310: push loc[4]
+   311: push 0
+   312: RB = pop()
+   313: RA = pop()
+   314: if (RA == RB) goto 317
+   315: push 0
+   316: goto 318
+   317: push 1
+   318: RA = pop()
+   319: if (RA == 0) goto 324
+   320: push 1
+   321: RA = pop()
+   322: loc[4] = RA
+   323: goto 327
+   324: push 2
+   325: RA = pop()
+   326: loc[4] = RA
+   327: push 56
+   328: push 73
+   329: push 49
+   330: push 53
+   331: push 0
+   332: push 1
+   333: api map_addEnemy(2, 56, 73, 49, 53, 0, 1)
+   334: push 73
+   335: push 5
+   336: api map_setMissionEnemy(73, 5)
+   337: goto 355
+   338: push loc[4]
+   339: push 0
+   340: RB = pop()
+   341: RA = pop()
+   342: if (RA == RB) goto 345
+   343: push 0
+   344: goto 346
+   345: push 1
+   346: RA = pop()
+   347: if (RA == 0) goto 352
+   348: push 1
+   349: RA = pop()
+   350: loc[4] = RA
+   351: goto 355
+   352: push 2
+   353: RA = pop()
+   354: loc[4] = RA
+   355: push 74
+   356: api map_isHaveEnemy(2, 74)
+   357: push RC
+   358: push 0
+   359: RB = pop()
+   360: RA = pop()
+   361: if (RA == RB) goto 364
+   362: push 0
+   363: goto 365
+   364: push 1
+   365: RA = pop()
+   366: if (RA == 0) goto 447
+   367: push loc[3]
+   368: push 0
+   369: RB = pop()
+   370: RA = pop()
+   371: if (RA == RB) goto 374
+   372: push 0
+   373: goto 375
+   374: push 1
+   375: push loc[3]
+   376: push 1
+   377: RB = pop()
+   378: RA = pop()
+   379: if (RA == RB) goto 382
+   380: push 0
+   381: goto 383
+   382: push 1
+   383: push loc[4]
+   384: push 1
+   385: RB = pop()
+   386: RA = pop()
+   387: if (RA <= RB) goto 390
+   388: push 0
+   389: goto 391
+   390: push 1
+   391: RB = pop()
+   392: RA = pop()
+   393: if (RA == 0) goto 397
+   394: if (RB == 0) goto 397
+   395: push 1
+   396: goto 398
+   397: push 0
+   398: RB = pop()
+   399: RA = pop()
+   400: if (RA != 0) goto 404
+   401: if (RB != 0) goto 404
+   402: push 0
+   403: goto 405
+   404: push 1
+   405: push loc[3]
+   406: push 2
+   407: RB = pop()
+   408: RA = pop()
+   409: if (RA == RB) goto 412
+   410: push 0
+   411: goto 413
+   412: push 1
+   413: push loc[4]
+   414: push 0
+   415: RB = pop()
+   416: RA = pop()
+   417: if (RA == RB) goto 420
+   418: push 0
+   419: goto 421
+   420: push 1
+   421: RB = pop()
+   422: RA = pop()
+   423: if (RA == 0) goto 427
+   424: if (RB == 0) goto 427
+   425: push 1
+   426: goto 428
+   427: push 0
+   428: RB = pop()
+   429: RA = pop()
+   430: if (RA != 0) goto 434
+   431: if (RB != 0) goto 434
+   432: push 0
+   433: goto 435
+   434: push 1
+   435: RA = pop()
+   436: if (RA == 0) goto 447
+   437: push 56
+   438: push 74
+   439: push 50
+   440: push 15
+   441: push 1
+   442: push 1
+   443: api map_addEnemy(56, 74, 50, 15, 1, 1)
+   444: push 74
+   445: push 5
+   446: api map_setMissionEnemy(74, 5)
+   447: goto 691
+   448: push 9
+   449: api map_getMissionLabel(9)
+   450: push RC
+   451: push 26
+   452: RB = pop()
+   453: RA = pop()
+   454: if (RA >= RB) goto 457
+   455: push 0
+   456: goto 458
+   457: push 1
+   458: RA = pop()
+   459: if (RA == 0) goto 691
+   460: push 9
+   461: api map_getMissionLabel(9)
+   462: push RC
+   463: push 26
+   464: RB = pop()
+   465: RA = pop()
+   466: if (RA == RB) goto 469
+   467: push 0
+   468: goto 470
+   469: push 1
+   470: RA = pop()
+   471: if (RA == 0) goto 479
+   472: push "/map/md-gdmc/volume.s"
+   473: push 5
+   474: push 20
+   475: push 18
+   476: push 20
+   477: api map_addMoreScript("/map/md-gdmc/volume.s", 5, 20, 18, 20)
+   478: goto 531
+   479: push 9
+   480: api map_getMissionLabel(9)
+   481: push RC
+   482: push 28
+   483: RB = pop()
+   484: RA = pop()
+   485: if (RA >= RB) goto 488
+   486: push 0
+   487: goto 489
+   488: push 1
+   489: RA = pop()
+   490: if (RA == 0) goto 531
+   491: push 59
+   492: push "/npcpic/csm.sprite"
+   493: push "/npcpic/csm.png"
+   494: push ""
+   495: push 36
+   496: push 45
+   497: push 1
+   498: api map_addNpc(59, "/npcpic/csm.sprite", "/npcpic/csm.png", "", 36, 45, 1)
+   499: push "/map/md-gdmc/take.s"
+   500: push 35
+   501: push 45
+   502: push 37
+   503: push 45
+   504: api map_addMoreScript("/map/md-gdmc/take.s", 35, 45, 37, 45)
+   505: push 9
+   506: api map_getMissionLabel(9)
+   507: push RC
+   508: push 37
+   509: RB = pop()
+   510: RA = pop()
+   511: if (RA >= RB) goto 514
+   512: push 0
+   513: goto 515
+   514: push 1
+   515: RA = pop()
+   516: if (RA == 0) goto 531
+   517: push 97
+   518: push "/npcpic/csm.sprite"
+   519: push "/npcpic/csm.png"
+   520: push ""
+   521: push 20
+   522: push 25
+   523: push 1
+   524: api map_addNpc(97, "/npcpic/csm.sprite", "/npcpic/csm.png", "", 20, 25, 1)
+   525: push "/map/wc/back.s"
+   526: push 19
+   527: push 26
+   528: push 21
+   529: push 26
+   530: api map_addMoreScript("/map/wc/back.s", 19, 26, 21, 26)
+   531: push 50
+   532: push "/npcpic/stfw.sprite"
+   533: push "/npcpic/stfw.png"
+   534: push ""
+   535: push 24
+   536: push 26
+   537: push 1
+   538: api map_addNpc(50, "/npcpic/stfw.sprite", "/npcpic/stfw.png", "", 24, 26, 1)
+   539: push 51
+   540: push "/npcpic/stfw.sprite"
+   541: push "/npcpic/stfw.png"
+   542: push ""
+   543: push 12
+   544: push 49
+   545: push 1
+   546: api map_addNpc(51, "/npcpic/stfw.sprite", "/npcpic/stfw.png", "", 12, 49, 1)
+   547: push 52
+   548: push "/npcpic/stfw.sprite"
+   549: push "/npcpic/stfw.png"
+   550: push ""
+   551: push 32
+   552: push 45
+   553: push 1
+   554: api map_addNpc(52, "/npcpic/stfw.sprite", "/npcpic/stfw.png", "", 32, 45, 1)
+   555: push 53
+   556: push "/npcpic/stfw.sprite"
+   557: push "/npcpic/stfw.png"
+   558: push ""
+   559: push 50
+   560: push 53
+   561: push 1
+   562: api map_addNpc(53, "/npcpic/stfw.sprite", "/npcpic/stfw.png", "", 50, 53, 1)
+   563: push 54
+   564: push "/npcpic/stfw.sprite"
+   565: push "/npcpic/stfw.png"
+   566: push ""
+   567: push 48
+   568: push 19
+   569: push 1
+   570: api map_addNpc(54, "/npcpic/stfw.sprite", "/npcpic/stfw.png", "", 48, 19, 1)
+   571: push 56
+   572: api event_getLabel(56)
+   573: push RC
+   574: push 0
+   575: RB = pop()
+   576: RA = pop()
+   577: if (RA == RB) goto 580
+   578: push 0
+   579: goto 581
+   580: push 1
+   581: RA = pop()
+   582: if (RA == 0) goto 590
+   583: push "/map/md-gdmc/ten.s"
+   584: push 22
+   585: push 25
+   586: push 26
+   587: push 28
+   588: api map_addMoreScript("/map/md-gdmc/ten.s", 22, 25, 26, 28)
+   589: goto 595
+   590: push 2
+   591: push 0
+   592: push 0
+   593: push 50
+   594: api map_setNpcCartoon(2, 0, 0, 50)
+   595: push 57
+   596: api event_getLabel(57)
+   597: push RC
+   598: push 0
+   599: RB = pop()
+   600: RA = pop()
+   601: if (RA == RB) goto 604
+   602: push 0
+   603: goto 605
+   604: push 1
+   605: RA = pop()
+   606: if (RA == 0) goto 614
+   607: push "/map/md-gdmc/ten1.s"
+   608: push 10
+   609: push 47
+   610: push 14
+   611: push 51
+   612: api map_addMoreScript("/map/md-gdmc/ten1.s", 10, 47, 14, 51)
+   613: goto 619
+   614: push 2
+   615: push 0
+   616: push 0
+   617: push 51
+   618: api map_setNpcCartoon(2, 0, 0, 51)
+   619: push 58
+   620: api event_getLabel(58)
+   621: push RC
+   622: push 0
+   623: RB = pop()
+   624: RA = pop()
+   625: if (RA == RB) goto 628
+   626: push 0
+   627: goto 629
+   628: push 1
+   629: RA = pop()
+   630: if (RA == 0) goto 638
+   631: push "/map/md-gdmc/ten2.s"
+   632: push 30
+   633: push 43
+   634: push 34
+   635: push 47
+   636: api map_addMoreScript("/map/md-gdmc/ten2.s", 30, 43, 34, 47)
+   637: goto 643
+   638: push 2
+   639: push 0
+   640: push 0
+   641: push 52
+   642: api map_setNpcCartoon(2, 0, 0, 52)
+   643: push 59
+   644: api event_getLabel(59)
+   645: push RC
+   646: push 0
+   647: RB = pop()
+   648: RA = pop()
+   649: if (RA == RB) goto 652
+   650: push 0
+   651: goto 653
+   652: push 1
+   653: RA = pop()
+   654: if (RA == 0) goto 662
+   655: push "/map/md-gdmc/ten3.s"
+   656: push 48
+   657: push 51
+   658: push 52
+   659: push 55
+   660: api map_addMoreScript("/map/md-gdmc/ten3.s", 48, 51, 52, 55)
+   661: goto 667
+   662: push 2
+   663: push 0
+   664: push 0
+   665: push 53
+   666: api map_setNpcCartoon(2, 0, 0, 53)
+   667: push 60
+   668: api event_getLabel(60)
+   669: push RC
+   670: push 0
+   671: RB = pop()
+   672: RA = pop()
+   673: if (RA == RB) goto 676
+   674: push 0
+   675: goto 677
+   676: push 1
+   677: RA = pop()
+   678: if (RA == 0) goto 686
+   679: push "/map/md-gdmc/ten4.s"
+   680: push 46
+   681: push 17
+   682: push 50
+   683: push 21
+   684: api map_addMoreScript("/map/md-gdmc/ten4.s", 46, 17, 50, 21)
+   685: goto 691
+   686: push 2
+   687: push 0
+   688: push 0
+   689: push 54
+   690: api map_setNpcCartoon(2, 0, 0, 54)
+   691: return
+}
+
+function cancelmission (frame=4, stmts=6) {
+     0: loc[3] = pop()
+     1: push loc[3]
+     2: api map_setOnlyMission(loc[3])
+     3: push loc[3]
+     4: api map_removeMission(loc[3])
+     5: return
+}
+

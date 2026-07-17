@@ -1,0 +1,246 @@
+// /map/yhs-lhzj/yhs-lhzj.s
+// stackSize=0
+
+function main (frame=5, stmts=240) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 0
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push "/music/bns.mid"
+     7: api main_loadMusic(0, 0, "/music/bns.mid")
+     8: push "轮回之间"
+     9: api map_showMapName("轮回之间")
+    10: push 0
+    11: api map_setIsSave(0)
+    12: push 43
+    13: push 467
+    14: push 14
+    15: push 11
+    16: push 1
+    17: push 0
+    18: api map_addEnemy(43, 467, 14, 11, 1, 0)
+    19: api main_showMap()
+    20: push 0
+    21: api main_toEffect(0)
+    22: push 1
+    23: api map_setControl(1)
+    24: push 0
+    25: api map_isEnemyRun(0)
+    26: push 9
+    27: api map_getMissionLabel(9)
+    28: push RC
+    29: push 52
+    30: RB = pop()
+    31: RA = pop()
+    32: if (RA == RB) goto 35
+    33: push 0
+    34: goto 36
+    35: push 1
+    36: RA = pop()
+    37: if (RA == 0) goto 69
+    38: push 9
+    39: push 53
+    40: push "最后的营救|士官长|杀死独狼，救出帕尔教授"
+    41: api map_setMissionLabel(9, 53, "最后的营救|士官长|杀死独狼，救出帕尔教授")
+    42: push "八歧大蛇：欢迎来到轮回之房！阿历克斯，我已经在这里等候多时！放心，帕尔那个老东西现在还活得很好！作为奖励，赠送一条关于一个女孩的消息！"
+    43: push 0
+    44: push 1
+    45: RB = pop()
+    46: RA = pop()
+    47: RA = RA - RB
+    48: push RA
+    49: push 4
+    50: api main_say("八歧大蛇：欢迎来到轮回之房！阿历克斯，我已经在这里等候多时！放心，帕尔那个老东西现在还活得很好！作为奖励，赠送一条关于一个女孩的消息！", 0, 1, RA, 4)
+    51: push "八歧大蛇：你们的公主已经被送到吸血鬼要塞了！！！黑夜仪式就要开始了！"
+    52: push 0
+    53: push 1
+    54: RB = pop()
+    55: RA = pop()
+    56: RA = RA - RB
+    57: push RA
+    58: push 4
+    59: api main_say("八歧大蛇：你们的公主已经被送到吸血鬼要塞了！！！黑夜仪式就要开始了！", 0, 1, RA, 4)
+    60: push "八歧大蛇：想要救公主吗？杀掉我就可以，不过很困难的哦！"
+    61: push 0
+    62: push 1
+    63: RB = pop()
+    64: RA = pop()
+    65: RA = RA - RB
+    66: push RA
+    67: push 4
+    68: api main_say("八歧大蛇：想要救公主吗？杀掉我就可以，不过很困难的哦！", 0, 1, RA, 4)
+    69: push 1
+    70: api map_isEnemyRun(1)
+    71: push 43
+    72: push 0
+    73: api map_getEnemyHp(43, 0)
+    74: push RC
+    75: RA = pop()
+    76: if (RA == 0) goto 184
+    77: push 9
+    78: api map_getMissionLabel(9)
+    79: push RC
+    80: push 53
+    81: RB = pop()
+    82: RA = pop()
+    83: if (RA == RB) goto 86
+    84: push 0
+    85: goto 87
+    86: push 1
+    87: RA = pop()
+    88: if (RA == 0) goto 184
+    89: push "八歧大蛇：这……这就是死亡的感觉吧！死亡的感觉是那么的熟悉……"
+    90: push 0
+    91: push 1
+    92: RB = pop()
+    93: RA = pop()
+    94: RA = RA - RB
+    95: push RA
+    96: push 4
+    97: api main_say("八歧大蛇：这……这就是死亡的感觉吧！死亡的感觉是那么的熟悉……", 0, 1, RA, 4)
+    98: push 0
+    99: api map_setControl(0)
+   100: push 1
+   101: push 1
+   102: push 160
+   103: push 5
+   104: api map_setBlackScreen(1, 1, 160, 5)
+   105: push 22
+   106: push 12
+   107: push 0
+   108: api map_setPlayerTo(22, 12, 0)
+   109: push 0
+   110: api map_setPlayerDir(0)
+   111: api map_hideEnemy()
+   112: push 1
+   113: push 0
+   114: push 160
+   115: push 5
+   116: api map_setBlackScreen(1, 0, 160, 5)
+   117: push 115
+   118: push "/npcpic/wsxs.sprite"
+   119: push "/npcpic/wsxs.png"
+   120: push ""
+   121: push 344
+   122: push 128
+   123: push 2
+   124: push 128
+   125: api map_addBldg(115, "/npcpic/wsxs.sprite", "/npcpic/wsxs.png", "", 344, 128, 2, 128)
+   126: push 115
+   127: push 2
+   128: push 0
+   129: api map_setBldgAction(115, 2, 0)
+   130: push 90
+   131: push "/npcpic/ldy.sprite"
+   132: push "/npcpic/ldy.png"
+   133: push "/npc/npc_ldy.s"
+   134: push loc[3]
+   135: push 21
+   136: RB = pop()
+   137: RA = pop()
+   138: RA += RB
+   139: push RA
+   140: push loc[4]
+   141: push 7
+   142: RB = pop()
+   143: RA = pop()
+   144: RA += RB
+   145: push RA
+   146: push 2
+   147: api map_addNpc(90, "/npcpic/ldy.sprite", "/npcpic/ldy.png", "/npc/npc_ldy.s", loc[3], 21, RA, loc[4], 7, RA, 2)
+   148: push "猎兵团长：我是东方猎兵团的团长，因为追求力量而迷失了自我！被邪恶的大蛇所控制，我再次对于我们做出这些违背武士道的事情我深表歉意！"
+   149: push 0
+   150: push 1
+   151: RB = pop()
+   152: RA = pop()
+   153: RA = RA - RB
+   154: push RA
+   155: push 4
+   156: api main_say("猎兵团长：我是东方猎兵团的团长，因为追求力量而迷失了自我！被邪恶的大蛇所控制，我再次对于我们做出这些违背武士道的事情我深表歉意！", 0, 1, RA, 4)
+   157: push "猎兵团长：再见勇士，我们还会再见面的！"
+   158: push 90
+   159: push 4
+   160: api main_say("猎兵团长：再见勇士，我们还会再见面的！", 90, 4)
+   161: push 115
+   162: push 0
+   163: push 1
+   164: api map_setBldgAction(115, 0, 1)
+   165: sleep(200 ms)
+   166: push 115
+   167: api map_removeBldg(115)
+   168: push "帕尔教授：阿历克斯，我现在没事！我们现在必须马上回去，因为公主要遭遇不测！"
+   169: push 90
+   170: push 4
+   171: api main_say("帕尔教授：阿历克斯，我现在没事！我们现在必须马上回去，因为公主要遭遇不测！", 90, 4)
+   172: push 9
+   173: push 54
+   174: push "最后的营救|士官长|回城通知士官长"
+   175: api map_setMissionLabel(9, 54, "最后的营救|士官长|回城通知士官长")
+   176: push 9
+   177: push 4
+   178: api map_setMissionNpc(9, 4)
+   179: push 0
+   180: push 18
+   181: api event_setLabel(0, 18)
+   182: push 1
+   183: api map_setControl(1)
+   184: push 92
+   185: push "/npcpic/dbox.sprite"
+   186: push "/npcpic/dbox.png"
+   187: push 288
+   188: push 220
+   189: api map_addBossBox(92, "/npcpic/dbox.sprite", "/npcpic/dbox.png", 288, 220)
+   190: push 750
+   191: api map_addBossMoney(750)
+   192: push 2
+   193: push 500
+   194: push 3
+   195: push 400
+   196: push 4
+   197: push 300
+   198: push 11
+   199: push 500
+   200: push 12
+   201: push 400
+   202: push 13
+   203: push 400
+   204: push 17
+   205: push 500
+   206: push 7
+   207: api map_addBossPhysic(2, 500, 3, 400, 4, 300, 11, 500, 12, 400, 13, 400, 17, 500, 7)
+   208: push 37
+   209: push 240
+   210: push 38
+   211: push 190
+   212: push 39
+   213: push 150
+   214: push 3
+   215: api map_addBossWeapon(37, 240, 38, 190, 39, 150, 3)
+   216: push 36
+   217: push 170
+   218: push 37
+   219: push 140
+   220: push 38
+   221: push 130
+   222: push 3
+   223: api map_addBossRecovery(36, 170, 37, 140, 38, 130, 3)
+   224: sleep(2000 ms)
+   225: push 88
+   226: push "/npcpic/csm.sprite"
+   227: push "/npcpic/csm.png"
+   228: push ""
+   229: push 23
+   230: push 6
+   231: push 1
+   232: api map_addNpc(88, "/npcpic/csm.sprite", "/npcpic/csm.png", "", 23, 6, 1)
+   233: push "/map/wc/back.s"
+   234: push 22
+   235: push 7
+   236: push 24
+   237: push 7
+   238: api map_addMoreScript("/map/wc/back.s", 22, 7, 24, 7)
+   239: return
+}
+

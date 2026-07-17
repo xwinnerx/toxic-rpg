@@ -1,0 +1,23 @@
+// /map/emd-lxzl/lxzl-jlcx.s
+// stackSize=0
+
+function main (frame=3, stmts=17) {
+     0: push 1
+     1: api main_toEffect(1)
+     2: api main_clearScript()
+     3: push 36
+     4: push 8
+     5: api map_saveEvent(36, 8)
+     6: push "/map/emd-jlcx/jlcx.ini"
+     7: api map_loadMap("/map/emd-jlcx/jlcx.ini")
+     8: push 15
+     9: push 11
+    10: push 0
+    11: api map_setPlayerTo(15, 11, 0)
+    12: push 1
+    13: api map_setPlayerDir(1)
+    14: push "/map/emd-jlcx/emd-jlcx.s"
+    15: api temp_loadMapScript("/map/emd-jlcx/emd-jlcx.s")
+    16: return
+}
+

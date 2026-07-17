@@ -1,0 +1,20 @@
+// /map/yhs-slzf/slzf-xg.s
+// stackSize=0
+
+function main (frame=3, stmts=14) {
+     0: push 3
+     1: api main_toEffect(3)
+     2: api main_clearScript()
+     3: push "/map/yhs-xg/xg.ini"
+     4: api map_loadMap("/map/yhs-xg/xg.ini")
+     5: push 35
+     6: push 2
+     7: push 0
+     8: api map_setPlayerTo(35, 2, 0)
+     9: push 1
+    10: api map_setPlayerDir(1)
+    11: push "/map/yhs-xg/yhs-xg.s"
+    12: api temp_loadMapScript("/map/yhs-xg/yhs-xg.s")
+    13: return
+}
+

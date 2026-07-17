@@ -1,0 +1,43 @@
+// /map/md-wzcx/md-wzcx.s
+// stackSize=0
+
+function main (frame=3, stmts=37) {
+     0: push "/music/ssdx.mid"
+     1: api main_loadMusic("/music/ssdx.mid")
+     2: push "亡者巢穴"
+     3: api map_showMapName("亡者巢穴")
+     4: push 176
+     5: push 16
+     6: push 0
+     7: api map_addArrowXY(176, 16, 0)
+     8: push 50
+     9: push "/npcpic/lt.sprite"
+    10: push "/npcpic/lt.png"
+    11: push ""
+    12: push 8
+    13: push 44
+    14: push 2
+    15: api map_addNpc(50, "/npcpic/lt.sprite", "/npcpic/lt.png", "", 8, 44, 2)
+    16: push 50
+    17: push 0
+    18: api map_setNpcLayout(50, 0)
+    19: push "/map/md-wzcx/wzcx-nhzt.s"
+    20: push 7
+    21: push 43
+    22: push 9
+    23: push 44
+    24: api map_addMoreScript("/map/md-wzcx/wzcx-nhzt.s", 7, 43, 9, 44)
+    25: push "s3slzf06"
+    26: push 6
+    27: push 43
+    28: push 10
+    29: push 45
+    30: api map_addTouchScript("s3slzf06", 6, 43, 10, 45)
+    31: api main_showMap()
+    32: push 0
+    33: api main_toEffect(0)
+    34: push 1
+    35: api map_setControl(1)
+    36: return
+}
+

@@ -1,0 +1,20 @@
+// /gamess/begin.s
+// stackSize=0
+
+function main (frame=3, stmts=14) {
+     0: api main_toLogo()
+     1: push 0
+     2: push 0
+     3: push 0
+     4: api main_setLogoBgColor(0, 0, 0)
+     5: push "/logoSecond.sprite"
+     6: push "/logoSecond.png"
+     7: push 1001
+     8: api main_addSpriteLogo("/logoSecond.sprite", "/logoSecond.png", 1001)
+     9: push 1002
+    10: api main_addMusicLogo(1002)
+    11: push "/gamess/mainmenu.s"
+    12: api main_toMenu("/gamess/mainmenu.s")
+    13: return
+}
+

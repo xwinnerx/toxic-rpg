@@ -1,0 +1,450 @@
+// /map/md-sshl/back.s
+// stackSize=0
+
+function main (frame=5, stmts=444) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 5
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push "/music/wc.mid"
+     7: api main_loadMusic(0, 5, "/music/wc.mid")
+     8: push 4
+     9: push "/npcpic/sgz.sprite"
+    10: push "/npcpic/sgz.png"
+    11: push "/npc/npc_sgz.s"
+    12: push loc[3]
+    13: push 18
+    14: RB = pop()
+    15: RA = pop()
+    16: RA += RB
+    17: push RA
+    18: push loc[4]
+    19: push 1
+    20: RB = pop()
+    21: RA = pop()
+    22: RA = RA - RB
+    23: push RA
+    24: push 1
+    25: api map_addNpc(4, "/npcpic/sgz.sprite", "/npcpic/sgz.png", "/npc/npc_sgz.s", loc[3], 18, RA, loc[4], 1, RA, 1)
+    26: push 26
+    27: push "/npcpic/cq.sprite"
+    28: push "/npcpic/cq.png"
+    29: push ""
+    30: push loc[3]
+    31: push 18
+    32: RB = pop()
+    33: RA = pop()
+    34: RA += RB
+    35: push RA
+    36: push 16
+    37: RB = pop()
+    38: RA = pop()
+    39: RA *= RB
+    40: push RA
+    41: push 0
+    42: push 0
+    43: push 0
+    44: api map_addBldg(26, "/npcpic/cq.sprite", "/npcpic/cq.png", "", loc[3], 18, RA, 16, RA, 0, 0, 0)
+    45: push 27
+    46: push "/npcpic/cq.sprite"
+    47: push "/npcpic/cq.png"
+    48: push ""
+    49: push 0
+    50: push 2
+    51: RB = pop()
+    52: RA = pop()
+    53: RA = RA - RB
+    54: push RA
+    55: push 16
+    56: RB = pop()
+    57: RA = pop()
+    58: RA *= RB
+    59: push RA
+    60: push 2
+    61: RB = pop()
+    62: RA = pop()
+    63: RA += RB
+    64: push RA
+    65: push 0
+    66: push 1
+    67: push 0
+    68: api map_addBldg(27, "/npcpic/cq.sprite", "/npcpic/cq.png", "", 0, 2, RA, 16, RA, 2, RA, 0, 1, 0)
+    69: push 28
+    70: push "/npcpic/cq.sprite"
+    71: push "/npcpic/cq.png"
+    72: push ""
+    73: push loc[3]
+    74: push 34
+    75: RB = pop()
+    76: RA = pop()
+    77: RA += RB
+    78: push RA
+    79: push 16
+    80: RB = pop()
+    81: RA = pop()
+    82: RA *= RB
+    83: push RA
+    84: push 0
+    85: push 1
+    86: push 0
+    87: api map_addBldg(28, "/npcpic/cq.sprite", "/npcpic/cq.png", "", loc[3], 34, RA, 16, RA, 0, 1, 0)
+    88: push 29
+    89: push "/npcpic/shibing.sprite"
+    90: push "/npcpic/shibing.png"
+    91: push "/npc/npc_gdhw.s"
+    92: push loc[3]
+    93: push 15
+    94: RB = pop()
+    95: RA = pop()
+    96: RA += RB
+    97: push RA
+    98: push loc[4]
+    99: push 1
+   100: RB = pop()
+   101: RA = pop()
+   102: RA += RB
+   103: push RA
+   104: push 1
+   105: api map_addNpc(29, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "/npc/npc_gdhw.s", loc[3], 15, RA, loc[4], 1, RA, 1)
+   106: push 30
+   107: push "/npcpic/shibing.sprite"
+   108: push "/npcpic/shibing.png"
+   109: push "/npc/npc_gdhw.s"
+   110: push loc[3]
+   111: push 21
+   112: RB = pop()
+   113: RA = pop()
+   114: RA += RB
+   115: push RA
+   116: push loc[4]
+   117: push 1
+   118: RB = pop()
+   119: RA = pop()
+   120: RA += RB
+   121: push RA
+   122: push 1
+   123: api map_addNpc(30, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "/npc/npc_gdhw.s", loc[3], 21, RA, loc[4], 1, RA, 1)
+   124: push 40
+   125: push "/npcpic/pq.sprite"
+   126: push "/npcpic/pq.png"
+   127: push ""
+   128: push loc[3]
+   129: push 19
+   130: RB = pop()
+   131: RA = pop()
+   132: RA += RB
+   133: push RA
+   134: push loc[4]
+   135: push 13
+   136: RB = pop()
+   137: RA = pop()
+   138: RA += RB
+   139: push RA
+   140: push 1
+   141: api map_addNpc(40, "/npcpic/pq.sprite", "/npcpic/pq.png", "", loc[3], 19, RA, loc[4], 13, RA, 1)
+   142: push 9
+   143: api map_getMissionLabel(9)
+   144: push RC
+   145: push 79
+   146: RB = pop()
+   147: RA = pop()
+   148: if (RA >= RB) goto 151
+   149: push 0
+   150: goto 152
+   151: push 1
+   152: RA = pop()
+   153: if (RA == 0) goto 349
+   154: push 29
+   155: api map_removeNpc(29)
+   156: push 30
+   157: api map_removeNpc(30)
+   158: push 4
+   159: api map_removeNpc(4)
+   160: push 41
+   161: push "/npcpic/shibing.sprite"
+   162: push "/npcpic/shibing.png"
+   163: push "/npc/npc_gdhw.s"
+   164: push loc[3]
+   165: push 15
+   166: RB = pop()
+   167: RA = pop()
+   168: RA += RB
+   169: push RA
+   170: push loc[4]
+   171: push 1
+   172: RB = pop()
+   173: RA = pop()
+   174: RA += RB
+   175: push RA
+   176: push 3
+   177: api map_addNpc(41, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "/npc/npc_gdhw.s", loc[3], 15, RA, loc[4], 1, RA, 3)
+   178: push 42
+   179: push "/npcpic/shibing.sprite"
+   180: push "/npcpic/shibing.png"
+   181: push "/npc/npc_gdhw.s"
+   182: push loc[3]
+   183: push 21
+   184: RB = pop()
+   185: RA = pop()
+   186: RA += RB
+   187: push RA
+   188: push loc[4]
+   189: push 1
+   190: RB = pop()
+   191: RA = pop()
+   192: RA += RB
+   193: push RA
+   194: push 2
+   195: api map_addNpc(42, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "/npc/npc_gdhw.s", loc[3], 21, RA, loc[4], 1, RA, 2)
+   196: push 43
+   197: push "/npcpic/shibing.sprite"
+   198: push "/npcpic/shibing.png"
+   199: push "/npc/npc_gdhw.s"
+   200: push loc[3]
+   201: push 15
+   202: RB = pop()
+   203: RA = pop()
+   204: RA += RB
+   205: push RA
+   206: push loc[4]
+   207: push 3
+   208: RB = pop()
+   209: RA = pop()
+   210: RA += RB
+   211: push RA
+   212: push 3
+   213: api map_addNpc(43, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "/npc/npc_gdhw.s", loc[3], 15, RA, loc[4], 3, RA, 3)
+   214: push 44
+   215: push "/npcpic/shibing.sprite"
+   216: push "/npcpic/shibing.png"
+   217: push "/npc/npc_gdhw.s"
+   218: push loc[3]
+   219: push 21
+   220: RB = pop()
+   221: RA = pop()
+   222: RA += RB
+   223: push RA
+   224: push loc[4]
+   225: push 3
+   226: RB = pop()
+   227: RA = pop()
+   228: RA += RB
+   229: push RA
+   230: push 2
+   231: api map_addNpc(44, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "/npc/npc_gdhw.s", loc[3], 21, RA, loc[4], 3, RA, 2)
+   232: push 45
+   233: push "/npcpic/shibing.sprite"
+   234: push "/npcpic/shibing.png"
+   235: push "/npc/npc_gdhw.s"
+   236: push loc[3]
+   237: push 15
+   238: RB = pop()
+   239: RA = pop()
+   240: RA += RB
+   241: push RA
+   242: push loc[4]
+   243: push 5
+   244: RB = pop()
+   245: RA = pop()
+   246: RA += RB
+   247: push RA
+   248: push 3
+   249: api map_addNpc(45, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "/npc/npc_gdhw.s", loc[3], 15, RA, loc[4], 5, RA, 3)
+   250: push 46
+   251: push "/npcpic/shibing.sprite"
+   252: push "/npcpic/shibing.png"
+   253: push "/npc/npc_gdhw.s"
+   254: push loc[3]
+   255: push 21
+   256: RB = pop()
+   257: RA = pop()
+   258: RA += RB
+   259: push RA
+   260: push loc[4]
+   261: push 5
+   262: RB = pop()
+   263: RA = pop()
+   264: RA += RB
+   265: push RA
+   266: push 2
+   267: api map_addNpc(46, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "/npc/npc_gdhw.s", loc[3], 21, RA, loc[4], 5, RA, 2)
+   268: push 47
+   269: push "/npcpic/shibing.sprite"
+   270: push "/npcpic/shibing.png"
+   271: push "/npc/npc_gdhw.s"
+   272: push loc[3]
+   273: push 13
+   274: RB = pop()
+   275: RA = pop()
+   276: RA += RB
+   277: push RA
+   278: push loc[4]
+   279: push 6
+   280: RB = pop()
+   281: RA = pop()
+   282: RA += RB
+   283: push RA
+   284: push 1
+   285: api map_addNpc(47, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "/npc/npc_gdhw.s", loc[3], 13, RA, loc[4], 6, RA, 1)
+   286: push 48
+   287: push "/npcpic/shibing.sprite"
+   288: push "/npcpic/shibing.png"
+   289: push "/npc/npc_gdhw.s"
+   290: push loc[3]
+   291: push 23
+   292: RB = pop()
+   293: RA = pop()
+   294: RA += RB
+   295: push RA
+   296: push loc[4]
+   297: push 5
+   298: RB = pop()
+   299: RA = pop()
+   300: RA += RB
+   301: push RA
+   302: push 1
+   303: api map_addNpc(48, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "/npc/npc_gdhw.s", loc[3], 23, RA, loc[4], 5, RA, 1)
+   304: push 49
+   305: push "/npcpic/shibing.sprite"
+   306: push "/npcpic/shibing.png"
+   307: push "/npc/npc_gdhw.s"
+   308: push loc[3]
+   309: push 11
+   310: RB = pop()
+   311: RA = pop()
+   312: RA += RB
+   313: push RA
+   314: push loc[4]
+   315: push 7
+   316: RB = pop()
+   317: RA = pop()
+   318: RA += RB
+   319: push RA
+   320: push 1
+   321: api map_addNpc(49, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "/npc/npc_gdhw.s", loc[3], 11, RA, loc[4], 7, RA, 1)
+   322: push 50
+   323: push "/npcpic/shibing.sprite"
+   324: push "/npcpic/shibing.png"
+   325: push "/npc/npc_gdhw.s"
+   326: push loc[3]
+   327: push 26
+   328: RB = pop()
+   329: RA = pop()
+   330: RA += RB
+   331: push RA
+   332: push loc[4]
+   333: push 5
+   334: RB = pop()
+   335: RA = pop()
+   336: RA += RB
+   337: push RA
+   338: push 1
+   339: api map_addNpc(50, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "/npc/npc_gdhw.s", loc[3], 26, RA, loc[4], 5, RA, 1)
+   340: push 126
+   341: push "/gongzhu.sprite"
+   342: push "/gongzhu.png"
+   343: push ""
+   344: push 312
+   345: push 96
+   346: push 0
+   347: push 1998
+   348: api map_addBldg(126, "/gongzhu.sprite", "/gongzhu.png", "", 312, 96, 0, 1998)
+   349: push 18
+   350: push 4
+   351: api map_setToView(18, 4)
+   352: api main_showMap()
+   353: push 0
+   354: api main_toEffect(0)
+   355: push 0
+   356: api map_setControl(0)
+   357: sleep(2000 ms)
+   358: push 9
+   359: api map_getMissionLabel(9)
+   360: push RC
+   361: push 33
+   362: RB = pop()
+   363: RA = pop()
+   364: if (RA == RB) goto 367
+   365: push 0
+   366: goto 368
+   367: push 1
+   368: RA = pop()
+   369: if (RA == 0) goto 420
+   370: push "魔尊：遗忘吧！遗忘掉那些不愉快的事情，遗忘掉悲伤的事情吧！梦中的世界是美好的！"
+   371: push 0
+   372: push 1
+   373: RB = pop()
+   374: RA = pop()
+   375: RA = RA - RB
+   376: push RA
+   377: push 4
+   378: api main_say("魔尊：遗忘吧！遗忘掉那些不愉快的事情，遗忘掉悲伤的事情吧！梦中的世界是美好的！", 0, 1, RA, 4)
+   379: push 4
+   380: push 0
+   381: api map_setNpcLook(4, 0)
+   382: push 29
+   383: push 0
+   384: api map_setNpcLook(29, 0)
+   385: push 30
+   386: push 0
+   387: api map_setNpcLook(30, 0)
+   388: push "000000"
+   389: push 20
+   390: api map_playFlash("000000", 20)
+   391: sleep(1000 ms)
+   392: push 4
+   393: api map_closeNpcLook(4)
+   394: push 29
+   395: api map_closeNpcLook(29)
+   396: push 30
+   397: api map_closeNpcLook(30)
+   398: push 1
+   399: push 1
+   400: push 160
+   401: push 5
+   402: api map_setBlackScreen(1, 1, 160, 5)
+   403: api main_clearScript()
+   404: push "/map/wc/wc.ini"
+   405: api map_loadMap("/map/wc/wc.ini")
+   406: push 1
+   407: api map_setPlayerAlive(1)
+   408: push 24
+   409: push 41
+   410: push 0
+   411: api map_setPlayerTo(24, 41, 0)
+   412: push 2
+   413: api map_setPlayerDir(2)
+   414: push 18
+   415: push 2
+   416: api event_setLabel(18, 2)
+   417: push "/map/wc/wc1.s"
+   418: api temp_loadMapScript("/map/wc/wc1.s")
+   419: goto 443
+   420: push "帝国的危机似乎暂时解除了！但是如果没有抓到士官长这一切都没有结束！谁知道和平又会持续多久！不过，只要黑暗势力存在，那么勇者也会出现！"
+   421: push 0
+   422: push 1
+   423: RB = pop()
+   424: RA = pop()
+   425: RA = RA - RB
+   426: push RA
+   427: push 4
+   428: api main_say("帝国的危机似乎暂时解除了！但是如果没有抓到士官长这一切都没有结束！谁知道和平又会持续多久！不过，只要黑暗势力存在，那么勇者也会出现！", 0, 1, RA, 4)
+   429: push 1
+   430: push 1
+   431: push 160
+   432: push 5
+   433: api map_setBlackScreen(1, 1, 160, 5)
+   434: push "/start.sprite"
+   435: push "/start.png"
+   436: push ""
+   437: push "我们的故事暂时告一段落/n放心，故事还将继续/n总有一天/n大陆上的黑暗势力/n会消亡殆尽/n圣光与你同在"
+   438: push "策划/n /n阿博/n甄天伦/n /n程序/n /n宋文龙/n /n美术/n /n朱飞/n朱航/n冉聪/n /n脚本/n /n孟祥星/n /n测试/n /n谢群峰/n刘春媛/n高丹/n /n制作/n /n寿恺/n  /n  /n  /n  /n  "
+   439: push 3
+   440: api main_setOver("/start.sprite", "/start.png", "", "我们的故事暂时告一段落/n放心，故事还将继续/n总有一天/n大陆上的黑暗势力/n会消亡殆尽/n圣光与你同在", "策划/n /n阿博/n甄天伦/n /n程序/n /n宋文龙/n /n美术/n /n朱飞/n朱航/n冉聪/n /n脚本/n /n孟祥星/n /n测试/n /n谢群峰/n刘春媛/n高丹/n /n制作/n /n寿恺/n  /n  /n  /n  /n  ", 3)
+   441: push "/gamess/mainmenu.s"
+   442: api main_toMenu("/gamess/mainmenu.s")
+   443: return
+}
+

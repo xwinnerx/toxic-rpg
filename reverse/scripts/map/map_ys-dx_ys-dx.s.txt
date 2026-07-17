@@ -1,0 +1,301 @@
+// /map/ys-dx/ys-dx.s
+// stackSize=0
+
+function main (frame=5, stmts=295) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 0
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push "/music/djys.mid"
+     7: api main_loadMusic(0, 0, "/music/djys.mid")
+     8: push "地下遗迹一"
+     9: api map_showMapName("地下遗迹一")
+    10: push 1
+    11: api map_setPlayerAlive(1)
+    12: push 41
+    13: push "/npcpic/lt.sprite"
+    14: push "/npcpic/lt.png"
+    15: push ""
+    16: push 8
+    17: push loc[3]
+    18: RB = pop()
+    19: RA = pop()
+    20: RA += RB
+    21: push RA
+    22: push 44
+    23: push loc[4]
+    24: RB = pop()
+    25: RA = pop()
+    26: RA += RB
+    27: push RA
+    28: push 1
+    29: api map_addNpc(41, "/npcpic/lt.sprite", "/npcpic/lt.png", "", 8, loc[3], RA, 44, loc[4], RA, 1)
+    30: push 42
+    31: push "/npcpic/lt.sprite"
+    32: push "/npcpic/lt.png"
+    33: push ""
+    34: push 46
+    35: push loc[3]
+    36: RB = pop()
+    37: RA = pop()
+    38: RA += RB
+    39: push RA
+    40: push 5
+    41: push loc[4]
+    42: RB = pop()
+    43: RA = pop()
+    44: RA += RB
+    45: push RA
+    46: push 2
+    47: api map_addNpc(42, "/npcpic/lt.sprite", "/npcpic/lt.png", "", 46, loc[3], RA, 5, loc[4], RA, 2)
+    48: push 38
+    49: api event_getLabel(38)
+    50: push RC
+    51: push 0
+    52: RB = pop()
+    53: RA = pop()
+    54: if (RA == RB) goto 57
+    55: push 0
+    56: goto 58
+    57: push 1
+    58: RA = pop()
+    59: if (RA == 0) goto 78
+    60: push 66
+    61: push "/npcpic/txj.sprite"
+    62: push "/npcpic/txj.png"
+    63: push "/npc/npc_smr.s"
+    64: push loc[3]
+    65: push 14
+    66: RB = pop()
+    67: RA = pop()
+    68: RA += RB
+    69: push RA
+    70: push loc[4]
+    71: push 42
+    72: RB = pop()
+    73: RA = pop()
+    74: RA += RB
+    75: push RA
+    76: push 2
+    77: api map_addNpc(66, "/npcpic/txj.sprite", "/npcpic/txj.png", "/npc/npc_smr.s", loc[3], 14, RA, loc[4], 42, RA, 2)
+    78: push 52
+    79: push 14
+    80: push 12
+    81: push 7
+    82: push 1
+    83: push 0
+    84: api map_addEnemy(52, 14, 12, 7, 1, 0)
+    85: push 14
+    86: push 7
+    87: push 0
+    88: push 10
+    89: api map_setMachinery(14, 7, 0, 10)
+    90: push 52
+    91: push 15
+    92: push 18
+    93: push 9
+    94: push 1
+    95: push 0
+    96: api map_addEnemy(52, 15, 18, 9, 1, 0)
+    97: push 15
+    98: push 7
+    99: push 0
+   100: push 10
+   101: api map_setMachinery(15, 7, 0, 10)
+   102: push 52
+   103: push 16
+   104: push 26
+   105: push 10
+   106: push 1
+   107: push 0
+   108: api map_addEnemy(52, 16, 26, 10, 1, 0)
+   109: push 16
+   110: push 7
+   111: push 2
+   112: push 10
+   113: api map_setMachinery(16, 7, 2, 10)
+   114: push 52
+   115: push 17
+   116: push 35
+   117: push 9
+   118: push 1
+   119: push 0
+   120: api map_addEnemy(52, 17, 35, 9, 1, 0)
+   121: push 17
+   122: push 7
+   123: push 0
+   124: push 10
+   125: api map_setMachinery(17, 7, 0, 10)
+   126: push 52
+   127: push 18
+   128: push 11
+   129: push 15
+   130: push 1
+   131: push 0
+   132: api map_addEnemy(52, 18, 11, 15, 1, 0)
+   133: push 18
+   134: push 7
+   135: push 2
+   136: push 10
+   137: api map_setMachinery(18, 7, 2, 10)
+   138: push 52
+   139: push 19
+   140: push 11
+   141: push 27
+   142: push 1
+   143: push 0
+   144: api map_addEnemy(52, 19, 11, 27, 1, 0)
+   145: push 19
+   146: push 7
+   147: push 0
+   148: push 10
+   149: api map_setMachinery(19, 7, 0, 10)
+   150: push 52
+   151: push 20
+   152: push 42
+   153: push 24
+   154: push 1
+   155: push 0
+   156: api map_addEnemy(52, 20, 42, 24, 1, 0)
+   157: push 20
+   158: push 7
+   159: push 2
+   160: push 10
+   161: api map_setMachinery(20, 7, 2, 10)
+   162: push 52
+   163: push 21
+   164: push 42
+   165: push 36
+   166: push 1
+   167: push 0
+   168: api map_addEnemy(52, 21, 42, 36, 1, 0)
+   169: push 21
+   170: push 7
+   171: push 0
+   172: push 10
+   173: api map_setMachinery(21, 7, 0, 10)
+   174: push 52
+   175: push 22
+   176: push 35
+   177: push 45
+   178: push 1
+   179: push 0
+   180: api map_addEnemy(52, 22, 35, 45, 1, 0)
+   181: push 22
+   182: push 7
+   183: push 3
+   184: push 10
+   185: api map_setMachinery(22, 7, 3, 10)
+   186: push 52
+   187: push 23
+   188: push 28
+   189: push 48
+   190: push 1
+   191: push 0
+   192: api map_addEnemy(52, 23, 28, 48, 1, 0)
+   193: push 23
+   194: push 7
+   195: push 1
+   196: push 10
+   197: api map_setMachinery(23, 7, 1, 10)
+   198: push "/map/ys-dx/dx-xboss.s"
+   199: push loc[3]
+   200: push 8
+   201: RB = pop()
+   202: RA = pop()
+   203: RA += RB
+   204: push RA
+   205: push loc[4]
+   206: push 43
+   207: RB = pop()
+   208: RA = pop()
+   209: RA += RB
+   210: push RA
+   211: push loc[3]
+   212: push 8
+   213: RB = pop()
+   214: RA = pop()
+   215: RA += RB
+   216: push RA
+   217: push loc[4]
+   218: push 44
+   219: RB = pop()
+   220: RA = pop()
+   221: RA += RB
+   222: push RA
+   223: api map_addMoreScript("/map/ys-dx/dx-xboss.s", loc[3], 8, RA, loc[4], 43, RA, loc[3], 8, RA, loc[4], 44, RA)
+   224: push "/map/ys-dx/dx-dx2.s"
+   225: push loc[3]
+   226: push 46
+   227: RB = pop()
+   228: RA = pop()
+   229: RA += RB
+   230: push RA
+   231: push loc[4]
+   232: push 4
+   233: RB = pop()
+   234: RA = pop()
+   235: RA += RB
+   236: push RA
+   237: push loc[3]
+   238: push 47
+   239: RB = pop()
+   240: RA = pop()
+   241: RA += RB
+   242: push RA
+   243: push loc[4]
+   244: push 5
+   245: RB = pop()
+   246: RA = pop()
+   247: RA += RB
+   248: push RA
+   249: api map_addMoreScript("/map/ys-dx/dx-dx2.s", loc[3], 46, RA, loc[4], 4, RA, loc[3], 47, RA, loc[4], 5, RA)
+   250: push 41
+   251: push 1
+   252: api map_setNpcLayout(41, 1)
+   253: push 42
+   254: push 0
+   255: api map_setNpcLayout(42, 0)
+   256: api main_showMap()
+   257: push 2
+   258: api main_toEffect(2)
+   259: push 38
+   260: api event_getLabel(38)
+   261: push RC
+   262: push 0
+   263: RB = pop()
+   264: RA = pop()
+   265: if (RA == RB) goto 268
+   266: push 0
+   267: goto 269
+   268: push 1
+   269: RA = pop()
+   270: if (RA == 0) goto 292
+   271: push 0
+   272: api map_setControl(0)
+   273: push 38
+   274: push 1
+   275: api event_setLabel(38, 1)
+   276: push 9
+   277: push 1
+   278: api map_setMissionFinish(9, 1)
+   279: push "探索古代遗迹能否查到公主的消息"
+   280: push 2000
+   281: push 500
+   282: push 0
+   283: api main_toCue("探索古代遗迹能否查到公主的消息", 2000, 500, 0)
+   284: push "U1R2"
+   285: push 1
+   286: push 1
+   287: api map_setPlayerRoute("U1R2", 1, 1)
+   288: push "宝藏猎人：又一个勇敢的战士来到这里！我是宝藏猎人，徘徊于各大地下城里面！搜集上古时期的宝藏，前面散发出太过强大的黑暗魔法！小心一点，我相信以后我们还会再见面的！"
+   289: push 66
+   290: push 4
+   291: api main_say("宝藏猎人：又一个勇敢的战士来到这里！我是宝藏猎人，徘徊于各大地下城里面！搜集上古时期的宝藏，前面散发出太过强大的黑暗魔法！小心一点，我相信以后我们还会再见面的！", 66, 4)
+   292: push 1
+   293: api map_setControl(1)
+   294: return
+}
+

@@ -1,0 +1,23 @@
+// /map/xxgys-mysck/mysck-cdzj.s
+// stackSize=0
+
+function main (frame=3, stmts=17) {
+     0: push 1
+     1: api main_toEffect(1)
+     2: api main_clearScript()
+     3: push 10
+     4: push 36
+     5: api map_saveEvent(10, 36)
+     6: push "/map/xxgys-cdzj/cdzj.ini"
+     7: api map_loadMap("/map/xxgys-cdzj/cdzj.ini")
+     8: push 15
+     9: push 2
+    10: push 0
+    11: api map_setPlayerTo(15, 2, 0)
+    12: push 1
+    13: api map_setPlayerDir(1)
+    14: push "/map/xxgys-cdzj/xxgys-cdzj.s"
+    15: api temp_loadMapScript("/map/xxgys-cdzj/xxgys-cdzj.s")
+    16: return
+}
+

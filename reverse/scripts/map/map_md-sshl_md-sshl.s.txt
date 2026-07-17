@@ -1,0 +1,124 @@
+// /map/md-sshl/md-sshl.s
+// stackSize=0
+
+function main (frame=3, stmts=118) {
+     0: push "/music/ssdx.mid"
+     1: api main_loadMusic("/music/ssdx.mid")
+     2: push "死神回廊"
+     3: api map_showMapName("死神回廊")
+     4: push 0
+     5: api map_setIsSave(0)
+     6: push 42
+     7: push 116
+     8: push 26
+     9: push 16
+    10: push 1
+    11: push 0
+    12: api map_addEnemy(42, 116, 26, 16, 1, 0)
+    13: push 0
+    14: api map_isEnemyRun(0)
+    15: api main_showMap()
+    16: push 0
+    17: api main_toEffect(0)
+    18: push 0
+    19: api map_setBossAiLevel(0)
+    20: push 9
+    21: api map_getMissionLabel(9)
+    22: push RC
+    23: push 32
+    24: RB = pop()
+    25: RA = pop()
+    26: if (RA == RB) goto 29
+    27: push 0
+    28: goto 30
+    29: push 1
+    30: RA = pop()
+    31: if (RA == 0) goto 50
+    32: push "执行者：我相信我们已经见过面！不过那几次都是间接的，现在我们是面对面对话！天启骑士团，上层执行者NO.0前来赐教！"
+    33: push 0
+    34: push 1
+    35: RB = pop()
+    36: RA = pop()
+    37: RA = RA - RB
+    38: push RA
+    39: push 4
+    40: api main_say("执行者：我相信我们已经见过面！不过那几次都是间接的，现在我们是面对面对话！天启骑士团，上层执行者NO.0前来赐教！", 0, 1, RA, 4)
+    41: push "阿历克斯：错错错错！你不是赐教，你应该说前来被砍！因为你的脑袋，我砍定啦！"
+    42: push 0
+    43: push 1
+    44: RB = pop()
+    45: RA = pop()
+    46: RA = RA - RB
+    47: push RA
+    48: push 4
+    49: api main_say("阿历克斯：错错错错！你不是赐教，你应该说前来被砍！因为你的脑袋，我砍定啦！", 0, 1, RA, 4)
+    50: push 1
+    51: api map_setControl(1)
+    52: push 1
+    53: api map_isEnemyRun(1)
+    54: push 42
+    55: push 50
+    56: api map_getEnemyHp(42, 50)
+    57: push RC
+    58: RA = pop()
+    59: if (RA == 0) goto 117
+    60: push 0
+    61: api map_isEnemyRun(0)
+    62: push 0
+    63: api map_setControl(0)
+    64: push 9
+    65: api map_getMissionLabel(9)
+    66: push RC
+    67: push 32
+    68: RB = pop()
+    69: RA = pop()
+    70: if (RA == RB) goto 73
+    71: push 0
+    72: goto 74
+    73: push 1
+    74: RA = pop()
+    75: if (RA == 0) goto 85
+    76: push "魔尊：恩……很久没有这么战斗了！虽然你的战斗技巧不错，但是熟练不够！如果把那些耍帅的招数扔掉，也许你会有可能杀掉我！"
+    77: push 0
+    78: push 1
+    79: RB = pop()
+    80: RA = pop()
+    81: RA = RA - RB
+    82: push RA
+    83: push 4
+    84: api main_say("魔尊：恩……很久没有这么战斗了！虽然你的战斗技巧不错，但是熟练不够！如果把那些耍帅的招数扔掉，也许你会有可能杀掉我！", 0, 1, RA, 4)
+    85: push "000000"
+    86: push 10
+    87: api map_playFlash("000000", 10)
+    88: push 26
+    89: api map_setPlayerAction(26)
+    90: push 1
+    91: api map_isEnemyRun(1)
+    92: push 42
+    93: push 0
+    94: api map_bossCartoon(42, 0)
+    95: push 0
+    96: api map_isEnemyRun(0)
+    97: push 9
+    98: push 33
+    99: push "未知领域|无|继续寻找公主的下落！"
+   100: api map_setMissionLabel(9, 33, "未知领域|无|继续寻找公主的下落！")
+   101: push 55
+   102: push 1
+   103: api event_setLabel(55, 1)
+   104: sleep(500 ms)
+   105: push 1
+   106: push 1
+   107: push 160
+   108: push 5
+   109: api map_setBlackScreen(1, 1, 160, 5)
+   110: api main_clearScript()
+   111: push "/map/wc/wc.ini"
+   112: api map_loadMap("/map/wc/wc.ini")
+   113: push 0
+   114: api map_setPlayerAlive(0)
+   115: push "/map/md-sshl/back.s"
+   116: api temp_loadMapScript("/map/md-sshl/back.s")
+   117: return
+}
+

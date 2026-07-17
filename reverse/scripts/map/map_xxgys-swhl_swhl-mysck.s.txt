@@ -1,0 +1,38 @@
+// /map/xxgys-swhl/swhl-mysck.s
+// stackSize=0
+
+function main (frame=3, stmts=32) {
+     0: api map_getNowEnemyNum()
+     1: push RC
+     2: push 0
+     3: RB = pop()
+     4: RA = pop()
+     5: if (RA == RB) goto 8
+     6: push 0
+     7: goto 9
+     8: push 1
+     9: RA = pop()
+    10: if (RA == 0) goto 25
+    11: push 1
+    12: api main_toEffect(1)
+    13: api main_clearScript()
+    14: push "/map/xxgys-mysck/mysck.ini"
+    15: api map_loadMap("/map/xxgys-mysck/mysck.ini")
+    16: push 30
+    17: push 37
+    18: push 0
+    19: api map_setPlayerTo(30, 37, 0)
+    20: push 0
+    21: api map_setPlayerDir(0)
+    22: push "/map/xxgys-mysck/xxgys-mysck.s"
+    23: api temp_loadMapScript("/map/xxgys-mysck/xxgys-mysck.s")
+    24: goto 31
+    25: push "请先杀死当前敌人"
+    26: push 2000
+    27: push 500
+    28: push 0
+    29: api main_toCue("请先杀死当前敌人", 2000, 500, 0)
+    30: api main_return()
+    31: return
+}
+

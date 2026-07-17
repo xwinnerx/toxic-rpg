@@ -1,0 +1,190 @@
+import 'dart:io';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/services.dart' show FontLoader;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:toxic_rpg/formats/blay.dart';
+import 'package:toxic_rpg/formats/bobj.dart';
+import 'package:toxic_rpg/formats/bset.dart';
+import 'package:toxic_rpg/formats/sprite.dart';
+import 'package:toxic_rpg/game/book_scene.dart';
+import 'package:toxic_rpg/game/sprite_renderer.dart';
+import 'package:toxic_rpg/i18n/prologue_ru.dart';
+
+// Renders BookScene frames to PNGs offline (headless), independent of the flaky
+// browser preview. Inspect the PNGs in the scratchpad dir. NOT a pass/fail test —
+// a visual-proof generator: `flutter test test/render_golden.dart`.
+const _root = '..';
+const _outDir =
+    r'C:\Users\devpx\AppData\Local\Temp\claude\C--Users-devpx-workspace-toxic-rpg\a0359452-61fa-4657-b1b3-857a54c5d524\scratchpad';
+
+const _lore = [
+  '战争一直存在/n随着大陆上/n第一批人类的出现而出现/n人类与动物的战争/n人类与人类的战争/n人类与恶魔的战争/n帝国曾经拥有光一样的辉煌/n当时这一切都外表/n光鲜的外表下是恐怖的诅咒',
+  '诅咒/n一个让人不寒而栗的词语/n掺杂者黑暗的魔法/n恐怖的异教徒/n而似乎这些人类找到了破解诅咒的方法/n而这种方法的代价/n则是出卖灵魂',
+  '死亡/n鲜血从山间流到田野/n从田野流到村庄/n人类似乎失败了/n失败的很彻底/n战士们失败了/n他们没有战死沙场/n而死在恶魔的手上/n然而，危险来临了吗/n危险，从未过去',
+];
+
+Future<ui.Image> _decode(String path) async {
+  final codec = await ui.instantiateImageCodec(File(path).readAsBytesSync());
+  return (await codec.getNextFrame()).image;
+}
+
+Future<void> _dump(String name, void Function(ui.Canvas) draw) async {
+  final rec = ui.PictureRecorder();
+  final c = ui.Canvas(rec);
+  // Neutral grey viewport frame so we can see the black book bg vs letterbox.
+  c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+      ui.Paint()..color = const ui.Color(0xFF14161C));
+  draw(c);
+  final img = await rec.endRecording().toImage(240, 320);
+  final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
+  File('$_outDir\\$name.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  Directory(_outDir).createSync(recursive: true);
+
+  test('render book + loader goldens', () async {
+    // Load the real subset Unifont so goldens show the actual remaster font.
+    final bytes = File('assets/fonts/unifont-ru.otf').readAsBytesSync();
+    await (FontLoader('Unifont')
+          ..addFont(Future.value(ByteData.view(bytes.buffer))))
+        .load();
+    bookFontFamily = 'Unifont';
+
+    final sheet = SpriteSheet.parse(
+        File('$_root/heroes-of-warcraft-dota/start.sprite').readAsBytesSync());
+    final png = await _decode('$_root/heroes-of-warcraft-dota/start.png');
+
+    // A Russian story page rendered in Unifont (what the player actually sees).
+    final ru = prologueRu.values.toList();
+    final bru = BookScene.fromLore(sheet, png, ru);
+    for (var i = 0; i < 4000 && bru.page == 0; i++) {
+      bru.update(1 / 60);
+    }
+    bru.update(1.5);
+    await _dump('golden_book_ru', bru.render);
+
+    // Story page 1, partly scrolled (shows illustration + scrolling text).
+    final b1 = BookScene.fromLore(sheet, png, _lore);
+    b1.update(3.0);
+    await _dump('golden_book_p1', b1.render);
+
+    // Story page 2 (advance until page flips once).
+    final b2 = BookScene.fromLore(sheet, png, _lore);
+    while (b2.page == 0 && b2.phase == BookPhase.story) {
+      b2.update(1 / 60);
+    }
+    b2.update(2.5);
+    await _dump('golden_book_p2', b2.render);
+
+    // Loading preloader (quote + jindu bar + %), partly filled.
+    final jindu = await _decode('$_root/heroes-of-warcraft-dota/ui/jindu.png');
+    final b3 = BookScene.fromLore(sheet, png, _lore, jindu: jindu, quoteIndex: 2);
+    b3.skip();
+    b3.update(BookScene.loadingFrames * BookScene.frameMs * 0.6);
+    await _dump('golden_loader', b3.render);
+
+    // Mid page-turn: drive until a turn anim (odd) is running, capture it.
+    final b4 = BookScene.fromLore(sheet, png, _lore);
+    for (var i = 0; i < 4000 && b4.spr.animIndex != 1; i++) {
+      b4.update(1 / 60);
+    }
+    b4.update(0.2); // a few frames into the turn
+    await _dump('golden_book_turn', b4.render);
+
+    // Mosaic transition, mid-cover (dissolve pattern over the story).
+    final b5 = BookScene.fromLore(sheet, png, _lore);
+    b5.skip();
+    b5.notifyMapReady();
+    for (var i = 0; i < 4000 && b5.phase != BookPhase.transition; i++) {
+      b5.update(1 / 60);
+    }
+    b5.update(0.4); // into the cover sweep
+    await _dump('golden_mosaic', b5.render);
+
+    // ignore: avoid_print
+    print('goldens written to $_outDir');
+  });
+
+  test('render wcww map goldens (overlap check)', () async {
+    const dir = '$_root/heroes-of-warcraft-dota/map';
+    final bset = Bset.parse(File('$dir/emd.set').readAsBytesSync());
+    final sheet = await _decode('$dir/emd.set.png');
+    final l0 =
+        BlayLayer.parse(File('$dir/wcww/wcww_layer_0.lay').readAsBytesSync());
+    final l1 =
+        BlayLayer.parse(File('$dir/wcww/wcww_layer_1.lay').readAsBytesSync());
+
+    Future<ui.Image> flatten(List<BlayLayer> layers) async {
+      final tw = l0.tileW, th = l0.tileH, cols = l0.cols, rows = l0.rows;
+      final rec = ui.PictureRecorder();
+      final c = ui.Canvas(rec);
+      final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+      for (final layer in layers) {
+        for (var y = 0; y < layer.rows; y++) {
+          for (var x = 0; x < layer.cols; x++) {
+            final cell = layer.cellAt(x, y);
+            final ti = BlayLayer.tileIndex(cell);
+            if (BlayLayer.tilesetIndex(cell) < 0 ||
+                ti < 0 ||
+                ti >= bset.tiles.length) continue;
+            final src = ui.Rect.fromLTWH(bset.srcX(ti).toDouble(),
+                bset.srcY(ti).toDouble(), tw.toDouble(), th.toDouble());
+            final dst = ui.Rect.fromLTWH(
+                (x * tw).toDouble(), (y * th).toDouble(), tw.toDouble(),
+                th.toDouble());
+            c.drawImageRect(sheet, src, dst, p);
+          }
+        }
+      }
+      return rec.endRecording().toImage(cols * tw, rows * th);
+    }
+
+    Future<void> dumpImg(String name, ui.Image img) async {
+      final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
+      File('$_outDir\\$name.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+    }
+
+    await dumpImg('golden_map_both', await flatten([l0, l1]));
+    await dumpImg('golden_map_l0', await flatten([l0]));
+    await dumpImg('golden_map_l1', await flatten([l1]));
+
+    // Full map + all BOBJ trees drawn as the app does (renderSpriteFrame frame 0
+    // at object pixel pos), y-sorted, plus a player marker at start (4,27).
+    final mapImg = await flatten([l0, l1]);
+    final bobj = Bobj.parse(
+        File('$dir/wcww/wcww_object.obj').readAsBytesSync());
+    final treeSheet = SpriteSheet.parse(
+        File('$dir/yezishu.sprite').readAsBytesSync());
+    final treePng = await _decode('$dir/yezishu.png');
+
+    final rec = ui.PictureRecorder();
+    final c = ui.Canvas(rec);
+    final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+    c.drawImageRect(
+        mapImg,
+        ui.Rect.fromLTWH(0, 0, mapImg.width.toDouble(), mapImg.height.toDouble()),
+        ui.Rect.fromLTWH(0, 0, mapImg.width.toDouble(), mapImg.height.toDouble()),
+        p);
+    var treeCount = 0;
+    for (final o in bobj.objects) {
+      final parts = o.param.split(',');
+      if (parts.isEmpty || !parts[0].endsWith('.sprite')) continue;
+      renderSpriteFrame(c, treeSheet, treePng, 0, o.x.toDouble(), o.y.toDouble(), p);
+      // small red dot at the object's anchor point to see exact placement
+      c.drawCircle(ui.Offset(o.x.toDouble(), o.y.toDouble()), 2,
+          ui.Paint()..color = const ui.Color(0xFFFF0000));
+      treeCount++;
+    }
+    // player start anchor (72, 448)
+    c.drawCircle(const ui.Offset(72, 447), 4,
+        ui.Paint()..color = const ui.Color(0xFF2196F3));
+    await dumpImg('golden_map_ingame',
+        await rec.endRecording().toImage(mapImg.width, mapImg.height));
+    // ignore: avoid_print
+    print('map goldens written (${l0.cols}x${l0.rows} tiles, $treeCount trees)');
+  });
+}

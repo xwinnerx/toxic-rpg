@@ -1,0 +1,50 @@
+// /map/ys-by/letter.s
+// stackSize=0
+
+function main (frame=3, stmts=44) {
+     0: push 1
+     1: api map_getMissionLabel(1)
+     2: push RC
+     3: push 1
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA == RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 42
+    12: push 102
+    13: api map_removeBldg(102)
+    14: push "/map/ys-by/letter.s"
+    15: api map_delectScriptTile("/map/ys-by/letter.s")
+    16: push "仔细搜索后发现一封发黄的信封"
+    17: push 2000
+    18: push 500
+    19: push 0
+    20: api main_toCue("仔细搜索后发现一封发黄的信封", 2000, 500, 0)
+    21: push "信件：如果谁看到这封信那么，就意味着我已经离开这个世界了。5天前，我获得命令潜入\3地精要塞\0打探里面的人员以及武器装备情况，本来刚开始一切顺利就当我准备撤退的时候，我被地精发现，打昏，绑了起来。我偷听到他们准备用我的血肉来祭祀，我等待了2天依旧没有等到总攻，看来没有人能救我了。我就像被抛弃的棋子一样，可恶……圣光在哪里、上帝在哪里，所有这一切都是假的。我现在唯一希望的就是有人能拾取到这封信，并且交给我弟弟！"
+    22: push 0
+    23: push 1
+    24: RB = pop()
+    25: RA = pop()
+    26: RA = RA - RB
+    27: push RA
+    28: push 4
+    29: api main_say("信件：如果谁看到这封信那么，就意味着我已经离开这个世界了。5天前，我获得命令潜入\3地精要塞\0打探里面的人员以及武器装备情况，本来刚开始一切顺利就当我准备撤退的时候，我被地精发现，打昏，绑了起来。我偷听到他们准备用我的血肉来祭祀，我等待了2天依旧没有等到总攻，看来没有人能救我了。我就像被抛弃的棋子一样，可恶……圣光在哪里、上帝在哪里，所有这一切都是假的。我现在唯一希望的就是有人能拾取到这封信，并且交给我弟弟！", 0, 1, RA, 4)
+    30: push "已查到可疑骸骨，把此书信交给王城内的士兵"
+    31: push 2000
+    32: push 500
+    33: push 0
+    34: api main_toCue("已查到可疑骸骨，把此书信交给王城内的士兵", 2000, 500, 0)
+    35: push 1
+    36: push 2
+    37: push "兄长失踪|士兵|把此书信交给王城内的士兵。"
+    38: api map_setMissionLabel(1, 2, "兄长失踪|士兵|把此书信交给王城内的士兵。")
+    39: push 1
+    40: push 15
+    41: api map_setMissionNpc(1, 15)
+    42: api main_return()
+    43: return
+}
+

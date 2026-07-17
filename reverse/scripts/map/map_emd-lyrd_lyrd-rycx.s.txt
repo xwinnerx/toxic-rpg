@@ -1,0 +1,35 @@
+// /map/emd-lyrd/lyrd-rycx.s
+// stackSize=0
+
+function main (frame=3, stmts=29) {
+     0: push 1
+     1: api main_toEffect(1)
+     2: api main_clearScript()
+     3: push 9
+     4: api map_getMissionLabel(9)
+     5: push RC
+     6: push 63
+     7: RB = pop()
+     8: RA = pop()
+     9: if (RA == RB) goto 12
+    10: push 0
+    11: goto 13
+    12: push 1
+    13: RA = pop()
+    14: if (RA == 0) goto 18
+    15: push 19
+    16: push 69
+    17: api map_saveEvent(19, 69)
+    18: push "/map/emd-rycx/rycx.ini"
+    19: api map_loadMap("/map/emd-rycx/rycx.ini")
+    20: push 7
+    21: push 3
+    22: push 0
+    23: api map_setPlayerTo(7, 3, 0)
+    24: push 1
+    25: api map_setPlayerDir(1)
+    26: push "/map/emd-rycx/emd-rycx.s"
+    27: api temp_loadMapScript("/map/emd-rycx/emd-rycx.s")
+    28: return
+}
+

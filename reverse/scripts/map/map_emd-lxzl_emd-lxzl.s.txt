@@ -1,0 +1,153 @@
+// /map/emd-lxzl/emd-lxzl.s
+// stackSize=0
+
+function main (frame=5, stmts=147) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 0
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push "/music/emd.mid"
+     7: api main_loadMusic(0, 0, "/music/emd.mid")
+     8: push "龙息之路"
+     9: api map_showMapName("龙息之路")
+    10: push 0
+    11: api map_setIsSave(0)
+    12: push 72
+    13: push 16
+    14: push 0
+    15: api map_addArrowXY(72, 16, 0)
+    16: push 624
+    17: push 144
+    18: push 1
+    19: api map_addArrowXY(624, 144, 1)
+    20: push 28
+    21: push 487
+    22: push 3
+    23: push 10
+    24: push 0
+    25: push 1
+    26: api map_addEnemy(28, 487, 3, 10, 0, 1)
+    27: push 28
+    28: push 488
+    29: push 1
+    30: push 13
+    31: push 3
+    32: push 1
+    33: api map_addEnemy(28, 488, 1, 13, 3, 1)
+    34: push 28
+    35: push 489
+    36: push 5
+    37: push 14
+    38: push 2
+    39: push 1
+    40: api map_addEnemy(28, 489, 5, 14, 2, 1)
+    41: push 28
+    42: push 490
+    43: push 3
+    44: push 18
+    45: push 0
+    46: push 1
+    47: api map_addEnemy(28, 490, 3, 18, 0, 1)
+    48: push 28
+    49: push 491
+    50: push 3
+    51: push 22
+    52: push 2
+    53: push 1
+    54: api map_addEnemy(28, 491, 3, 22, 2, 1)
+    55: push 28
+    56: push 492
+    57: push 3
+    58: push 28
+    59: push 3
+    60: push 1
+    61: api map_addEnemy(28, 492, 3, 28, 3, 1)
+    62: push 28
+    63: push 493
+    64: push 3
+    65: push 34
+    66: push 0
+    67: push 1
+    68: api map_addEnemy(28, 493, 3, 34, 0, 1)
+    69: push 28
+    70: push 494
+    71: push 3
+    72: push 41
+    73: push 2
+    74: push 1
+    75: api map_addEnemy(28, 494, 3, 41, 2, 1)
+    76: push 5
+    77: push 49
+    78: push 21
+    79: push 50
+    80: api map_setContinuance(5, 49, 21, 50)
+    81: push 32
+    82: push 8
+    83: push 38
+    84: push 9
+    85: api map_setContinuance(32, 8, 38, 9)
+    86: push 425
+    87: push 50
+    88: push "2332223241++3221413111"
+    89: api map_addFire(425, 50, "2332223241++3221413111")
+    90: push 100
+    91: api event_getLabel(100)
+    92: push RC
+    93: push 6
+    94: RB = pop()
+    95: RA = pop()
+    96: if (RA < RB) goto 99
+    97: push 0
+    98: goto 100
+    99: push 1
+   100: RA = pop()
+   101: if (RA == 0) goto 110
+   102: push 7
+   103: push "/npcpic/smir.sprite"
+   104: push "/npcpic/smir.png"
+   105: push "/npc/npc_smir.s"
+   106: push 30
+   107: push 7
+   108: push 2
+   109: api map_addNpc(7, "/npcpic/smir.sprite", "/npcpic/smir.png", "/npc/npc_smir.s", 30, 7, 2)
+   110: push "s3slzf06"
+   111: push 38
+   112: push 8
+   113: push 38
+   114: push 9
+   115: api map_addTouchScript("s3slzf06", 38, 8, 38, 9)
+   116: api main_showMap()
+   117: push 0
+   118: api main_toEffect(0)
+   119: push 1
+   120: api map_setControl(1)
+   121: push 9
+   122: api map_getMissionLabel(9)
+   123: push RC
+   124: push 65
+   125: RB = pop()
+   126: RA = pop()
+   127: if (RA == RB) goto 130
+   128: push 0
+   129: goto 131
+   130: push 1
+   131: RA = pop()
+   132: if (RA == 0) goto 146
+   133: push "血色巨龙：你的狗运气很不错！但是这次看看你面对龙神的叹息还有没有办法！"
+   134: push 0
+   135: push 1
+   136: RB = pop()
+   137: RA = pop()
+   138: RA = RA - RB
+   139: push RA
+   140: push 4
+   141: api main_say("血色巨龙：你的狗运气很不错！但是这次看看你面对龙神的叹息还有没有办法！", 0, 1, RA, 4)
+   142: push 9
+   143: push 66
+   144: push "屠龙之战|士官长|前往巨龙巢穴，杀掉巨龙，抢回银之剑。"
+   145: api map_setMissionLabel(9, 66, "屠龙之战|士官长|前往巨龙巢穴，杀掉巨龙，抢回银之剑。")
+   146: return
+}
+

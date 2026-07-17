@@ -1,0 +1,20 @@
+// /map/emd-xszd/xszd-emst.s
+// stackSize=0
+
+function main (frame=3, stmts=14) {
+     0: push 1
+     1: api main_toEffect(1)
+     2: api main_clearScript()
+     3: push "/map/emd-emst/emst.ini"
+     4: api map_loadMap("/map/emd-emst/emst.ini")
+     5: push 37
+     6: push 2
+     7: push 0
+     8: api map_setPlayerTo(37, 2, 0)
+     9: push 1
+    10: api map_setPlayerDir(1)
+    11: push "/map/emd-emst/emd-emst.s"
+    12: api temp_loadMapScript("/map/emd-emst/emd-emst.s")
+    13: return
+}
+

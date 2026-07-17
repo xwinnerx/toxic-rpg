@@ -1,0 +1,16 @@
+Summary for C:/Users/devpx/workspace/toxic heroes/heroes of warcraft dota-4 (1).jar
+Decompiled with CFR 0.152
+
+
+ad
+----------------------------
+
+e()
+  Unable to fully structure code
+
+
+an
+----------------------------
+
+b()
+  Unable to fully structure code

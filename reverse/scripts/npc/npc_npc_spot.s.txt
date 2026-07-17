@@ -1,0 +1,203 @@
+// /npc/npc_spot.s
+// stackSize=0
+
+function main (frame=3, stmts=197) {
+     0: push 0
+     1: api map_setControl(0)
+     2: push 0
+     3: api map_isEnemyRun(0)
+     4: push "恭喜您升级了"
+     5: push 2000
+     6: push 500
+     7: push 0
+     8: api main_toCue("恭喜您升级了", 2000, 500, 0)
+     9: push "告诉您一个提升等级之后增加自身属性点的方法。"
+    10: push 0
+    11: push 1
+    12: RB = pop()
+    13: RA = pop()
+    14: RA = RA - RB
+    15: push RA
+    16: push 5
+    17: api main_say("告诉您一个提升等级之后增加自身属性点的方法。", 0, 1, RA, 5)
+    18: push "在此给您做一个增减属性点的演示"
+    19: push 2000
+    20: push 500
+    21: push 0
+    22: api main_toCue("在此给您做一个增减属性点的演示", 2000, 500, 0)
+    23: push "首先按\2左软键\0打开菜单。"
+    24: push 0
+    25: push 1
+    26: RB = pop()
+    27: RA = pop()
+    28: RA = RA - RB
+    29: push RA
+    30: push 5
+    31: api main_say("首先按\2左软键\0打开菜单。", 0, 1, RA, 5)
+    32: api map_toGameMenu()
+    33: push "接下来按\2数字4键\0把选择框移到\2状态选项\0。"
+    34: push 0
+    35: push 1
+    36: RB = pop()
+    37: RA = pop()
+    38: RA = RA - RB
+    39: push RA
+    40: push 5
+    41: api main_say("接下来按\2数字4键\0把选择框移到\2状态选项\0。", 0, 1, RA, 5)
+    42: push 15
+    43: api map_setMenuKey(15)
+    44: push "然后按\2数字5键\0打开\2状态面板\0。"
+    45: push 0
+    46: push 1
+    47: RB = pop()
+    48: RA = pop()
+    49: RA = RA - RB
+    50: push RA
+    51: push 5
+    52: api main_say("然后按\2数字5键\0打开\2状态面板\0。", 0, 1, RA, 5)
+    53: push 17
+    54: api map_setMenuKey(17)
+    55: push "您拥有体力，精神，力量以及敏捷四项属性！"
+    56: push 0
+    57: push 1
+    58: RB = pop()
+    59: RA = pop()
+    60: RA = RA - RB
+    61: push RA
+    62: push 5
+    63: api main_say("您拥有体力，精神，力量以及敏捷四项属性！", 0, 1, RA, 5)
+    64: push "每加一点体力增加四点生命！"
+    65: push 0
+    66: push 1
+    67: RB = pop()
+    68: RA = pop()
+    69: RA = RA - RB
+    70: push RA
+    71: push 5
+    72: api main_say("每加一点体力增加四点生命！", 0, 1, RA, 5)
+    73: push "每加一点精神增加五点魔力！"
+    74: push 0
+    75: push 1
+    76: RB = pop()
+    77: RA = pop()
+    78: RA = RA - RB
+    79: push RA
+    80: push 5
+    81: api main_say("每加一点精神增加五点魔力！", 0, 1, RA, 5)
+    82: push "每加一点力量增加一点攻击！"
+    83: push 0
+    84: push 1
+    85: RB = pop()
+    86: RA = pop()
+    87: RA = RA - RB
+    88: push RA
+    89: push 5
+    90: api main_say("每加一点力量增加一点攻击！", 0, 1, RA, 5)
+    91: push "每加3点敏捷提升1闪躲！"
+    92: push 0
+    93: push 1
+    94: RB = pop()
+    95: RA = pop()
+    96: RA = RA - RB
+    97: push RA
+    98: push 5
+    99: api main_say("每加3点敏捷提升1闪躲！", 0, 1, RA, 5)
+   100: push "每加3点敏捷提升1%命中！"
+   101: push 0
+   102: push 1
+   103: RB = pop()
+   104: RA = pop()
+   105: RA = RA - RB
+   106: push RA
+   107: push 5
+   108: api main_say("每加3点敏捷提升1%命中！", 0, 1, RA, 5)
+   109: push "比如你想修改自己的\2精神点\0。"
+   110: push 0
+   111: push 1
+   112: RB = pop()
+   113: RA = pop()
+   114: RA = RA - RB
+   115: push RA
+   116: push 5
+   117: api main_say("比如你想修改自己的\2精神点\0。", 0, 1, RA, 5)
+   118: push "那么就需要按数字8键，把\2选择框\0移到“精神”栏。"
+   119: push 0
+   120: push 1
+   121: RB = pop()
+   122: RA = pop()
+   123: RA = RA - RB
+   124: push RA
+   125: push 5
+   126: api main_say("那么就需要按数字8键，把\2选择框\0移到“精神”栏。", 0, 1, RA, 5)
+   127: push 14
+   128: api map_setMenuKey(14)
+   129: push "按\2数字4键\0可以\2增加属性点\0。"
+   130: push 0
+   131: push 1
+   132: RB = pop()
+   133: RA = pop()
+   134: RA = RA - RB
+   135: push RA
+   136: push 5
+   137: api main_say("按\2数字4键\0可以\2增加属性点\0。", 0, 1, RA, 5)
+   138: push 15
+   139: api map_setMenuKey(15)
+   140: push "相反，按\2数字6键\0可以\2减少属性点\0。"
+   141: push 0
+   142: push 1
+   143: RB = pop()
+   144: RA = pop()
+   145: RA = RA - RB
+   146: push RA
+   147: push 5
+   148: api main_say("相反，按\2数字6键\0可以\2减少属性点\0。", 0, 1, RA, 5)
+   149: push 16
+   150: api map_setMenuKey(16)
+   151: push "而且每次升级后，天空女神将给您的四项属性各加一点！"
+   152: push 0
+   153: push 1
+   154: RB = pop()
+   155: RA = pop()
+   156: RA = RA - RB
+   157: push RA
+   158: push 5
+   159: api main_say("而且每次升级后，天空女神将给您的四项属性各加一点！", 0, 1, RA, 5)
+   160: push "另外您也可以在没有升级的情况下通过\2短信购买属性点\0！"
+   161: push 0
+   162: push 1
+   163: RB = pop()
+   164: RA = pop()
+   165: RA = RA - RB
+   166: push RA
+   167: push 5
+   168: api main_say("另外您也可以在没有升级的情况下通过\2短信购买属性点\0！", 0, 1, RA, 5)
+   169: push "合理地利用自身的属性点乃是制敌良策！"
+   170: push 0
+   171: push 1
+   172: RB = pop()
+   173: RA = pop()
+   174: RA = RA - RB
+   175: push RA
+   176: push 5
+   177: api main_say("合理地利用自身的属性点乃是制敌良策！", 0, 1, RA, 5)
+   178: push "好，接下来该你大展身手了！"
+   179: push 0
+   180: push 1
+   181: RB = pop()
+   182: RA = pop()
+   183: RA = RA - RB
+   184: push RA
+   185: push 5
+   186: api main_say("好，接下来该你大展身手了！", 0, 1, RA, 5)
+   187: push 19
+   188: api map_setMenuKey(19)
+   189: push 19
+   190: api map_setMenuKey(19)
+   191: push 1
+   192: api map_setControl(1)
+   193: push 1
+   194: api map_isEnemyRun(1)
+   195: api main_return()
+   196: return
+}
+

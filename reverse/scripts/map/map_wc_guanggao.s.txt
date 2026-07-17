@@ -1,0 +1,158 @@
+// /map/wc/guanggao.s
+// stackSize=0
+
+function main (frame=3, stmts=152) {
+     0: push 0
+     1: api map_setViewToPlayer(0)
+     2: push 0
+     3: api event_getLabel(0)
+     4: push RC
+     5: push 6
+     6: RB = pop()
+     7: RA = pop()
+     8: if (RA < RB) goto 11
+     9: push 0
+    10: goto 12
+    11: push 1
+    12: RA = pop()
+    13: if (RA == 0) goto 24
+    14: push "公告栏：\3地精要塞\0附近出现多起士兵以及平民失踪事件，现在卡德门帝国陆军已经加强了巡逻以及戒备，请注意夜晚如果您一定要出门务必请多人行动！    卡德门帝国侦查科"
+    15: push 0
+    16: push 1
+    17: RB = pop()
+    18: RA = pop()
+    19: RA = RA - RB
+    20: push RA
+    21: push 4
+    22: api main_say("公告栏：\3地精要塞\0附近出现多起士兵以及平民失踪事件，现在卡德门帝国陆军已经加强了巡逻以及戒备，请注意夜晚如果您一定要出门务必请多人行动！    卡德门帝国侦查科", 0, 1, RA, 4)
+    23: goto 150
+    24: push 0
+    25: api event_getLabel(0)
+    26: push RC
+    27: push 6
+    28: RB = pop()
+    29: RA = pop()
+    30: if (RA >= RB) goto 33
+    31: push 0
+    32: goto 34
+    33: push 1
+    34: push 0
+    35: api event_getLabel(1, 0)
+    36: push RC
+    37: push 12
+    38: RB = pop()
+    39: RA = pop()
+    40: if (RA < RB) goto 43
+    41: push 0
+    42: goto 44
+    43: push 1
+    44: RB = pop()
+    45: RA = pop()
+    46: if (RA == 0) goto 50
+    47: if (RB == 0) goto 50
+    48: push 1
+    49: goto 51
+    50: push 0
+    51: RA = pop()
+    52: if (RA == 0) goto 63
+    53: push "公告栏：鉴于最近发生的突发情况，卡德门帝国警备处现于今晚实行宵禁！如果晚上必须出门的市民，请与士官长出申请护送！                 卡德门帝国警备处"
+    54: push 0
+    55: push 1
+    56: RB = pop()
+    57: RA = pop()
+    58: RA = RA - RB
+    59: push RA
+    60: push 4
+    61: api main_say("公告栏：鉴于最近发生的突发情况，卡德门帝国警备处现于今晚实行宵禁！如果晚上必须出门的市民，请与士官长出申请护送！                 卡德门帝国警备处", 0, 1, RA, 4)
+    62: goto 150
+    63: push 0
+    64: api event_getLabel(0)
+    65: push RC
+    66: push 12
+    67: RB = pop()
+    68: RA = pop()
+    69: if (RA >= RB) goto 72
+    70: push 0
+    71: goto 73
+    72: push 1
+    73: push 0
+    74: api event_getLabel(1, 0)
+    75: push RC
+    76: push 18
+    77: RB = pop()
+    78: RA = pop()
+    79: if (RA < RB) goto 82
+    80: push 0
+    81: goto 83
+    82: push 1
+    83: RB = pop()
+    84: RA = pop()
+    85: if (RA == 0) goto 89
+    86: if (RB == 0) goto 89
+    87: push 1
+    88: goto 90
+    89: push 0
+    90: RA = pop()
+    91: if (RA == 0) goto 102
+    92: push "公告栏：阿历克斯队长，只有你可以看到下面的内容！你是否在夜晚时分总有一种吸食鲜血的冲动！你是否想要知道你的“过去”，如果你想要找寻真相！就来谜之城堡来，我会大驾光临！          你曾经最熟悉的人敬上！"
+    93: push 0
+    94: push 1
+    95: RB = pop()
+    96: RA = pop()
+    97: RA = RA - RB
+    98: push RA
+    99: push 4
+   100: api main_say("公告栏：阿历克斯队长，只有你可以看到下面的内容！你是否在夜晚时分总有一种吸食鲜血的冲动！你是否想要知道你的“过去”，如果你想要找寻真相！就来谜之城堡来，我会大驾光临！          你曾经最熟悉的人敬上！", 0, 1, RA, 4)
+   101: goto 150
+   102: push 0
+   103: api event_getLabel(0)
+   104: push RC
+   105: push 18
+   106: RB = pop()
+   107: RA = pop()
+   108: if (RA >= RB) goto 111
+   109: push 0
+   110: goto 112
+   111: push 1
+   112: push 0
+   113: api event_getLabel(1, 0)
+   114: push RC
+   115: push 24
+   116: RB = pop()
+   117: RA = pop()
+   118: if (RA < RB) goto 121
+   119: push 0
+   120: goto 122
+   121: push 1
+   122: RB = pop()
+   123: RA = pop()
+   124: if (RA == 0) goto 128
+   125: if (RB == 0) goto 128
+   126: push 1
+   127: goto 129
+   128: push 0
+   129: RA = pop()
+   130: if (RA == 0) goto 141
+   131: push "公告栏：请各位居民，远离丧尸墓地，地精要塞，恶魔岛！以上三处地方，以上三处地方暂时实行军事管制！     卡德门帝国警备处"
+   132: push 0
+   133: push 1
+   134: RB = pop()
+   135: RA = pop()
+   136: RA = RA - RB
+   137: push RA
+   138: push 4
+   139: api main_say("公告栏：请各位居民，远离丧尸墓地，地精要塞，恶魔岛！以上三处地方，以上三处地方暂时实行军事管制！     卡德门帝国警备处", 0, 1, RA, 4)
+   140: goto 150
+   141: push "公告栏：（原来的公告被撕下，贴上一张新的）大灾变即将开始，所有生物都会得到进化！"
+   142: push 0
+   143: push 1
+   144: RB = pop()
+   145: RA = pop()
+   146: RA = RA - RB
+   147: push RA
+   148: push 4
+   149: api main_say("公告栏：（原来的公告被撕下，贴上一张新的）大灾变即将开始，所有生物都会得到进化！", 0, 1, RA, 4)
+   150: api main_return()
+   151: return
+}
+

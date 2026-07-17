@@ -1,0 +1,23 @@
+// /map/md-wzcx/wzcx-nhzt.s
+// stackSize=0
+
+function main (frame=3, stmts=17) {
+     0: push 1
+     1: api main_toEffect(1)
+     2: push 4
+     3: push 44
+     4: api map_saveEvent(4, 44)
+     5: api main_clearScript()
+     6: push "/map/md-nhzt/nhzt.ini"
+     7: api map_loadMap("/map/md-nhzt/nhzt.ini")
+     8: push 7
+     9: push 2
+    10: push 0
+    11: api map_setPlayerTo(7, 2, 0)
+    12: push 1
+    13: api map_setPlayerDir(1)
+    14: push "/map/md-nhzt/md-nhzt.s"
+    15: api temp_loadMapScript("/map/md-nhzt/md-nhzt.s")
+    16: return
+}
+

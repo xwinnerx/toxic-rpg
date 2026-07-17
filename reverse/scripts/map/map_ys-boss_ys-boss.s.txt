@@ -1,0 +1,107 @@
+// /map/ys-boss/ys-boss.s
+// stackSize=0
+
+function main (frame=5, stmts=101) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 0
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push "/music/djboss.mid"
+     7: api main_loadMusic(0, 0, "/music/djboss.mid")
+     8: push "遗迹断层"
+     9: api map_showMapName("遗迹断层")
+    10: push 0
+    11: api map_setIsSave(0)
+    12: push 41
+    13: push 464
+    14: push 14
+    15: push 11
+    16: push 1
+    17: push 0
+    18: api map_addEnemy(41, 464, 14, 11, 1, 0)
+    19: push 1
+    20: api map_setControl(1)
+    21: push 0
+    22: api map_isEnemyRun(0)
+    23: push "/map/ys-boss/stage.s"
+    24: push 13
+    25: push loc[3]
+    26: RB = pop()
+    27: RA = pop()
+    28: RA += RB
+    29: push RA
+    30: push 21
+    31: push loc[4]
+    32: RB = pop()
+    33: RA = pop()
+    34: RA += RB
+    35: push RA
+    36: push 15
+    37: push loc[3]
+    38: RB = pop()
+    39: RA = pop()
+    40: RA += RB
+    41: push RA
+    42: push 21
+    43: push loc[4]
+    44: RB = pop()
+    45: RA = pop()
+    46: RA += RB
+    47: push RA
+    48: api map_addMoreScript("/map/ys-boss/stage.s", 13, loc[3], RA, 21, loc[4], RA, 15, loc[3], RA, 21, loc[4], RA)
+    49: api main_showMap()
+    50: push 0
+    51: api main_toEffect(0)
+    52: push 9
+    53: api map_getMissionLabel(9)
+    54: push RC
+    55: push 20
+    56: RB = pop()
+    57: RA = pop()
+    58: if (RA == RB) goto 61
+    59: push 0
+    60: goto 62
+    61: push 1
+    62: RA = pop()
+    63: if (RA == 0) goto 100
+    64: push "神秘人：公主现在在哪里？"
+    65: push 0
+    66: push 1
+    67: RB = pop()
+    68: RA = pop()
+    69: RA = RA - RB
+    70: push RA
+    71: push 4
+    72: api main_say("神秘人：公主现在在哪里？", 0, 1, RA, 4)
+    73: push "地精领主：应该在去\3丧尸墓地\0了！放心吧，和本领主合作绝对没问题！我们地精一族可是高贵的种族！哈哈哈哈！"
+    74: push 0
+    75: push 1
+    76: RB = pop()
+    77: RA = pop()
+    78: RA = RA - RB
+    79: push RA
+    80: push 4
+    81: api main_say("地精领主：应该在去\3丧尸墓地\0了！放心吧，和本领主合作绝对没问题！我们地精一族可是高贵的种族！哈哈哈哈！", 0, 1, RA, 4)
+    82: push "神秘人：（哼，低贱的家伙！我怎么可能把永生的机会分给你，利用完了之后就杀掉！……恩？！已经到了吗？阿历克斯，那么就请你帮我杀掉这个家伙吧）有探子，干掉他！"
+    83: push 0
+    84: push 1
+    85: RB = pop()
+    86: RA = pop()
+    87: RA = RA - RB
+    88: push RA
+    89: push 4
+    90: api main_say("神秘人：（哼，低贱的家伙！我怎么可能把永生的机会分给你，利用完了之后就杀掉！……恩？！已经到了吗？阿历克斯，那么就请你帮我杀掉这个家伙吧）有探子，干掉他！", 0, 1, RA, 4)
+    91: push 9
+    92: push 21
+    93: push "大块头没有大智慧|士官长|消灭地精领主，收集公主失踪的线索。|回去禀告士官长！领取奖励。"
+    94: api map_setMissionLabel(9, 21, "大块头没有大智慧|士官长|消灭地精领主，收集公主失踪的线索。|回去禀告士官长！领取奖励。")
+    95: push "消灭地精领主"
+    96: push 2000
+    97: push 500
+    98: push 0
+    99: api main_toCue("消灭地精领主", 2000, 500, 0)
+   100: return
+}
+

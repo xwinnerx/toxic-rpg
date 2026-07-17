@@ -1,0 +1,1500 @@
+// /npc/instance.s
+// stackSize=0
+
+function main (frame=3, stmts=249) {
+     0: push "/music/cbww.mid"
+     1: api main_loadMusic("/music/cbww.mid")
+     2: push "王城外围"
+     3: api map_showMapName("王城外围")
+     4: push 102
+     5: push 16
+     6: push 0
+     7: api map_addArrowXY(102, 16, 0)
+     8: push 72
+     9: push 432
+    10: push 0
+    11: api map_addArrowXY(72, 432, 0)
+    12: push 67
+    13: push "/npcpic/txj.sprite"
+    14: push "/npcpic/txj.png"
+    15: push "/npc/npc_smr.s"
+    16: push 13
+    17: push 18
+    18: push 2
+    19: api map_addNpc(67, "/npcpic/txj.sprite", "/npcpic/txj.png", "/npc/npc_smr.s", 13, 18, 2)
+    20: push 130
+    21: push "/tanhao.sprite"
+    22: push "/tanhao.png"
+    23: push ""
+    24: push 216
+    25: push 257
+    26: push 0
+    27: push 2000
+    28: api map_addBldg(130, "/tanhao.sprite", "/tanhao.png", "", 216, 257, 0, 2000)
+    29: api main_showMap()
+    30: push 0
+    31: api main_toEffect(0)
+    32: push 1
+    33: api map_setControl(1)
+    34: api map_getRepetitionWin()
+    35: push RC
+    36: RA = pop()
+    37: if (RA == 0) goto 158
+    38: push 100
+    39: api map_revertMp(100)
+    40: push 100
+    41: api map_revertHp(100)
+    42: push 65
+    43: api event_getLabel(65)
+    44: push RC
+    45: push 1
+    46: RB = pop()
+    47: RA = pop()
+    48: if (RA == RB) goto 51
+    49: push 0
+    50: goto 52
+    51: push 1
+    52: RA = pop()
+    53: if (RA == 0) goto 74
+    54: push 52
+    55: api event_getLabel(52)
+    56: push RC
+    57: push 0
+    58: RB = pop()
+    59: RA = pop()
+    60: if (RA == RB) goto 63
+    61: push 0
+    62: goto 64
+    63: push 1
+    64: RA = pop()
+    65: if (RA == 0) goto 69
+    66: push 52
+    67: push 1
+    68: api event_setLabel(52, 1)
+    69: push 65
+    70: push 0
+    71: api event_setLabel(65, 0)
+    72: call func#1()
+    73: goto 157
+    74: push 66
+    75: api event_getLabel(66)
+    76: push RC
+    77: push 1
+    78: RB = pop()
+    79: RA = pop()
+    80: if (RA == RB) goto 83
+    81: push 0
+    82: goto 84
+    83: push 1
+    84: RA = pop()
+    85: if (RA == 0) goto 106
+    86: push 52
+    87: api event_getLabel(52)
+    88: push RC
+    89: push 1
+    90: RB = pop()
+    91: RA = pop()
+    92: if (RA == RB) goto 95
+    93: push 0
+    94: goto 96
+    95: push 1
+    96: RA = pop()
+    97: if (RA == 0) goto 101
+    98: push 52
+    99: push 2
+   100: api event_setLabel(52, 2)
+   101: push 66
+   102: push 0
+   103: api event_setLabel(66, 0)
+   104: call func#2()
+   105: goto 157
+   106: push 67
+   107: api event_getLabel(67)
+   108: push RC
+   109: push 1
+   110: RB = pop()
+   111: RA = pop()
+   112: if (RA == RB) goto 115
+   113: push 0
+   114: goto 116
+   115: push 1
+   116: RA = pop()
+   117: if (RA == 0) goto 138
+   118: push 52
+   119: api event_getLabel(52)
+   120: push RC
+   121: push 2
+   122: RB = pop()
+   123: RA = pop()
+   124: if (RA == RB) goto 127
+   125: push 0
+   126: goto 128
+   127: push 1
+   128: RA = pop()
+   129: if (RA == 0) goto 133
+   130: push 52
+   131: push 3
+   132: api event_setLabel(52, 3)
+   133: push 67
+   134: push 0
+   135: api event_setLabel(67, 0)
+   136: call func#3()
+   137: goto 157
+   138: push 52
+   139: api event_getLabel(52)
+   140: push RC
+   141: push 3
+   142: RB = pop()
+   143: RA = pop()
+   144: if (RA == RB) goto 147
+   145: push 0
+   146: goto 148
+   147: push 1
+   148: RA = pop()
+   149: if (RA == 0) goto 153
+   150: push 52
+   151: push 4
+   152: api event_setLabel(52, 4)
+   153: push 68
+   154: push 0
+   155: api event_setLabel(68, 0)
+   156: call func#4()
+   157: goto 247
+   158: push 50
+   159: api map_revertHp(50)
+   160: push 65
+   161: api event_getLabel(65)
+   162: push RC
+   163: push 1
+   164: RB = pop()
+   165: RA = pop()
+   166: if (RA == RB) goto 169
+   167: push 0
+   168: goto 170
+   169: push 1
+   170: RA = pop()
+   171: if (RA == 0) goto 185
+   172: push 65
+   173: push 0
+   174: api event_setLabel(65, 0)
+   175: push "宝藏猎人：你还能健全的出来说明你还没有失败，想要再挑战就找我吧！"
+   176: push 0
+   177: push 1
+   178: RB = pop()
+   179: RA = pop()
+   180: RA = RA - RB
+   181: push RA
+   182: push 4
+   183: api main_say("宝藏猎人：你还能健全的出来说明你还没有失败，想要再挑战就找我吧！", 0, 1, RA, 4)
+   184: goto 247
+   185: push 66
+   186: api event_getLabel(66)
+   187: push RC
+   188: push 1
+   189: RB = pop()
+   190: RA = pop()
+   191: if (RA == RB) goto 194
+   192: push 0
+   193: goto 195
+   194: push 1
+   195: RA = pop()
+   196: if (RA == 0) goto 210
+   197: push 66
+   198: push 0
+   199: api event_setLabel(66, 0)
+   200: push "宝藏猎人：你还需要锻炼啊！没关系，下次再来吧！"
+   201: push 0
+   202: push 1
+   203: RB = pop()
+   204: RA = pop()
+   205: RA = RA - RB
+   206: push RA
+   207: push 4
+   208: api main_say("宝藏猎人：你还需要锻炼啊！没关系，下次再来吧！", 0, 1, RA, 4)
+   209: goto 247
+   210: push 67
+   211: api event_getLabel(67)
+   212: push RC
+   213: push 1
+   214: RB = pop()
+   215: RA = pop()
+   216: if (RA == RB) goto 219
+   217: push 0
+   218: goto 220
+   219: push 1
+   220: RA = pop()
+   221: if (RA == 0) goto 235
+   222: push 67
+   223: push 0
+   224: api event_setLabel(67, 0)
+   225: push "宝藏猎人：你应该明白，那是高级外域！就算再强大的战士也很难存活！继续努力吧！"
+   226: push 0
+   227: push 1
+   228: RB = pop()
+   229: RA = pop()
+   230: RA = RA - RB
+   231: push RA
+   232: push 4
+   233: api main_say("宝藏猎人：你应该明白，那是高级外域！就算再强大的战士也很难存活！继续努力吧！", 0, 1, RA, 4)
+   234: goto 247
+   235: push 68
+   236: push 0
+   237: api event_setLabel(68, 0)
+   238: push "宝藏猎人：没关系，再接再厉！我相信你的能力还不止这些！"
+   239: push 0
+   240: push 1
+   241: RB = pop()
+   242: RA = pop()
+   243: RA = RA - RB
+   244: push RA
+   245: push 4
+   246: api main_say("宝藏猎人：没关系，再接再厉！我相信你的能力还不止这些！", 0, 1, RA, 4)
+   247: api main_return()
+   248: return
+}
+
+function win (frame=5, stmts=222) {
+     0: push "宝藏猎人：你是我第一个见到可以从外域出来的勇士，你确实配得上这些东西！拿着吧！"
+     1: push 0
+     2: push 1
+     3: RB = pop()
+     4: RA = pop()
+     5: RA = RA - RB
+     6: push RA
+     7: push 4
+     8: api main_say("宝藏猎人：你是我第一个见到可以从外域出来的勇士，你确实配得上这些东西！拿着吧！", 0, 1, RA, 4)
+     9: push "宝藏猎人：我相信你也发现了，你在外域所获得任何东西包括经验出来后都会被移除！放心，只要活着出来我都会给你一些奖励的！"
+    10: push 0
+    11: push 1
+    12: RB = pop()
+    13: RA = pop()
+    14: RA = RA - RB
+    15: push RA
+    16: push 4
+    17: api main_say("宝藏猎人：我相信你也发现了，你在外域所获得任何东西包括经验出来后都会被移除！放心，只要活着出来我都会给你一些奖励的！", 0, 1, RA, 4)
+    18: push "宝藏猎人：如果你想继续挑战就找我吧！我会在这里驻扎很长一段时间！"
+    19: push 0
+    20: push 1
+    21: RB = pop()
+    22: RA = pop()
+    23: RA = RA - RB
+    24: push RA
+    25: push 4
+    26: api main_say("宝藏猎人：如果你想继续挑战就找我吧！我会在这里驻扎很长一段时间！", 0, 1, RA, 4)
+    27: push 0
+    28: push 5
+    29: api main_randomNum(0, 5)
+    30: push RC
+    31: RA = pop()
+    32: loc[3] = RA
+    33: push 0
+    34: push 2
+    35: api main_randomNum(RC, 0, 2)
+    36: push RC
+    37: RA = pop()
+    38: loc[4] = RA
+    39: push loc[3]
+    40: push 0
+    41: RB = pop()
+    42: RA = pop()
+    43: if (RA == RB) goto 46
+    44: push 0
+    45: goto 47
+    46: push 1
+    47: RA = pop()
+    48: if (RA == 0) goto 60
+    49: push 0
+    50: push 11
+    51: push 0
+    52: push 1
+    53: api main_gainProp(0, 11, 0, 1)
+    54: push "吞噬之剑"
+    55: push 2000
+    56: push 0
+    57: push 0
+    58: api main_toCue("吞噬之剑", 2000, 0, 0)
+    59: goto 154
+    60: push loc[3]
+    61: push 1
+    62: RB = pop()
+    63: RA = pop()
+    64: if (RA == RB) goto 67
+    65: push 0
+    66: goto 68
+    67: push 1
+    68: RA = pop()
+    69: if (RA == 0) goto 81
+    70: push 0
+    71: push 12
+    72: push 0
+    73: push 1
+    74: api main_gainProp(0, 12, 0, 1)
+    75: push "精钢剑"
+    76: push 2000
+    77: push 0
+    78: push 0
+    79: api main_toCue("精钢剑", 2000, 0, 0)
+    80: goto 154
+    81: push loc[3]
+    82: push 2
+    83: RB = pop()
+    84: RA = pop()
+    85: if (RA == RB) goto 88
+    86: push 0
+    87: goto 89
+    88: push 1
+    89: RA = pop()
+    90: if (RA == 0) goto 102
+    91: push 0
+    92: push 13
+    93: push 0
+    94: push 1
+    95: api main_gainProp(0, 13, 0, 1)
+    96: push "黑铁剑"
+    97: push 2000
+    98: push 0
+    99: push 0
+   100: api main_toCue("黑铁剑", 2000, 0, 0)
+   101: goto 154
+   102: push loc[3]
+   103: push 3
+   104: RB = pop()
+   105: RA = pop()
+   106: if (RA == RB) goto 109
+   107: push 0
+   108: goto 110
+   109: push 1
+   110: RA = pop()
+   111: if (RA == 0) goto 123
+   112: push 0
+   113: push 14
+   114: push 0
+   115: push 1
+   116: api main_gainProp(0, 14, 0, 1)
+   117: push "鬼手剑"
+   118: push 2000
+   119: push 0
+   120: push 0
+   121: api main_toCue("鬼手剑", 2000, 0, 0)
+   122: goto 154
+   123: push loc[3]
+   124: push 4
+   125: RB = pop()
+   126: RA = pop()
+   127: if (RA == RB) goto 130
+   128: push 0
+   129: goto 131
+   130: push 1
+   131: RA = pop()
+   132: if (RA == 0) goto 144
+   133: push 0
+   134: push 18
+   135: push 0
+   136: push 1
+   137: api main_gainProp(0, 18, 0, 1)
+   138: push "青铜剑"
+   139: push 2000
+   140: push 0
+   141: push 0
+   142: api main_toCue("青铜剑", 2000, 0, 0)
+   143: goto 154
+   144: push 0
+   145: push 18
+   146: push 0
+   147: push 1
+   148: api main_gainProp(0, 18, 0, 1)
+   149: push "钢剑"
+   150: push 2000
+   151: push 0
+   152: push 0
+   153: api main_toCue("钢剑", 2000, 0, 0)
+   154: push loc[4]
+   155: push 0
+   156: RB = pop()
+   157: RA = pop()
+   158: if (RA == RB) goto 161
+   159: push 0
+   160: goto 162
+   161: push 1
+   162: RA = pop()
+   163: if (RA == 0) goto 175
+   164: push 1
+   165: push 19
+   166: push 0
+   167: push 1
+   168: api main_gainProp(1, 19, 0, 1)
+   169: push "黑暗皮甲"
+   170: push 2000
+   171: push 0
+   172: push 0
+   173: api main_toCue("黑暗皮甲", 2000, 0, 0)
+   174: goto 206
+   175: push loc[4]
+   176: push 1
+   177: RB = pop()
+   178: RA = pop()
+   179: if (RA == RB) goto 182
+   180: push 0
+   181: goto 183
+   182: push 1
+   183: RA = pop()
+   184: if (RA == 0) goto 196
+   185: push 1
+   186: push 20
+   187: push 0
+   188: push 1
+   189: api main_gainProp(1, 20, 0, 1)
+   190: push "士兵铁甲"
+   191: push 2000
+   192: push 0
+   193: push 0
+   194: api main_toCue("士兵铁甲", 2000, 0, 0)
+   195: goto 206
+   196: push 1
+   197: push 21
+   198: push 0
+   199: push 1
+   200: api main_gainProp(1, 21, 0, 1)
+   201: push "黑铁铠甲"
+   202: push 2000
+   203: push 0
+   204: push 0
+   205: api main_toCue("黑铁铠甲", 2000, 0, 0)
+   206: push 400
+   207: api main_addMoney(400)
+   208: push 200
+   209: api map_addExp(200)
+   210: push "获得400金币"
+   211: push 2000
+   212: push 0
+   213: push 0
+   214: api main_toCue("获得400金币", 2000, 0, 0)
+   215: push "获得200经验"
+   216: push 2000
+   217: push 0
+   218: push 0
+   219: api main_toCue("获得200经验", 2000, 0, 0)
+   220: api main_return()
+   221: return
+}
+
+function win1 (frame=5, stmts=225) {
+     0: push "宝藏猎人：不错，不错！你已经通过了两个外域！现在开始就要进入高等级的区域了！小心一点！"
+     1: push 0
+     2: push 1
+     3: RB = pop()
+     4: RA = pop()
+     5: RA = RA - RB
+     6: push RA
+     7: push 4
+     8: api main_say("宝藏猎人：不错，不错！你已经通过了两个外域！现在开始就要进入高等级的区域了！小心一点！", 0, 1, RA, 4)
+     9: push 0
+    10: push 4
+    11: api main_randomNum(0, 4)
+    12: push RC
+    13: RA = pop()
+    14: loc[3] = RA
+    15: push 0
+    16: push 4
+    17: api main_randomNum(RC, 0, 4)
+    18: push RC
+    19: RA = pop()
+    20: loc[4] = RA
+    21: push loc[3]
+    22: push 0
+    23: RB = pop()
+    24: RA = pop()
+    25: if (RA == RB) goto 28
+    26: push 0
+    27: goto 29
+    28: push 1
+    29: RA = pop()
+    30: if (RA == 0) goto 42
+    31: push 0
+    32: push 19
+    33: push 0
+    34: push 1
+    35: api main_gainProp(0, 19, 0, 1)
+    36: push "钢剑"
+    37: push 2000
+    38: push 0
+    39: push 0
+    40: api main_toCue("钢剑", 2000, 0, 0)
+    41: goto 115
+    42: push loc[3]
+    43: push 1
+    44: RB = pop()
+    45: RA = pop()
+    46: if (RA == RB) goto 49
+    47: push 0
+    48: goto 50
+    49: push 1
+    50: RA = pop()
+    51: if (RA == 0) goto 63
+    52: push 0
+    53: push 27
+    54: push 0
+    55: push 1
+    56: api main_gainProp(0, 27, 0, 1)
+    57: push "鬼畜剑"
+    58: push 2000
+    59: push 0
+    60: push 0
+    61: api main_toCue("鬼畜剑", 2000, 0, 0)
+    62: goto 115
+    63: push loc[3]
+    64: push 2
+    65: RB = pop()
+    66: RA = pop()
+    67: if (RA == RB) goto 70
+    68: push 0
+    69: goto 71
+    70: push 1
+    71: RA = pop()
+    72: if (RA == 0) goto 84
+    73: push 0
+    74: push 28
+    75: push 0
+    76: push 1
+    77: api main_gainProp(0, 28, 0, 1)
+    78: push "灭魔剑"
+    79: push 2000
+    80: push 0
+    81: push 0
+    82: api main_toCue("灭魔剑", 2000, 0, 0)
+    83: goto 115
+    84: push loc[3]
+    85: push 3
+    86: RB = pop()
+    87: RA = pop()
+    88: if (RA == RB) goto 91
+    89: push 0
+    90: goto 92
+    91: push 1
+    92: RA = pop()
+    93: if (RA == 0) goto 105
+    94: push 0
+    95: push 29
+    96: push 0
+    97: push 1
+    98: api main_gainProp(0, 29, 0, 1)
+    99: push "弑神剑"
+   100: push 2000
+   101: push 0
+   102: push 0
+   103: api main_toCue("弑神剑", 2000, 0, 0)
+   104: goto 115
+   105: push 0
+   106: push 30
+   107: push 0
+   108: push 1
+   109: api main_gainProp(0, 30, 0, 1)
+   110: push "琥珀剑"
+   111: push 2000
+   112: push 0
+   113: push 0
+   114: api main_toCue("琥珀剑", 2000, 0, 0)
+   115: push loc[4]
+   116: push 0
+   117: RB = pop()
+   118: RA = pop()
+   119: if (RA == RB) goto 122
+   120: push 0
+   121: goto 123
+   122: push 1
+   123: RA = pop()
+   124: if (RA == 0) goto 136
+   125: push 1
+   126: push 27
+   127: push 0
+   128: push 1
+   129: api main_gainProp(1, 27, 0, 1)
+   130: push "精钢铠甲"
+   131: push 2000
+   132: push 0
+   133: push 0
+   134: api main_toCue("精钢铠甲", 2000, 0, 0)
+   135: goto 209
+   136: push loc[4]
+   137: push 1
+   138: RB = pop()
+   139: RA = pop()
+   140: if (RA == RB) goto 143
+   141: push 0
+   142: goto 144
+   143: push 1
+   144: RA = pop()
+   145: if (RA == 0) goto 157
+   146: push 1
+   147: push 28
+   148: push 0
+   149: push 1
+   150: api main_gainProp(1, 28, 0, 1)
+   151: push "爆裂战铠"
+   152: push 2000
+   153: push 0
+   154: push 0
+   155: api main_toCue("爆裂战铠", 2000, 0, 0)
+   156: goto 209
+   157: push loc[4]
+   158: push 2
+   159: RB = pop()
+   160: RA = pop()
+   161: if (RA == RB) goto 164
+   162: push 0
+   163: goto 165
+   164: push 1
+   165: RA = pop()
+   166: if (RA == 0) goto 178
+   167: push 1
+   168: push 29
+   169: push 0
+   170: push 1
+   171: api main_gainProp(1, 29, 0, 1)
+   172: push "谜团铠甲"
+   173: push 2000
+   174: push 0
+   175: push 0
+   176: api main_toCue("谜团铠甲", 2000, 0, 0)
+   177: goto 209
+   178: push loc[4]
+   179: push 3
+   180: RB = pop()
+   181: RA = pop()
+   182: if (RA == RB) goto 185
+   183: push 0
+   184: goto 186
+   185: push 1
+   186: RA = pop()
+   187: if (RA == 0) goto 199
+   188: push 1
+   189: push 33
+   190: push 0
+   191: push 1
+   192: api main_gainProp(1, 33, 0, 1)
+   193: push "鳞甲"
+   194: push 2000
+   195: push 0
+   196: push 0
+   197: api main_toCue("鳞甲", 2000, 0, 0)
+   198: goto 209
+   199: push 1
+   200: push 34
+   201: push 0
+   202: push 1
+   203: api main_gainProp(1, 34, 0, 1)
+   204: push "迷踪甲"
+   205: push 2000
+   206: push 0
+   207: push 0
+   208: api main_toCue("迷踪甲", 2000, 0, 0)
+   209: push 800
+   210: api main_addMoney(800)
+   211: push 500
+   212: api map_addExp(500)
+   213: push "获得800金币"
+   214: push 2000
+   215: push 0
+   216: push 0
+   217: api main_toCue("获得800金币", 2000, 0, 0)
+   218: push "获得500经验"
+   219: push 2000
+   220: push 0
+   221: push 0
+   222: api main_toCue("获得500经验", 2000, 0, 0)
+   223: api main_return()
+   224: return
+}
+
+function win2 (frame=5, stmts=330) {
+     0: push "宝藏猎人：很不错！（竟然可以通过这里，看来主人的眼光不错）拿着这些东西吧！强者！"
+     1: push 0
+     2: push 1
+     3: RB = pop()
+     4: RA = pop()
+     5: RA = RA - RB
+     6: push RA
+     7: push 4
+     8: api main_say("宝藏猎人：很不错！（竟然可以通过这里，看来主人的眼光不错）拿着这些东西吧！强者！", 0, 1, RA, 4)
+     9: push 0
+    10: push 9
+    11: api main_randomNum(0, 9)
+    12: push RC
+    13: RA = pop()
+    14: loc[3] = RA
+    15: push 0
+    16: push 4
+    17: api main_randomNum(RC, 0, 4)
+    18: push RC
+    19: RA = pop()
+    20: loc[4] = RA
+    21: push loc[3]
+    22: push 0
+    23: RB = pop()
+    24: RA = pop()
+    25: if (RA == RB) goto 28
+    26: push 0
+    27: goto 29
+    28: push 1
+    29: RA = pop()
+    30: if (RA == 0) goto 42
+    31: push 0
+    32: push 28
+    33: push 0
+    34: push 1
+    35: api main_gainProp(0, 28, 0, 1)
+    36: push "灭魔剑"
+    37: push 2000
+    38: push 0
+    39: push 0
+    40: api main_toCue("灭魔剑", 2000, 0, 0)
+    41: goto 220
+    42: push loc[3]
+    43: push 1
+    44: RB = pop()
+    45: RA = pop()
+    46: if (RA == RB) goto 49
+    47: push 0
+    48: goto 50
+    49: push 1
+    50: RA = pop()
+    51: if (RA == 0) goto 63
+    52: push 0
+    53: push 30
+    54: push 0
+    55: push 1
+    56: api main_gainProp(0, 30, 0, 1)
+    57: push "琥珀剑"
+    58: push 2000
+    59: push 0
+    60: push 0
+    61: api main_toCue("琥珀剑", 2000, 0, 0)
+    62: goto 220
+    63: push loc[3]
+    64: push 2
+    65: RB = pop()
+    66: RA = pop()
+    67: if (RA == RB) goto 70
+    68: push 0
+    69: goto 71
+    70: push 1
+    71: RA = pop()
+    72: if (RA == 0) goto 84
+    73: push 0
+    74: push 32
+    75: push 0
+    76: push 1
+    77: api main_gainProp(0, 32, 0, 1)
+    78: push "光秀剑"
+    79: push 2000
+    80: push 0
+    81: push 0
+    82: api main_toCue("光秀剑", 2000, 0, 0)
+    83: goto 220
+    84: push loc[3]
+    85: push 3
+    86: RB = pop()
+    87: RA = pop()
+    88: if (RA == RB) goto 91
+    89: push 0
+    90: goto 92
+    91: push 1
+    92: RA = pop()
+    93: if (RA == 0) goto 105
+    94: push 0
+    95: push 33
+    96: push 0
+    97: push 1
+    98: api main_gainProp(0, 33, 0, 1)
+    99: push "弑神剑"
+   100: push 2000
+   101: push 0
+   102: push 0
+   103: api main_toCue("弑神剑", 2000, 0, 0)
+   104: goto 220
+   105: push loc[3]
+   106: push 4
+   107: RB = pop()
+   108: RA = pop()
+   109: if (RA == RB) goto 112
+   110: push 0
+   111: goto 113
+   112: push 1
+   113: RA = pop()
+   114: if (RA == 0) goto 126
+   115: push 0
+   116: push 34
+   117: push 0
+   118: push 1
+   119: api main_gainProp(0, 34, 0, 1)
+   120: push "骑士剑"
+   121: push 2000
+   122: push 0
+   123: push 0
+   124: api main_toCue("骑士剑", 2000, 0, 0)
+   125: goto 220
+   126: push loc[3]
+   127: push 5
+   128: RB = pop()
+   129: RA = pop()
+   130: if (RA == RB) goto 133
+   131: push 0
+   132: goto 134
+   133: push 1
+   134: RA = pop()
+   135: if (RA == 0) goto 147
+   136: push 0
+   137: push 35
+   138: push 0
+   139: push 1
+   140: api main_gainProp(0, 35, 0, 1)
+   141: push "剃剑"
+   142: push 2000
+   143: push 0
+   144: push 0
+   145: api main_toCue("剃剑", 2000, 0, 0)
+   146: goto 220
+   147: push loc[3]
+   148: push 6
+   149: RB = pop()
+   150: RA = pop()
+   151: if (RA == RB) goto 154
+   152: push 0
+   153: goto 155
+   154: push 1
+   155: RA = pop()
+   156: if (RA == 0) goto 168
+   157: push 0
+   158: push 36
+   159: push 0
+   160: push 1
+   161: api main_gainProp(0, 36, 0, 1)
+   162: push "黑铁大剑"
+   163: push 2000
+   164: push 0
+   165: push 0
+   166: api main_toCue("黑铁大剑", 2000, 0, 0)
+   167: goto 220
+   168: push loc[3]
+   169: push 7
+   170: RB = pop()
+   171: RA = pop()
+   172: if (RA == RB) goto 175
+   173: push 0
+   174: goto 176
+   175: push 1
+   176: RA = pop()
+   177: if (RA == 0) goto 189
+   178: push 0
+   179: push 37
+   180: push 0
+   181: push 1
+   182: api main_gainProp(0, 37, 0, 1)
+   183: push "黑钢剑"
+   184: push 2000
+   185: push 0
+   186: push 0
+   187: api main_toCue("黑钢剑", 2000, 0, 0)
+   188: goto 220
+   189: push loc[3]
+   190: push 8
+   191: RB = pop()
+   192: RA = pop()
+   193: if (RA == RB) goto 196
+   194: push 0
+   195: goto 197
+   196: push 1
+   197: RA = pop()
+   198: if (RA == 0) goto 210
+   199: push 0
+   200: push 38
+   201: push 0
+   202: push 1
+   203: api main_gainProp(0, 38, 0, 1)
+   204: push "赤色铁剑"
+   205: push 2000
+   206: push 0
+   207: push 0
+   208: api main_toCue("赤色铁剑", 2000, 0, 0)
+   209: goto 220
+   210: push 0
+   211: push 39
+   212: push 0
+   213: push 1
+   214: api main_gainProp(0, 39, 0, 1)
+   215: push "叹息之剑"
+   216: push 2000
+   217: push 0
+   218: push 0
+   219: api main_toCue("叹息之剑", 2000, 0, 0)
+   220: push loc[4]
+   221: push 0
+   222: RB = pop()
+   223: RA = pop()
+   224: if (RA == RB) goto 227
+   225: push 0
+   226: goto 228
+   227: push 1
+   228: RA = pop()
+   229: if (RA == 0) goto 241
+   230: push 1
+   231: push 33
+   232: push 0
+   233: push 1
+   234: api main_gainProp(1, 33, 0, 1)
+   235: push "鳞甲"
+   236: push 2000
+   237: push 0
+   238: push 0
+   239: api main_toCue("鳞甲", 2000, 0, 0)
+   240: goto 314
+   241: push loc[4]
+   242: push 1
+   243: RB = pop()
+   244: RA = pop()
+   245: if (RA == RB) goto 248
+   246: push 0
+   247: goto 249
+   248: push 1
+   249: RA = pop()
+   250: if (RA == 0) goto 262
+   251: push 1
+   252: push 34
+   253: push 0
+   254: push 1
+   255: api main_gainProp(1, 34, 0, 1)
+   256: push "迷踪甲"
+   257: push 2000
+   258: push 0
+   259: push 0
+   260: api main_toCue("迷踪甲", 2000, 0, 0)
+   261: goto 314
+   262: push loc[4]
+   263: push 2
+   264: RB = pop()
+   265: RA = pop()
+   266: if (RA == RB) goto 269
+   267: push 0
+   268: goto 270
+   269: push 1
+   270: RA = pop()
+   271: if (RA == 0) goto 283
+   272: push 1
+   273: push 35
+   274: push 0
+   275: push 1
+   276: api main_gainProp(1, 35, 0, 1)
+   277: push "暗影铠甲"
+   278: push 2000
+   279: push 0
+   280: push 0
+   281: api main_toCue("暗影铠甲", 2000, 0, 0)
+   282: goto 314
+   283: push loc[4]
+   284: push 3
+   285: RB = pop()
+   286: RA = pop()
+   287: if (RA == RB) goto 290
+   288: push 0
+   289: goto 291
+   290: push 1
+   291: RA = pop()
+   292: if (RA == 0) goto 304
+   293: push 1
+   294: push 36
+   295: push 0
+   296: push 1
+   297: api main_gainProp(1, 36, 0, 1)
+   298: push "武士铠甲"
+   299: push 2000
+   300: push 0
+   301: push 0
+   302: api main_toCue("武士铠甲", 2000, 0, 0)
+   303: goto 314
+   304: push 1
+   305: push 37
+   306: push 0
+   307: push 1
+   308: api main_gainProp(1, 37, 0, 1)
+   309: push "东洋铠甲"
+   310: push 2000
+   311: push 0
+   312: push 0
+   313: api main_toCue("东洋铠甲", 2000, 0, 0)
+   314: push 1200
+   315: api main_addMoney(1200)
+   316: push 800
+   317: api map_addExp(800)
+   318: push "获得1200金币"
+   319: push 2000
+   320: push 0
+   321: push 0
+   322: api main_toCue("获得1200金币", 2000, 0, 0)
+   323: push "获得800经验"
+   324: push 2000
+   325: push 0
+   326: push 0
+   327: api main_toCue("获得800经验", 2000, 0, 0)
+   328: api main_return()
+   329: return
+}
+
+function win3 (frame=5, stmts=456) {
+     0: push "宝藏猎人：（竟然可以通过所有的外域，看来……）恩，你已经通过了所有的外域！现在你可以随时找我帮你开启四个外域的传送门！"
+     1: push 0
+     2: push 1
+     3: RB = pop()
+     4: RA = pop()
+     5: RA = RA - RB
+     6: push RA
+     7: push 4
+     8: api main_say("宝藏猎人：（竟然可以通过所有的外域，看来……）恩，你已经通过了所有的外域！现在你可以随时找我帮你开启四个外域的传送门！", 0, 1, RA, 4)
+     9: push 0
+    10: push 9
+    11: api main_randomNum(0, 9)
+    12: push RC
+    13: RA = pop()
+    14: loc[3] = RA
+    15: push 0
+    16: push 10
+    17: api main_randomNum(RC, 0, 10)
+    18: push RC
+    19: RA = pop()
+    20: loc[4] = RA
+    21: push loc[3]
+    22: push 0
+    23: RB = pop()
+    24: RA = pop()
+    25: if (RA == RB) goto 28
+    26: push 0
+    27: goto 29
+    28: push 1
+    29: RA = pop()
+    30: if (RA == 0) goto 42
+    31: push 0
+    32: push 40
+    33: push 0
+    34: push 1
+    35: api main_gainProp(0, 40, 0, 1)
+    36: push "太阳剑"
+    37: push 2000
+    38: push 0
+    39: push 0
+    40: api main_toCue("太阳剑", 2000, 0, 0)
+    41: goto 220
+    42: push loc[3]
+    43: push 1
+    44: RB = pop()
+    45: RA = pop()
+    46: if (RA == RB) goto 49
+    47: push 0
+    48: goto 50
+    49: push 1
+    50: RA = pop()
+    51: if (RA == 0) goto 63
+    52: push 0
+    53: push 42
+    54: push 0
+    55: push 1
+    56: api main_gainProp(0, 42, 0, 1)
+    57: push "西瓜剑"
+    58: push 2000
+    59: push 0
+    60: push 0
+    61: api main_toCue("西瓜剑", 2000, 0, 0)
+    62: goto 220
+    63: push loc[3]
+    64: push 2
+    65: RB = pop()
+    66: RA = pop()
+    67: if (RA == RB) goto 70
+    68: push 0
+    69: goto 71
+    70: push 1
+    71: RA = pop()
+    72: if (RA == 0) goto 84
+    73: push 0
+    74: push 43
+    75: push 0
+    76: push 1
+    77: api main_gainProp(0, 43, 0, 1)
+    78: push "鬼剑"
+    79: push 2000
+    80: push 0
+    81: push 0
+    82: api main_toCue("鬼剑", 2000, 0, 0)
+    83: goto 220
+    84: push loc[3]
+    85: push 3
+    86: RB = pop()
+    87: RA = pop()
+    88: if (RA == RB) goto 91
+    89: push 0
+    90: goto 92
+    91: push 1
+    92: RA = pop()
+    93: if (RA == 0) goto 105
+    94: push 0
+    95: push 45
+    96: push 0
+    97: push 1
+    98: api main_gainProp(0, 45, 0, 1)
+    99: push "赤炎龙剑"
+   100: push 2000
+   101: push 0
+   102: push 0
+   103: api main_toCue("赤炎龙剑", 2000, 0, 0)
+   104: goto 220
+   105: push loc[3]
+   106: push 4
+   107: RB = pop()
+   108: RA = pop()
+   109: if (RA == RB) goto 112
+   110: push 0
+   111: goto 113
+   112: push 1
+   113: RA = pop()
+   114: if (RA == 0) goto 126
+   115: push 0
+   116: push 46
+   117: push 0
+   118: push 1
+   119: api main_gainProp(0, 46, 0, 1)
+   120: push "重铁剑"
+   121: push 2000
+   122: push 0
+   123: push 0
+   124: api main_toCue("重铁剑", 2000, 0, 0)
+   125: goto 220
+   126: push loc[3]
+   127: push 5
+   128: RB = pop()
+   129: RA = pop()
+   130: if (RA == RB) goto 133
+   131: push 0
+   132: goto 134
+   133: push 1
+   134: RA = pop()
+   135: if (RA == 0) goto 147
+   136: push 0
+   137: push 47
+   138: push 0
+   139: push 1
+   140: api main_gainProp(0, 47, 0, 1)
+   141: push "火龙阔剑"
+   142: push 2000
+   143: push 0
+   144: push 0
+   145: api main_toCue("火龙阔剑", 2000, 0, 0)
+   146: goto 220
+   147: push loc[3]
+   148: push 6
+   149: RB = pop()
+   150: RA = pop()
+   151: if (RA == RB) goto 154
+   152: push 0
+   153: goto 155
+   154: push 1
+   155: RA = pop()
+   156: if (RA == 0) goto 168
+   157: push 0
+   158: push 50
+   159: push 0
+   160: push 1
+   161: api main_gainProp(0, 50, 0, 1)
+   162: push "霜之哀伤"
+   163: push 2000
+   164: push 0
+   165: push 0
+   166: api main_toCue("霜之哀伤", 2000, 0, 0)
+   167: goto 220
+   168: push loc[3]
+   169: push 7
+   170: RB = pop()
+   171: RA = pop()
+   172: if (RA == RB) goto 175
+   173: push 0
+   174: goto 176
+   175: push 1
+   176: RA = pop()
+   177: if (RA == 0) goto 189
+   178: push 0
+   179: push 52
+   180: push 0
+   181: push 1
+   182: api main_gainProp(0, 52, 0, 1)
+   183: push "血族遗剑"
+   184: push 2000
+   185: push 0
+   186: push 0
+   187: api main_toCue("血族遗剑", 2000, 0, 0)
+   188: goto 220
+   189: push loc[3]
+   190: push 8
+   191: RB = pop()
+   192: RA = pop()
+   193: if (RA == RB) goto 196
+   194: push 0
+   195: goto 197
+   196: push 1
+   197: RA = pop()
+   198: if (RA == 0) goto 210
+   199: push 0
+   200: push 53
+   201: push 0
+   202: push 1
+   203: api main_gainProp(0, 53, 0, 1)
+   204: push "血族重剑"
+   205: push 2000
+   206: push 0
+   207: push 0
+   208: api main_toCue("血族重剑", 2000, 0, 0)
+   209: goto 220
+   210: push 0
+   211: push 54
+   212: push 0
+   213: push 1
+   214: api main_gainProp(0, 54, 0, 1)
+   215: push "天灾之剑"
+   216: push 2000
+   217: push 0
+   218: push 0
+   219: api main_toCue("天灾之剑", 2000, 0, 0)
+   220: push loc[4]
+   221: push 0
+   222: RB = pop()
+   223: RA = pop()
+   224: if (RA == RB) goto 227
+   225: push 0
+   226: goto 228
+   227: push 1
+   228: RA = pop()
+   229: if (RA == 0) goto 241
+   230: push 1
+   231: push 41
+   232: push 0
+   233: push 1
+   234: api main_gainProp(1, 41, 0, 1)
+   235: push "龙骑铠甲"
+   236: push 2000
+   237: push 0
+   238: push 0
+   239: api main_toCue("龙骑铠甲", 2000, 0, 0)
+   240: goto 440
+   241: push loc[4]
+   242: push 1
+   243: RB = pop()
+   244: RA = pop()
+   245: if (RA == RB) goto 248
+   246: push 0
+   247: goto 249
+   248: push 1
+   249: RA = pop()
+   250: if (RA == 0) goto 262
+   251: push 1
+   252: push 43
+   253: push 0
+   254: push 1
+   255: api main_gainProp(1, 43, 0, 1)
+   256: push "龙腾之铠"
+   257: push 2000
+   258: push 0
+   259: push 0
+   260: api main_toCue("龙腾之铠", 2000, 0, 0)
+   261: goto 440
+   262: push loc[4]
+   263: push 2
+   264: RB = pop()
+   265: RA = pop()
+   266: if (RA == RB) goto 269
+   267: push 0
+   268: goto 270
+   269: push 1
+   270: RA = pop()
+   271: if (RA == 0) goto 283
+   272: push 1
+   273: push 44
+   274: push 0
+   275: push 1
+   276: api main_gainProp(1, 44, 0, 1)
+   277: push "将军之铠"
+   278: push 2000
+   279: push 0
+   280: push 0
+   281: api main_toCue("将军之铠", 2000, 0, 0)
+   282: goto 440
+   283: push loc[4]
+   284: push 3
+   285: RB = pop()
+   286: RA = pop()
+   287: if (RA == RB) goto 290
+   288: push 0
+   289: goto 291
+   290: push 1
+   291: RA = pop()
+   292: if (RA == 0) goto 304
+   293: push 1
+   294: push 45
+   295: push 0
+   296: push 1
+   297: api main_gainProp(1, 45, 0, 1)
+   298: push "恶鬼鳞甲"
+   299: push 2000
+   300: push 0
+   301: push 0
+   302: api main_toCue("恶鬼鳞甲", 2000, 0, 0)
+   303: goto 440
+   304: push loc[4]
+   305: push 4
+   306: RB = pop()
+   307: RA = pop()
+   308: if (RA == RB) goto 311
+   309: push 0
+   310: goto 312
+   311: push 1
+   312: RA = pop()
+   313: if (RA == 0) goto 325
+   314: push 1
+   315: push 50
+   316: push 0
+   317: push 1
+   318: api main_gainProp(1, 50, 0, 1)
+   319: push "战龙铠甲"
+   320: push 2000
+   321: push 0
+   322: push 0
+   323: api main_toCue("战龙铠甲", 2000, 0, 0)
+   324: goto 440
+   325: push loc[4]
+   326: push 5
+   327: RB = pop()
+   328: RA = pop()
+   329: if (RA == RB) goto 332
+   330: push 0
+   331: goto 333
+   332: push 1
+   333: RA = pop()
+   334: if (RA == 0) goto 346
+   335: push 1
+   336: push 53
+   337: push 0
+   338: push 1
+   339: api main_gainProp(1, 53, 0, 1)
+   340: push "诅咒之铠"
+   341: push 2000
+   342: push 0
+   343: push 0
+   344: api main_toCue("诅咒之铠", 2000, 0, 0)
+   345: goto 440
+   346: push loc[4]
+   347: push 6
+   348: RB = pop()
+   349: RA = pop()
+   350: if (RA == RB) goto 353
+   351: push 0
+   352: goto 354
+   353: push 1
+   354: RA = pop()
+   355: if (RA == 0) goto 367
+   356: push 1
+   357: push 54
+   358: push 0
+   359: push 1
+   360: api main_gainProp(1, 54, 0, 1)
+   361: push "圣血铠甲"
+   362: push 2000
+   363: push 0
+   364: push 0
+   365: api main_toCue("圣血铠甲", 2000, 0, 0)
+   366: goto 440
+   367: push loc[4]
+   368: push 7
+   369: RB = pop()
+   370: RA = pop()
+   371: if (RA == RB) goto 374
+   372: push 0
+   373: goto 375
+   374: push 1
+   375: RA = pop()
+   376: if (RA == 0) goto 388
+   377: push 1
+   378: push 55
+   379: push 0
+   380: push 1
+   381: api main_gainProp(1, 55, 0, 1)
+   382: push "血脉之铠"
+   383: push 2000
+   384: push 0
+   385: push 0
+   386: api main_toCue("血脉之铠", 2000, 0, 0)
+   387: goto 440
+   388: push loc[4]
+   389: push 8
+   390: RB = pop()
+   391: RA = pop()
+   392: if (RA == RB) goto 395
+   393: push 0
+   394: goto 396
+   395: push 1
+   396: RA = pop()
+   397: if (RA == 0) goto 409
+   398: push 1
+   399: push 57
+   400: push 0
+   401: push 1
+   402: api main_gainProp(1, 57, 0, 1)
+   403: push "漆黑铠甲"
+   404: push 2000
+   405: push 0
+   406: push 0
+   407: api main_toCue("漆黑铠甲", 2000, 0, 0)
+   408: goto 440
+   409: push loc[4]
+   410: push 9
+   411: RB = pop()
+   412: RA = pop()
+   413: if (RA == RB) goto 416
+   414: push 0
+   415: goto 417
+   416: push 1
+   417: RA = pop()
+   418: if (RA == 0) goto 430
+   419: push 1
+   420: push 58
+   421: push 0
+   422: push 1
+   423: api main_gainProp(1, 58, 0, 1)
+   424: push "亡灵之铠"
+   425: push 2000
+   426: push 0
+   427: push 0
+   428: api main_toCue("亡灵之铠", 2000, 0, 0)
+   429: goto 440
+   430: push 1
+   431: push 59
+   432: push 0
+   433: push 1
+   434: api main_gainProp(1, 59, 0, 1)
+   435: push "地狱之铠"
+   436: push 2000
+   437: push 0
+   438: push 0
+   439: api main_toCue("地狱之铠", 2000, 0, 0)
+   440: push 1800
+   441: api main_addMoney(1800)
+   442: push 1200
+   443: api map_addExp(1200)
+   444: push "获得1800金币"
+   445: push 2000
+   446: push 0
+   447: push 0
+   448: api main_toCue("获得1800金币", 2000, 0, 0)
+   449: push "获得1200经验"
+   450: push 2000
+   451: push 0
+   452: push 0
+   453: api main_toCue("获得1200经验", 2000, 0, 0)
+   454: api main_return()
+   455: return
+}
+

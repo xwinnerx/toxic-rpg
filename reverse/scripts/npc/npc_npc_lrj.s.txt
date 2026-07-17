@@ -1,0 +1,304 @@
+// /npc/npc_lrj.s
+// stackSize=0
+
+function touch (frame=3, stmts=298) {
+     0: push 0
+     1: api event_getLabel(0)
+     2: push RC
+     3: push 3
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA <= RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 17
+    12: push "市民：最近好奇怪，夜间实行了宵禁！而且如果天黑出城的话，还需要申请护送！到底发生什么事情了？"
+    13: push 1
+    14: push 4
+    15: api main_say("市民：最近好奇怪，夜间实行了宵禁！而且如果天黑出城的话，还需要申请护送！到底发生什么事情了？", 1, 4)
+    16: goto 296
+    17: push 6
+    18: api map_getMissionLabel(6)
+    19: push RC
+    20: push 3
+    21: RB = pop()
+    22: RA = pop()
+    23: if (RA == RB) goto 26
+    24: push 0
+    25: goto 27
+    26: push 1
+    27: RA = pop()
+    28: if (RA == 0) goto 73
+    29: push 6
+    30: push 0
+    31: api map_setMissionNpc(6, 0)
+    32: push 3
+    33: push 3
+    34: api main_getPropNum(3, 3)
+    35: push RC
+    36: push 5
+    37: RB = pop()
+    38: RA = pop()
+    39: if (RA >= RB) goto 42
+    40: push 0
+    41: goto 43
+    42: push 1
+    43: RA = pop()
+    44: if (RA == 0) goto 68
+    45: push "市民：就是这些东西！就是这些！我们可以名垂千古啦！帝国的音乐界又上升了一个台阶！"
+    46: push 1
+    47: push 4
+    48: api main_say("市民：就是这些东西！就是这些！我们可以名垂千古啦！帝国的音乐界又上升了一个台阶！", 1, 4)
+    49: push "获得2000金币"
+    50: push 2000
+    51: push 500
+    52: push 0
+    53: api main_toCue("获得2000金币", 2000, 500, 0)
+    54: push 2000
+    55: api main_addMoney(2000)
+    56: push 3
+    57: push 3
+    58: push 5
+    59: api main_removeProp(3, 3, 5)
+    60: push 6
+    61: api map_setOnlyMission(6)
+    62: push 6
+    63: api map_removeMission(6)
+    64: push 7
+    65: push 2
+    66: api event_setLabel(7, 2)
+    67: goto 72
+    68: push "市民：你身上不够五个亡灵乐谱，再去搜集吧！"
+    69: push 1
+    70: push 4
+    71: api main_say("市民：你身上不够五个亡灵乐谱，再去搜集吧！", 1, 4)
+    72: goto 296
+    73: push 9
+    74: api map_getMissionLabel(9)
+    75: push RC
+    76: push 33
+    77: RB = pop()
+    78: RA = pop()
+    79: if (RA >= RB) goto 82
+    80: push 0
+    81: goto 83
+    82: push 1
+    83: push 9
+    84: api map_getMissionLabel(1, 9)
+    85: push RC
+    86: push 38
+    87: RB = pop()
+    88: RA = pop()
+    89: if (RA < RB) goto 92
+    90: push 0
+    91: goto 93
+    92: push 1
+    93: RB = pop()
+    94: RA = pop()
+    95: if (RA == 0) goto 99
+    96: if (RB == 0) goto 99
+    97: push 1
+    98: goto 100
+    99: push 0
+   100: RA = pop()
+   101: if (RA == 0) goto 107
+   102: push "市民：最近看来要带家人去郊游了，天气真好啊！"
+   103: push 1
+   104: push 4
+   105: api main_say("市民：最近看来要带家人去郊游了，天气真好啊！", 1, 4)
+   106: goto 296
+   107: push 6
+   108: api map_getMissionLabel(6)
+   109: push RC
+   110: push 0
+   111: RB = pop()
+   112: RA = pop()
+   113: if (RA == RB) goto 116
+   114: push 0
+   115: goto 117
+   116: push 1
+   117: RA = pop()
+   118: if (RA == 0) goto 173
+   119: push "市民：先生，作为一名拥有很高品味的鉴赏家！我对于大陆上古代音乐的事情很了解，你知道关于亡灵乐谱的事情吗？如果谁要拿得那些乐谱就功成名就！你想把自己的名字雕刻在帝国的教科书上面吗？"
+   120: push 1
+   121: push 4
+   122: api main_say("市民：先生，作为一名拥有很高品味的鉴赏家！我对于大陆上古代音乐的事情很了解，你知道关于亡灵乐谱的事情吗？如果谁要拿得那些乐谱就功成名就！你想把自己的名字雕刻在帝国的教科书上面吗？", 1, 4)
+   123: push "接受任务吗？"
+   124: push "是,否"
+   125: api main_toSelectSay("接受任务吗？", "是,否")
+   126: api main_getSelect()
+   127: push RC
+   128: push 0
+   129: RB = pop()
+   130: RA = pop()
+   131: if (RA == RB) goto 134
+   132: push 0
+   133: goto 135
+   134: push 1
+   135: RA = pop()
+   136: if (RA == 0) goto 168
+   137: push 6
+   138: push 0
+   139: api map_setMissionNpc(6, 0)
+   140: push 7
+   141: push 1
+   142: api event_setLabel(7, 1)
+   143: push "市民：看来你和那些只知道钱的家伙不一样！首先一步你需要到丧尸墓地，我认为那些丧尸或者骷髅法师身上绝对会带着那些乐谱！"
+   144: push 1
+   145: push 4
+   146: api main_say("市民：看来你和那些只知道钱的家伙不一样！首先一步你需要到丧尸墓地，我认为那些丧尸或者骷髅法师身上绝对会带着那些乐谱！", 1, 4)
+   147: push 6
+   148: push "亡灵奏鸣曲"
+   149: push "前往丧尸墓地，击杀法师系怪物获得亡灵乐谱"
+   150: api map_addMission(6, "亡灵奏鸣曲", "前往丧尸墓地，击杀法师系怪物获得亡灵乐谱")
+   151: push 6
+   152: push 2
+   153: push "亡灵奏鸣曲|市民|前往丧尸墓地，击杀法师系怪物获得亡灵乐谱（@03/05）。"
+   154: api map_setMissionLabel(6, 2, "亡灵奏鸣曲|市民|前往丧尸墓地，击杀法师系怪物获得亡灵乐谱（@03/05）。")
+   155: push "前往丧尸墓地，击杀法师系怪物获得亡灵乐谱"
+   156: push 2000
+   157: push 500
+   158: push 0
+   159: api main_toCue("前往丧尸墓地，击杀法师系怪物获得亡灵乐谱", 2000, 500, 0)
+   160: push 6
+   161: push 3
+   162: push 5
+   163: api map_addMissionProp(6, 3, 5)
+   164: push 6
+   165: push "slwlyp"
+   166: api map_setMissionScript(6, "slwlyp")
+   167: goto 172
+   168: push "市民：近在眼前的机会都无法把握，这是我们成名的唯一机会！"
+   169: push 1
+   170: push 4
+   171: api main_say("市民：近在眼前的机会都无法把握，这是我们成名的唯一机会！", 1, 4)
+   172: goto 296
+   173: push 6
+   174: api map_getMissionLabel(6)
+   175: push RC
+   176: push 2
+   177: RB = pop()
+   178: RA = pop()
+   179: if (RA == RB) goto 182
+   180: push 0
+   181: goto 183
+   182: push 1
+   183: RA = pop()
+   184: if (RA == 0) goto 190
+   185: push "市民：怎么样？找到亡灵乐谱了吗？"
+   186: push 1
+   187: push 4
+   188: api main_say("市民：怎么样？找到亡灵乐谱了吗？", 1, 4)
+   189: goto 296
+   190: push 0
+   191: api event_getLabel(0)
+   192: push RC
+   193: push 6
+   194: RB = pop()
+   195: RA = pop()
+   196: if (RA >= RB) goto 199
+   197: push 0
+   198: goto 200
+   199: push 1
+   200: push 0
+   201: api event_getLabel(1, 0)
+   202: push RC
+   203: push 12
+   204: RB = pop()
+   205: RA = pop()
+   206: if (RA < RB) goto 209
+   207: push 0
+   208: goto 210
+   209: push 1
+   210: RB = pop()
+   211: RA = pop()
+   212: if (RA == 0) goto 216
+   213: if (RB == 0) goto 216
+   214: push 1
+   215: goto 217
+   216: push 0
+   217: RA = pop()
+   218: if (RA == 0) goto 224
+   219: push "市民：你听说了吗？地精要塞的那群地精竟然参与了绑架公主的事情，那群地精简直胆大包天！竟然和咱们帝国对抗，简直是在自寻死路！"
+   220: push 1
+   221: push 4
+   222: api main_say("市民：你听说了吗？地精要塞的那群地精竟然参与了绑架公主的事情，那群地精简直胆大包天！竟然和咱们帝国对抗，简直是在自寻死路！", 1, 4)
+   223: goto 296
+   224: push 0
+   225: api event_getLabel(0)
+   226: push RC
+   227: push 12
+   228: RB = pop()
+   229: RA = pop()
+   230: if (RA >= RB) goto 233
+   231: push 0
+   232: goto 234
+   233: push 1
+   234: push 0
+   235: api event_getLabel(1, 0)
+   236: push RC
+   237: push 18
+   238: RB = pop()
+   239: RA = pop()
+   240: if (RA < RB) goto 243
+   241: push 0
+   242: goto 244
+   243: push 1
+   244: RB = pop()
+   245: RA = pop()
+   246: if (RA == 0) goto 250
+   247: if (RB == 0) goto 250
+   248: push 1
+   249: goto 251
+   250: push 0
+   251: RA = pop()
+   252: if (RA == 0) goto 258
+   253: push "市民：太恐怖了！简直……你绝对不相信，昨天晚上我在樱花山东面竟然看到一条蛇……一条有着城墙高的大蛇！太恐怖了！"
+   254: push 1
+   255: push 4
+   256: api main_say("市民：太恐怖了！简直……你绝对不相信，昨天晚上我在樱花山东面竟然看到一条蛇……一条有着城墙高的大蛇！太恐怖了！", 1, 4)
+   257: goto 296
+   258: push 0
+   259: api event_getLabel(0)
+   260: push RC
+   261: push 18
+   262: RB = pop()
+   263: RA = pop()
+   264: if (RA >= RB) goto 267
+   265: push 0
+   266: goto 268
+   267: push 1
+   268: push 0
+   269: api event_getLabel(1, 0)
+   270: push RC
+   271: push 24
+   272: RB = pop()
+   273: RA = pop()
+   274: if (RA < RB) goto 277
+   275: push 0
+   276: goto 278
+   277: push 1
+   278: RB = pop()
+   279: RA = pop()
+   280: if (RA == 0) goto 284
+   281: if (RB == 0) goto 284
+   282: push 1
+   283: goto 285
+   284: push 0
+   285: RA = pop()
+   286: if (RA == 0) goto 292
+   287: push "市民：我的弟弟在恶魔岛服役，但是已经有好多天没有来信了！我总感觉有什么事情要发生！"
+   288: push 1
+   289: push 4
+   290: api main_say("市民：我的弟弟在恶魔岛服役，但是已经有好多天没有来信了！我总感觉有什么事情要发生！", 1, 4)
+   291: goto 296
+   292: push "市民：马上就要到帝国国庆日了，可是为什么一点欢乐的气氛都没有……而且夜晚岗哨以及巡逻的士兵越来越多！难道要打仗了吗？"
+   293: push 1
+   294: push 4
+   295: api main_say("市民：马上就要到帝国国庆日了，可是为什么一点欢乐的气氛都没有……而且夜晚岗哨以及巡逻的士兵越来越多！难道要打仗了吗？", 1, 4)
+   296: api main_return()
+   297: return
+}
+

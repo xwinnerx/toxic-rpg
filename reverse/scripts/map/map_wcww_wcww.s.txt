@@ -1,0 +1,1362 @@
+// /map/wcww/wcww.s
+// stackSize=0
+
+function main (frame=6, stmts=1356) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 3
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push 0
+     7: api event_getLabel(0, 3, 0)
+     8: push RC
+     9: push 0
+    10: RB = pop()
+    11: RA = pop()
+    12: if (RA == RB) goto 15
+    13: push 0
+    14: goto 16
+    15: push 1
+    16: RA = pop()
+    17: if (RA == 0) goto 23
+    18: push "/music/ssmd.mid"
+    19: api main_loadMusic("/music/ssmd.mid")
+    20: push 0
+    21: api map_drawPlaerState(0)
+    22: goto 31
+    23: push "/music/cbww.mid"
+    24: api main_loadMusic("/music/cbww.mid")
+    25: push 1
+    26: api map_drawPlaerState(1)
+    27: push 72
+    28: push 432
+    29: push 0
+    30: api map_addArrowXY(72, 432, 0)
+    31: push "王城外围"
+    32: api map_showMapName("王城外围")
+    33: push 102
+    34: push 16
+    35: push 0
+    36: api map_addArrowXY(102, 16, 0)
+    37: push 0
+    38: api event_getLabel(0)
+    39: push RC
+    40: push 2
+    41: RB = pop()
+    42: RA = pop()
+    43: if (RA == RB) goto 46
+    44: push 0
+    45: goto 47
+    46: push 1
+    47: RA = pop()
+    48: if (RA == 0) goto 99
+    49: push 7
+    50: push "/npcpic/smir.sprite"
+    51: push "/npcpic/smir.png"
+    52: push ""
+    53: push 6
+    54: push 8
+    55: push 2
+    56: api map_addNpc(7, "/npcpic/smir.sprite", "/npcpic/smir.png", "", 6, 8, 2)
+    57: push 8
+    58: push "/npcpic/shibing.sprite"
+    59: push "/npcpic/shibing.png"
+    60: push ""
+    61: push 3
+    62: push 5
+    63: push 2
+    64: api map_addNpc(8, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", 3, 5, 2)
+    65: push 9
+    66: push "/npcpic/shibing.sprite"
+    67: push "/npcpic/shibing.png"
+    68: push ""
+    69: push 9
+    70: push 6
+    71: push 2
+    72: api map_addNpc(9, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", 9, 6, 2)
+    73: push 10
+    74: push "/npcpic/shibing.sprite"
+    75: push "/npcpic/shibing.png"
+    76: push ""
+    77: push 6
+    78: push 13
+    79: push 2
+    80: api map_addNpc(10, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", 6, 13, 2)
+    81: push 10
+    82: push 8
+    83: api map_setNpcAction(10, 8)
+    84: push 10
+    85: push 9
+    86: api map_setNpcAction(10, 9)
+    87: push 10
+    88: push 10
+    89: api map_setNpcAction(10, 10)
+    90: push 8
+    91: push 0
+    92: api map_setNpcLayout(8, 0)
+    93: push 9
+    94: push 0
+    95: api map_setNpcLayout(9, 0)
+    96: push 10
+    97: push 0
+    98: api map_setNpcLayout(10, 0)
+    99: push 0
+   100: api event_getLabel(0)
+   101: push RC
+   102: push 0
+   103: RB = pop()
+   104: RA = pop()
+   105: if (RA == RB) goto 108
+   106: push 0
+   107: goto 109
+   108: push 1
+   109: RA = pop()
+   110: if (RA == 0) goto 113
+   111: push 0
+   112: api map_setPlayerAlive(0)
+   113: api main_showMap()
+   114: push 0
+   115: api main_toEffect(0)
+   116: push 0
+   117: api event_getLabel(0)
+   118: push RC
+   119: push 0
+   120: RB = pop()
+   121: RA = pop()
+   122: if (RA == RB) goto 125
+   123: push 0
+   124: goto 126
+   125: push 1
+   126: RA = pop()
+   127: if (RA == 0) goto 1066
+   128: push 0
+   129: push 1
+   130: api event_setLabel(0, 1)
+   131: push 1
+   132: api map_setPlayerAlive(1)
+   133: push 0
+   134: api map_setViewToPlayer(0)
+   135: push 0
+   136: api map_setControl(0)
+   137: api map_hideEnemy()
+   138: push 6
+   139: push "/npcpic/shibing.sprite"
+   140: push "/npcpic/shibing.png"
+   141: push ""
+   142: push 4
+   143: push loc[3]
+   144: RB = pop()
+   145: RA = pop()
+   146: RA += RB
+   147: push RA
+   148: push 26
+   149: push loc[4]
+   150: RB = pop()
+   151: RA = pop()
+   152: RA += RB
+   153: push RA
+   154: push 0
+   155: api map_addNpc(6, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", 4, loc[3], RA, 26, loc[4], RA, 0)
+   156: push 18
+   157: push "/djg.sprite"
+   158: push "/djg.png"
+   159: push ""
+   160: push 6
+   161: push loc[3]
+   162: RB = pop()
+   163: RA = pop()
+   164: RA += RB
+   165: push RA
+   166: push 28
+   167: push loc[4]
+   168: RB = pop()
+   169: RA = pop()
+   170: RA += RB
+   171: push RA
+   172: push 0
+   173: api map_addNpc(18, "/djg.sprite", "/djg.png", "", 6, loc[3], RA, 28, loc[4], RA, 0)
+   174: push 18
+   175: push "/djgw.sprite"
+   176: push "/djgw.png"
+   177: api map_addNpcSprite(18, "/djgw.sprite", "/djgw.png")
+   178: push "U4R3U3"
+   179: push 0
+   180: push 1
+   181: api map_setPlayerRoute("U4R3U3", 0, 1)
+   182: push "U6R3U1"
+   183: push 1
+   184: push 1
+   185: push 6
+   186: api map_setNpcRoute("U6R3U1", 1, 1, 6)
+   187: push 1
+   188: api map_setPlayerDir(1)
+   189: push 6
+   190: push 0
+   191: api map_setNpcDir(6, 0)
+   192: push 1
+   193: push 1
+   194: push 50
+   195: push 5
+   196: api map_setBlackScreen(1, 1, 50, 5)
+   197: push "士兵：阿历克斯队长，我们在这里休息一会吧！我想那些家伙就算再胆大也不敢追到这里了。快查看一下血色月亮还在不在……"
+   198: push 6
+   199: push 4
+   200: api main_say("士兵：阿历克斯队长，我们在这里休息一会吧！我想那些家伙就算再胆大也不敢追到这里了。快查看一下血色月亮还在不在……", 6, 4)
+   201: push "不远处传来急促的脚步声"
+   202: push 2000
+   203: push 500
+   204: push 0
+   205: api main_toCue("不远处传来急促的脚步声", 2000, 500, 0)
+   206: push 6
+   207: push 1
+   208: api map_setNpcDir(6, 1)
+   209: push "士兵：该死的，那个家伙这么快就追来了。快点走！"
+   210: push 6
+   211: push 1
+   212: api main_say("士兵：该死的，那个家伙这么快就追来了。快点走！", 6, 1)
+   213: push 12
+   214: push 12
+   215: push 18
+   216: api map_setNpcSpeed(12, 12, 18)
+   217: push 4
+   218: push 4
+   219: push 6
+   220: api map_setNpcSpeed(4, 4, 6)
+   221: push 5
+   222: push 5
+   223: api map_setPlayerSpeed(5, 5)
+   224: push "U1U9"
+   225: push 0
+   226: push 1
+   227: push 18
+   228: api map_setNpcRoute("U1U9", 0, 1, 18)
+   229: push "U4"
+   230: push 0
+   231: push 1
+   232: api map_setPlayerRoute("U4", 0, 1)
+   233: push "U3"
+   234: push 1
+   235: push 1
+   236: push 6
+   237: api map_setNpcRoute("U3", 1, 1, 6)
+   238: push "地精：喔！喔！喔！把你们偷走的东西拿出来，我可以考虑给你们留下一具完整的尸体。"
+   239: push 18
+   240: push 4
+   241: api main_say("地精：喔！喔！喔！把你们偷走的东西拿出来，我可以考虑给你们留下一具完整的尸体。", 18, 4)
+   242: push "士兵：想都不要想！我们是神圣的卡德门帝国禁卫军，不会对任何敌人投降。放马过来吧！"
+   243: push 6
+   244: push 1
+   245: api main_say("士兵：想都不要想！我们是神圣的卡德门帝国禁卫军，不会对任何敌人投降。放马过来吧！", 6, 1)
+   246: push "士兵：队长，请快点走！我来拖住它，务必要把血色月亮交给陛下！净化公主！"
+   247: push 6
+   248: push 1
+   249: api main_say("士兵：队长，请快点走！我来拖住它，务必要把血色月亮交给陛下！净化公主！", 6, 1)
+   250: push "地精：你们俩都不用走啦！我送你们回老家！去死吧！哼，小的们出来吧！"
+   251: push 18
+   252: push 4
+   253: api main_say("地精：你们俩都不用走啦！我送你们回老家！去死吧！哼，小的们出来吧！", 18, 4)
+   254: push "U4"
+   255: push 0
+   256: push 1
+   257: api map_setPlayerRoute("U4", 0, 1)
+   258: push 19
+   259: push "/djg.sprite"
+   260: push "/djg.png"
+   261: push ""
+   262: push 7
+   263: push loc[3]
+   264: RB = pop()
+   265: RA = pop()
+   266: RA += RB
+   267: push RA
+   268: push 4
+   269: push loc[4]
+   270: RB = pop()
+   271: RA = pop()
+   272: RA += RB
+   273: push RA
+   274: push 1
+   275: api map_addNpc(19, "/djg.sprite", "/djg.png", "", 7, loc[3], RA, 4, loc[4], RA, 1)
+   276: push 20
+   277: push "/djg.sprite"
+   278: push "/djg.png"
+   279: push ""
+   280: push 0
+   281: push loc[3]
+   282: RB = pop()
+   283: RA = pop()
+   284: RA += RB
+   285: push RA
+   286: push 12
+   287: push loc[4]
+   288: RB = pop()
+   289: RA = pop()
+   290: RA += RB
+   291: push RA
+   292: push 3
+   293: api map_addNpc(20, "/djg.sprite", "/djg.png", "", 0, loc[3], RA, 12, loc[4], RA, 3)
+   294: push 21
+   295: push "/djg.sprite"
+   296: push "/djg.png"
+   297: push ""
+   298: push 14
+   299: push loc[3]
+   300: RB = pop()
+   301: RA = pop()
+   302: RA += RB
+   303: push RA
+   304: push 12
+   305: push loc[4]
+   306: RB = pop()
+   307: RA = pop()
+   308: RA += RB
+   309: push RA
+   310: push 2
+   311: api map_addNpc(21, "/djg.sprite", "/djg.png", "", 14, loc[3], RA, 12, loc[4], RA, 2)
+   312: push 19
+   313: push "/djgw.sprite"
+   314: push "/djgw.png"
+   315: api map_addNpcSprite(19, "/djgw.sprite", "/djgw.png")
+   316: push 20
+   317: push "/djgw.sprite"
+   318: push "/djgw.png"
+   319: api map_addNpcSprite(20, "/djgw.sprite", "/djgw.png")
+   320: push 21
+   321: push "/djgw.sprite"
+   322: push "/djgw.png"
+   323: api map_addNpcSprite(21, "/djgw.sprite", "/djgw.png")
+   324: push "D4"
+   325: push 0
+   326: push 1
+   327: push 19
+   328: api map_setNpcRoute("D4", 0, 1, 19)
+   329: push "R3"
+   330: push 0
+   331: push 1
+   332: push 20
+   333: api map_setNpcRoute("R3", 0, 1, 20)
+   334: push "L3"
+   335: push 1
+   336: push 1
+   337: push 21
+   338: api map_setNpcRoute("L3", 1, 1, 21)
+   339: push 0
+   340: api map_setPlayerDir(0)
+   341: push "地精：哼，你以为你能跑的了吗？"
+   342: push 18
+   343: push 4
+   344: api main_say("地精：哼，你以为你能跑的了吗？", 18, 4)
+   345: push 4
+   346: push 4
+   347: push 18
+   348: api map_setNpcSpeed(4, 4, 18)
+   349: push 4
+   350: push 4
+   351: push 6
+   352: api map_setNpcSpeed(4, 4, 6)
+   353: push 4
+   354: push 4
+   355: api map_setPlayerSpeed(4, 4)
+   356: push "U1"
+   357: push 0
+   358: push 1
+   359: push 18
+   360: api map_setNpcRoute("U1", 0, 1, 18)
+   361: push "D1"
+   362: push 0
+   363: push 1
+   364: push 19
+   365: api map_setNpcRoute("D1", 0, 1, 19)
+   366: push "R1"
+   367: push 0
+   368: push 1
+   369: push 20
+   370: api map_setNpcRoute("R1", 0, 1, 20)
+   371: push "L1"
+   372: push 0
+   373: push 1
+   374: push 21
+   375: api map_setNpcRoute("L1", 0, 1, 21)
+   376: push "D1"
+   377: push 0
+   378: push 0
+   379: api map_setPlayerRoute("D1", 0, 0)
+   380: push "U1"
+   381: push 1
+   382: push 0
+   383: push 6
+   384: api map_setNpcRoute("U1", 1, 0, 6)
+   385: push 0
+   386: api map_setPlayerDir(0)
+   387: push "地精：快点把东西交出来！"
+   388: push 18
+   389: push 4
+   390: api main_say("地精：快点把东西交出来！", 18, 4)
+   391: push 6
+   392: push 1
+   393: api map_setNpcDir(6, 1)
+   394: push "地精：不交是吧？那好，兄弟们，上……"
+   395: push 18
+   396: push 4
+   397: api main_say("地精：不交是吧？那好，兄弟们，上……", 18, 4)
+   398: push "D2"
+   399: push 0
+   400: push 1
+   401: push 19
+   402: api map_setNpcRoute("D2", 0, 1, 19)
+   403: push "R1"
+   404: push 0
+   405: push 1
+   406: push 20
+   407: api map_setNpcRoute("R1", 0, 1, 20)
+   408: push "L1"
+   409: push 0
+   410: push 1
+   411: push 21
+   412: api map_setNpcRoute("L1", 0, 1, 21)
+   413: push "D1"
+   414: push 1
+   415: push 0
+   416: api map_setPlayerRoute("D1", 1, 0)
+   417: push 6
+   418: push 6
+   419: api map_setPlayerSpeed(6, 6)
+   420: push 0
+   421: push 14
+   422: push 10
+   423: push 1
+   424: api map_setPlayerCartoon(0, 14, 10, 1)
+   425: push 0
+   426: push 8
+   427: push 20
+   428: push 2
+   429: push 6
+   430: api map_setNpcCartoon(0, 8, 20, 2, 6)
+   431: push 0
+   432: push 10
+   433: push 20
+   434: push 2
+   435: push 18
+   436: api map_setNpcCartoon(0, 10, 20, 2, 18)
+   437: push 0
+   438: push 8
+   439: push 20
+   440: push 3
+   441: push 19
+   442: api map_setNpcCartoon(0, 8, 20, 3, 19)
+   443: push 0
+   444: push 11
+   445: push 10
+   446: push 2
+   447: push 20
+   448: api map_setNpcCartoon(0, 11, 10, 2, 20)
+   449: push 0
+   450: push 9
+   451: push 10
+   452: push 1
+   453: push 21
+   454: api map_setNpcCartoon(0, 9, 10, 1, 21)
+   455: push 0
+   456: push 3
+   457: api map_addNpcEffect(0, 3)
+   458: push 6
+   459: push 1
+   460: api map_addNpcEffect(6, 1)
+   461: sleep(1000 ms)
+   462: push 0
+   463: push 2
+   464: api map_addNpcEffect(0, 2)
+   465: push 6
+   466: push 1
+   467: api map_addNpcEffect(6, 1)
+   468: push 6
+   469: api map_tremorScreen(6)
+   470: push 10
+   471: push 6
+   472: api map_setNpcAction(10, 6)
+   473: push 6
+   474: push 0
+   475: api map_setNpcLayout(6, 0)
+   476: sleep(500 ms)
+   477: push 1
+   478: api map_setPlayerDir(1)
+   479: push 18
+   480: push 0
+   481: api map_setNpcDir(18, 0)
+   482: push 19
+   483: push 1
+   484: api map_setNpcDir(19, 1)
+   485: push 20
+   486: push 3
+   487: api map_setNpcDir(20, 3)
+   488: push 21
+   489: push 2
+   490: api map_setNpcDir(21, 2)
+   491: push "地精：哼哼，不交出来就只有受死……"
+   492: push 18
+   493: push 4
+   494: api main_say("地精：哼哼，不交出来就只有受死……", 18, 4)
+   495: push "U3"
+   496: push 1
+   497: push 1
+   498: push 18
+   499: api map_setNpcRoute("U3", 1, 1, 18)
+   500: push 8
+   501: push 10
+   502: push 1
+   503: api map_setPlayerCartoon(8, 10, 1)
+   504: push 10
+   505: push 10
+   506: push 2
+   507: push 18
+   508: api map_setNpcCartoon(10, 10, 2, 18)
+   509: push 8
+   510: push 20
+   511: push 3
+   512: push 19
+   513: api map_setNpcCartoon(8, 20, 3, 19)
+   514: push 11
+   515: push 10
+   516: push 2
+   517: push 20
+   518: api map_setNpcCartoon(11, 10, 2, 20)
+   519: push 9
+   520: push 10
+   521: push 1
+   522: push 21
+   523: api map_setNpcCartoon(9, 10, 1, 21)
+   524: push 0
+   525: push 3
+   526: api map_addNpcEffect(0, 3)
+   527: sleep(1000 ms)
+   528: push 0
+   529: push 3
+   530: api map_addNpcEffect(0, 3)
+   531: push 20
+   532: api map_setPlayerAction(20)
+   533: sleep(500 ms)
+   534: push 24
+   535: api map_setPlayerAction(24)
+   536: push 18
+   537: push 0
+   538: api map_setNpcDir(18, 0)
+   539: push 19
+   540: push 1
+   541: api map_setNpcDir(19, 1)
+   542: push 20
+   543: push 3
+   544: api map_setNpcDir(20, 3)
+   545: push 21
+   546: push 2
+   547: api map_setNpcDir(21, 2)
+   548: push "地精：哼，曾经强大的卡德门帝国军现在竟然如此弱小！"
+   549: push 18
+   550: push 4
+   551: api main_say("地精：哼，曾经强大的卡德门帝国军现在竟然如此弱小！", 18, 4)
+   552: push ""
+   553: push ""
+   554: api map_setBecome("", "")
+   555: push "埃里克斯：竟然被这些小臭虫打倒，埃里克斯！你还需要变强啊！就让哥哥我帮你搞定这些臭虫吧！"
+   556: push 18
+   557: push 4
+   558: api main_say("埃里克斯：竟然被这些小臭虫打倒，埃里克斯！你还需要变强啊！就让哥哥我帮你搞定这些臭虫吧！", 18, 4)
+   559: push "埃里克斯：碾碎它们，很容易！！"
+   560: push 18
+   561: push 4
+   562: api main_say("埃里克斯：碾碎它们，很容易！！", 18, 4)
+   563: api map_beginBecome()
+   564: push 1
+   565: api map_setPlayerDir(1)
+   566: push "埃里克斯：一场盛大的屠杀晚宴怎么能少的了我！就让我为你们弹起死亡的序曲吧！"
+   567: push 0
+   568: push 4
+   569: api main_say("埃里克斯：一场盛大的屠杀晚宴怎么能少的了我！就让我为你们弹起死亡的序曲吧！", 0, 4)
+   570: push "地精：臭人类，你要是装死的话也许可以逃过一劫！小弟们，把他给我碎尸万段！"
+   571: push 18
+   572: push 4
+   573: api main_say("地精：臭人类，你要是装死的话也许可以逃过一劫！小弟们，把他给我碎尸万段！", 18, 4)
+   574: push 1
+   575: api map_setPlayerDir(1)
+   576: push 10
+   577: push 20
+   578: push 2
+   579: push 18
+   580: api map_setNpcCartoon(10, 20, 2, 18)
+   581: push 8
+   582: push 15
+   583: push 1
+   584: push 19
+   585: api map_setNpcCartoon(8, 15, 1, 19)
+   586: push 11
+   587: push 10
+   588: push 2
+   589: push 20
+   590: api map_setNpcCartoon(11, 10, 2, 20)
+   591: push 9
+   592: push 10
+   593: push 1
+   594: push 21
+   595: api map_setNpcCartoon(9, 10, 1, 21)
+   596: push 13
+   597: api map_playSkill(13)
+   598: sleep(2000 ms)
+   599: push 18
+   600: push 0
+   601: api map_setNpcDir(18, 0)
+   602: push 19
+   603: push 1
+   604: api map_setNpcDir(19, 1)
+   605: push 20
+   606: push 3
+   607: api map_setNpcDir(20, 3)
+   608: push 21
+   609: push 2
+   610: api map_setNpcDir(21, 2)
+   611: push 18
+   612: push 3
+   613: api map_addNpcEffect(18, 3)
+   614: push 19
+   615: push 4
+   616: api map_addNpcEffect(19, 4)
+   617: push 20
+   618: push 5
+   619: api map_addNpcEffect(20, 5)
+   620: push 21
+   621: push 6
+   622: api map_addNpcEffect(21, 6)
+   623: sleep(1500 ms)
+   624: push 18
+   625: push 0
+   626: push 0
+   627: push 18
+   628: api map_setNpcCartoon(18, 0, 0, 18)
+   629: push 16
+   630: push 0
+   631: push 0
+   632: push 19
+   633: api map_setNpcCartoon(16, 0, 0, 19)
+   634: push 19
+   635: push 0
+   636: push 0
+   637: push 20
+   638: api map_setNpcCartoon(19, 0, 0, 20)
+   639: push 17
+   640: push 0
+   641: push 0
+   642: push 21
+   643: api map_setNpcCartoon(17, 0, 0, 21)
+   644: sleep(300 ms)
+   645: push 1
+   646: push 5
+   647: push 1
+   648: push 18
+   649: api map_setNpcFlash(1, 5, 1, 18)
+   650: push 1
+   651: push 5
+   652: push 1
+   653: push 19
+   654: api map_setNpcFlash(1, 5, 1, 19)
+   655: push 1
+   656: push 5
+   657: push 1
+   658: push 20
+   659: api map_setNpcFlash(1, 5, 1, 20)
+   660: push 1
+   661: push 5
+   662: push 1
+   663: push 21
+   664: api map_setNpcFlash(1, 5, 1, 21)
+   665: sleep(1500 ms)
+   666: push 22
+   667: push "/npcpic/dkl.sprite"
+   668: push "/npcpic/dkl.png"
+   669: push ""
+   670: push 7
+   671: push loc[3]
+   672: RB = pop()
+   673: RA = pop()
+   674: RA += RB
+   675: push RA
+   676: push 9
+   677: push loc[4]
+   678: RB = pop()
+   679: RA = pop()
+   680: RA += RB
+   681: push RA
+   682: push 0
+   683: api map_addNpc(22, "/npcpic/dkl.sprite", "/npcpic/dkl.png", "", 7, loc[3], RA, 9, loc[4], RA, 0)
+   684: push 4
+   685: push 0
+   686: push 0
+   687: push 22
+   688: api map_setNpcCartoon(4, 0, 0, 22)
+   689: push 22
+   690: push 0
+   691: api map_setViewToNpc(22, 0)
+   692: push 22
+   693: push 0
+   694: api map_setNpcNextAction(22, 0)
+   695: push 0
+   696: api map_setPlayerDir(0)
+   697: push "德库拉：埃里克斯，欢迎欢迎！没想到你依旧是那么狂妄，身为王族永远都要戴着高傲的面具！而你，竟然为了力量背叛血族！告诉我，你弟弟是否已经被你控制了！"
+   698: push 0
+   699: push 1
+   700: RB = pop()
+   701: RA = pop()
+   702: RA = RA - RB
+   703: push RA
+   704: push 4
+   705: api main_say("德库拉：埃里克斯，欢迎欢迎！没想到你依旧是那么狂妄，身为王族永远都要戴着高傲的面具！而你，竟然为了力量背叛血族！告诉我，你弟弟是否已经被你控制了！", 0, 1, RA, 4)
+   706: push "埃里克斯：弟弟！你竟然还关心你的小儿子！哼哼，真是难得啊！控制？！不要说得那么难听，只不过是我暂时借用弟弟的身体罢了！你活得时间太长了！"
+   707: push 0
+   708: push 4
+   709: api main_say("埃里克斯：弟弟！你竟然还关心你的小儿子！哼哼，真是难得啊！控制？！不要说得那么难听，只不过是我暂时借用弟弟的身体罢了！你活得时间太长了！", 0, 4)
+   710: push "U1"
+   711: push 1
+   712: push 1
+   713: api map_setPlayerRoute("U1", 1, 1)
+   714: push 16
+   715: api map_setPlayerAction(16)
+   716: sleep(300 ms)
+   717: push 0
+   718: api map_setPlayerDir(0)
+   719: push "德库拉：勇气可嘉，但是能力还差很多！还有，小孩子不要那么狂妄！让你看真正的力量吧！"
+   720: push 0
+   721: push 1
+   722: RB = pop()
+   723: RA = pop()
+   724: RA = RA - RB
+   725: push RA
+   726: push 4
+   727: api main_say("德库拉：勇气可嘉，但是能力还差很多！还有，小孩子不要那么狂妄！让你看真正的力量吧！", 0, 1, RA, 4)
+   728: push 22
+   729: push 17
+   730: api map_npcPlaySkill(22, 17)
+   731: push 1
+   732: push 0
+   733: push 0
+   734: push 22
+   735: api map_setNpcCartoon(1, 0, 0, 22)
+   736: push 22
+   737: push 2
+   738: api map_setNpcNextAction(22, 2)
+   739: sleep(1000 ms)
+   740: push 0
+   741: push 10
+   742: api map_addNpcEffect(0, 10)
+   743: sleep(2000 ms)
+   744: push 3
+   745: push 0
+   746: push 0
+   747: push 22
+   748: api map_setNpcCartoon(3, 0, 0, 22)
+   749: push 22
+   750: push 0
+   751: api map_setNpcNextAction(22, 0)
+   752: push "你感觉一股强大的力量从身体的深处抽走"
+   753: push 2000
+   754: push 500
+   755: push 0
+   756: api main_toCue("你感觉一股强大的力量从身体的深处抽走", 2000, 500, 0)
+   757: push "德库拉：强大的能力，需要强大的王者领导才可以发挥出百分之二百的力量！强大的能量在垃圾手中就会变成垃圾！石头还回来吧！"
+   758: push 0
+   759: push 1
+   760: RB = pop()
+   761: RA = pop()
+   762: RA = RA - RB
+   763: push RA
+   764: push 4
+   765: api main_say("德库拉：强大的能力，需要强大的王者领导才可以发挥出百分之二百的力量！强大的能量在垃圾手中就会变成垃圾！石头还回来吧！", 0, 1, RA, 4)
+   766: push "中年人的声音：谁在那里！我们是卡德门帝国巡逻队！"
+   767: push 0
+   768: push 1
+   769: RB = pop()
+   770: RA = pop()
+   771: RA = RA - RB
+   772: push RA
+   773: push 4
+   774: api main_say("中年人的声音：谁在那里！我们是卡德门帝国巡逻队！", 0, 1, RA, 4)
+   775: push "德库拉：臭虫来的还真是时候！石头我拿走啦！我希望下次见面的时候不要那么废物了！"
+   776: push 0
+   777: push 1
+   778: RB = pop()
+   779: RA = pop()
+   780: RA = RA - RB
+   781: push RA
+   782: push 4
+   783: api main_say("德库拉：臭虫来的还真是时候！石头我拿走啦！我希望下次见面的时候不要那么废物了！", 0, 1, RA, 4)
+   784: sleep(500 ms)
+   785: push 5
+   786: push 0
+   787: push 0
+   788: push 22
+   789: api map_setNpcCartoon(5, 0, 0, 22)
+   790: sleep(800 ms)
+   791: push 22
+   792: api map_removeNpc(22)
+   793: push "埃里克斯：可恶，本来触手可得的石头！现在竟然被这个混蛋抢走了！可恶！可恶！可恶！该死的又要回到弟弟体内那个狭小的房间内，迟早有一天我会取代你的！"
+   794: push 0
+   795: push 1
+   796: RB = pop()
+   797: RA = pop()
+   798: RA = RA - RB
+   799: push RA
+   800: push 4
+   801: api main_say("埃里克斯：可恶，本来触手可得的石头！现在竟然被这个混蛋抢走了！可恶！可恶！可恶！该死的又要回到弟弟体内那个狭小的房间内，迟早有一天我会取代你的！", 0, 1, RA, 4)
+   802: push "000000"
+   803: push 10
+   804: api map_playFlash("000000", 10)
+   805: push 0
+   806: api map_playerChange(0)
+   807: push 8
+   808: api map_setCameraSpeed(8)
+   809: sleep(500 ms)
+   810: push 0
+   811: api map_setViewToPlayer(0)
+   812: push "阿历克斯：我刚才不是死了吗？好奇怪……到底怎么回事……"
+   813: push 0
+   814: push 1
+   815: RB = pop()
+   816: RA = pop()
+   817: RA = RA - RB
+   818: push RA
+   819: push 4
+   820: api main_say("阿历克斯：我刚才不是死了吗？好奇怪……到底怎么回事……", 0, 1, RA, 4)
+   821: push 1
+   822: push 0
+   823: push 50
+   824: push 5
+   825: api map_setBlackScreen(1, 0, 50, 5)
+   826: push 12
+   827: api map_setCameraSpeed(12)
+   828: push "/music/cbww.mid"
+   829: api main_loadMusic("/music/cbww.mid")
+   830: push 23
+   831: push "/npcpic/shibing.sprite"
+   832: push "/npcpic/shibing.png"
+   833: push ""
+   834: push 4
+   835: push loc[3]
+   836: RB = pop()
+   837: RA = pop()
+   838: RA += RB
+   839: push RA
+   840: push 2
+   841: push loc[4]
+   842: RB = pop()
+   843: RA = pop()
+   844: RA += RB
+   845: push RA
+   846: push 1
+   847: api map_addNpc(23, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", 4, loc[3], RA, 2, loc[4], RA, 1)
+   848: push 24
+   849: push "/npcpic/sgz.sprite"
+   850: push "/npcpic/sgz.png"
+   851: push ""
+   852: push 6
+   853: push loc[3]
+   854: RB = pop()
+   855: RA = pop()
+   856: RA += RB
+   857: push RA
+   858: push 3
+   859: push loc[4]
+   860: RB = pop()
+   861: RA = pop()
+   862: RA += RB
+   863: push RA
+   864: push 1
+   865: api map_addNpc(24, "/npcpic/sgz.sprite", "/npcpic/sgz.png", "", 6, loc[3], RA, 3, loc[4], RA, 1)
+   866: push 25
+   867: push "/npcpic/shibing.sprite"
+   868: push "/npcpic/shibing.png"
+   869: push ""
+   870: push 8
+   871: push loc[3]
+   872: RB = pop()
+   873: RA = pop()
+   874: RA += RB
+   875: push RA
+   876: push 2
+   877: push loc[4]
+   878: RB = pop()
+   879: RA = pop()
+   880: RA += RB
+   881: push RA
+   882: push 1
+   883: api map_addNpc(25, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", 8, loc[3], RA, 2, loc[4], RA, 1)
+   884: push "D6"
+   885: push 0
+   886: push 1
+   887: push 23
+   888: api map_setNpcRoute("D6", 0, 1, 23)
+   889: push "D6"
+   890: push 0
+   891: push 1
+   892: push 24
+   893: api map_setNpcRoute("D6", 0, 1, 24)
+   894: push "D6"
+   895: push 1
+   896: push 1
+   897: push 25
+   898: api map_setNpcRoute("D6", 1, 1, 25)
+   899: push "士官长：怎么了，阿历克斯队长？"
+   900: push 24
+   901: push 4
+   902: api main_say("士官长：怎么了，阿历克斯队长？", 24, 4)
+   903: push "旁边的伤兵发出颤抖的声音……"
+   904: push 0
+   905: push 1
+   906: RB = pop()
+   907: RA = pop()
+   908: RA = RA - RB
+   909: push RA
+   910: push 4
+   911: api main_say("旁边的伤兵发出颤抖的声音……", 0, 1, RA, 4)
+   912: push 1
+   913: api map_setPlayerDir(1)
+   914: push "D4"
+   915: push 0
+   916: push 1
+   917: push 24
+   918: api map_setNpcRoute("D4", 0, 1, 24)
+   919: push "士官长：你还活着吗？怎么回事？你没事吧？！"
+   920: push 24
+   921: push 4
+   922: api main_say("士官长：你还活着吗？怎么回事？你没事吧？！", 24, 4)
+   923: push 24
+   924: push 0
+   925: api map_setNpcDir(24, 0)
+   926: push "士官长：快去找医疗兵！"
+   927: push 24
+   928: push 4
+   929: api main_say("士官长：快去找医疗兵！", 24, 4)
+   930: push "U9U3"
+   931: push 0
+   932: push 1
+   933: push 23
+   934: api map_setNpcRoute("U9U3", 0, 1, 23)
+   935: push 24
+   936: push 1
+   937: api map_setNpcDir(24, 1)
+   938: push "伤兵：长官，血色月亮被……一个自称为邪帝的人……抢走了……他的城堡在……在……西……不要……不要相信……阿……"
+   939: push 6
+   940: push 4
+   941: api main_say("伤兵：长官，血色月亮被……一个自称为邪帝的人……抢走了……他的城堡在……在……西……不要……不要相信……阿……", 6, 4)
+   942: push "士官长：喂！你要撑住啊！那个家伙的城堡在哪里？喂……喂……喂……死了！"
+   943: push 24
+   944: push 4
+   945: api main_say("士官长：喂！你要撑住啊！那个家伙的城堡在哪里？喂……喂……喂……死了！", 24, 4)
+   946: push 24
+   947: push 0
+   948: api map_setNpcDir(24, 0)
+   949: push "士官长：快去通知陛下，血色月亮被抢走啦！快去啊！"
+   950: push 24
+   951: push 4
+   952: api main_say("士官长：快去通知陛下，血色月亮被抢走啦！快去啊！", 24, 4)
+   953: push "U9U3"
+   954: push 0
+   955: push 1
+   956: push 25
+   957: api map_setNpcRoute("U9U3", 0, 1, 25)
+   958: push "士官长：阿历克斯队长，看来你没有受什么伤。和我一起进城吧。"
+   959: push 24
+   960: push 4
+   961: api main_say("士官长：阿历克斯队长，看来你没有受什么伤。和我一起进城吧。", 24, 4)
+   962: push "U9U1"
+   963: push 1
+   964: push 1
+   965: push 24
+   966: api map_setNpcRoute("U9U1", 1, 1, 24)
+   967: push 1
+   968: push 5
+   969: push 1
+   970: push 6
+   971: api map_setNpcFlash(1, 5, 1, 6)
+   972: push 24
+   973: push 1
+   974: api map_setNpcDir(24, 1)
+   975: push 13
+   976: push 1
+   977: api event_setLabel(13, 1)
+   978: push 11
+   979: push 1
+   980: api event_setLabel(11, 1)
+   981: push "是否进入新手教学？"
+   982: push "是,否"
+   983: api main_toSelectSay("是否进入新手教学？", "是,否")
+   984: api main_getSelect()
+   985: push RC
+   986: push 0
+   987: RB = pop()
+   988: RA = pop()
+   989: if (RA == RB) goto 992
+   990: push 0
+   991: goto 993
+   992: push 1
+   993: RA = pop()
+   994: if (RA == 0) goto 1051
+   995: push 0
+   996: push 1
+   997: api event_setLabel(0, 1)
+   998: push 0
+   999: api map_setPlayerDir(0)
+  1000: push "士官长：怎么了？阿历克斯队长，今天你怎么那么古怪难道……你失忆啦？难道还要告诉你怎么走路吗？今年真是一个多事之秋，让我告诉我们伟大的阿历克斯队长怎么走路吧！"
+  1001: push 24
+  1002: push 4
+  1003: api main_say("士官长：怎么了？阿历克斯队长，今天你怎么那么古怪难道……你失忆啦？难道还要告诉你怎么走路吗？今年真是一个多事之秋，让我告诉我们伟大的阿历克斯队长怎么走路吧！", 24, 4)
+  1004: push "士官长：\22，4，6，8\0分别为\2上左右下\0，一直\2按住\0上面的\2四个键\0中的一个后可以往一个方向\2持续移动\0。"
+  1005: push 24
+  1006: push 4
+  1007: api main_say("士官长：\22，4，6，8\0分别为\2上左右下\0，一直\2按住\0上面的\2四个键\0中的一个后可以往一个方向\2持续移动\0。", 24, 4)
+  1008: push 1
+  1009: api map_setControl(1)
+  1010: push 0
+  1011: push 4
+  1012: push 30
+  1013: push 30
+  1014: api map_setCamera(0, 4, 30, 30)
+  1015: push "现在尝试按“上”，“左”，“右”，“下”"
+  1016: push 2000
+  1017: push 500
+  1018: push 0
+  1019: api main_toCue("现在尝试按“上”，“左”，“右”，“下”", 2000, 500, 0)
+  1020: push "2"
+  1021: push "4"
+  1022: push "6"
+  1023: push "8"
+  1024: push 4
+  1025: push 1
+  1026: api map_setTeachKey("2", "4", "6", "8", 4, 1)
+  1027: push "士官长：\2按5键\0可以\2攻击\0，按住5键可以释放\2连续攻击\0。"
+  1028: push 24
+  1029: push 4
+  1030: api main_say("士官长：\2按5键\0可以\2攻击\0，按住5键可以释放\2连续攻击\0。", 24, 4)
+  1031: push "5"
+  1032: push 1
+  1033: push 1
+  1034: api map_setTeachKey("5", 1, 1)
+  1035: push "U3"
+  1036: push 1
+  1037: push 1
+  1038: push 24
+  1039: api map_setNpcRoute("U3", 1, 1, 24)
+  1040: push "如另需帮助，请查看系统中帮助选项"
+  1041: push 2000
+  1042: push 500
+  1043: push 0
+  1044: api main_toCue("如另需帮助，请查看系统中帮助选项", 2000, 500, 0)
+  1045: push 0
+  1046: push 0
+  1047: push 35
+  1048: push 30
+  1049: api map_setCamera(0, 0, 35, 30)
+  1050: goto 1051
+  1051: push "士官长：阿历克斯队长跟我一起进城吧。"
+  1052: push 24
+  1053: push 4
+  1054: api main_say("士官长：阿历克斯队长跟我一起进城吧。", 24, 4)
+  1055: push 0
+  1056: api map_setPlayerDir(0)
+  1057: push 6
+  1058: push 0
+  1059: api map_setHintSite(6, 0)
+  1060: push "U8"
+  1061: push 1
+  1062: push 1
+  1063: push 24
+  1064: api map_setNpcRoute("U8", 1, 1, 24)
+  1065: goto 1353
+  1066: push 0
+  1067: api event_getLabel(0)
+  1068: push RC
+  1069: push 1
+  1070: RB = pop()
+  1071: RA = pop()
+  1072: if (RA == RB) goto 1075
+  1073: push 0
+  1074: goto 1076
+  1075: push 1
+  1076: RA = pop()
+  1077: if (RA == 0) goto 1180
+  1078: push 0
+  1079: push 2
+  1080: push 16
+  1081: push 23
+  1082: api map_setCamera(0, 2, 16, 23)
+  1083: push 1
+  1084: push 1
+  1085: push 24
+  1086: push 15
+  1087: push 3
+  1088: push 0
+  1089: api map_addEnemy(1, 1, 24, 15, 3, 0)
+  1090: push 1
+  1091: push 2
+  1092: push 27
+  1093: push 15
+  1094: push 2
+  1095: push 0
+  1096: api map_addEnemy(1, 2, 27, 15, 2, 0)
+  1097: push 9
+  1098: push 0
+  1099: api map_setMissionNpc(9, 0)
+  1100: push 9
+  1101: push 12
+  1102: push "第一滴血|士官长|搜索杀人蟹据点。"
+  1103: api map_setMissionLabel(9, 12, "第一滴血|士官长|搜索杀人蟹据点。")
+  1104: api map_showEnemy()
+  1105: push "/map/wcww/message.s"
+  1106: push 20
+  1107: push loc[3]
+  1108: RB = pop()
+  1109: RA = pop()
+  1110: RA += RB
+  1111: push RA
+  1112: push 1
+  1113: push 20
+  1114: push loc[3]
+  1115: RB = pop()
+  1116: RA = pop()
+  1117: RA += RB
+  1118: push RA
+  1119: push 9
+  1120: api map_addMoreScript("/map/wcww/message.s", 20, loc[3], RA, 1, 20, loc[3], RA, 9)
+  1121: push 74
+  1122: api event_getLabel(74)
+  1123: push RC
+  1124: push 0
+  1125: RB = pop()
+  1126: RA = pop()
+  1127: if (RA == RB) goto 1130
+  1128: push 0
+  1129: goto 1131
+  1130: push 1
+  1131: RA = pop()
+  1132: if (RA == 0) goto 1172
+  1133: push "D4"
+  1134: push 1
+  1135: push 1
+  1136: api map_setPlayerRoute("D4", 1, 1)
+  1137: push "按数字“0”键可以查看任务信息"
+  1138: push 2000
+  1139: push 500
+  1140: push 0
+  1141: api main_toCue("按数字“0”键可以查看任务信息", 2000, 500, 0)
+  1142: push "0"
+  1143: push 1
+  1144: push 1
+  1145: api map_setTeachKey("0", 1, 1)
+  1146: push 0
+  1147: api map_setControl(0)
+  1148: push "哇！做得很好！现在可以按数字“5”键查看任务详情。"
+  1149: push 0
+  1150: push 1
+  1151: RB = pop()
+  1152: RA = pop()
+  1153: RA = RA - RB
+  1154: push RA
+  1155: push 4
+  1156: api main_say("哇！做得很好！现在可以按数字“5”键查看任务详情。", 0, 1, RA, 4)
+  1157: push 17
+  1158: api map_setMenuKey(17)
+  1159: push "当看完任务信息之后可以\2再按数字“0”键\0关闭任务信息。"
+  1160: push 0
+  1161: push 1
+  1162: RB = pop()
+  1163: RA = pop()
+  1164: RA = RA - RB
+  1165: push RA
+  1166: push 4
+  1167: api main_say("当看完任务信息之后可以\2再按数字“0”键\0关闭任务信息。", 0, 1, RA, 4)
+  1168: push 19
+  1169: api map_setMenuKey(19)
+  1170: push 1
+  1171: api map_setMenuKey(1)
+  1172: push 0
+  1173: api map_isEnemyRun(0)
+  1174: push 0
+  1175: push 2
+  1176: push 35
+  1177: push 28
+  1178: api map_setCamera(0, 2, 35, 28)
+  1179: goto 1353
+  1180: push 0
+  1181: api event_getLabel(0)
+  1182: push RC
+  1183: push 2
+  1184: RB = pop()
+  1185: RA = pop()
+  1186: if (RA == RB) goto 1189
+  1187: push 0
+  1188: goto 1190
+  1189: push 1
+  1190: RA = pop()
+  1191: if (RA == 0) goto 1314
+  1192: push 0
+  1193: api map_setControl(0)
+  1194: push 0
+  1195: push 3
+  1196: api event_setLabel(0, 3)
+  1197: push "神秘之声：阿历克斯，拿起它。使用它，支配它。它将是你的奴仆。"
+  1198: push 0
+  1199: push 1
+  1200: RB = pop()
+  1201: RA = pop()
+  1202: RA = RA - RB
+  1203: push RA
+  1204: push 4
+  1205: api main_say("神秘之声：阿历克斯，拿起它。使用它，支配它。它将是你的奴仆。", 0, 1, RA, 4)
+  1206: push "尝试尝试拔起那把剑"
+  1207: push 2000
+  1208: push 500
+  1209: push 0
+  1210: api main_toCue("尝试尝试拔起那把剑", 2000, 500, 0)
+  1211: push "D5"
+  1212: push 1
+  1213: push 1
+  1214: api map_setPlayerRoute("D5", 1, 1)
+  1215: push "谜之剑：如果你想发挥我那真正的实力就需要通过血之契约的考验，你准备好了吗？"
+  1216: push 0
+  1217: push 1
+  1218: RB = pop()
+  1219: RA = pop()
+  1220: RA = RA - RB
+  1221: push RA
+  1222: push 4
+  1223: api main_say("谜之剑：如果你想发挥我那真正的实力就需要通过血之契约的考验，你准备好了吗？", 0, 1, RA, 4)
+  1224: push 7
+  1225: api map_removeNpc(7)
+  1226: push 0
+  1227: push 62
+  1228: push 0
+  1229: push 5
+  1230: api map_wearEquip(0, 62, 0, 5)
+  1231: push "获得谜之剑"
+  1232: push 2000
+  1233: push 500
+  1234: push 0
+  1235: api main_toCue("获得谜之剑", 2000, 500, 0)
+  1236: push "您的武器已更换为谜之剑"
+  1237: push 2000
+  1238: push 500
+  1239: push 0
+  1240: api main_toCue("您的武器已更换为谜之剑", 2000, 500, 0)
+  1241: push "谜之剑：现在就让我来看看，你是否有能力成为我的新主人！"
+  1242: push 0
+  1243: push 1
+  1244: RB = pop()
+  1245: RA = pop()
+  1246: RA = RA - RB
+  1247: push RA
+  1248: push 4
+  1249: api main_say("谜之剑：现在就让我来看看，你是否有能力成为我的新主人！", 0, 1, RA, 4)
+  1250: push 0
+  1251: push 2
+  1252: push 17
+  1253: push 25
+  1254: api map_setCamera(0, 2, 17, 25)
+  1255: push 1
+  1256: api map_setControl(1)
+  1257: push 1
+  1258: api map_setPlayerInv(1)
+  1259: push 0
+  1260: api map_setIsSave(0)
+  1261: api map_getNowEnemyNum()
+  1262: push RC
+  1263: RA = pop()
+  1264: loc[5] = RA
+  1265: push 85
+  1266: push 3
+  1267: push 6
+  1268: push 3
+  1269: push 1
+  1270: push 1
+  1271: api map_addEnemy(RC, 85, 3, 6, 3, 1, 1)
+  1272: push 85
+  1273: push 4
+  1274: push 4
+  1275: push 9
+  1276: push 0
+  1277: push 1
+  1278: api map_addEnemy(85, 4, 4, 9, 0, 1)
+  1279: push 85
+  1280: push 5
+  1281: push 9
+  1282: push 8
+  1283: push 2
+  1284: push 1
+  1285: api map_addEnemy(85, 5, 9, 8, 2, 1)
+  1286: push loc[5]
+  1287: api map_getEnemyNum(loc[5])
+  1288: push RC
+  1289: RA = pop()
+  1290: if (RA == 0) goto 1300
+  1291: push "谜之剑：主人，我将永远效忠你。"
+  1292: push 0
+  1293: push 1
+  1294: RB = pop()
+  1295: RA = pop()
+  1296: RA = RA - RB
+  1297: push RA
+  1298: push 4
+  1299: api main_say("谜之剑：主人，我将永远效忠你。", 0, 1, RA, 4)
+  1300: push 1
+  1301: api map_setIsSave(1)
+  1302: push 0
+  1303: api map_setPlayerInv(0)
+  1304: push 0
+  1305: push 0
+  1306: push 35
+  1307: push 28
+  1308: api map_setCamera(0, 0, 35, 28)
+  1309: push 72
+  1310: push 432
+  1311: push 0
+  1312: api map_addArrowXY(72, 432, 0)
+  1313: goto 1353
+  1314: push 9
+  1315: api map_getMissionLabel(9)
+  1316: push RC
+  1317: push 20
+  1318: RB = pop()
+  1319: RA = pop()
+  1320: if (RA > RB) goto 1323
+  1321: push 0
+  1322: goto 1324
+  1323: push 1
+  1324: RA = pop()
+  1325: if (RA == 0) goto 1353
+  1326: push 67
+  1327: push "/npcpic/txj.sprite"
+  1328: push "/npcpic/txj.png"
+  1329: push "/npc/npc_smr.s"
+  1330: push loc[3]
+  1331: push 13
+  1332: RB = pop()
+  1333: RA = pop()
+  1334: RA += RB
+  1335: push RA
+  1336: push loc[4]
+  1337: push 15
+  1338: RB = pop()
+  1339: RA = pop()
+  1340: RA += RB
+  1341: push RA
+  1342: push 2
+  1343: api map_addNpc(67, "/npcpic/txj.sprite", "/npcpic/txj.png", "/npc/npc_smr.s", loc[3], 13, RA, loc[4], 15, RA, 2)
+  1344: push 129
+  1345: push "/tanhao.sprite"
+  1346: push "/tanhao.png"
+  1347: push ""
+  1348: push 216
+  1349: push 257
+  1350: push 0
+  1351: push 2000
+  1352: api map_addBldg(129, "/tanhao.sprite", "/tanhao.png", "", 216, 257, 0, 2000)
+  1353: push 1
+  1354: api map_setControl(1)
+  1355: return
+}
+

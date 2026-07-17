@@ -1,0 +1,77 @@
+// /npc/npc_pill.s
+// stackSize=0
+
+function main (frame=3, stmts=71) {
+     0: push 0
+     1: api map_setControl(0)
+     2: push 0
+     3: api map_isEnemyRun(0)
+     4: push "嘿，伙计！你刚才受伤了，如果不想死的话就快喝点生命药水吧！要是没带身上，那就去道具店买吧！很便宜的。"
+     5: push 0
+     6: push 1
+     7: RB = pop()
+     8: RA = pop()
+     9: RA = RA - RB
+    10: push RA
+    11: push 4
+    12: api main_say("嘿，伙计！你刚才受伤了，如果不想死的话就快喝点生命药水吧！要是没带身上，那就去道具店买吧！很便宜的。", 0, 1, RA, 4)
+    13: api main_saveProp()
+    14: push 2
+    15: push 9
+    16: push 0
+    17: push 1
+    18: api main_gainProp(2, 9, 0, 1)
+    19: push "告诉您一个快速疗伤的好办法，首先按\2左软键\0打开背包。"
+    20: push 0
+    21: push 1
+    22: RB = pop()
+    23: RA = pop()
+    24: RA = RA - RB
+    25: push RA
+    26: push 4
+    27: api main_say("告诉您一个快速疗伤的好办法，首先按\2左软键\0打开背包。", 0, 1, RA, 4)
+    28: api map_toPropMenu()
+    29: push "然后，按数字“5”键，\2选中\0该药品。"
+    30: push 0
+    31: push 1
+    32: RB = pop()
+    33: RA = pop()
+    34: RA = RA - RB
+    35: push RA
+    36: push 4
+    37: api main_say("然后，按数字“5”键，\2选中\0该药品。", 0, 1, RA, 4)
+    38: push 17
+    39: api map_setMenuKey(17)
+    40: push "这时旁边就弹出一个控制菜单，选择\2“使用”\0，最后按数字“5”键服用此药品。"
+    41: push 0
+    42: push 1
+    43: RB = pop()
+    44: RA = pop()
+    45: RA = RA - RB
+    46: push RA
+    47: push 4
+    48: api main_say("这时旁边就弹出一个控制菜单，选择\2“使用”\0，最后按数字“5”键服用此药品。", 0, 1, RA, 4)
+    49: push 17
+    50: api map_setMenuKey(17)
+    51: push "记住以后受伤了就这样为自己疗伤。"
+    52: push 0
+    53: push 1
+    54: RB = pop()
+    55: RA = pop()
+    56: RA = RA - RB
+    57: push RA
+    58: push 4
+    59: api main_say("记住以后受伤了就这样为自己疗伤。", 0, 1, RA, 4)
+    60: push 19
+    61: api map_setMenuKey(19)
+    62: push 19
+    63: api map_setMenuKey(19)
+    64: api main_revertProp()
+    65: push 1
+    66: api map_setControl(1)
+    67: push 1
+    68: api map_isEnemyRun(1)
+    69: api main_return()
+    70: return
+}
+

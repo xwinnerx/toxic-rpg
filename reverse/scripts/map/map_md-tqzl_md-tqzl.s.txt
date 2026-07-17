@@ -1,0 +1,277 @@
+// /map/md-tqzl/md-tqzl.s
+// stackSize=0
+
+function main (frame=3, stmts=271) {
+     0: push "/music/ssdx.mid"
+     1: api main_loadMusic("/music/ssdx.mid")
+     2: push "天启走廊"
+     3: api map_showMapName("天启走廊")
+     4: push 48
+     5: push 16
+     6: push 0
+     7: api map_addArrowXY(48, 16, 0)
+     8: push 784
+     9: push 238
+    10: push 0
+    11: api map_addArrowXY(784, 238, 0)
+    12: push 65
+    13: push 76
+    14: push 2
+    15: push 11
+    16: push 1
+    17: push 0
+    18: api map_addEnemy(65, 76, 2, 11, 1, 0)
+    19: push 76
+    20: push 7
+    21: push 2
+    22: push 10
+    23: api map_setMachinery(76, 7, 2, 10)
+    24: push 65
+    25: push 77
+    26: push 4
+    27: push 16
+    28: push 1
+    29: push 0
+    30: api map_addEnemy(65, 77, 4, 16, 1, 0)
+    31: push 77
+    32: push 7
+    33: push 2
+    34: push 10
+    35: api map_setMachinery(77, 7, 2, 10)
+    36: push 65
+    37: push 78
+    38: push 9
+    39: push 12
+    40: push 1
+    41: push 0
+    42: api map_addEnemy(65, 78, 9, 12, 1, 0)
+    43: push 78
+    44: push 7
+    45: push 1
+    46: push 10
+    47: api map_setMachinery(78, 7, 1, 10)
+    48: push 65
+    49: push 79
+    50: push 10
+    51: push 13
+    52: push 1
+    53: push 0
+    54: api map_addEnemy(65, 79, 10, 13, 1, 0)
+    55: push 79
+    56: push 7
+    57: push 1
+    58: push 10
+    59: api map_setMachinery(79, 7, 1, 10)
+    60: push 65
+    61: push 80
+    62: push 10
+    63: push 15
+    64: push 1
+    65: push 0
+    66: api map_addEnemy(65, 80, 10, 15, 1, 0)
+    67: push 80
+    68: push 7
+    69: push 1
+    70: push 10
+    71: api map_setMachinery(80, 7, 1, 10)
+    72: push 65
+    73: push 81
+    74: push 9
+    75: push 17
+    76: push 1
+    77: push 0
+    78: api map_addEnemy(65, 81, 9, 17, 1, 0)
+    79: push 81
+    80: push 7
+    81: push 1
+    82: push 10
+    83: api map_setMachinery(81, 7, 1, 10)
+    84: push 65
+    85: push 82
+    86: push 16
+    87: push 12
+    88: push 1
+    89: push 0
+    90: api map_addEnemy(65, 82, 16, 12, 1, 0)
+    91: push 82
+    92: push 7
+    93: push 4
+    94: push 10
+    95: api map_setMachinery(82, 7, 4, 10)
+    96: push 65
+    97: push 83
+    98: push 18
+    99: push 12
+   100: push 1
+   101: push 0
+   102: api map_addEnemy(65, 83, 18, 12, 1, 0)
+   103: push 83
+   104: push 7
+   105: push 4
+   106: push 10
+   107: api map_setMachinery(83, 7, 4, 10)
+   108: push 65
+   109: push 84
+   110: push 20
+   111: push 12
+   112: push 1
+   113: push 0
+   114: api map_addEnemy(65, 84, 20, 12, 1, 0)
+   115: push 84
+   116: push 7
+   117: push 4
+   118: push 10
+   119: api map_setMachinery(84, 7, 4, 10)
+   120: push 65
+   121: push 85
+   122: push 22
+   123: push 13
+   124: push 1
+   125: push 0
+   126: api map_addEnemy(65, 85, 22, 13, 1, 0)
+   127: push 85
+   128: push 7
+   129: push 1
+   130: push 10
+   131: api map_setMachinery(85, 7, 1, 10)
+   132: push 65
+   133: push 86
+   134: push 22
+   135: push 15
+   136: push 1
+   137: push 0
+   138: api map_addEnemy(65, 86, 22, 15, 1, 0)
+   139: push 86
+   140: push 7
+   141: push 1
+   142: push 10
+   143: api map_setMachinery(86, 7, 1, 10)
+   144: push 65
+   145: push 87
+   146: push 16
+   147: push 17
+   148: push 1
+   149: push 0
+   150: api map_addEnemy(65, 87, 16, 17, 1, 0)
+   151: push 87
+   152: push 7
+   153: push 4
+   154: push 10
+   155: api map_setMachinery(87, 7, 4, 10)
+   156: push 65
+   157: push 88
+   158: push 18
+   159: push 17
+   160: push 1
+   161: push 0
+   162: api map_addEnemy(65, 88, 18, 17, 1, 0)
+   163: push 88
+   164: push 7
+   165: push 4
+   166: push 10
+   167: api map_setMachinery(88, 7, 4, 10)
+   168: push 65
+   169: push 89
+   170: push 20
+   171: push 17
+   172: push 1
+   173: push 0
+   174: api map_addEnemy(65, 89, 20, 17, 1, 0)
+   175: push 89
+   176: push 7
+   177: push 4
+   178: push 10
+   179: api map_setMachinery(89, 7, 4, 10)
+   180: push 65
+   181: push 90
+   182: push 36
+   183: push 12
+   184: push 1
+   185: push 0
+   186: api map_addEnemy(65, 90, 36, 12, 1, 0)
+   187: push 90
+   188: push 7
+   189: push 1
+   190: push 10
+   191: api map_setMachinery(90, 7, 1, 10)
+   192: push 65
+   193: push 91
+   194: push 38
+   195: push 13
+   196: push 1
+   197: push 0
+   198: api map_addEnemy(65, 91, 38, 13, 1, 0)
+   199: push 91
+   200: push 7
+   201: push 5
+   202: push 10
+   203: api map_setMachinery(91, 7, 5, 10)
+   204: push 65
+   205: push 92
+   206: push 36
+   207: push 14
+   208: push 1
+   209: push 0
+   210: api map_addEnemy(65, 92, 36, 14, 1, 0)
+   211: push 92
+   212: push 7
+   213: push 1
+   214: push 10
+   215: api map_setMachinery(92, 7, 1, 10)
+   216: push 65
+   217: push 93
+   218: push 38
+   219: push 15
+   220: push 1
+   221: push 0
+   222: api map_addEnemy(65, 93, 38, 15, 1, 0)
+   223: push 93
+   224: push 7
+   225: push 5
+   226: push 10
+   227: api map_setMachinery(93, 7, 5, 10)
+   228: push 65
+   229: push 94
+   230: push 36
+   231: push 17
+   232: push 1
+   233: push 0
+   234: api map_addEnemy(65, 94, 36, 17, 1, 0)
+   235: push 94
+   236: push 7
+   237: push 1
+   238: push 10
+   239: api map_setMachinery(94, 7, 1, 10)
+   240: api main_showMap()
+   241: push 0
+   242: api main_toEffect(0)
+   243: push 9
+   244: api map_getMissionLabel(9)
+   245: push RC
+   246: push 30
+   247: RB = pop()
+   248: RA = pop()
+   249: if (RA == RB) goto 252
+   250: push 0
+   251: goto 253
+   252: push 1
+   253: RA = pop()
+   254: if (RA == 0) goto 268
+   255: push "执行者：汝不要以为这里可以随便进出！现在就让汝体验天启之火的恐怖之处！"
+   256: push 0
+   257: push 1
+   258: RB = pop()
+   259: RA = pop()
+   260: RA = RA - RB
+   261: push RA
+   262: push 4
+   263: api main_say("执行者：汝不要以为这里可以随便进出！现在就让汝体验天启之火的恐怖之处！", 0, 1, RA, 4)
+   264: push 9
+   265: push 31
+   266: push "未知领域|无|进入未知领域，继续寻找公主的下落！"
+   267: api map_setMissionLabel(9, 31, "未知领域|无|进入未知领域，继续寻找公主的下落！")
+   268: push 1
+   269: api map_setControl(1)
+   270: return
+}
+

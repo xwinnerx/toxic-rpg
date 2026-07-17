@@ -1,0 +1,31 @@
+// /map/ys-by/by-dm.s
+// stackSize=0
+
+function main (frame=3, stmts=25) {
+     0: push 9
+     1: api map_getMissionLabel(9)
+     2: push RC
+     3: push 16
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA > RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 23
+    12: api main_clearScript()
+    13: push "/map/ys-dm/dm.ini"
+    14: api map_loadMap("/map/ys-dm/dm.ini")
+    15: push 9
+    16: push 2
+    17: push 0
+    18: api map_setPlayerTo(9, 2, 0)
+    19: push 1
+    20: api map_setPlayerDir(1)
+    21: push "/map/ys-dm/ys-dm.s"
+    22: api temp_loadMapScript("/map/ys-dm/ys-dm.s")
+    23: api main_return()
+    24: return
+}
+

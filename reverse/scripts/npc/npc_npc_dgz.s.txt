@@ -1,0 +1,639 @@
+// /npc/npc_dgz.s
+// stackSize=0
+
+function touch (frame=7, stmts=616) {
+     0: push 9
+     1: api map_getMissionLabel(9)
+     2: push RC
+     3: push 10
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA == RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 184
+    12: push 9
+    13: push 0
+    14: api map_setMissionNpc(9, 0)
+    15: push 35
+    16: api event_getLabel(35)
+    17: push RC
+    18: push 0
+    19: RB = pop()
+    20: RA = pop()
+    21: if (RA == RB) goto 24
+    22: push 0
+    23: goto 25
+    24: push 1
+    25: RA = pop()
+    26: if (RA == 0) goto 70
+    27: push 35
+    28: push 1
+    29: api event_setLabel(35, 1)
+    30: push "神父：欢迎！我是利尔贝王国的巡游神父！我这里\2贩卖\0一些\2特殊药品\0以及\2卷轴\0，送给你一点药吧！这些都是教会特别研制的哦！"
+    31: push 5
+    32: push 4
+    33: api main_say("神父：欢迎！我是利尔贝王国的巡游神父！我这里\2贩卖\0一些\2特殊药品\0以及\2卷轴\0，送给你一点药吧！这些都是教会特别研制的哦！", 5, 4)
+    34: push "神父：勇士，你身上的背包没有地方了！等你有地方的时候再找我吧，我会再给你！"
+    35: push 5
+    36: push 4
+    37: api main_say("神父：勇士，你身上的背包没有地方了！等你有地方的时候再找我吧，我会再给你！", 5, 4)
+    38: push "嘿，伙计！你的背包没有地方了吗？不用担心，我来帮你！请先打开背包！"
+    39: push 0
+    40: push 1
+    41: RB = pop()
+    42: RA = pop()
+    43: RA = RA - RB
+    44: push RA
+    45: push 4
+    46: api main_say("嘿，伙计！你的背包没有地方了吗？不用担心，我来帮你！请先打开背包！", 0, 1, RA, 4)
+    47: push "打开背包"
+    48: push 2000
+    49: push 500
+    50: push 0
+    51: api main_toCue("打开背包", 2000, 500, 0)
+    52: push 0
+    53: api map_menuIsBack(0)
+    54: api map_toPropMenu()
+    55: push "看到那个大大的十字了吧！那个就是拓展背包的选项，点击一下就可以增加一排背包了！对了这次是免费的，不过下次就不是喽！"
+    56: push 0
+    57: push 1
+    58: RB = pop()
+    59: RA = pop()
+    60: RA = RA - RB
+    61: push RA
+    62: push 4
+    63: api main_say("看到那个大大的十字了吧！那个就是拓展背包的选项，点击一下就可以增加一排背包了！对了这次是免费的，不过下次就不是喽！", 0, 1, RA, 4)
+    64: push "请按“5”键扩充背包"
+    65: push 2000
+    66: push 500
+    67: push 0
+    68: api main_toCue("请按“5”键扩充背包", 2000, 500, 0)
+    69: goto 183
+    70: push 35
+    71: api event_getLabel(35)
+    72: push RC
+    73: push 2
+    74: RB = pop()
+    75: RA = pop()
+    76: if (RA == RB) goto 79
+    77: push 0
+    78: goto 80
+    79: push 1
+    80: RA = pop()
+    81: if (RA == 0) goto 183
+    82: push 9
+    83: push 0
+    84: api map_setMissionNpc(9, 0)
+    85: push "神父：哇，做的不错嘛！以后可以通过发短信随时扩充背包。"
+    86: push 5
+    87: push 4
+    88: api main_say("神父：哇，做的不错嘛！以后可以通过发短信随时扩充背包。", 5, 4)
+    89: push "神父：哦，你一定很好奇我后面的大门是干什么的吧！"
+    90: push 5
+    91: push 4
+    92: api main_say("神父：哦，你一定很好奇我后面的大门是干什么的吧！", 5, 4)
+    93: push "神父：这是教会的传统，每到一个地方需要给当地的民众建立魔法传送门，由于导力器的故障！现在只能单方向的回城魔法门！我相信以后会建立双方向的传送门的！"
+    94: push 5
+    95: push 4
+    96: api main_say("神父：这是教会的传统，每到一个地方需要给当地的民众建立魔法传送门，由于导力器的故障！现在只能单方向的回城魔法门！我相信以后会建立双方向的传送门的！", 5, 4)
+    97: push 2
+    98: push 8
+    99: push 0
+   100: push 1
+   101: api main_gainProp(2, 8, 0, 1)
+   102: push 2
+   103: push 18
+   104: push 0
+   105: push 1
+   106: api main_gainProp(2, 18, 0, 1)
+   107: push 2
+   108: push 16
+   109: push 0
+   110: push 1
+   111: api main_gainProp(2, 16, 0, 1)
+   112: push 2
+   113: push 19
+   114: push 0
+   115: push 1
+   116: api main_gainProp(2, 19, 0, 1)
+   117: push 2
+   118: push 20
+   119: push 0
+   120: push 1
+   121: api main_gainProp(2, 20, 0, 1)
+   122: push "小型体力剂"
+   123: push 2000
+   124: push 500
+   125: push 0
+   126: api main_toCue("小型体力剂", 2000, 500, 0)
+   127: push "回城卷轴"
+   128: push 2000
+   129: push 500
+   130: push 0
+   131: api main_toCue("回城卷轴", 2000, 500, 0)
+   132: push "重生十字章"
+   133: push 2000
+   134: push 500
+   135: push 0
+   136: api main_toCue("重生十字章", 2000, 500, 0)
+   137: push "获得初级锻造石"
+   138: push 2000
+   139: push 500
+   140: push 0
+   141: api main_toCue("获得初级锻造石", 2000, 500, 0)
+   142: push "获得高级锻造石"
+   143: push 2000
+   144: push 500
+   145: push 0
+   146: api main_toCue("获得高级锻造石", 2000, 500, 0)
+   147: push "神父：你也注意到了吧！刚才我给你的东西中有一个叫做初级锻造石的东西。"
+   148: push 5
+   149: push 4
+   150: api main_say("神父：你也注意到了吧！刚才我给你的东西中有一个叫做初级锻造石的东西。", 5, 4)
+   151: push "神父：世界中锻造石分为两种：初级锻造石和高级锻造石。"
+   152: push 5
+   153: push 4
+   154: api main_say("神父：世界中锻造石分为两种：初级锻造石和高级锻造石。", 5, 4)
+   155: push "神父：初级锻造石可以把你当前所装备的武器提升一个等级，但是最多只能提升到三级。三级后只能使用高级锻造石来继续升级。"
+   156: push 5
+   157: push 4
+   158: api main_say("神父：初级锻造石可以把你当前所装备的武器提升一个等级，但是最多只能提升到三级。三级后只能使用高级锻造石来继续升级。", 5, 4)
+   159: push "神父：高级锻造石只可以用在三级以上的武器上，初级锻造石只能用在三级以下的武器上！"
+   160: push 5
+   161: push 4
+   162: api main_say("神父：高级锻造石只可以用在三级以上的武器上，初级锻造石只能用在三级以下的武器上！", 5, 4)
+   163: push "神父：城里道具店老板那里有卖的，你也可以在怪物身上得到。"
+   164: push 5
+   165: push 4
+   166: api main_say("神父：城里道具店老板那里有卖的，你也可以在怪物身上得到。", 5, 4)
+   167: push "神父：锻造石的事情我感觉你已经明白了，好好使用强大的锻造石吧。"
+   168: push 5
+   169: push 4
+   170: api main_say("神父：锻造石的事情我感觉你已经明白了，好好使用强大的锻造石吧。", 5, 4)
+   171: push "回去禀告士官长"
+   172: push 2000
+   173: push 500
+   174: push 0
+   175: api main_toCue("回去禀告士官长", 2000, 500, 0)
+   176: push 9
+   177: push 11
+   178: push "利尔贝的神父|士官长|回去禀告士官长。"
+   179: api map_setMissionLabel(9, 11, "利尔贝的神父|士官长|回去禀告士官长。")
+   180: push 9
+   181: push 4
+   182: api map_setMissionNpc(9, 4)
+   183: goto 614
+   184: push "请选择"
+   185: push "商店,任务,恢复,返回"
+   186: api main_toSelectSay("请选择", "商店,任务,恢复,返回")
+   187: api main_getSelect()
+   188: push RC
+   189: push 0
+   190: RB = pop()
+   191: RA = pop()
+   192: if (RA == RB) goto 195
+   193: push 0
+   194: goto 196
+   195: push 1
+   196: RA = pop()
+   197: if (RA == 0) goto 200
+   198: call func#1()
+   199: goto 614
+   200: api main_getSelect()
+   201: push RC
+   202: push 1
+   203: RB = pop()
+   204: RA = pop()
+   205: if (RA == RB) goto 208
+   206: push 0
+   207: goto 209
+   208: push 1
+   209: RA = pop()
+   210: if (RA == 0) goto 502
+   211: push 0
+   212: api event_getLabel(0)
+   213: push RC
+   214: push 6
+   215: RB = pop()
+   216: RA = pop()
+   217: if (RA >= RB) goto 220
+   218: push 0
+   219: goto 221
+   220: push 1
+   221: push 0
+   222: api event_getLabel(1, 0)
+   223: push RC
+   224: push 13
+   225: RB = pop()
+   226: RA = pop()
+   227: if (RA < RB) goto 230
+   228: push 0
+   229: goto 231
+   230: push 1
+   231: RB = pop()
+   232: RA = pop()
+   233: if (RA == 0) goto 237
+   234: if (RB == 0) goto 237
+   235: push 1
+   236: goto 238
+   237: push 0
+   238: RA = pop()
+   239: if (RA == 0) goto 394
+   240: push 5
+   241: api map_getMissionLabel(5)
+   242: push RC
+   243: push 0
+   244: RB = pop()
+   245: RA = pop()
+   246: if (RA == RB) goto 249
+   247: push 0
+   248: goto 250
+   249: push 1
+   250: RA = pop()
+   251: if (RA == 0) goto 305
+   252: push "神父：我最近发现王都附近的丧失墓地散发出黑魔法的气息！！身为七曜教会的神父，我必须阻止这一切！勇士，你可以帮我这个忙吗？"
+   253: push 3
+   254: push 4
+   255: api main_say("神父：我最近发现王都附近的丧失墓地散发出黑魔法的气息！！身为七曜教会的神父，我必须阻止这一切！勇士，你可以帮我这个忙吗？", 3, 4)
+   256: push "接受任务吗？"
+   257: push "是,否"
+   258: api main_toSelectSay("接受任务吗？", "是,否")
+   259: api main_getSelect()
+   260: push RC
+   261: push 0
+   262: RB = pop()
+   263: RA = pop()
+   264: if (RA == RB) goto 267
+   265: push 0
+   266: goto 268
+   267: push 1
+   268: RA = pop()
+   269: if (RA == 0) goto 300
+   270: push 5
+   271: push 0
+   272: api map_setMissionNpc(5, 0)
+   273: push 3
+   274: push 1
+   275: api event_setLabel(3, 1)
+   276: push 53
+   277: push 1
+   278: api event_setLabel(53, 1)
+   279: push "神父：想要阻止黑暗魔法，就需要找到源头！杀掉10个丧尸以及10骸骨法师，这样源头就会被遏制住！"
+   280: push 3
+   281: push 4
+   282: api main_say("神父：想要阻止黑暗魔法，就需要找到源头！杀掉10个丧尸以及10骸骨法师，这样源头就会被遏制住！", 3, 4)
+   283: push 5
+   284: push "正义的屠杀"
+   285: push "前往丧失墓地，击杀骸骨法师寻找魔法书"
+   286: api map_addMission(5, "正义的屠杀", "前往丧失墓地，击杀骸骨法师寻找魔法书")
+   287: push "前往丧尸墓地，击杀骸骨法师和丧尸"
+   288: push 2000
+   289: push 500
+   290: push 0
+   291: api main_toCue("前往丧尸墓地，击杀骸骨法师和丧尸", 2000, 500, 0)
+   292: push 5
+   293: push 2
+   294: push "正义的屠杀|神父|前往丧尸墓地，击杀骸骨法师（#413141516/10）和丧尸（#409101112/10）"
+   295: api map_setMissionLabel(5, 2, "正义的屠杀|神父|前往丧尸墓地，击杀骸骨法师（#413141516/10）和丧尸（#409101112/10）")
+   296: push 5
+   297: push "slmfs"
+   298: api map_setMissionScript(5, "slmfs")
+   299: goto 304
+   300: push "神父：没关系，像这种危险任务应该交给真正的勇者！"
+   301: push 3
+   302: push 1
+   303: api main_say("神父：没关系，像这种危险任务应该交给真正的勇者！", 3, 1)
+   304: goto 393
+   305: push 5
+   306: api map_getMissionLabel(5)
+   307: push RC
+   308: push 2
+   309: RB = pop()
+   310: RA = pop()
+   311: if (RA == RB) goto 314
+   312: push 0
+   313: goto 315
+   314: push 1
+   315: RA = pop()
+   316: if (RA == 0) goto 322
+   317: push "神父：黑暗的气息还没有消失，请小心！"
+   318: push 3
+   319: push 4
+   320: api main_say("神父：黑暗的气息还没有消失，请小心！", 3, 4)
+   321: goto 393
+   322: push 5
+   323: api map_getMissionLabel(5)
+   324: push RC
+   325: push 3
+   326: RB = pop()
+   327: RA = pop()
+   328: if (RA == RB) goto 331
+   329: push 0
+   330: goto 332
+   331: push 1
+   332: RA = pop()
+   333: if (RA == 0) goto 370
+   334: push 5
+   335: push 0
+   336: api map_setMissionNpc(5, 0)
+   337: push "神父：黑暗的气息从未消失，不过已经减少很多了谢谢你！"
+   338: push 3
+   339: push 4
+   340: api main_say("神父：黑暗的气息从未消失，不过已经减少很多了谢谢你！", 3, 4)
+   341: push 2300
+   342: api main_addMoney(2300)
+   343: push 1
+   344: push 28
+   345: push 0
+   346: push 1
+   347: api main_gainProp(1, 28, 0, 1)
+   348: push "获得2300金币"
+   349: push 2000
+   350: push 500
+   351: push 0
+   352: api main_toCue("获得2300金币", 2000, 500, 0)
+   353: push "爆裂铠甲"
+   354: push 2000
+   355: push 500
+   356: push 0
+   357: api main_toCue("爆裂铠甲", 2000, 500, 0)
+   358: push 3
+   359: push 4
+   360: push 5
+   361: api main_removeProp(3, 4, 5)
+   362: push 5
+   363: api map_setOnlyMission(5)
+   364: push 5
+   365: api map_removeMission(5)
+   366: push 53
+   367: push 2
+   368: api event_setLabel(53, 2)
+   369: goto 393
+   370: push 53
+   371: api event_getLabel(53)
+   372: push RC
+   373: push 3
+   374: RB = pop()
+   375: RA = pop()
+   376: if (RA == RB) goto 379
+   377: push 0
+   378: goto 380
+   379: push 1
+   380: RA = pop()
+   381: if (RA == 0) goto 388
+   382: push "此处任务已删除，无需再接此任务"
+   383: push 2000
+   384: push 500
+   385: push 0
+   386: api main_toCue("此处任务已删除，无需再接此任务", 2000, 500, 0)
+   387: goto 393
+   388: push "我这里已没有任务了。"
+   389: push 2000
+   390: push 500
+   391: push 0
+   392: api main_toCue("我这里已没有任务了。", 2000, 500, 0)
+   393: goto 501
+   394: push 0
+   395: api event_getLabel(0)
+   396: push RC
+   397: push 6
+   398: RB = pop()
+   399: RA = pop()
+   400: if (RA < RB) goto 403
+   401: push 0
+   402: goto 404
+   403: push 1
+   404: RA = pop()
+   405: if (RA == 0) goto 412
+   406: push "您目前还不能开启此处任务"
+   407: push 2000
+   408: push 500
+   409: push 0
+   410: api main_toCue("您目前还不能开启此处任务", 2000, 500, 0)
+   411: goto 501
+   412: push 5
+   413: api map_getMissionLabel(5)
+   414: push RC
+   415: push 3
+   416: RB = pop()
+   417: RA = pop()
+   418: if (RA == RB) goto 421
+   419: push 0
+   420: goto 422
+   421: push 1
+   422: RA = pop()
+   423: if (RA == 0) goto 460
+   424: push 5
+   425: push 0
+   426: api map_setMissionNpc(5, 0)
+   427: push "神父：黑暗的气息从未消失，不过已经减少很多了谢谢你！"
+   428: push 3
+   429: push 4
+   430: api main_say("神父：黑暗的气息从未消失，不过已经减少很多了谢谢你！", 3, 4)
+   431: push 2300
+   432: api main_addMoney(2300)
+   433: push 1
+   434: push 28
+   435: push 0
+   436: push 1
+   437: api main_gainProp(1, 28, 0, 1)
+   438: push "获得2300金币"
+   439: push 2000
+   440: push 500
+   441: push 0
+   442: api main_toCue("获得2300金币", 2000, 500, 0)
+   443: push "爆裂铠甲"
+   444: push 2000
+   445: push 500
+   446: push 0
+   447: api main_toCue("爆裂铠甲", 2000, 500, 0)
+   448: push 3
+   449: push 4
+   450: push 5
+   451: api main_removeProp(3, 4, 5)
+   452: push 5
+   453: api map_setOnlyMission(5)
+   454: push 5
+   455: api map_removeMission(5)
+   456: push 53
+   457: push 2
+   458: api event_setLabel(53, 2)
+   459: goto 501
+   460: push 53
+   461: api event_getLabel(53)
+   462: push RC
+   463: push 3
+   464: RB = pop()
+   465: RA = pop()
+   466: if (RA == RB) goto 469
+   467: push 0
+   468: goto 470
+   469: push 1
+   470: RA = pop()
+   471: if (RA == 0) goto 478
+   472: push "此处任务已删除，无需再接此任务"
+   473: push 2000
+   474: push 500
+   475: push 0
+   476: api main_toCue("此处任务已删除，无需再接此任务", 2000, 500, 0)
+   477: goto 501
+   478: push 53
+   479: api event_getLabel(53)
+   480: push RC
+   481: push 2
+   482: RB = pop()
+   483: RA = pop()
+   484: if (RA == RB) goto 487
+   485: push 0
+   486: goto 488
+   487: push 1
+   488: RA = pop()
+   489: if (RA == 0) goto 496
+   490: push "“正义的屠杀”任务已完成，无需再接此任务"
+   491: push 2000
+   492: push 500
+   493: push 0
+   494: api main_toCue("“正义的屠杀”任务已完成，无需再接此任务", 2000, 500, 0)
+   495: goto 501
+   496: push "我这里已没有任务了。"
+   497: push 2000
+   498: push 500
+   499: push 0
+   500: api main_toCue("我这里已没有任务了。", 2000, 500, 0)
+   501: goto 614
+   502: api main_getSelect()
+   503: push RC
+   504: push 2
+   505: RB = pop()
+   506: RA = pop()
+   507: if (RA == RB) goto 510
+   508: push 0
+   509: goto 511
+   510: push 1
+   511: RA = pop()
+   512: if (RA == 0) goto 614
+   513: api map_hpIsFull()
+   514: push RC
+   515: api map_mpIsFull(RC)
+   516: push RC
+   517: RB = pop()
+   518: RA = pop()
+   519: if (RA == 0) goto 523
+   520: if (RB == 0) goto 523
+   521: push 1
+   522: goto 524
+   523: push 0
+   524: RA = pop()
+   525: if (RA == 0) goto 531
+   526: push "神父：勇士，您现在状态全满，无需恢复。"
+   527: push 3
+   528: push 4
+   529: api main_say("神父：勇士，您现在状态全满，无需恢复。", 3, 4)
+   530: goto 613
+   531: push 200
+   532: RA = pop()
+   533: loc[3] = RA
+   534: api map_getPlayerLevel(200)
+   535: push RC
+   536: RA = pop()
+   537: loc[4] = RA
+   538: push loc[4]
+   539: push 40
+   540: RB = pop()
+   541: RA = pop()
+   542: RA *= RB
+   543: push RA
+   544: push loc[3]
+   545: RB = pop()
+   546: RA = pop()
+   547: RA += RB
+   548: push RA
+   549: RA = pop()
+   550: loc[5] = RA
+   551: push "神父：您需要付"
+   552: push loc[5]
+   553: RB = pop()
+   554: RA = pop()
+   555: RA += RB
+   556: push RA
+   557: push "金币才能完全恢复。"
+   558: RB = pop()
+   559: RA = pop()
+   560: RA += RB
+   561: push RA
+   562: push 5
+   563: push 4
+   564: api main_say(RC, loc[4], 40, RA, loc[3], RA, "神父：您需要付", loc[5], RA, "金币才能完全恢复。", RA, 5, 4)
+   565: push "是否要恢复？"
+   566: push "是,否"
+   567: api main_toSelectSay("是否要恢复？", "是,否")
+   568: api main_getSelect()
+   569: push RC
+   570: push 0
+   571: RB = pop()
+   572: RA = pop()
+   573: if (RA == RB) goto 576
+   574: push 0
+   575: goto 577
+   576: push 1
+   577: RA = pop()
+   578: if (RA == 0) goto 609
+   579: api main_getMoney()
+   580: push RC
+   581: RA = pop()
+   582: loc[6] = RA
+   583: push loc[6]
+   584: push loc[5]
+   585: RB = pop()
+   586: RA = pop()
+   587: if (RA > RB) goto 590
+   588: push 0
+   589: goto 591
+   590: push 1
+   591: RA = pop()
+   592: if (RA == 0) goto 604
+   593: push loc[5]
+   594: api main_minusMoney(loc[5])
+   595: push 100
+   596: api map_revertHp(100)
+   597: push 100
+   598: api map_revertMp(100)
+   599: push "神父：已给您做了全面恢复，欢迎您随时来这里恢复。"
+   600: push 3
+   601: push 4
+   602: api main_say("神父：已给您做了全面恢复，欢迎您随时来这里恢复。", 3, 4)
+   603: goto 608
+   604: push "神父：很不好意思，您当前的金钱不够。"
+   605: push 3
+   606: push 4
+   607: api main_say("神父：很不好意思，您当前的金钱不够。", 3, 4)
+   608: goto 613
+   609: push "神父：勇士，那些恶魔非常毒辣，要多加小心！"
+   610: push 3
+   611: push 4
+   612: api main_say("神父：勇士，那些恶魔非常毒辣，要多加小心！", 3, 4)
+   613: goto 614
+   614: api main_return()
+   615: return
+}
+
+function store (frame=3, stmts=14) {
+     0: push "神父：您好，伟大的勇士！你需要什么东西？"
+     1: push 11
+     2: push 4
+     3: api main_say("神父：您好，伟大的勇士！你需要什么东西？", 11, 4)
+     4: push 2
+     5: push 5
+     6: push 5
+     7: push 0
+     8: api main_toBuyMenu(2, 5, 5, 0)
+     9: push "神父：圣光将照耀你的道路！"
+    10: push 11
+    11: push 4
+    12: api main_say("神父：圣光将照耀你的道路！", 11, 4)
+    13: return
+}
+

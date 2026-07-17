@@ -1,0 +1,370 @@
+// /map/ys-by/ys-by.s
+// stackSize=0
+
+function main (frame=5, stmts=364) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 0
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push "/music/djys.mid"
+     7: api main_loadMusic(0, 0, "/music/djys.mid")
+     8: push "兵营"
+     9: api map_showMapName("兵营")
+    10: push 304
+    11: push 16
+    12: push 1
+    13: api map_addArrowXY(304, 16, 1)
+    14: push 192
+    15: push 608
+    16: push 0
+    17: api map_addArrowXY(192, 608, 0)
+    18: push 1
+    19: api map_setControl(1)
+    20: push 1
+    21: api map_getMissionLabel(1)
+    22: push RC
+    23: push 1
+    24: RB = pop()
+    25: RA = pop()
+    26: if (RA == RB) goto 29
+    27: push 0
+    28: goto 30
+    29: push 1
+    30: RA = pop()
+    31: if (RA == 0) goto 67
+    32: push "/map/ys-by/letter.s"
+    33: push loc[3]
+    34: push 4
+    35: RB = pop()
+    36: RA = pop()
+    37: RA += RB
+    38: push RA
+    39: push loc[4]
+    40: push 5
+    41: RB = pop()
+    42: RA = pop()
+    43: RA += RB
+    44: push RA
+    45: push loc[3]
+    46: push 5
+    47: RB = pop()
+    48: RA = pop()
+    49: RA += RB
+    50: push RA
+    51: push loc[4]
+    52: push 6
+    53: RB = pop()
+    54: RA = pop()
+    55: RA += RB
+    56: push RA
+    57: api map_addMoreScript("/map/ys-by/letter.s", loc[3], 4, RA, loc[4], 5, RA, loc[3], 5, RA, loc[4], 6, RA)
+    58: push 102
+    59: push "/tanhao.sprite"
+    60: push "/tanhao.png"
+    61: push ""
+    62: push 80
+    63: push 95
+    64: push 1
+    65: push 0
+    66: api map_addBldg(102, "/tanhao.sprite", "/tanhao.png", "", 80, 95, 1, 0)
+    67: push 9
+    68: api map_getMissionLabel(9)
+    69: push RC
+    70: push 15
+    71: RB = pop()
+    72: RA = pop()
+    73: if (RA == RB) goto 76
+    74: push 0
+    75: goto 77
+    76: push 1
+    77: RA = pop()
+    78: if (RA == 0) goto 360
+    79: push 0
+    80: api map_setIsSave(0)
+    81: push 9
+    82: push 15
+    83: push "幸存者|无|消灭当前所有敌人，帮助先遣队撤退。"
+    84: api map_setMissionLabel(9, 15, "幸存者|无|消灭当前所有敌人，帮助先遣队撤退。")
+    85: push 2
+    86: push 32
+    87: push loc[3]
+    88: push 4
+    89: RB = pop()
+    90: RA = pop()
+    91: RA += RB
+    92: push RA
+    93: push loc[4]
+    94: push 25
+    95: RB = pop()
+    96: RA = pop()
+    97: RA += RB
+    98: push RA
+    99: push 1
+   100: push 0
+   101: api map_addEnemy(2, 32, loc[3], 4, RA, loc[4], 25, RA, 1, 0)
+   102: push 32
+   103: push "/npcpic/shibing.sprite"
+   104: push "/npcpic/shibing.png"
+   105: push ""
+   106: push loc[3]
+   107: push 4
+   108: RB = pop()
+   109: RA = pop()
+   110: RA += RB
+   111: push RA
+   112: push loc[4]
+   113: push 27
+   114: RB = pop()
+   115: RA = pop()
+   116: RA += RB
+   117: push RA
+   118: push 0
+   119: api map_addNpc(32, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", loc[3], 4, RA, loc[4], 27, RA, 0)
+   120: push 9
+   121: push 20
+   122: push 2
+   123: push 32
+   124: api map_setNpcCartoon(9, 20, 2, 32)
+   125: push 8
+   126: push 20
+   127: push 2
+   128: push 32
+   129: api map_setEnemyCartoon(8, 20, 2, 32)
+   130: push 2
+   131: push 33
+   132: push loc[3]
+   133: push 5
+   134: RB = pop()
+   135: RA = pop()
+   136: RA += RB
+   137: push RA
+   138: push loc[4]
+   139: push 16
+   140: RB = pop()
+   141: RA = pop()
+   142: RA += RB
+   143: push RA
+   144: push 0
+   145: push 0
+   146: api map_addEnemy(2, 33, loc[3], 5, RA, loc[4], 16, RA, 0, 0)
+   147: push 33
+   148: push "/npcpic/shibing.sprite"
+   149: push "/npcpic/shibing.png"
+   150: push ""
+   151: push loc[3]
+   152: push 5
+   153: RB = pop()
+   154: RA = pop()
+   155: RA += RB
+   156: push RA
+   157: push loc[4]
+   158: push 14
+   159: RB = pop()
+   160: RA = pop()
+   161: RA += RB
+   162: push RA
+   163: push 1
+   164: api map_addNpc(33, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", loc[3], 5, RA, loc[4], 14, RA, 1)
+   165: push 8
+   166: push 10
+   167: push 1
+   168: push 33
+   169: api map_setNpcCartoon(8, 10, 1, 33)
+   170: push 10
+   171: push 20
+   172: push 1
+   173: push 33
+   174: api map_setEnemyCartoon(10, 20, 1, 33)
+   175: push 2
+   176: push 34
+   177: push loc[3]
+   178: push 11
+   179: RB = pop()
+   180: RA = pop()
+   181: RA += RB
+   182: push RA
+   183: push loc[4]
+   184: push 19
+   185: RB = pop()
+   186: RA = pop()
+   187: RA += RB
+   188: push RA
+   189: push 1
+   190: push 0
+   191: api map_addEnemy(2, 34, loc[3], 11, RA, loc[4], 19, RA, 1, 0)
+   192: push 34
+   193: push "/npcpic/shibing.sprite"
+   194: push "/npcpic/shibing.png"
+   195: push ""
+   196: push loc[3]
+   197: push 11
+   198: RB = pop()
+   199: RA = pop()
+   200: RA += RB
+   201: push RA
+   202: push loc[4]
+   203: push 21
+   204: RB = pop()
+   205: RA = pop()
+   206: RA += RB
+   207: push RA
+   208: push 0
+   209: api map_addNpc(34, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", loc[3], 11, RA, loc[4], 21, RA, 0)
+   210: push 9
+   211: push 30
+   212: push 2
+   213: push 34
+   214: api map_setNpcCartoon(9, 30, 2, 34)
+   215: push 8
+   216: push 30
+   217: push 2
+   218: push 34
+   219: api map_setEnemyCartoon(8, 30, 2, 34)
+   220: push 2
+   221: push 35
+   222: push loc[3]
+   223: push 13
+   224: RB = pop()
+   225: RA = pop()
+   226: RA += RB
+   227: push RA
+   228: push loc[4]
+   229: push 9
+   230: RB = pop()
+   231: RA = pop()
+   232: RA += RB
+   233: push RA
+   234: push 0
+   235: push 0
+   236: api map_addEnemy(2, 35, loc[3], 13, RA, loc[4], 9, RA, 0, 0)
+   237: push 35
+   238: push "/npcpic/shibing.sprite"
+   239: push "/npcpic/shibing.png"
+   240: push ""
+   241: push loc[3]
+   242: push 13
+   243: RB = pop()
+   244: RA = pop()
+   245: RA += RB
+   246: push RA
+   247: push loc[4]
+   248: push 7
+   249: RB = pop()
+   250: RA = pop()
+   251: RA += RB
+   252: push RA
+   253: push 1
+   254: api map_addNpc(35, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", loc[3], 13, RA, loc[4], 7, RA, 1)
+   255: push 8
+   256: push 20
+   257: push 2
+   258: push 35
+   259: api map_setNpcCartoon(8, 20, 2, 35)
+   260: push 10
+   261: push 20
+   262: push 2
+   263: push 35
+   264: api map_setEnemyCartoon(10, 20, 2, 35)
+   265: push 2
+   266: push 36
+   267: push loc[3]
+   268: push 26
+   269: RB = pop()
+   270: RA = pop()
+   271: RA += RB
+   272: push RA
+   273: push loc[4]
+   274: push 20
+   275: RB = pop()
+   276: RA = pop()
+   277: RA += RB
+   278: push RA
+   279: push 1
+   280: push 0
+   281: api map_addEnemy(2, 36, loc[3], 26, RA, loc[4], 20, RA, 1, 0)
+   282: push 36
+   283: push "/npcpic/shibing.sprite"
+   284: push "/npcpic/shibing.png"
+   285: push ""
+   286: push loc[3]
+   287: push 26
+   288: RB = pop()
+   289: RA = pop()
+   290: RA += RB
+   291: push RA
+   292: push loc[4]
+   293: push 22
+   294: RB = pop()
+   295: RA = pop()
+   296: RA += RB
+   297: push RA
+   298: push 0
+   299: api map_addNpc(36, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", loc[3], 26, RA, loc[4], 22, RA, 0)
+   300: push 9
+   301: push 10
+   302: push 2
+   303: push 36
+   304: api map_setNpcCartoon(9, 10, 2, 36)
+   305: push 8
+   306: push 10
+   307: push 2
+   308: push 36
+   309: api map_setEnemyCartoon(8, 10, 2, 36)
+   310: push 10
+   311: api map_setEnemyAi(10)
+   312: push "s3slzf06"
+   313: push 14
+   314: push 1
+   315: push 23
+   316: push 1
+   317: api map_addTouchScript("s3slzf06", 14, 1, 23, 1)
+   318: api main_showMap()
+   319: push 0
+   320: api main_toEffect(0)
+   321: push "消灭当前所有敌人，帮助先遣队撤退"
+   322: push 2000
+   323: push 500
+   324: push 0
+   325: api main_toCue("消灭当前所有敌人，帮助先遣队撤退", 2000, 500, 0)
+   326: push 0
+   327: api map_getEnemyNum(0)
+   328: push RC
+   329: RA = pop()
+   330: if (RA == 0) goto 359
+   331: push "士兵：不管你是谁，感谢您的帮助……什么你见到队长了吗？看来队长也没有逃过一劫，前面有一个狂暴地精杀了很多同伴……请务必小心。"
+   332: push 0
+   333: push 1
+   334: RB = pop()
+   335: RA = pop()
+   336: RA = RA - RB
+   337: push RA
+   338: push 4
+   339: api main_say("士兵：不管你是谁，感谢您的帮助……什么你见到队长了吗？看来队长也没有逃过一劫，前面有一个狂暴地精杀了很多同伴……请务必小心。", 0, 1, RA, 4)
+   340: push 9
+   341: push 17
+   342: push "战士的怒火|士官长|前往谜之庭院，击杀狂暴地精。|回城禀告士官长，先遣队的情况。"
+   343: api map_setMissionLabel(9, 17, "战士的怒火|士官长|前往谜之庭院，击杀狂暴地精。|回城禀告士官长，先遣队的情况。")
+   344: push "前往谜之庭院，杀掉狂暴地精"
+   345: push 2000
+   346: push 500
+   347: push 0
+   348: api main_toCue("前往谜之庭院，杀掉狂暴地精", 2000, 500, 0)
+   349: push 1
+   350: api map_setIsSave(1)
+   351: push 19
+   352: push 0
+   353: push 5
+   354: RB = pop()
+   355: RA = pop()
+   356: RA = RA - RB
+   357: push RA
+   358: api map_setHintSite(19, 0, 5, RA)
+   359: goto 363
+   360: api main_showMap()
+   361: push 0
+   362: api main_toEffect(0)
+   363: return
+}
+

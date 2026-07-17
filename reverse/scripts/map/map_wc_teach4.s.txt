@@ -1,0 +1,47 @@
+// /map/wc/teach4.s
+// stackSize=0
+
+function main (frame=3, stmts=41) {
+     0: push 12
+     1: api event_getLabel(12)
+     2: push RC
+     3: push 3
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA == RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 39
+    12: push 9
+    13: push 0
+    14: api map_setMissionNpc(9, 0)
+    15: push "士官长：这是\2道具店\0，你找道具店老板，再请教一遍吧！"
+    16: push 4
+    17: push 4
+    18: api main_say("士官长：这是\2道具店\0，你找道具店老板，再请教一遍吧！", 4, 4)
+    19: push 4
+    20: push 2
+    21: api map_setNpcDir(4, 2)
+    22: push 12
+    23: push 4
+    24: api event_setLabel(12, 4)
+    25: push "/map/wc/teach4.s"
+    26: api map_delectScriptTile("/map/wc/teach4.s")
+    27: push "去找道具店老板再熟悉一遍贸易方法"
+    28: push 2000
+    29: push 500
+    30: push 0
+    31: api main_toCue("去找道具店老板再熟悉一遍贸易方法", 2000, 500, 0)
+    32: push 9
+    33: push 11
+    34: api map_setMissionNpc(9, 11)
+    35: push 9
+    36: push 4
+    37: push "主城教学|士官长|去找道具店老板再熟悉一遍贸易方法。"
+    38: api map_setMissionLabel(9, 4, "主城教学|士官长|去找道具店老板再熟悉一遍贸易方法。")
+    39: api main_return()
+    40: return
+}
+

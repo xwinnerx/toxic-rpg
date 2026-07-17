@@ -1,0 +1,25 @@
+// /npc/npc_mpover.s
+// stackSize=0
+
+function main (frame=3, stmts=19) {
+     0: push 0
+     1: api map_setControl(0)
+     2: push 0
+     3: api map_isEnemyRun(0)
+     4: push "嘿，伙计！你的魔法值（MP）没有了，不要再尝试了！快点喝点魔法药水补充吧！要是没带身上，那就去道具店买吧！很便宜的。"
+     5: push 0
+     6: push 1
+     7: RB = pop()
+     8: RA = pop()
+     9: RA = RA - RB
+    10: push RA
+    11: push 4
+    12: api main_say("嘿，伙计！你的魔法值（MP）没有了，不要再尝试了！快点喝点魔法药水补充吧！要是没带身上，那就去道具店买吧！很便宜的。", 0, 1, RA, 4)
+    13: push 1
+    14: api map_setControl(1)
+    15: push 1
+    16: api map_isEnemyRun(1)
+    17: api main_return()
+    18: return
+}
+

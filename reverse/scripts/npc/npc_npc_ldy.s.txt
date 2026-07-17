@@ -1,0 +1,315 @@
+// /npc/npc_ldy.s
+// stackSize=0
+
+function touch (frame=3, stmts=309) {
+     0: push 9
+     1: api map_getMissionLabel(9)
+     2: push RC
+     3: push 22
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA == RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 60
+    12: push 9
+    13: push 0
+    14: api map_setMissionNpc(9, 0)
+    15: push 0
+    16: push 7
+    17: api event_setLabel(0, 7)
+    18: push "帕尔教授：……倒吊者……女祭司……愚者……难道要发生什么事情！"
+    19: push 3
+    20: push 4
+    21: api main_say("帕尔教授：……倒吊者……女祭司……愚者……难道要发生什么事情！", 3, 4)
+    22: push 3
+    23: push 0
+    24: api map_setNpcLook(3, 0)
+    25: sleep(1000 ms)
+    26: push "帕尔教授：来了吗？阿历克斯，我是帕尔教授……呵呵，不用那么惊讶吧！我就是你们平常说的预言者！士官长那小子是不是又找到什么东西破解不了啦！"
+    27: push 3
+    28: push 4
+    29: api main_say("帕尔教授：来了吗？阿历克斯，我是帕尔教授……呵呵，不用那么惊讶吧！我就是你们平常说的预言者！士官长那小子是不是又找到什么东西破解不了啦！", 3, 4)
+    30: push "帕尔教授：你说什么！冥界之卷……该发生的事情，一定会发生！快拿给我看看！"
+    31: push 3
+    32: push 4
+    33: api main_say("帕尔教授：你说什么！冥界之卷……该发生的事情，一定会发生！快拿给我看看！", 3, 4)
+    34: push "把冥界之卷交给帕尔教授后"
+    35: push 2000
+    36: push 500
+    37: push 0
+    38: api main_toCue("把冥界之卷交给帕尔教授后", 2000, 500, 0)
+    39: push "帕尔教授：……原来如此……风之烙印……看来真是冥界之卷……"
+    40: push 3
+    41: push 4
+    42: api main_say("帕尔教授：……原来如此……风之烙印……看来真是冥界之卷……", 3, 4)
+    43: push "帕尔教授：小鬼！你给我去\3丧尸墓地\0找三个破解石！快点啊！如果没有那个三个东西我也没有办法破解这上面的烙印！！"
+    44: push 3
+    45: push 4
+    46: api main_say("帕尔教授：小鬼！你给我去\3丧尸墓地\0找三个破解石！快点啊！如果没有那个三个东西我也没有办法破解这上面的烙印！！", 3, 4)
+    47: push 9
+    48: push 23
+    49: push "冥界之卷|帕尔教授|在古代墓场寻找破解石，已找到（@05/03）。|回城把破解石交给帕尔教授。"
+    50: api map_setMissionLabel(9, 23, "冥界之卷|帕尔教授|在古代墓场寻找破解石，已找到（@05/03）。|回城把破解石交给帕尔教授。")
+    51: push 9
+    52: push "mlpjs"
+    53: api map_setMissionScript(9, "mlpjs")
+    54: push "前往丧尸墓地，寻找三个破解石"
+    55: push 2000
+    56: push 500
+    57: push 0
+    58: api main_toCue("前往丧尸墓地，寻找三个破解石", 2000, 500, 0)
+    59: goto 307
+    60: push 9
+    61: api map_getMissionLabel(9)
+    62: push RC
+    63: push 23
+    64: RB = pop()
+    65: RA = pop()
+    66: if (RA == RB) goto 69
+    67: push 0
+    68: goto 70
+    69: push 1
+    70: RA = pop()
+    71: if (RA == 0) goto 77
+    72: push "帕尔教授：去\3丧尸墓地\0找三个破解石。"
+    73: push 3
+    74: push 4
+    75: api main_say("帕尔教授：去\3丧尸墓地\0找三个破解石。", 3, 4)
+    76: goto 307
+    77: push 9
+    78: api map_getMissionLabel(9)
+    79: push RC
+    80: push 24
+    81: RB = pop()
+    82: RA = pop()
+    83: if (RA == RB) goto 86
+    84: push 0
+    85: goto 87
+    86: push 1
+    87: RA = pop()
+    88: if (RA == 0) goto 123
+    89: push 9
+    90: push 0
+    91: api map_setMissionNpc(9, 0)
+    92: push 3
+    93: push 5
+    94: push 3
+    95: api main_removeProp(3, 5, 3)
+    96: push "帕尔教授：（难道……它们还不打算放过我）……恩？已经回来了吗……就是这些石头！没想到那些骷髅法师身上还带着！就算肉体已经腐烂，但是还在追求强大的黑暗魔法！"
+    97: push 3
+    98: push 4
+    99: api main_say("帕尔教授：（难道……它们还不打算放过我）……恩？已经回来了吗……就是这些石头！没想到那些骷髅法师身上还带着！就算肉体已经腐烂，但是还在追求强大的黑暗魔法！", 3, 4)
+   100: push "帕尔教授：我要开始破解了（希望……别像预言牌中的一样）"
+   101: push 3
+   102: push 4
+   103: api main_say("帕尔教授：我要开始破解了（希望……别像预言牌中的一样）", 3, 4)
+   104: push "卡德历752年邪帝重生/n卡德历755年邪帝获得血色月亮/n卡德历760年公主失踪/n血祭即将展开/n这只不过是冰山一角/n兄弟之间的大战一触即发/n血色之石绝不可落入……"
+   105: api main_subtitles("卡德历752年邪帝重生/n卡德历755年邪帝获得血色月亮/n卡德历760年公主失踪/n血祭即将展开/n这只不过是冰山一角/n兄弟之间的大战一触即发/n血色之石绝不可落入……")
+   106: push 9
+   107: push 4
+   108: api map_setMissionNpc(9, 4)
+   109: push "帕尔教授：预言卷轴！(难道刚才塔罗牌暗指的就是……)你去找士官长吧！剩下的事情，我想他明白的！告诉他，黑弥撒的执行者复活了！"
+   110: push 3
+   111: push 4
+   112: api main_say("帕尔教授：预言卷轴！(难道刚才塔罗牌暗指的就是……)你去找士官长吧！剩下的事情，我想他明白的！告诉他，黑弥撒的执行者复活了！", 3, 4)
+   113: push 9
+   114: push 25
+   115: push "谜之骑士团|士官长|从士官长处打探黑弥撒执行者的事情。"
+   116: api map_setMissionLabel(9, 25, "谜之骑士团|士官长|从士官长处打探黑弥撒执行者的事情。")
+   117: push "询问士官长关于天启骑士团的事情"
+   118: push 2000
+   119: push 500
+   120: push 0
+   121: api main_toCue("询问士官长关于天启骑士团的事情", 2000, 500, 0)
+   122: goto 307
+   123: push 9
+   124: api map_getMissionLabel(9)
+   125: push RC
+   126: push 25
+   127: RB = pop()
+   128: RA = pop()
+   129: if (RA == RB) goto 132
+   130: push 0
+   131: goto 133
+   132: push 1
+   133: RA = pop()
+   134: if (RA == 0) goto 140
+   135: push "帕尔教授：天启骑士团……复活了吗……看来那个家伙也要复活了！"
+   136: push 3
+   137: push 4
+   138: api main_say("帕尔教授：天启骑士团……复活了吗……看来那个家伙也要复活了！", 3, 4)
+   139: goto 307
+   140: push 9
+   141: api map_getMissionLabel(9)
+   142: push RC
+   143: push 35
+   144: RB = pop()
+   145: RA = pop()
+   146: if (RA == RB) goto 149
+   147: push 0
+   148: goto 150
+   149: push 1
+   150: RA = pop()
+   151: if (RA == 0) goto 184
+   152: push "帕尔教授：哦，你好陌生人，请问你找我有什么事情吗？……古代卷轴？对不起，我根本不知道你在说什么！还有就是我根本没见过你说的什么卷轴！"
+   153: push 3
+   154: push 4
+   155: api main_say("帕尔教授：哦，你好陌生人，请问你找我有什么事情吗？……古代卷轴？对不起，我根本不知道你在说什么！还有就是我根本没见过你说的什么卷轴！", 3, 4)
+   156: push "帕尔教授：我破解的？呵呵，先生不要搞笑了！最近我一直在研究卡德门古代历，根本没有见过你说的那种卷轴！"
+   157: push 3
+   158: push 4
+   159: api main_say("帕尔教授：我破解的？呵呵，先生不要搞笑了！最近我一直在研究卡德门古代历，根本没有见过你说的那种卷轴！", 3, 4)
+   160: push "帕尔教授：好了，我还有事情需要处理！不送了！"
+   161: push 3
+   162: push 4
+   163: api main_say("帕尔教授：好了，我还有事情需要处理！不送了！", 3, 4)
+   164: push "帕尔教授：（确实有一种奇怪的感觉，但是塔罗牌也没有显示奇怪的事情）"
+   165: push 3
+   166: push 4
+   167: api main_say("帕尔教授：（确实有一种奇怪的感觉，但是塔罗牌也没有显示奇怪的事情）", 3, 4)
+   168: push "向尤莉卡询问关于卷轴以及遗迹的事情"
+   169: push 2000
+   170: push 500
+   171: push 1
+   172: api main_toCue("向尤莉卡询问关于卷轴以及遗迹的事情", 2000, 500, 1)
+   173: push 9
+   174: push 2
+   175: api map_setMissionNpc(9, 2)
+   176: push 2
+   177: push 1
+   178: api map_setNpcAlive(2, 1)
+   179: push 9
+   180: push 36
+   181: push "遗失的记忆|无|和尤莉卡对话，询问还记得什么事情。"
+   182: api map_setMissionLabel(9, 36, "遗失的记忆|无|和尤莉卡对话，询问还记得什么事情。")
+   183: goto 307
+   184: push 0
+   185: api event_getLabel(0)
+   186: push RC
+   187: push 3
+   188: RB = pop()
+   189: RA = pop()
+   190: if (RA <= RB) goto 193
+   191: push 0
+   192: goto 194
+   193: push 1
+   194: RA = pop()
+   195: if (RA == 0) goto 201
+   196: push "帕尔教授：……先生，我和你不熟！所以请离我远一点！"
+   197: push 3
+   198: push 4
+   199: api main_say("帕尔教授：……先生，我和你不熟！所以请离我远一点！", 3, 4)
+   200: goto 307
+   201: push 0
+   202: api event_getLabel(0)
+   203: push RC
+   204: push 6
+   205: RB = pop()
+   206: RA = pop()
+   207: if (RA >= RB) goto 210
+   208: push 0
+   209: goto 211
+   210: push 1
+   211: push 0
+   212: api event_getLabel(1, 0)
+   213: push RC
+   214: push 12
+   215: RB = pop()
+   216: RA = pop()
+   217: if (RA < RB) goto 220
+   218: push 0
+   219: goto 221
+   220: push 1
+   221: RB = pop()
+   222: RA = pop()
+   223: if (RA == 0) goto 227
+   224: if (RB == 0) goto 227
+   225: push 1
+   226: goto 228
+   227: push 0
+   228: RA = pop()
+   229: if (RA == 0) goto 235
+   230: push "帕尔教授：(城内竟然有人散发出死亡的气息……难道是……）"
+   231: push 3
+   232: push 4
+   233: api main_say("帕尔教授：(城内竟然有人散发出死亡的气息……难道是……）", 3, 4)
+   234: goto 307
+   235: push 0
+   236: api event_getLabel(0)
+   237: push RC
+   238: push 12
+   239: RB = pop()
+   240: RA = pop()
+   241: if (RA >= RB) goto 244
+   242: push 0
+   243: goto 245
+   244: push 1
+   245: push 0
+   246: api event_getLabel(1, 0)
+   247: push RC
+   248: push 18
+   249: RB = pop()
+   250: RA = pop()
+   251: if (RA < RB) goto 254
+   252: push 0
+   253: goto 255
+   254: push 1
+   255: RB = pop()
+   256: RA = pop()
+   257: if (RA == 0) goto 261
+   258: if (RB == 0) goto 261
+   259: push 1
+   260: goto 262
+   261: push 0
+   262: RA = pop()
+   263: if (RA == 0) goto 269
+   264: push "帕尔教授：……阿历克斯，如果你没有什么事情的话！就请去别的地方待会……"
+   265: push 3
+   266: push 4
+   267: api main_say("帕尔教授：……阿历克斯，如果你没有什么事情的话！就请去别的地方待会……", 3, 4)
+   268: goto 307
+   269: push 0
+   270: api event_getLabel(0)
+   271: push RC
+   272: push 18
+   273: RB = pop()
+   274: RA = pop()
+   275: if (RA >= RB) goto 278
+   276: push 0
+   277: goto 279
+   278: push 1
+   279: push 0
+   280: api event_getLabel(1, 0)
+   281: push RC
+   282: push 24
+   283: RB = pop()
+   284: RA = pop()
+   285: if (RA < RB) goto 288
+   286: push 0
+   287: goto 289
+   288: push 1
+   289: RB = pop()
+   290: RA = pop()
+   291: if (RA == 0) goto 295
+   292: if (RB == 0) goto 295
+   293: push 1
+   294: goto 296
+   295: push 0
+   296: RA = pop()
+   297: if (RA == 0) goto 303
+   298: push "帕尔教授：命运的轮回……阿历克斯，上帝会谢谢你对我的帮助！"
+   299: push 3
+   300: push 4
+   301: api main_say("帕尔教授：命运的轮回……阿历克斯，上帝会谢谢你对我的帮助！", 3, 4)
+   302: goto 307
+   303: push "帕尔教授：阿历克斯，小心“他”不要相信身边任何人！明白吧！"
+   304: push 3
+   305: push 4
+   306: api main_say("帕尔教授：阿历克斯，小心“他”不要相信身边任何人！明白吧！", 3, 4)
+   307: api main_return()
+   308: return
+}
+

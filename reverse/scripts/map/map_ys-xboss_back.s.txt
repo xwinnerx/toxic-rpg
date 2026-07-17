@@ -1,0 +1,125 @@
+// /map/ys-xboss/back.s
+// stackSize=0
+
+function main (frame=3, stmts=119) {
+     0: push 1
+     1: api event_getSaveLabel(1)
+     2: push RC
+     3: push 0
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA == RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 80
+    12: push "请选择？"
+    13: push "正版认证,游戏体验"
+    14: api main_toSelectSay("请选择？", "正版认证,游戏体验")
+    15: api main_getSelect()
+    16: push RC
+    17: push 0
+    18: RB = pop()
+    19: RA = pop()
+    20: if (RA == RB) goto 23
+    21: push 0
+    22: goto 24
+    23: push 1
+    24: RA = pop()
+    25: if (RA == 0) goto 50
+    26: push 5
+    27: push 0
+    28: push 1
+    29: RB = pop()
+    30: RA = pop()
+    31: RA = RA - RB
+    32: push RA
+    33: api note_initNote(5, 0, 1, RA)
+    34: push 9
+    35: push 1
+    36: api map_setMissionFinish(9, 1)
+    37: push "回去禀告士官长战况，看看还有什么任务！"
+    38: push 2000
+    39: push 500
+    40: push 0
+    41: api main_toCue("回去禀告士官长战况，看看还有什么任务！", 2000, 500, 0)
+    42: push 9
+    43: push 18
+    44: push "战士的怒火|士官长|回城禀告士官长，先遣队的情况"
+    45: api map_setMissionLabel(9, 18, "战士的怒火|士官长|回城禀告士官长，先遣队的情况")
+    46: push 9
+    47: push 4
+    48: api map_setMissionNpc(9, 4)
+    49: goto 79
+    50: push "谜之剑：你确实很强大。主人，我现在要带你去一个神秘的地方，准备好出发喽。"
+    51: push 0
+    52: push 1
+    53: RB = pop()
+    54: RA = pop()
+    55: RA = RA - RB
+    56: push RA
+    57: push 4
+    58: api main_say("谜之剑：你确实很强大。主人，我现在要带你去一个神秘的地方，准备好出发喽。", 0, 1, RA, 4)
+    59: api main_saveProp()
+    60: push 76
+    61: push 1
+    62: api event_setLabel(76, 1)
+    63: push 1
+    64: push 1
+    65: push 160
+    66: push 5
+    67: api map_setBlackScreen(1, 1, 160, 5)
+    68: api main_clearScript()
+    69: push "/map/fb-rylk/rylk.ini"
+    70: api map_loadMap("/map/fb-rylk/rylk.ini")
+    71: push 9
+    72: push 14
+    73: push 0
+    74: api map_setPlayerTo(9, 14, 0)
+    75: push 1
+    76: api map_setPlayerDir(1)
+    77: push "/map/ys-xboss/rylk.s"
+    78: api temp_loadMapScript("/map/ys-xboss/rylk.s")
+    79: goto 117
+    80: push "是否回主城？"
+    81: push "是,否"
+    82: api main_toSelectSay("是否回主城？", "是,否")
+    83: api main_getSelect()
+    84: push RC
+    85: push 0
+    86: RB = pop()
+    87: RA = pop()
+    88: if (RA == RB) goto 91
+    89: push 0
+    90: goto 92
+    91: push 1
+    92: RA = pop()
+    93: if (RA == 0) goto 117
+    94: push "/map/ys-xboss/back.s"
+    95: api map_delectScriptTile("/map/ys-xboss/back.s")
+    96: push "U1"
+    97: push 1
+    98: push 1
+    99: api map_setPlayerRoute("U1", 1, 1)
+   100: push 18
+   101: push 1
+   102: api event_setLabel(18, 1)
+   103: push 1
+   104: api main_toEffect(1)
+   105: api main_clearScript()
+   106: push "/map/wc/wc.ini"
+   107: api map_loadMap("/map/wc/wc.ini")
+   108: push 49
+   109: push 17
+   110: push 0
+   111: api map_setPlayerTo(49, 17, 0)
+   112: push 1
+   113: api map_setPlayerDir(1)
+   114: push "/map/wc/wc1.s"
+   115: api temp_loadMapScript("/map/wc/wc1.s")
+   116: goto 117
+   117: api main_return()
+   118: return
+}
+

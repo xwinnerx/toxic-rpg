@@ -1,0 +1,147 @@
+// /map/wcww/wcww-ddt.s
+// stackSize=0
+
+function main (frame=3, stmts=141) {
+     0: push 9
+     1: api map_getMissionLabel(9)
+     2: push RC
+     3: push 14
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA >= RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 98
+    12: push 0
+    13: api event_getLabel(0)
+    14: push RC
+    15: push 6
+    16: RB = pop()
+    17: RA = pop()
+    18: if (RA == RB) goto 21
+    19: push 0
+    20: goto 22
+    21: push 1
+    22: push 9
+    23: api map_getMissionLabel(1, 9)
+    24: push RC
+    25: push 23
+    26: RB = pop()
+    27: RA = pop()
+    28: if (RA >= RB) goto 31
+    29: push 0
+    30: goto 32
+    31: push 1
+    32: RB = pop()
+    33: RA = pop()
+    34: if (RA == 0) goto 38
+    35: if (RB == 0) goto 38
+    36: push 1
+    37: goto 39
+    38: push 0
+    39: RA = pop()
+    40: if (RA == 0) goto 45
+    41: push 0
+    42: push 7
+    43: api event_setLabel(0, 7)
+    44: goto 92
+    45: push 0
+    46: api event_getLabel(0)
+    47: push RC
+    48: push 12
+    49: RB = pop()
+    50: RA = pop()
+    51: if (RA == RB) goto 54
+    52: push 0
+    53: goto 55
+    54: push 1
+    55: RA = pop()
+    56: if (RA == 0) goto 61
+    57: push 0
+    58: push 13
+    59: api event_setLabel(0, 13)
+    60: goto 92
+    61: push 0
+    62: api event_getLabel(0)
+    63: push RC
+    64: push 18
+    65: RB = pop()
+    66: RA = pop()
+    67: if (RA == RB) goto 70
+    68: push 0
+    69: goto 71
+    70: push 1
+    71: RA = pop()
+    72: if (RA == 0) goto 77
+    73: push 0
+    74: push 19
+    75: api event_setLabel(0, 19)
+    76: goto 92
+    77: push 0
+    78: api event_getLabel(0)
+    79: push RC
+    80: push 24
+    81: RB = pop()
+    82: RA = pop()
+    83: if (RA == RB) goto 86
+    84: push 0
+    85: goto 87
+    86: push 1
+    87: RA = pop()
+    88: if (RA == 0) goto 92
+    89: push 0
+    90: push 25
+    91: api event_setLabel(0, 25)
+    92: api main_clearScript()
+    93: push 1
+    94: api main_toEffect(1)
+    95: push "/npc/bigMap.s"
+    96: api temp_toScript("/npc/bigMap.s")
+    97: goto 139
+    98: push 9
+    99: api map_getMissionLabel(9)
+   100: push RC
+   101: push 12
+   102: RB = pop()
+   103: RA = pop()
+   104: if (RA == RB) goto 107
+   105: push 0
+   106: goto 108
+   107: push 1
+   108: RA = pop()
+   109: if (RA == 0) goto 116
+   110: push "在王城外围杀几只野怪"
+   111: push 2000
+   112: push 500
+   113: push 0
+   114: api main_toCue("在王城外围杀几只野怪", 2000, 500, 0)
+   115: goto 139
+   116: push 9
+   117: api map_getMissionLabel(9)
+   118: push RC
+   119: push 13
+   120: RB = pop()
+   121: RA = pop()
+   122: if (RA == RB) goto 125
+   123: push 0
+   124: goto 126
+   125: push 1
+   126: RA = pop()
+   127: if (RA == 0) goto 134
+   128: push "回主城把敌情报告给士官长"
+   129: push 2000
+   130: push 500
+   131: push 0
+   132: api main_toCue("回主城把敌情报告给士官长", 2000, 500, 0)
+   133: goto 139
+   134: push "请先跟随士官长回城"
+   135: push 2000
+   136: push 500
+   137: push 0
+   138: api main_toCue("请先跟随士官长回城", 2000, 500, 0)
+   139: api main_return()
+   140: return
+}
+

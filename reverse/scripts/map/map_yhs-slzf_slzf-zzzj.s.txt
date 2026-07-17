@@ -1,0 +1,54 @@
+// /map/yhs-slzf/slzf-zzzj.s
+// stackSize=0
+
+function main (frame=3, stmts=48) {
+     0: push 9
+     1: api map_getMissionLabel(9)
+     2: push RC
+     3: push 48
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA >= RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 41
+    12: push 3
+    13: api main_toEffect(3)
+    14: api main_clearScript()
+    15: push 9
+    16: api map_getMissionLabel(9)
+    17: push RC
+    18: push 48
+    19: RB = pop()
+    20: RA = pop()
+    21: if (RA == RB) goto 24
+    22: push 0
+    23: goto 25
+    24: push 1
+    25: RA = pop()
+    26: if (RA == 0) goto 30
+    27: push 37
+    28: push 17
+    29: api map_saveEvent(37, 17)
+    30: push "/map/yhs-zzzj/zzzj.ini"
+    31: api map_loadMap("/map/yhs-zzzj/zzzj.ini")
+    32: push 2
+    33: push 13
+    34: push 0
+    35: api map_setPlayerTo(2, 13, 0)
+    36: push 3
+    37: api map_setPlayerDir(3)
+    38: push "/map/yhs-zzzj/yhs-zzzj.s"
+    39: api temp_loadMapScript("/map/yhs-zzzj/yhs-zzzj.s")
+    40: goto 47
+    41: push "您目前还不能开启此房间"
+    42: push 2000
+    43: push 500
+    44: push 0
+    45: api main_toCue("您目前还不能开启此房间", 2000, 500, 0)
+    46: api main_return()
+    47: return
+}
+

@@ -1,0 +1,110 @@
+// /map/ys-xboss/rylk.s
+// stackSize=0
+
+function main (frame=3, stmts=104) {
+     0: push "/music/sy.mid"
+     1: api main_loadMusic("/music/sy.mid")
+     2: push "神秘之地"
+     3: api map_showMapName("神秘之地")
+     4: api main_showMap()
+     5: push 2
+     6: api main_toEffect(2)
+     7: push 0
+     8: api map_setIsSave(0)
+     9: push 1
+    10: api map_setControl(1)
+    11: push 2
+    12: api main_setMoneyMultiple(2)
+    13: push 2
+    14: api main_setExpMultiple(2)
+    15: push 2
+    16: api main_setDropMultiple(2)
+    17: push 1
+    18: api map_setPlayerInv(1)
+    19: push "谜之剑：主人，这里是一个神奇的地方。我相信您已经知道圣经这个东西了，在此我会免费帮您暂时开启圣经内的所有内容。"
+    20: push 0
+    21: push 1
+    22: RB = pop()
+    23: RA = pop()
+    24: RA = RA - RB
+    25: push RA
+    26: push 4
+    27: api main_say("谜之剑：主人，这里是一个神奇的地方。我相信您已经知道圣经这个东西了，在此我会免费帮您暂时开启圣经内的所有内容。", 0, 1, RA, 4)
+    28: push "谜之剑：好好爽吧，主人。"
+    29: push 0
+    30: push 1
+    31: RB = pop()
+    32: RA = pop()
+    33: RA = RA - RB
+    34: push RA
+    35: push 4
+    36: api main_say("谜之剑：好好爽吧，主人。", 0, 1, RA, 4)
+    37: push "此地为双倍经验，双倍金钱，自动恢复血量、魔法值"
+    38: push 2000
+    39: push 500
+    40: push 0
+    41: api main_toCue("此地为双倍经验，双倍金钱，自动恢复血量、魔法值", 2000, 500, 0)
+    42: push 0
+    43: push 58
+    44: push 4
+    45: push 5
+    46: api map_wearEquip(0, 58, 4, 5)
+    47: push 86
+    48: push 6
+    49: push 9
+    50: push 11
+    51: push 1
+    52: push 1
+    53: api map_addEnemy(86, 6, 9, 11, 1, 1)
+    54: push 87
+    55: push 7
+    56: push 6
+    57: push 16
+    58: push 0
+    59: push 1
+    60: api map_addEnemy(87, 7, 6, 16, 0, 1)
+    61: push 88
+    62: push 8
+    63: push 12
+    64: push 16
+    65: push 0
+    66: push 1
+    67: api map_addEnemy(88, 8, 12, 16, 0, 1)
+    68: push 0
+    69: api map_getEnemyNum(0)
+    70: push RC
+    71: RA = pop()
+    72: if (RA == 0) goto 90
+    73: push "谜之剑：主人，我相信您现在绝对很爽，但是时间到了。现在让我们回到现实世界吧。"
+    74: push 0
+    75: push 1
+    76: RB = pop()
+    77: RA = pop()
+    78: RA = RA - RB
+    79: push RA
+    80: push 4
+    81: api main_say("谜之剑：主人，我相信您现在绝对很爽，但是时间到了。现在让我们回到现实世界吧。", 0, 1, RA, 4)
+    82: push 0
+    83: push 62
+    84: push 0
+    85: push 5
+    86: api map_wearEquip(0, 62, 0, 5)
+    87: api main_revertProp()
+    88: push 0
+    89: api map_setPlayerInv(0)
+    90: push 3
+    91: api main_toEffect(3)
+    92: api main_clearScript()
+    93: push "/map/ys-xboss/xboss.ini"
+    94: api map_loadMap("/map/ys-xboss/xboss.ini")
+    95: push 8
+    96: push 14
+    97: push 0
+    98: api map_setPlayerTo(8, 14, 0)
+    99: push 0
+   100: api map_setPlayerDir(0)
+   101: push "/map/ys-xboss/rylkback.s"
+   102: api temp_loadMapScript("/map/ys-xboss/rylkback.s")
+   103: return
+}
+

@@ -1,0 +1,177 @@
+// /map/ys-xboss/xboss-dx.s
+// stackSize=0
+
+function main (frame=3, stmts=171) {
+     0: push 9
+     1: api map_getMissionLabel(9)
+     2: push RC
+     3: push 19
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA >= RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 169
+    12: api map_getNowEnemyNum()
+    13: push RC
+    14: push 0
+    15: RB = pop()
+    16: RA = pop()
+    17: if (RA == RB) goto 20
+    18: push 0
+    19: goto 21
+    20: push 1
+    21: RA = pop()
+    22: if (RA == 0) goto 169
+    23: push "请选择"
+    24: push "按左边的石头,按右边的石头"
+    25: api main_toSelectSay("请选择", "按左边的石头,按右边的石头")
+    26: api main_getSelect()
+    27: push RC
+    28: push 0
+    29: RB = pop()
+    30: RA = pop()
+    31: if (RA == RB) goto 34
+    32: push 0
+    33: goto 35
+    34: push 1
+    35: RA = pop()
+    36: if (RA == 0) goto 70
+    37: push 0
+    38: api map_setControl(0)
+    39: push 100
+    40: push 1
+    41: push 2
+    42: api map_setBldgAction(100, 1, 2)
+    43: sleep(500 ms)
+    44: push 170
+    45: push 135
+    46: api map_searchWay(170, 135)
+    47: push 3
+    48: api map_setPlayerDir(3)
+    49: sleep(800 ms)
+    50: push 0
+    51: api map_setPlayerAlive(0)
+    52: push 1
+    53: api main_toEffect(1)
+    54: push 100
+    55: api map_removeBldg(100)
+    56: push "/map/ys-xboss/xboss-dx.s"
+    57: api map_delectScriptTile("/map/ys-xboss/xboss-dx.s")
+    58: api main_clearScript()
+    59: push "/map/ys-dx/dx.ini"
+    60: api map_loadMap("/map/ys-dx/dx.ini")
+    61: push 11
+    62: push 44
+    63: push 0
+    64: api map_setPlayerTo(11, 44, 0)
+    65: push 3
+    66: api map_setPlayerDir(3)
+    67: push "/map/ys-dx/ys-dx.s"
+    68: api temp_loadMapScript("/map/ys-dx/ys-dx.s")
+    69: goto 169
+    70: push "/map/ys-xboss/xboss-dx.s"
+    71: api map_delectScriptTile("/map/ys-xboss/xboss-dx.s")
+    72: push 0
+    73: api map_setIsSave(0)
+    74: push 112
+    75: push "/huozhu.sprite"
+    76: push "/huozhu.png"
+    77: push ""
+    78: push 120
+    79: push 392
+    80: push 1
+    81: push 392
+    82: api map_addBldg(112, "/huozhu.sprite", "/huozhu.png", "", 120, 392, 1, 392)
+    83: push 112
+    84: push "/huozhu.sprite"
+    85: push "/huozhu.png"
+    86: push ""
+    87: push 136
+    88: push 392
+    89: push 1
+    90: push 392
+    91: api map_addBldg(112, "/huozhu.sprite", "/huozhu.png", "", 136, 392, 1, 392)
+    92: push 112
+    93: push "/huozhu.sprite"
+    94: push "/huozhu.png"
+    95: push ""
+    96: push 152
+    97: push 392
+    98: push 1
+    99: push 392
+   100: api map_addBldg(112, "/huozhu.sprite", "/huozhu.png", "", 152, 392, 1, 392)
+   101: push 4
+   102: push 8
+   103: push 4
+   104: push 12
+   105: push 3
+   106: push 1
+   107: api map_addEnemy(4, 8, 4, 12, 3, 1)
+   108: push 4
+   109: push 9
+   110: push 15
+   111: push 9
+   112: push 2
+   113: push 1
+   114: api map_addEnemy(4, 9, 15, 9, 2, 1)
+   115: push 4
+   116: push 10
+   117: push 10
+   118: push 15
+   119: push 0
+   120: push 1
+   121: api map_addEnemy(4, 10, 10, 15, 0, 1)
+   122: push 4
+   123: push 11
+   124: push 15
+   125: push 18
+   126: push 2
+   127: push 1
+   128: api map_addEnemy(4, 11, 15, 18, 2, 1)
+   129: push 4
+   130: push 12
+   131: push 3
+   132: push 19
+   133: push 3
+   134: push 1
+   135: api map_addEnemy(4, 12, 3, 19, 3, 1)
+   136: push 4
+   137: push 13
+   138: push 8
+   139: push 21
+   140: push 0
+   141: push 1
+   142: api map_addEnemy(4, 13, 8, 21, 0, 1)
+   143: push "地精：有人入侵，兄弟们快点杀了他！"
+   144: push 0
+   145: push 1
+   146: RB = pop()
+   147: RA = pop()
+   148: RA = RA - RB
+   149: push RA
+   150: push 4
+   151: api main_say("地精：有人入侵，兄弟们快点杀了他！", 0, 1, RA, 4)
+   152: push 1
+   153: api map_setControl(1)
+   154: push 0
+   155: api map_getEnemyNum(0)
+   156: push RC
+   157: RA = pop()
+   158: if (RA == 0) goto 167
+   159: push 112
+   160: api map_removeBldg(112)
+   161: push "/map/ys-xboss/xboss-dx.s"
+   162: push 9
+   163: push 9
+   164: push 11
+   165: push 9
+   166: api map_addMoreScript("/map/ys-xboss/xboss-dx.s", 9, 9, 11, 9)
+   167: push 1
+   168: api map_setIsSave(1)
+   169: api main_return()
+   170: return
+}
+

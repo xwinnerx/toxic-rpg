@@ -1,0 +1,86 @@
+// /map/md-nhzt/md-nhzt.s
+// stackSize=0
+
+function main (frame=3, stmts=80) {
+     0: push "/music/ssdx.mid"
+     1: api main_loadMusic("/music/ssdx.mid")
+     2: push "怒火之堂"
+     3: api map_showMapName("怒火之堂")
+     4: push 120
+     5: push 16
+     6: push 0
+     7: api map_addArrowXY(120, 16, 0)
+     8: push 256
+     9: push 956
+    10: push 0
+    11: api map_addArrowXY(256, 956, 0)
+    12: push 0
+    13: api map_setIsSave(0)
+    14: api main_showMap()
+    15: push 0
+    16: api main_toEffect(0)
+    17: push 9
+    18: api map_getMissionLabel(9)
+    19: push RC
+    20: push 29
+    21: RB = pop()
+    22: RA = pop()
+    23: if (RA == RB) goto 26
+    24: push 0
+    25: goto 27
+    26: push 1
+    27: RA = pop()
+    28: if (RA == 0) goto 73
+    29: push "执行者NO.0：此乃天启骑士团领地，汝竟敢擅自闯入！天启之怒，将降临在汝头上。吾乃执行者NO.0，汝鼠辈体验死亡的降临吧！"
+    30: push 0
+    31: push 1
+    32: RB = pop()
+    33: RA = pop()
+    34: RA = RA - RB
+    35: push RA
+    36: push 4
+    37: api main_say("执行者NO.0：此乃天启骑士团领地，汝竟敢擅自闯入！天启之怒，将降临在汝头上。吾乃执行者NO.0，汝鼠辈体验死亡的降临吧！", 0, 1, RA, 4)
+    38: push 0
+    39: api map_setControl(0)
+    40: push 20
+    41: api map_tremorScreen(20)
+    42: push "D2"
+    43: push 1
+    44: push 1
+    45: api map_setPlayerRoute("D2", 1, 1)
+    46: push "阿历克斯：天启骑士团吗？哼，女神曾经的禁卫军，为了力量堕入地狱！抛弃自己信仰的家伙不配活在这个世界上！"
+    47: push 0
+    48: push 1
+    49: RB = pop()
+    50: RA = pop()
+    51: RA = RA - RB
+    52: push RA
+    53: push 4
+    54: api main_say("阿历克斯：天启骑士团吗？哼，女神曾经的禁卫军，为了力量堕入地狱！抛弃自己信仰的家伙不配活在这个世界上！", 0, 1, RA, 4)
+    55: push "阿历克斯：喂，那个执行者！把脖子洗干净，等会我就去砍你的头！"
+    56: push 0
+    57: push 1
+    58: RB = pop()
+    59: RA = pop()
+    60: RA = RA - RB
+    61: push RA
+    62: push 4
+    63: api main_say("阿历克斯：喂，那个执行者！把脖子洗干净，等会我就去砍你的头！", 0, 1, RA, 4)
+    64: push 9
+    65: push 30
+    66: push "未知领域|无|进入未知领域，继续寻找公主的下落！"
+    67: api map_setMissionLabel(9, 30, "未知领域|无|进入未知领域，继续寻找公主的下落！")
+    68: push 118
+    69: push 35
+    70: push "2332223241++3221413111"
+    71: api map_addFire(118, 35, "2332223241++3221413111")
+    72: goto 77
+    73: push 118
+    74: push 35
+    75: push "2332223241++3221413111"
+    76: api map_addFire(118, 35, "2332223241++3221413111")
+    77: push 1
+    78: api map_setControl(1)
+    79: return
+}
+

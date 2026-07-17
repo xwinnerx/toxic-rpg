@@ -1,0 +1,228 @@
+// /npc/npc_smir.s
+// stackSize=0
+
+function touch (frame=7, stmts=222) {
+     0: push 100
+     1: api event_getLabel(100)
+     2: push RC
+     3: RA = pop()
+     4: loc[3] = RA
+     5: push 0
+     6: api event_getLabel(RC, 0)
+     7: push RC
+     8: RA = pop()
+     9: loc[4] = RA
+    10: push loc[3]
+    11: push 6
+    12: RB = pop()
+    13: RA = pop()
+    14: if (RA == RB) goto 17
+    15: push 0
+    16: goto 18
+    17: push 1
+    18: RA = pop()
+    19: if (RA == 0) goto 26
+    20: push "您已获得最高神器"
+    21: push 2000
+    22: push 500
+    23: push 0
+    24: api main_toCue("您已获得最高神器", 2000, 500, 0)
+    25: goto 220
+    26: push loc[3]
+    27: push 5
+    28: RB = pop()
+    29: RA = pop()
+    30: if (RA == RB) goto 33
+    31: push 0
+    32: goto 34
+    33: push 1
+    34: push loc[4]
+    35: push 24
+    36: RB = pop()
+    37: RA = pop()
+    38: if (RA >= RB) goto 41
+    39: push 0
+    40: goto 42
+    41: push 1
+    42: RB = pop()
+    43: RA = pop()
+    44: if (RA != 0) goto 48
+    45: if (RB != 0) goto 48
+    46: push 0
+    47: goto 49
+    48: push 1
+    49: RA = pop()
+    50: if (RA == 0) goto 55
+    51: push 100
+    52: push 5
+    53: api event_setLabel(100, 5)
+    54: goto 190
+    55: push loc[3]
+    56: push 4
+    57: RB = pop()
+    58: RA = pop()
+    59: if (RA == RB) goto 62
+    60: push 0
+    61: goto 63
+    62: push 1
+    63: push loc[4]
+    64: push 18
+    65: RB = pop()
+    66: RA = pop()
+    67: if (RA >= RB) goto 70
+    68: push 0
+    69: goto 71
+    70: push 1
+    71: push loc[4]
+    72: push 24
+    73: RB = pop()
+    74: RA = pop()
+    75: if (RA < RB) goto 78
+    76: push 0
+    77: goto 79
+    78: push 1
+    79: RB = pop()
+    80: RA = pop()
+    81: if (RA == 0) goto 85
+    82: if (RB == 0) goto 85
+    83: push 1
+    84: goto 86
+    85: push 0
+    86: RB = pop()
+    87: RA = pop()
+    88: if (RA != 0) goto 92
+    89: if (RB != 0) goto 92
+    90: push 0
+    91: goto 93
+    92: push 1
+    93: RA = pop()
+    94: if (RA == 0) goto 99
+    95: push 100
+    96: push 4
+    97: api event_setLabel(100, 4)
+    98: goto 190
+    99: push loc[3]
+   100: push 3
+   101: RB = pop()
+   102: RA = pop()
+   103: if (RA == RB) goto 106
+   104: push 0
+   105: goto 107
+   106: push 1
+   107: push loc[4]
+   108: push 12
+   109: RB = pop()
+   110: RA = pop()
+   111: if (RA >= RB) goto 114
+   112: push 0
+   113: goto 115
+   114: push 1
+   115: push loc[4]
+   116: push 18
+   117: RB = pop()
+   118: RA = pop()
+   119: if (RA < RB) goto 122
+   120: push 0
+   121: goto 123
+   122: push 1
+   123: RB = pop()
+   124: RA = pop()
+   125: if (RA == 0) goto 129
+   126: if (RB == 0) goto 129
+   127: push 1
+   128: goto 130
+   129: push 0
+   130: RB = pop()
+   131: RA = pop()
+   132: if (RA != 0) goto 136
+   133: if (RB != 0) goto 136
+   134: push 0
+   135: goto 137
+   136: push 1
+   137: RA = pop()
+   138: if (RA == 0) goto 143
+   139: push 100
+   140: push 3
+   141: api event_setLabel(100, 3)
+   142: goto 190
+   143: push loc[3]
+   144: push 2
+   145: RB = pop()
+   146: RA = pop()
+   147: if (RA == RB) goto 150
+   148: push 0
+   149: goto 151
+   150: push 1
+   151: push loc[4]
+   152: push 6
+   153: RB = pop()
+   154: RA = pop()
+   155: if (RA >= RB) goto 158
+   156: push 0
+   157: goto 159
+   158: push 1
+   159: push loc[4]
+   160: push 12
+   161: RB = pop()
+   162: RA = pop()
+   163: if (RA < RB) goto 166
+   164: push 0
+   165: goto 167
+   166: push 1
+   167: RB = pop()
+   168: RA = pop()
+   169: if (RA == 0) goto 173
+   170: if (RB == 0) goto 173
+   171: push 1
+   172: goto 174
+   173: push 0
+   174: RB = pop()
+   175: RA = pop()
+   176: if (RA != 0) goto 180
+   177: if (RB != 0) goto 180
+   178: push 0
+   179: goto 181
+   180: push 1
+   181: RA = pop()
+   182: if (RA == 0) goto 187
+   183: push 100
+   184: push 2
+   185: api event_setLabel(100, 2)
+   186: goto 190
+   187: push 100
+   188: push 1
+   189: api event_setLabel(100, 1)
+   190: push 100
+   191: api event_getLabel(100)
+   192: push RC
+   193: RA = pop()
+   194: loc[5] = RA
+   195: push 3
+   196: push 0
+   197: push 1
+   198: RB = pop()
+   199: RA = pop()
+   200: RA = RA - RB
+   201: push RA
+   202: api note_initNote(RC, 3, 0, 1, RA)
+   203: push 100
+   204: api event_getLabel(100)
+   205: push RC
+   206: RA = pop()
+   207: loc[6] = RA
+   208: push loc[5]
+   209: push loc[6]
+   210: RB = pop()
+   211: RA = pop()
+   212: if (RA != RB) goto 215
+   213: push 0
+   214: goto 216
+   215: push 1
+   216: RA = pop()
+   217: if (RA == 0) goto 220
+   218: push 7
+   219: api map_removeNpc(7)
+   220: api main_return()
+   221: return
+}
+

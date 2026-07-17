@@ -1,0 +1,469 @@
+// /map/emd-emst/beach.s
+// stackSize=0
+
+function main (frame=5, stmts=463) {
+     0: push 0
+     1: RA = pop()
+     2: loc[3] = RA
+     3: push 0
+     4: RA = pop()
+     5: loc[4] = RA
+     6: push "/music/emd.mid"
+     7: api main_loadMusic(0, 0, "/music/emd.mid")
+     8: push 0
+     9: api map_setIsSave(0)
+    10: push 74
+    11: push "/npcpic/shibing.sprite"
+    12: push "/npcpic/shibing.png"
+    13: push ""
+    14: push loc[3]
+    15: push 39
+    16: RB = pop()
+    17: RA = pop()
+    18: RA += RB
+    19: push RA
+    20: push loc[4]
+    21: push 31
+    22: RB = pop()
+    23: RA = pop()
+    24: RA += RB
+    25: push RA
+    26: push 2
+    27: api map_addNpc(74, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", loc[3], 39, RA, loc[4], 31, RA, 2)
+    28: push 75
+    29: push "/npcpic/shibing.sprite"
+    30: push "/npcpic/shibing.png"
+    31: push ""
+    32: push loc[3]
+    33: push 35
+    34: RB = pop()
+    35: RA = pop()
+    36: RA += RB
+    37: push RA
+    38: push loc[4]
+    39: push 28
+    40: RB = pop()
+    41: RA = pop()
+    42: RA += RB
+    43: push RA
+    44: push 2
+    45: api map_addNpc(75, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", loc[3], 35, RA, loc[4], 28, RA, 2)
+    46: push 76
+    47: push "/npcpic/shibing.sprite"
+    48: push "/npcpic/shibing.png"
+    49: push ""
+    50: push loc[3]
+    51: push 37
+    52: RB = pop()
+    53: RA = pop()
+    54: RA += RB
+    55: push RA
+    56: push loc[4]
+    57: push 26
+    58: RB = pop()
+    59: RA = pop()
+    60: RA += RB
+    61: push RA
+    62: push 3
+    63: api map_addNpc(76, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", loc[3], 37, RA, loc[4], 26, RA, 3)
+    64: push 77
+    65: push "/npcpic/shibing.sprite"
+    66: push "/npcpic/shibing.png"
+    67: push ""
+    68: push loc[3]
+    69: push 41
+    70: RB = pop()
+    71: RA = pop()
+    72: RA += RB
+    73: push RA
+    74: push loc[4]
+    75: push 27
+    76: RB = pop()
+    77: RA = pop()
+    78: RA += RB
+    79: push RA
+    80: push 0
+    81: api map_addNpc(77, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", loc[3], 41, RA, loc[4], 27, RA, 0)
+    82: push 78
+    83: push "/npcpic/shibing.sprite"
+    84: push "/npcpic/shibing.png"
+    85: push ""
+    86: push loc[3]
+    87: push 38
+    88: RB = pop()
+    89: RA = pop()
+    90: RA += RB
+    91: push RA
+    92: push loc[4]
+    93: push 29
+    94: RB = pop()
+    95: RA = pop()
+    96: RA += RB
+    97: push RA
+    98: push 0
+    99: api map_addNpc(78, "/npcpic/shibing.sprite", "/npcpic/shibing.png", "", loc[3], 38, RA, loc[4], 29, RA, 0)
+   100: push 10
+   101: push 75
+   102: api map_setNpcAction(10, 75)
+   103: push 10
+   104: push 76
+   105: api map_setNpcAction(10, 76)
+   106: push 10
+   107: push 77
+   108: api map_setNpcAction(10, 77)
+   109: push 76
+   110: push 0
+   111: api map_setNpcLayout(76, 0)
+   112: push 69
+   113: api event_getLabel(69)
+   114: push RC
+   115: push 0
+   116: RB = pop()
+   117: RA = pop()
+   118: if (RA == RB) goto 121
+   119: push 0
+   120: goto 122
+   121: push 1
+   122: RA = pop()
+   123: if (RA == 0) goto 377
+   124: push 69
+   125: push 1
+   126: api event_setLabel(69, 1)
+   127: push 30
+   128: push 18
+   129: push 47
+   130: push 37
+   131: api map_setCamera(30, 18, 47, 37)
+   132: api main_showMap()
+   133: push 0
+   134: api main_toEffect(0)
+   135: push 0
+   136: api map_setControl(0)
+   137: push 0
+   138: api map_setPlayerLook(0)
+   139: push 74
+   140: push 0
+   141: api map_setNpcLook(74, 0)
+   142: push 78
+   143: push 0
+   144: api map_setNpcLook(78, 0)
+   145: sleep(500 ms)
+   146: push 0
+   147: api map_setPlayerDir(0)
+   148: push 74
+   149: push 0
+   150: api map_setNpcDir(74, 0)
+   151: sleep(1000 ms)
+   152: api map_closePlayerLook()
+   153: push 74
+   154: api map_closeNpcLook(74)
+   155: push 78
+   156: api map_closeNpcLook(78)
+   157: push 78
+   158: push 2
+   159: api map_setNpcDir(78, 2)
+   160: sleep(500 ms)
+   161: push 78
+   162: push 1
+   163: api map_setNpcDir(78, 1)
+   164: sleep(500 ms)
+   165: push 78
+   166: push 3
+   167: api map_setNpcDir(78, 3)
+   168: sleep(500 ms)
+   169: push 78
+   170: push 0
+   171: api map_setNpcDir(78, 0)
+   172: push "士官长：到底怎么回事！？是谁袭击了他们……岗哨！！岗哨！！！！"
+   173: push 78
+   174: push 4
+   175: api main_say("士官长：到底怎么回事！？是谁袭击了他们……岗哨！！岗哨！！！！", 78, 4)
+   176: push "士官长：为什么！？为什么，没有士兵往这边查看……阿历克斯队长，快点和我去码头！这里可能遭到不明生物袭击了！"
+   177: push 78
+   178: push 4
+   179: api main_say("士官长：为什么！？为什么，没有士兵往这边查看……阿历克斯队长，快点和我去码头！这里可能遭到不明生物袭击了！", 78, 4)
+   180: push 10
+   181: api map_tremorScreen(10)
+   182: push 116
+   183: push "/yun.sprite"
+   184: push "/yun.png"
+   185: push ""
+   186: push 608
+   187: push 260
+   188: push 0
+   189: push 1001
+   190: api map_addBldg(116, "/yun.sprite", "/yun.png", "", 608, 260, 0, 1001)
+   191: push 117
+   192: push "/yun.sprite"
+   193: push "/yun.png"
+   194: push ""
+   195: push 608
+   196: push 200
+   197: push 1
+   198: push 997
+   199: api map_addBldg(117, "/yun.sprite", "/yun.png", "", 608, 200, 1, 997)
+   200: push 116
+   201: push 609
+   202: push 360
+   203: push 5
+   204: push 1
+   205: api map_setBldgTarget(116, 609, 360, 5, 1)
+   206: push 117
+   207: push 609
+   208: push 300
+   209: push 5
+   210: push 0
+   211: api map_setBldgTarget(117, 609, 300, 5, 0)
+   212: push 10
+   213: api map_tremorScreen(10)
+   214: push 107
+   215: push "/long.sprite"
+   216: push "/long.png"
+   217: push ""
+   218: push 608
+   219: push 360
+   220: push 0
+   221: push 998
+   222: api map_addBldg(107, "/long.sprite", "/long.png", "", 608, 360, 0, 998)
+   223: push 107
+   224: push 608
+   225: push 430
+   226: push 4
+   227: push 0
+   228: api map_setBldgTarget(107, 608, 430, 4, 0)
+   229: push 10
+   230: api map_tremorScreen(10)
+   231: sleep(2000 ms)
+   232: push 108
+   233: push "/longAttack.sprite"
+   234: push "/longAttack.png"
+   235: push ""
+   236: push 608
+   237: push 430
+   238: push 0
+   239: push 1000
+   240: api map_addBldg(108, "/longAttack.sprite", "/longAttack.png", "", 608, 430, 0, 1000)
+   241: push 608
+   242: push 430
+   243: push 999
+   244: api map_longAttackRect(608, 430, 999)
+   245: push 108
+   246: push 0
+   247: push 2
+   248: api map_setBldgAction(108, 0, 2)
+   249: sleep(500 ms)
+   250: push 0
+   251: push 3
+   252: api map_addNpcEffect(0, 3)
+   253: push 74
+   254: push 5
+   255: api map_addNpcEffect(74, 5)
+   256: push 78
+   257: push 4
+   258: api map_addNpcEffect(78, 4)
+   259: sleep(1000 ms)
+   260: api map_closeLongRect()
+   261: push 10
+   262: push 74
+   263: api map_setNpcAction(10, 74)
+   264: push 10
+   265: push 78
+   266: api map_setNpcAction(10, 78)
+   267: push 26
+   268: api map_setPlayerAction(26)
+   269: push 108
+   270: push 2
+   271: push 3
+   272: api map_setBldgAction(108, 2, 3)
+   273: push 108
+   274: api map_removeBldg(108)
+   275: push "失去银剑"
+   276: push 2000
+   277: push 500
+   278: push 0
+   279: api main_toCue("失去银剑", 2000, 500, 0)
+   280: push 107
+   281: push 608
+   282: push 240
+   283: push 5
+   284: push 0
+   285: api map_setBldgTarget(107, 608, 240, 5, 0)
+   286: push 116
+   287: push 608
+   288: push 240
+   289: push 5
+   290: push 1
+   291: api map_setBldgTarget(116, 608, 240, 5, 1)
+   292: push 117
+   293: push 608
+   294: push 170
+   295: push 5
+   296: push 0
+   297: api map_setBldgTarget(117, 608, 170, 5, 0)
+   298: push 107
+   299: api map_removeBldg(107)
+   300: push 116
+   301: api map_removeBldg(116)
+   302: push 117
+   303: api map_removeBldg(117)
+   304: push 74
+   305: push 0
+   306: api map_setNpcLayout(74, 0)
+   307: push 75
+   308: push 0
+   309: api map_setNpcLayout(75, 0)
+   310: push 77
+   311: push 0
+   312: api map_setNpcLayout(77, 0)
+   313: push 78
+   314: push 0
+   315: api map_setNpcLayout(78, 0)
+   316: push 1
+   317: push 1
+   318: push 160
+   319: push 5
+   320: api map_setBlackScreen(1, 1, 160, 5)
+   321: sleep(1000 ms)
+   322: push 2
+   323: api map_setPlayerDir(2)
+   324: push 0
+   325: push 0
+   326: push 49
+   327: push 50
+   328: api map_setCamera(0, 0, 49, 50)
+   329: push 1
+   330: push 0
+   331: push 160
+   332: push 5
+   333: api map_setBlackScreen(1, 0, 160, 5)
+   334: push 30
+   335: push 557
+   336: push 15
+   337: push 40
+   338: push 3
+   339: push 0
+   340: api map_addEnemy(30, 557, 15, 40, 3, 0)
+   341: push 32
+   342: push 558
+   343: push 13
+   344: push 44
+   345: push 3
+   346: push 0
+   347: api map_addEnemy(32, 558, 13, 44, 3, 0)
+   348: push 0
+   349: api map_isEnemyRun(0)
+   350: push "L9L1D9D1L7"
+   351: push 1
+   352: push 1
+   353: api map_setPlayerRoute("L9L1D9D1L7", 1, 1)
+   354: push 1
+   355: api map_setControl(1)
+   356: push 557
+   357: push 4
+   358: api map_setEnemyLook(557, 4)
+   359: push "独角怪：龙王说了！只要发现人类格杀勿论……"
+   360: push 557
+   361: push 4
+   362: api main_say("独角怪：龙王说了！只要发现人类格杀勿论……", 557, 4)
+   363: push 557
+   364: api map_closeEnemyLook(557)
+   365: push 558
+   366: push 4
+   367: api map_setEnemyLook(558, 4)
+   368: push "独角怪：还有活人！！！看来刚才的龙息没有杀掉你！去死吧，卑微的人类！"
+   369: push 558
+   370: push 4
+   371: api main_say("独角怪：还有活人！！！看来刚才的龙息没有杀掉你！去死吧，卑微的人类！", 558, 4)
+   372: push 558
+   373: api map_closeEnemyLook(558)
+   374: push 1
+   375: api map_isEnemyRun(1)
+   376: goto 400
+   377: push 10
+   378: push 74
+   379: api map_setNpcAction(10, 74)
+   380: push 10
+   381: push 78
+   382: api map_setNpcAction(10, 78)
+   383: push 74
+   384: push 0
+   385: api map_setNpcLayout(74, 0)
+   386: push 75
+   387: push 0
+   388: api map_setNpcLayout(75, 0)
+   389: push 77
+   390: push 0
+   391: api map_setNpcLayout(77, 0)
+   392: push 78
+   393: push 0
+   394: api map_setNpcLayout(78, 0)
+   395: api main_showMap()
+   396: push 0
+   397: api main_toEffect(0)
+   398: push 1
+   399: api map_setControl(1)
+   400: push 0
+   401: api map_getEnemyNum(0)
+   402: push RC
+   403: RA = pop()
+   404: if (RA == 0) goto 462
+   405: push 9
+   406: push 56
+   407: push "突袭|士官长|进入传送门，返回王城迅速回报恶魔岛被袭击的消息。"
+   408: api map_setMissionLabel(9, 56, "突袭|士官长|进入传送门，返回王城迅速回报恶魔岛被袭击的消息。")
+   409: push 80
+   410: push "/npcpic/csm.sprite"
+   411: push "/npcpic/csm.png"
+   412: push ""
+   413: push loc[3]
+   414: push 12
+   415: RB = pop()
+   416: RA = pop()
+   417: RA += RB
+   418: push RA
+   419: push loc[4]
+   420: push 30
+   421: RB = pop()
+   422: RA = pop()
+   423: RA += RB
+   424: push RA
+   425: push 0
+   426: api map_addNpc(80, "/npcpic/csm.sprite", "/npcpic/csm.png", "", loc[3], 12, RA, loc[4], 30, RA, 0)
+   427: push "/map/wc/back.s"
+   428: push loc[3]
+   429: push 11
+   430: RB = pop()
+   431: RA = pop()
+   432: RA += RB
+   433: push RA
+   434: push loc[4]
+   435: push 31
+   436: RB = pop()
+   437: RA = pop()
+   438: RA += RB
+   439: push RA
+   440: push loc[3]
+   441: push 13
+   442: RB = pop()
+   443: RA = pop()
+   444: RA += RB
+   445: push RA
+   446: push loc[4]
+   447: push 31
+   448: RB = pop()
+   449: RA = pop()
+   450: RA += RB
+   451: push RA
+   452: api map_addMoreScript("/map/wc/back.s", loc[3], 11, RA, loc[4], 31, RA, loc[3], 13, RA, loc[4], 31, RA)
+   453: push 12
+   454: push 30
+   455: api map_setMapView(12, 30)
+   456: sleep(500 ms)
+   457: push 0
+   458: api map_setViewToPlayer(0)
+   459: push 9
+   460: push 4
+   461: api map_setMissionNpc(9, 4)
+   462: return
+}
+

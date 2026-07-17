@@ -1,0 +1,13 @@
+// /map/wc/stop.s
+// stackSize=0
+
+function main (frame=3, stmts=7) {
+     0: push "您还没有完成主城教学，暂时不能出城。"
+     1: push 2000
+     2: push 500
+     3: push 0
+     4: api main_toCue("您还没有完成主城教学，暂时不能出城。", 2000, 500, 0)
+     5: api main_return()
+     6: return
+}
+

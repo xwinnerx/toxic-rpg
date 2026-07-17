@@ -1,0 +1,224 @@
+// /map/md-dmd/md-dmd.s
+// stackSize=0
+
+function main (frame=3, stmts=218) {
+     0: push "/music/ssmd.mid"
+     1: api main_loadMusic("/music/ssmd.mid")
+     2: push "大墓地"
+     3: api map_showMapName("大墓地")
+     4: push 0
+     5: api map_setIsSave(0)
+     6: push 42
+     7: push 131
+     8: push 45
+     9: push 33
+    10: push 1
+    11: push 0
+    12: api map_addEnemy(42, 131, 45, 33, 1, 0)
+    13: api main_showMap()
+    14: push 0
+    15: api main_toEffect(0)
+    16: push 0
+    17: api map_setRunBoss(0)
+    18: push 1
+    19: api map_setBossAiLevel(1)
+    20: push "D9D9D2"
+    21: push 1
+    22: push 1
+    23: api map_setPlayerRoute("D9D9D2", 1, 1)
+    24: push 105
+    25: push "/huozhu.sprite"
+    26: push "/huozhu.png"
+    27: push ""
+    28: push 728
+    29: push 382
+    30: push 1
+    31: push 1
+    32: api map_addBldg(105, "/huozhu.sprite", "/huozhu.png", "", 728, 382, 1, 1)
+    33: push 105
+    34: push "/huozhu.sprite"
+    35: push "/huozhu.png"
+    36: push ""
+    37: push 744
+    38: push 382
+    39: push 1
+    40: push 1
+    41: api map_addBldg(105, "/huozhu.sprite", "/huozhu.png", "", 744, 382, 1, 1)
+    42: push 105
+    43: push "/huozhu.sprite"
+    44: push "/huozhu.png"
+    45: push ""
+    46: push 760
+    47: push 382
+    48: push 1
+    49: push 1
+    50: api map_addBldg(105, "/huozhu.sprite", "/huozhu.png", "", 760, 382, 1, 1)
+    51: push 106
+    52: push "/huozhu.sprite"
+    53: push "/huozhu.png"
+    54: push ""
+    55: push 556
+    56: push 488
+    57: push 1
+    58: push 1
+    59: api map_addBldg(106, "/huozhu.sprite", "/huozhu.png", "", 556, 488, 1, 1)
+    60: push 106
+    61: push "/huozhu.sprite"
+    62: push "/huozhu.png"
+    63: push ""
+    64: push 556
+    65: push 504
+    66: push 1
+    67: push 1
+    68: api map_addBldg(106, "/huozhu.sprite", "/huozhu.png", "", 556, 504, 1, 1)
+    69: push 106
+    70: push "/huozhu.sprite"
+    71: push "/huozhu.png"
+    72: push ""
+    73: push 556
+    74: push 520
+    75: push 1
+    76: push 1
+    77: api map_addBldg(106, "/huozhu.sprite", "/huozhu.png", "", 556, 520, 1, 1)
+    78: push 107
+    79: push "/huozhu.sprite"
+    80: push "/huozhu.png"
+    81: push ""
+    82: push 916
+    83: push 488
+    84: push 1
+    85: push 1
+    86: api map_addBldg(107, "/huozhu.sprite", "/huozhu.png", "", 916, 488, 1, 1)
+    87: push 107
+    88: push "/huozhu.sprite"
+    89: push "/huozhu.png"
+    90: push ""
+    91: push 916
+    92: push 504
+    93: push 1
+    94: push 1
+    95: api map_addBldg(107, "/huozhu.sprite", "/huozhu.png", "", 916, 504, 1, 1)
+    96: push 107
+    97: push "/huozhu.sprite"
+    98: push "/huozhu.png"
+    99: push ""
+   100: push 916
+   101: push 520
+   102: push 1
+   103: push 1
+   104: api map_addBldg(107, "/huozhu.sprite", "/huozhu.png", "", 916, 520, 1, 1)
+   105: push 9
+   106: api map_getMissionLabel(9)
+   107: push RC
+   108: push 39
+   109: RB = pop()
+   110: RA = pop()
+   111: if (RA == RB) goto 114
+   112: push 0
+   113: goto 115
+   114: push 1
+   115: RA = pop()
+   116: if (RA == 0) goto 140
+   117: push "执行者：我们又见面了！不要像上次那样没用啦！"
+   118: push 0
+   119: push 1
+   120: RB = pop()
+   121: RA = pop()
+   122: RA = RA - RB
+   123: push RA
+   124: push 4
+   125: api main_say("执行者：我们又见面了！不要像上次那样没用啦！", 0, 1, RA, 4)
+   126: push "阿历克斯：我说过你的脑袋只允许我一个人砍，一会儿！我就让你的脑袋和身体说拜拜！"
+   127: push 0
+   128: push 1
+   129: RB = pop()
+   130: RA = pop()
+   131: RA = RA - RB
+   132: push RA
+   133: push 4
+   134: api main_say("阿历克斯：我说过你的脑袋只允许我一个人砍，一会儿！我就让你的脑袋和身体说拜拜！", 0, 1, RA, 4)
+   135: push 1
+   136: api map_setRunBoss(1)
+   137: push 1
+   138: api map_setControl(1)
+   139: goto 144
+   140: push 1
+   141: api map_setRunBoss(1)
+   142: push 1
+   143: api map_setControl(1)
+   144: push 42
+   145: push 80
+   146: api map_getEnemyHp(42, 80)
+   147: push RC
+   148: RA = pop()
+   149: if (RA == 0) goto 217
+   150: push 9
+   151: api map_getMissionLabel(9)
+   152: push RC
+   153: push 39
+   154: RB = pop()
+   155: RA = pop()
+   156: if (RA == RB) goto 159
+   157: push 0
+   158: goto 160
+   159: push 1
+   160: RA = pop()
+   161: if (RA == 0) goto 171
+   162: push "执行者：第一阶段实验结束，阿历克斯你确实长进了不少！让我去火焰之房看看吧！"
+   163: push 0
+   164: push 1
+   165: RB = pop()
+   166: RA = pop()
+   167: RA = RA - RB
+   168: push RA
+   169: push 4
+   170: api main_say("执行者：第一阶段实验结束，阿历克斯你确实长进了不少！让我去火焰之房看看吧！", 0, 1, RA, 4)
+   171: push 42
+   172: push 0
+   173: api map_bossCartoon(42, 0)
+   174: push 0
+   175: api map_setRunBoss(0)
+   176: push 2
+   177: api map_setBossAiLevel(2)
+   178: push 42
+   179: push 100
+   180: api map_addEnemyHp(42, 100)
+   181: push 100
+   182: api map_revertHp(100)
+   183: push 100
+   184: api map_revertMp(100)
+   185: push 42
+   186: push 84
+   187: push 31
+   188: api map_setEnemySite(42, 84, 31)
+   189: push 107
+   190: api map_removeBldg(107)
+   191: push "/map/md-dmd/stop11.s"
+   192: push 70
+   193: push 30
+   194: push 70
+   195: push 33
+   196: api map_addMoreScript("/map/md-dmd/stop11.s", 70, 30, 70, 33)
+   197: push 9
+   198: api map_getMissionLabel(9)
+   199: push RC
+   200: push 39
+   201: RB = pop()
+   202: RA = pop()
+   203: if (RA == RB) goto 206
+   204: push 0
+   205: goto 207
+   206: push 1
+   207: RA = pop()
+   208: if (RA == 0) goto 214
+   209: push "到右边的房间找执行者"
+   210: push 2000
+   211: push 500
+   212: push 0
+   213: api main_toCue("到右边的房间找执行者", 2000, 500, 0)
+   214: push 70
+   215: push 30
+   216: api map_setHintSite(70, 30)
+   217: return
+}
+

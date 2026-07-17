@@ -1,0 +1,195 @@
+// /gamess/start.s
+// stackSize=0
+
+function main (frame=4, stmts=189) {
+     0: push "/start.sprite"
+     1: push "/start.png"
+     2: push ""
+     3: push "战争一直存在/n随着大陆上/n第一批人类的出现而出现/n人类与动物的战争/n人类与人类的战争/n人类与恶魔的战争/n帝国曾经拥有光一样的辉煌/n当时这一切都外表/n光鲜的外表下是恐怖的诅咒"
+     4: push "诅咒/n一个让人不寒而栗的词语/n掺杂者黑暗的魔法/n恐怖的异教徒/n而似乎这些人类找到了破解诅咒的方法/n而这种方法的代价/n则是出卖灵魂"
+     5: push "死亡/n鲜血从山间流到田野/n从田野流到村庄/n人类似乎失败了/n失败的很彻底/n战士们失败了/n他们没有战死沙场/n而死在恶魔的手上/n然而，危险来临了吗/n危险，从未过去"
+     6: push 4
+     7: api main_setStart("/start.sprite", "/start.png", "", "战争一直存在/n随着大陆上/n第一批人类的出现而出现/n人类与动物的战争/n人类与人类的战争/n人类与恶魔的战争/n帝国曾经拥有光一样的辉煌/n当时这一切都外表/n光鲜的外表下是恐怖的诅咒", "诅咒/n一个让人不寒而栗的词语/n掺杂者黑暗的魔法/n恐怖的异教徒/n而似乎这些人类找到了破解诅咒的方法/n而这种方法的代价/n则是出卖灵魂", "死亡/n鲜血从山间流到田野/n从田野流到村庄/n人类似乎失败了/n失败的很彻底/n战士们失败了/n他们没有战死沙场/n而死在恶魔的手上/n然而，危险来临了吗/n危险，从未过去", 4)
+     8: push 1
+     9: RA = pop()
+    10: loc[3] = RA
+    11: push loc[3]
+    12: push 1
+    13: RB = pop()
+    14: RA = pop()
+    15: if (RA == RB) goto 18
+    16: push 0
+    17: goto 19
+    18: push 1
+    19: RA = pop()
+    20: if (RA == 0) goto 33
+    21: api main_clearScript()
+    22: push "/map/wcww/wcww.ini"
+    23: api map_loadMap("/map/wcww/wcww.ini")
+    24: push 4
+    25: push 27
+    26: push 0
+    27: api map_setPlayerTo(4, 27, 0)
+    28: push 0
+    29: api map_setPlayerDir(0)
+    30: push "/map/wcww/wcww.s"
+    31: api temp_loadMapScript("/map/wcww/wcww.s")
+    32: goto 188
+    33: push loc[3]
+    34: push 2
+    35: RB = pop()
+    36: RA = pop()
+    37: if (RA == RB) goto 40
+    38: push 0
+    39: goto 41
+    40: push 1
+    41: RA = pop()
+    42: if (RA == 0) goto 66
+    43: push 0
+    44: push 7
+    45: api event_setLabel(0, 7)
+    46: push 9
+    47: push "血祭"
+    48: push "阻止公主被血祭，探索丧尸墓地"
+    49: api map_addMission(9, "血祭", "阻止公主被血祭，探索丧尸墓地")
+    50: push 9
+    51: push 39
+    52: push "血祭|士官长|阻止公主被血祭，探索丧尸墓地。"
+    53: api map_setMissionLabel(9, 39, "血祭|士官长|阻止公主被血祭，探索丧尸墓地。")
+    54: api main_clearScript()
+    55: push "/map/md-dmd/dmd.ini"
+    56: api map_loadMap("/map/md-dmd/dmd.ini")
+    57: push 46
+    58: push 5
+    59: push 0
+    60: api map_setPlayerTo(46, 5, 0)
+    61: push 1
+    62: api map_setPlayerDir(1)
+    63: push "/map/md-dmd/md-dmd.s"
+    64: api temp_loadMapScript("/map/md-dmd/md-dmd.s")
+    65: goto 188
+    66: push loc[3]
+    67: push 3
+    68: RB = pop()
+    69: RA = pop()
+    70: if (RA == RB) goto 73
+    71: push 0
+    72: goto 74
+    73: push 1
+    74: RA = pop()
+    75: if (RA == 0) goto 101
+    76: push 0
+    77: push 13
+    78: api event_setLabel(0, 13)
+    79: push 9
+    80: push "血祭"
+    81: push "阻止公主被血祭，探索丧尸墓地"
+    82: api map_addMission(9, "血祭", "阻止公主被血祭，探索丧尸墓地")
+    83: api main_clearScript()
+    84: push "/npc/touch.s"
+    85: api map_setTouchName("/npc/touch.s")
+    86: push 9
+    87: push 43
+    88: push "绑架犯|士官长|进入樱花寺庙，搜索帕尔教授。"
+    89: api map_setMissionLabel(9, 43, "绑架犯|士官长|进入樱花寺庙，搜索帕尔教授。")
+    90: push "/map/yhs-slzf/slzf.ini"
+    91: api map_loadMap("/map/yhs-slzf/slzf.ini")
+    92: push 8
+    93: push 9
+    94: push 0
+    95: api map_setPlayerTo(8, 9, 0)
+    96: push 3
+    97: api map_setPlayerDir(3)
+    98: push "/map/yhs-slzf/yhs-slzf.s"
+    99: api temp_loadMapScript("/map/yhs-slzf/yhs-slzf.s")
+   100: goto 188
+   101: push loc[3]
+   102: push 4
+   103: RB = pop()
+   104: RA = pop()
+   105: if (RA == RB) goto 108
+   106: push 0
+   107: goto 109
+   108: push 1
+   109: RA = pop()
+   110: if (RA == 0) goto 134
+   111: push 0
+   112: push 19
+   113: api event_setLabel(0, 19)
+   114: push 9
+   115: push "血祭"
+   116: push "阻止公主被血祭，探索丧尸墓地"
+   117: api map_addMission(9, "血祭", "阻止公主被血祭，探索丧尸墓地")
+   118: push 9
+   119: push 55
+   120: push "银之剑|士官长|前往恶魔岛取回银之剑"
+   121: api map_setMissionLabel(9, 55, "银之剑|士官长|前往恶魔岛取回银之剑")
+   122: api main_clearScript()
+   123: push "/map/emd-jlcx/jlcx.ini"
+   124: api map_loadMap("/map/emd-jlcx/jlcx.ini")
+   125: push 15
+   126: push 11
+   127: push 0
+   128: api map_setPlayerTo(15, 11, 0)
+   129: push 1
+   130: api map_setPlayerDir(1)
+   131: push "/map/emd-jlcx/emd-jlcx.s"
+   132: api temp_loadMapScript("/map/emd-jlcx/emd-jlcx.s")
+   133: goto 188
+   134: push loc[3]
+   135: push 5
+   136: RB = pop()
+   137: RA = pop()
+   138: if (RA == RB) goto 141
+   139: push 0
+   140: goto 142
+   141: push 1
+   142: RA = pop()
+   143: if (RA == 0) goto 169
+   144: push 0
+   145: push 25
+   146: api event_setLabel(0, 25)
+   147: push 9
+   148: push "血祭"
+   149: push "阻止公主被血祭，探索丧尸墓地"
+   150: api map_addMission(9, "血祭", "阻止公主被血祭，探索丧尸墓地")
+   151: push 9
+   152: push 72
+   153: push "最后的战役|士官长|进入吸血鬼要塞，杀掉幕后主使德库拉"
+   154: api map_setMissionLabel(9, 72, "最后的战役|士官长|进入吸血鬼要塞，杀掉幕后主使德库拉")
+   155: push "/npc/touch.s"
+   156: api map_setTouchName("/npc/touch.s")
+   157: api main_clearScript()
+   158: push "/map/xxgys-ydzw/ydzw.ini"
+   159: api map_loadMap("/map/xxgys-ydzw/ydzw.ini")
+   160: push 19
+   161: push 27
+   162: push 0
+   163: api map_setPlayerTo(19, 27, 0)
+   164: push 0
+   165: api map_setPlayerDir(0)
+   166: push "/map/xxgys-ydzw/xxgys-ydzw.s"
+   167: api temp_loadMapScript("/map/xxgys-ydzw/xxgys-ydzw.s")
+   168: goto 188
+   169: push 0
+   170: push 7
+   171: api event_setLabel(0, 7)
+   172: push 9
+   173: push "血祭"
+   174: push "阻止公主被血祭，探索丧尸墓地"
+   175: api map_addMission(9, "血祭", "阻止公主被血祭，探索丧尸墓地")
+   176: push 9
+   177: push 26
+   178: push "血祭|士官长|阻止公主被血祭，探索丧尸墓地。"
+   179: api map_setMissionLabel(9, 26, "血祭|士官长|阻止公主被血祭，探索丧尸墓地。")
+   180: push 2
+   181: push 16
+   182: push 0
+   183: push 1
+   184: api main_gainProp(2, 16, 0, 1)
+   185: api main_clearScript()
+   186: push "/npc/bigMap.s"
+   187: api temp_toScript("/npc/bigMap.s")
+   188: return
+}
+

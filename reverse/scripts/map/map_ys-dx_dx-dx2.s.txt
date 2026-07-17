@@ -1,0 +1,20 @@
+// /map/ys-dx/dx-dx2.s
+// stackSize=0
+
+function main (frame=3, stmts=14) {
+     0: push 3
+     1: api main_toEffect(3)
+     2: api main_clearScript()
+     3: push "/map/ys-dx2/dx2.ini"
+     4: api map_loadMap("/map/ys-dx2/dx2.ini")
+     5: push 34
+     6: push 7
+     7: push 0
+     8: api map_setPlayerTo(34, 7, 0)
+     9: push 3
+    10: api map_setPlayerDir(3)
+    11: push "/map/ys-dx2/ys-dx2.s"
+    12: api temp_loadMapScript("/map/ys-dx2/ys-dx2.s")
+    13: return
+}
+

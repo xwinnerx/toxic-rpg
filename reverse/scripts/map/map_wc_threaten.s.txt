@@ -1,0 +1,96 @@
+// /map/wc/threaten.s
+// stackSize=0
+
+function main (frame=3, stmts=90) {
+     0: push "/map/wc/threaten.s"
+     1: api map_delectScriptTile("/map/wc/threaten.s")
+     2: push 0
+     3: api map_setControl(0)
+     4: push 106
+     5: push "/npcpic/wsxs.sprite"
+     6: push "/npcpic/wsxs.png"
+     7: push ""
+     8: push 296
+     9: push 368
+    10: push 2
+    11: push 360
+    12: api map_addBldg(106, "/npcpic/wsxs.sprite", "/npcpic/wsxs.png", "", 296, 368, 2, 360)
+    13: push 106
+    14: push 2
+    15: push 0
+    16: api map_setBldgAction(106, 2, 0)
+    17: push 0
+    18: api map_setPlayerLook(0)
+    19: push "？？？：阿历克斯，我知道你看到了！想救老家伙的命就一个人带上冥界之卷，来樱花寺庙！我会在那里等你！"
+    20: push 0
+    21: push 1
+    22: RB = pop()
+    23: RA = pop()
+    24: RA = RA - RB
+    25: push RA
+    26: push 4
+    27: api main_say("？？？：阿历克斯，我知道你看到了！想救老家伙的命就一个人带上冥界之卷，来樱花寺庙！我会在那里等你！", 0, 1, RA, 4)
+    28: push "？？？：记住，不要以为军队可以抗衡我们！我们可以神不知鬼不觉地带走老家伙，也可以把他的头送回来！哼哼哼哼！！！"
+    29: push 0
+    30: push 1
+    31: RB = pop()
+    32: RA = pop()
+    33: RA = RA - RB
+    34: push RA
+    35: push 4
+    36: api main_say("？？？：记住，不要以为军队可以抗衡我们！我们可以神不知鬼不觉地带走老家伙，也可以把他的头送回来！哼哼哼哼！！！", 0, 1, RA, 4)
+    37: push "声音突然消失了"
+    38: push 2000
+    39: push 500
+    40: push 0
+    41: api main_toCue("声音突然消失了", 2000, 500, 0)
+    42: push "阿历克斯：嗯？这是……"
+    43: push 0
+    44: push 1
+    45: RB = pop()
+    46: RA = pop()
+    47: RA = RA - RB
+    48: push RA
+    49: push 4
+    50: api main_say("阿历克斯：嗯？这是……", 0, 1, RA, 4)
+    51: api map_closePlayerLook()
+    52: push 296
+    53: push 420
+    54: api map_searchWay(296, 420)
+    55: sleep(300 ms)
+    56: push 106
+    57: push 0
+    58: push 1
+    59: api map_setBldgAction(106, 0, 1)
+    60: sleep(200 ms)
+    61: push 106
+    62: api map_removeBldg(106)
+    63: push 3
+    64: api map_removeNpc(3)
+    65: push "阿历克斯：东方猎兵团！！！你们这次选错了对手！"
+    66: push 0
+    67: push 1
+    68: RB = pop()
+    69: RA = pop()
+    70: RA = RA - RB
+    71: push RA
+    72: push 4
+    73: api main_say("阿历克斯：东方猎兵团！！！你们这次选错了对手！", 0, 1, RA, 4)
+    74: push "回去禀告士官长，帕尔教授被神秘猎兵团绑架"
+    75: push 2000
+    76: push 500
+    77: push 0
+    78: api main_toCue("回去禀告士官长，帕尔教授被神秘猎兵团绑架", 2000, 500, 0)
+    79: push 9
+    80: push 42
+    81: push "神秘猎兵团|士官长|回去禀告士官长，帕尔教授被神秘猎兵团绑架。"
+    82: api map_setMissionLabel(9, 42, "神秘猎兵团|士官长|回去禀告士官长，帕尔教授被神秘猎兵团绑架。")
+    83: push 9
+    84: push 4
+    85: api map_setMissionNpc(9, 4)
+    86: push 1
+    87: api map_setControl(1)
+    88: api main_return()
+    89: return
+}
+

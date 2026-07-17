@@ -1,0 +1,255 @@
+// /map/md-wlzt/md-wlzt.s
+// stackSize=0
+
+function main (frame=3, stmts=249) {
+     0: push "/music/ssdx.mid"
+     1: api main_loadMusic("/music/ssdx.mid")
+     2: push "亡灵之堂"
+     3: api map_showMapName("亡灵之堂")
+     4: push 16
+     5: push 80
+     6: push 2
+     7: api map_addArrowXY(16, 80, 2)
+     8: push 55
+     9: api event_getLabel(55)
+    10: push RC
+    11: push 0
+    12: RB = pop()
+    13: RA = pop()
+    14: if (RA == RB) goto 17
+    15: push 0
+    16: goto 18
+    17: push 1
+    18: RA = pop()
+    19: if (RA == 0) goto 24
+    20: push 640
+    21: push 16
+    22: push 1
+    23: api map_addArrowXY(640, 16, 1)
+    24: push 784
+    25: push 560
+    26: push 1
+    27: api map_addArrowXY(784, 560, 1)
+    28: push 100
+    29: api event_getLabel(100)
+    30: push RC
+    31: push 6
+    32: RB = pop()
+    33: RA = pop()
+    34: if (RA < RB) goto 37
+    35: push 0
+    36: goto 38
+    37: push 1
+    38: RA = pop()
+    39: if (RA == 0) goto 48
+    40: push 7
+    41: push "/npcpic/smir.sprite"
+    42: push "/npcpic/smir.png"
+    43: push "/npc/npc_smir.s"
+    44: push 35
+    45: push 34
+    46: push 2
+    47: api map_addNpc(7, "/npcpic/smir.sprite", "/npcpic/smir.png", "/npc/npc_smir.s", 35, 34, 2)
+    48: push 9
+    49: api map_getMissionLabel(9)
+    50: push RC
+    51: push 38
+    52: RB = pop()
+    53: RA = pop()
+    54: if (RA >= RB) goto 57
+    55: push 0
+    56: goto 58
+    57: push 1
+    58: RA = pop()
+    59: if (RA == 0) goto 66
+    60: push "s3slzf06"
+    61: push 48
+    62: push 34
+    63: push 48
+    64: push 37
+    65: api map_addTouchScript("s3slzf06", 48, 34, 48, 37)
+    66: api main_showMap()
+    67: push 0
+    68: api main_toEffect(0)
+    69: push 9
+    70: api map_getMissionLabel(9)
+    71: push RC
+    72: push 31
+    73: RB = pop()
+    74: RA = pop()
+    75: if (RA == RB) goto 78
+    76: push 0
+    77: goto 79
+    78: push 1
+    79: RA = pop()
+    80: if (RA == 0) goto 101
+    81: push "执行者：汝鼠辈竟然可以到达这里，不错！但不要以为这里安全了！就让吾的仆人陪你玩玩吧！"
+    82: push 0
+    83: push 1
+    84: RB = pop()
+    85: RA = pop()
+    86: RA = RA - RB
+    87: push RA
+    88: push 4
+    89: api main_say("执行者：汝鼠辈竟然可以到达这里，不错！但不要以为这里安全了！就让吾的仆人陪你玩玩吧！", 0, 1, RA, 4)
+    90: push 9
+    91: push 32
+    92: push "未知领域|无|进入未知领域，继续寻找公主的下落！"
+    93: api map_setMissionLabel(9, 32, "未知领域|无|进入未知领域，继续寻找公主的下落！")
+    94: push "s3slzf06"
+    95: push 39
+    96: push 1
+    97: push 40
+    98: push 1
+    99: api map_addTouchScript("s3slzf06", 39, 1, 40, 1)
+   100: goto 127
+   101: push 9
+   102: api map_getMissionLabel(9)
+   103: push RC
+   104: push 38
+   105: RB = pop()
+   106: RA = pop()
+   107: if (RA == RB) goto 110
+   108: push 0
+   109: goto 111
+   110: push 1
+   111: RA = pop()
+   112: if (RA == 0) goto 127
+   113: push "神秘人：真相的前面永远都是谜团，阿历克斯！如果你想知道真相，那就把游戏进行到底！哼哼哼！"
+   114: push 0
+   115: push 1
+   116: RB = pop()
+   117: RA = pop()
+   118: RA = RA - RB
+   119: push RA
+   120: push 4
+   121: api main_say("神秘人：真相的前面永远都是谜团，阿历克斯！如果你想知道真相，那就把游戏进行到底！哼哼哼！", 0, 1, RA, 4)
+   122: push 9
+   123: push 39
+   124: push "黑暗执行者|无|在丧尸墓地找出执行者。"
+   125: api map_setMissionLabel(9, 39, "黑暗执行者|无|在丧尸墓地找出执行者。")
+   126: goto 127
+   127: push 11
+   128: push 95
+   129: push 11
+   130: push 22
+   131: push 1
+   132: push 1
+   133: api map_addEnemy(11, 95, 11, 22, 1, 1)
+   134: push 11
+   135: push 96
+   136: push 6
+   137: push 23
+   138: push 3
+   139: push 1
+   140: api map_addEnemy(11, 96, 6, 23, 3, 1)
+   141: push 11
+   142: push 97
+   143: push 14
+   144: push 24
+   145: push 2
+   146: push 1
+   147: api map_addEnemy(11, 97, 14, 24, 2, 1)
+   148: push 11
+   149: push 98
+   150: push 18
+   151: push 25
+   152: push 2
+   153: push 1
+   154: api map_addEnemy(11, 98, 18, 25, 2, 1)
+   155: push 11
+   156: push 99
+   157: push 7
+   158: push 26
+   159: push 3
+   160: push 1
+   161: api map_addEnemy(11, 99, 7, 26, 3, 1)
+   162: push 11
+   163: push 100
+   164: push 12
+   165: push 25
+   166: push 0
+   167: push 1
+   168: api map_addEnemy(11, 100, 12, 25, 0, 1)
+   169: push 11
+   170: push 101
+   171: push 2
+   172: push 28
+   173: push 3
+   174: push 1
+   175: api map_addEnemy(11, 101, 2, 28, 3, 1)
+   176: push 11
+   177: push 102
+   178: push 19
+   179: push 29
+   180: push 2
+   181: push 1
+   182: api map_addEnemy(11, 102, 19, 29, 2, 1)
+   183: push 11
+   184: push 103
+   185: push 11
+   186: push 30
+   187: push 0
+   188: push 1
+   189: api map_addEnemy(11, 103, 11, 30, 0, 1)
+   190: push 11
+   191: push 104
+   192: push 5
+   193: push 31
+   194: push 3
+   195: push 1
+   196: api map_addEnemy(11, 104, 5, 31, 3, 1)
+   197: push 11
+   198: push 105
+   199: push 20
+   200: push 33
+   201: push 2
+   202: push 1
+   203: api map_addEnemy(11, 105, 20, 33, 2, 1)
+   204: push 11
+   205: push 106
+   206: push 15
+   207: push 34
+   208: push 0
+   209: push 1
+   210: api map_addEnemy(11, 106, 15, 34, 0, 1)
+   211: push 15
+   212: push 107
+   213: push 46
+   214: push 4
+   215: push 2
+   216: push 1
+   217: api map_addEnemy(15, 107, 46, 4, 2, 1)
+   218: push 15
+   219: push 108
+   220: push 34
+   221: push 5
+   222: push 3
+   223: push 1
+   224: api map_addEnemy(15, 108, 34, 5, 3, 1)
+   225: push 15
+   226: push 111
+   227: push 40
+   228: push 9
+   229: push 3
+   230: push 1
+   231: api map_addEnemy(15, 111, 40, 9, 3, 1)
+   232: push 15
+   233: push 113
+   234: push 39
+   235: push 12
+   236: push 3
+   237: push 1
+   238: api map_addEnemy(15, 113, 39, 12, 3, 1)
+   239: push 15
+   240: push 115
+   241: push 45
+   242: push 15
+   243: push 0
+   244: push 1
+   245: api map_addEnemy(15, 115, 45, 15, 0, 1)
+   246: push 1
+   247: api map_setControl(1)
+   248: return
+}
+

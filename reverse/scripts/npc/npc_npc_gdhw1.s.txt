@@ -1,0 +1,146 @@
+// /npc/npc_gdhw1.s
+// stackSize=0
+
+function touch (frame=3, stmts=140) {
+     0: push 0
+     1: api event_getLabel(0)
+     2: push RC
+     3: push 24
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA < RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 17
+    12: push "右护卫：对不起，阿历克斯队长！如果您没有通行证的话，不可以进入陛下寝宫！"
+    13: push 30
+    14: push 4
+    15: api main_say("右护卫：对不起，阿历克斯队长！如果您没有通行证的话，不可以进入陛下寝宫！", 30, 4)
+    16: goto 138
+    17: push 7
+    18: api map_getMissionLabel(7)
+    19: push RC
+    20: push 0
+    21: RB = pop()
+    22: RA = pop()
+    23: if (RA == RB) goto 26
+    24: push 0
+    25: goto 27
+    26: push 1
+    27: RA = pop()
+    28: if (RA == 0) goto 83
+    29: push "右护卫：先生，我们的前哨回报，昨天深夜大批神秘怪物涌向吸血鬼要塞，我们的士兵昨天和他们有小幅度的激战而且获得一封书信，现在有种种迹象表明，即将有一场大战将要爆发，那么我们现在需要一名得力的潜行者来完成刺探情报的任务，怎么样，你准备好了吗？"
+    30: push 30
+    31: push 4
+    32: api main_say("右护卫：先生，我们的前哨回报，昨天深夜大批神秘怪物涌向吸血鬼要塞，我们的士兵昨天和他们有小幅度的激战而且获得一封书信，现在有种种迹象表明，即将有一场大战将要爆发，那么我们现在需要一名得力的潜行者来完成刺探情报的任务，怎么样，你准备好了吗？", 30, 4)
+    33: push "接受任务吗？"
+    34: push "是,否"
+    35: api main_toSelectSay("接受任务吗？", "是,否")
+    36: api main_getSelect()
+    37: push RC
+    38: push 0
+    39: RB = pop()
+    40: RA = pop()
+    41: if (RA == RB) goto 44
+    42: push 0
+    43: goto 45
+    44: push 1
+    45: RA = pop()
+    46: if (RA == 0) goto 78
+    47: push 7
+    48: push 0
+    49: api map_setMissionNpc(7, 0)
+    50: push 70
+    51: push 1
+    52: api event_setLabel(70, 1)
+    53: push "右护卫：这是我们拥有的唯一情报，您看吧。"
+    54: push 30
+    55: push 4
+    56: api main_say("右护卫：这是我们拥有的唯一情报，您看吧。", 30, 4)
+    57: push "书信：所有死神注意，我是德库拉伯爵。现在我已经从沉睡中苏醒，我知道同胞们现在已经被人们渐渐遗忘，我们现在只出现在人类的传说中，现在，就是现在。我崛起的时候到了，今天晚上零点所有家族的死神，只要接到羊皮卷的全部在凌晨之前到达我的城堡，不服从我命令的那么我将要赐予你永远的沉睡！"
+    58: push 30
+    59: push 4
+    60: api main_say("书信：所有死神注意，我是德库拉伯爵。现在我已经从沉睡中苏醒，我知道同胞们现在已经被人们渐渐遗忘，我们现在只出现在人类的传说中，现在，就是现在。我崛起的时候到了，今天晚上零点所有家族的死神，只要接到羊皮卷的全部在凌晨之前到达我的城堡，不服从我命令的那么我将要赐予你永远的沉睡！", 30, 4)
+    61: push 7
+    62: push "假面舞会"
+    63: push "前往吸血鬼要塞，杀掉五名死神"
+    64: api map_addMission(7, "假面舞会", "前往吸血鬼要塞，杀掉五名死神")
+    65: push 7
+    66: push 2
+    67: push "假面舞会|右护卫|前往吸血鬼要塞，击杀死神（#437383940/05）"
+    68: api map_setMissionLabel(7, 2, "假面舞会|右护卫|前往吸血鬼要塞，击杀死神（#437383940/05）")
+    69: push "前往吸血鬼要塞，击杀五名死神"
+    70: push 2000
+    71: push 500
+    72: push 0
+    73: api main_toCue("前往吸血鬼要塞，击杀五名死神", 2000, 500, 0)
+    74: push 7
+    75: push "sljmwh"
+    76: api map_setMissionScript(7, "sljmwh")
+    77: goto 82
+    78: push "右护卫：好吧，我们会另外选择人手的。"
+    79: push 30
+    80: push 4
+    81: api main_say("右护卫：好吧，我们会另外选择人手的。", 30, 4)
+    82: goto 138
+    83: push 7
+    84: api map_getMissionLabel(7)
+    85: push RC
+    86: push 2
+    87: RB = pop()
+    88: RA = pop()
+    89: if (RA == RB) goto 92
+    90: push 0
+    91: goto 93
+    92: push 1
+    93: RA = pop()
+    94: if (RA == 0) goto 100
+    95: push "右护卫：怎么样？那些混蛋都一网打尽了吗？"
+    96: push 30
+    97: push 4
+    98: api main_say("右护卫：怎么样？那些混蛋都一网打尽了吗？", 30, 4)
+    99: goto 138
+   100: push 7
+   101: api map_getMissionLabel(7)
+   102: push RC
+   103: push 3
+   104: RB = pop()
+   105: RA = pop()
+   106: if (RA == RB) goto 109
+   107: push 0
+   108: goto 110
+   109: push 1
+   110: RA = pop()
+   111: if (RA == 0) goto 134
+   112: push 7
+   113: push 0
+   114: api map_setMissionNpc(7, 0)
+   115: push 70
+   116: push 2
+   117: api event_setLabel(70, 2)
+   118: push "右护卫：阿历克斯，舞会怎么样啊，是不是很激烈啊，那群神秘怪物是不是看到你很惊讶啊，哈哈我真想看看那群自以为长生不老的怪物被杀死时那种表情，哈哈。不错阿历克斯，打得不错，给我们人类长大脸了，拿着这些是你应得的！"
+   119: push 30
+   120: push 4
+   121: api main_say("右护卫：阿历克斯，舞会怎么样啊，是不是很激烈啊，那群神秘怪物是不是看到你很惊讶啊，哈哈我真想看看那群自以为长生不老的怪物被杀死时那种表情，哈哈。不错阿历克斯，打得不错，给我们人类长大脸了，拿着这些是你应得的！", 30, 4)
+   122: push 3500
+   123: api main_addMoney(3500)
+   124: push "获得3500金币"
+   125: push 2000
+   126: push 500
+   127: push 0
+   128: api main_toCue("获得3500金币", 2000, 500, 0)
+   129: push 7
+   130: api map_setOnlyMission(7)
+   131: push 7
+   132: api map_removeMission(7)
+   133: goto 138
+   134: push "右护卫：对不起，阿历克斯队长！如果您没有通行证的话，不可以进入陛下寝宫！"
+   135: push 30
+   136: push 4
+   137: api main_say("右护卫：对不起，阿历克斯队长！如果您没有通行证的话，不可以进入陛下寝宫！", 30, 4)
+   138: api main_return()
+   139: return
+}
+

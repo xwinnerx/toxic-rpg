@@ -1,0 +1,1247 @@
+EVE emd-dyrd/dyrd_event.eve (6 events)
+  id=0 tile=(0,7) script=/dyrd-xszd.s
+  id=1 tile=(0,8) script=/dyrd-xszd.s
+  id=2 tile=(0,9) script=/dyrd-xszd.s
+  id=3 tile=(69,60) script=/dyrd-lyrd.s
+  id=4 tile=(69,61) script=/dyrd-lyrd.s
+  id=5 tile=(69,62) script=/dyrd-lyrd.s
+EVE emd-emst/emst_event.eve (6 events)
+  id=0 tile=(34,0) script=/emst-xszd.s
+  id=1 tile=(35,0) script=/emst-xszd.s
+  id=2 tile=(36,0) script=/emst-xszd.s
+  id=3 tile=(37,0) script=/emst-xszd.s
+  id=4 tile=(38,0) script=/emst-xszd.s
+  id=5 tile=(39,0) script=/emst-xszd.s
+EVE emd-jlcx/jlcx_event.eve (0 events)
+EVE emd-lxzl/lxzl_event.eve (5 events)
+  id=0 tile=(3,0) script=/lxzl-rycx.s
+  id=1 tile=(4,0) script=/lxzl-rycx.s
+  id=2 tile=(5,0) script=/lxzl-rycx.s
+  id=3 tile=(39,8) script=/lxzl-jlcx.s
+  id=4 tile=(39,9) script=/lxzl-jlcx.s
+EVE emd-lyrd/lyrd_event.eve (15 events)
+  id=0 tile=(0,3) script=/lyrd-dyrd.s
+  id=1 tile=(0,4) script=/lyrd-dyrd.s
+  id=2 tile=(0,5) script=/lyrd-dyrd.s
+  id=3 tile=(23,72) script=/lyrd-rycx.s
+  id=4 tile=(22,72) script=/lyrd-rycx.s
+  id=5 tile=(21,72) script=/lyrd-rycx.s
+  id=6 tile=(20,72) script=/lyrd-rycx.s
+  id=7 tile=(19,72) script=/lyrd-rycx.s
+  id=8 tile=(18,72) script=/lyrd-rycx.s
+  id=9 tile=(17,72) script=/lyrd-rycx.s
+  id=10 tile=(16,72) script=/lyrd-rycx.s
+  id=11 tile=(24,72) script=/lyrd-rycx.s
+  id=12 tile=(25,72) script=/lyrd-rycx.s
+  id=13 tile=(15,72) script=/lyrd-rycx.s
+  id=14 tile=(14,72) script=/lyrd-rycx.s
+EVE emd-rycx/rycx_event.eve (9 events)
+  id=0 tile=(6,0) script=/rycx-lyrd.s
+  id=1 tile=(7,0) script=/rycx-lyrd.s
+  id=2 tile=(8,0) script=/rycx-lyrd.s
+  id=3 tile=(9,0) script=/rycx-lyrd.s
+  id=4 tile=(10,0) script=/rycx-lyrd.s
+  id=5 tile=(5,0) script=/rycx-lyrd.s
+  id=6 tile=(23,69) script=/rycx-lxzl.s
+  id=7 tile=(24,69) script=/rycx-lxzl.s
+  id=8 tile=(25,69) script=/rycx-lxzl.s
+EVE emd-xszd/xszd_event.eve (9 events)
+  id=0 tile=(34,39) script=/xszd-emst.s
+  id=1 tile=(35,39) script=/xszd-emst.s
+  id=2 tile=(36,39) script=/xszd-emst.s
+  id=3 tile=(37,39) script=/xszd-emst.s
+  id=4 tile=(38,39) script=/xszd-emst.s
+  id=5 tile=(39,39) script=/xszd-emst.s
+  id=6 tile=(40,39) script=/xszd-emst.s
+  id=7 tile=(23,3) script=/xszd-dyrd.s
+  id=8 tile=(24,3) script=/xszd-dyrd.s
+EVE fb-rylk/rylk_event.eve (0 events)
+EVE fb-yhzd/yhzd_event.eve (0 events)
+EVE fb-yyys/yyys_event.eve (0 events)
+EVE md-dmd/dmd_event.eve (0 events)
+EVE md-gdmc/gdmc_event.eve (7 events)
+  id=0 tile=(0,1) script=/gdmc-mxyd.s
+  id=1 tile=(0,2) script=/gdmc-mxyd.s
+  id=2 tile=(0,3) script=/gdmc-mxyd.s
+  id=3 tile=(0,4) script=/gdmc-mxyd.s
+  id=4 tile=(0,5) script=/gdmc-mxyd.s
+  id=5 tile=(0,6) script=/gdmc-mxyd.s
+  id=6 tile=(0,7) script=/gdmc-mxyd.s
+EVE md-mxyd/mxyd_event.eve (7 events)
+  id=0 tile=(24,59) script=/mxyd-wzcx.s
+  id=1 tile=(25,59) script=/mxyd-wzcx.s
+  id=2 tile=(26,59) script=/mxyd-wzcx.s
+  id=3 tile=(27,59) script=/mxyd-wzcx.s
+  id=4 tile=(0,6) script=/mxyd-gdmc.s
+  id=5 tile=(0,7) script=/mxyd-gdmc.s
+  id=6 tile=(0,8) script=/mxyd-gdmc.s
+EVE md-nhzt/nhzt_event.eve (11 events)
+  id=0 tile=(4,0) script=/nhzt-wzcx.s
+  id=1 tile=(5,0) script=/nhzt-wzcx.s
+  id=2 tile=(6,0) script=/nhzt-wzcx.s
+  id=3 tile=(7,0) script=/nhzt-wzcx.s
+  id=4 tile=(8,0) script=/nhzt-wzcx.s
+  id=5 tile=(9,0) script=/nhzt-wzcx.s
+  id=6 tile=(10,0) script=/nhzt-wzcx.s
+  id=7 tile=(16,58) script=/nhzt-tqzl.s
+  id=8 tile=(16,59) script=/nhzt-tqzl.s
+  id=9 tile=(16,60) script=/nhzt-tqzl.s
+  id=10 tile=(16,61) script=/nhzt-tqzl.s
+EVE md-sshl/sshl_event.eve (0 events)
+EVE md-tqzl/tqzl_event.eve (12 events)
+  id=0 tile=(2,0) script=/tqzl-nhzt.s
+  id=1 tile=(3,0) script=/tqzl-nhzt.s
+  id=2 tile=(49,11) script=/tqzl-wlzt.s
+  id=3 tile=(49,12) script=/tqzl-wlzt.s
+  id=4 tile=(49,13) script=/tqzl-wlzt.s
+  id=5 tile=(49,14) script=/tqzl-wlzt.s
+  id=6 tile=(49,15) script=/tqzl-wlzt.s
+  id=7 tile=(49,16) script=/tqzl-wlzt.s
+  id=8 tile=(49,17) script=/tqzl-wlzt.s
+  id=9 tile=(49,18) script=/tqzl-wlzt.s
+  id=10 tile=(4,0) script=/tqzl-nhzt.s
+  id=11 tile=(5,0) script=/tqzl-nhzt.s
+EVE md-wlzt/wlzt_event.eve (9 events)
+  id=0 tile=(0,4) script=/wlzt-tqzl.s
+  id=1 tile=(0,5) script=/wlzt-tqzl.s
+  id=2 tile=(0,6) script=/wlzt-tqzl.s
+  id=3 tile=(39,0) script=/wlzt-sshl.s
+  id=4 tile=(40,0) script=/wlzt-sshl.s
+  id=5 tile=(49,34) script=/wlzt-dmd.s
+  id=6 tile=(49,35) script=/wlzt-dmd.s
+  id=7 tile=(49,36) script=/wlzt-dmd.s
+  id=8 tile=(49,37) script=/wlzt-dmd.s
+EVE md-wzcx/wzcx_event.eve (2 events)
+  id=0 tile=(10,0) script=/wzcx-mxyd.s
+  id=1 tile=(11,0) script=/wzcx-mxyd.s
+EVE wc/wc_event.eve (6 events)
+  id=0 tile=(12,44) script=/wc-wcww.s
+  id=1 tile=(13,44) script=/wc-wcww.s
+  id=2 tile=(14,44) script=/wc-wcww.s
+  id=3 tile=(15,44) script=/wc-wcww.s
+  id=4 tile=(16,44) script=/wc-wcww.s
+  id=5 tile=(17,44) script=/wc-wcww.s
+EVE wcww/wcww_event.eve (14 events)
+  id=0 tile=(10,0) script=/wcww-wc.s
+  id=1 tile=(9,0) script=/wcww-wc.s
+  id=2 tile=(8,0) script=/wcww-wc.s
+  id=3 tile=(7,0) script=/wcww-wc.s
+  id=4 tile=(6,0) script=/wcww-wc.s
+  id=5 tile=(5,0) script=/wcww-wc.s
+  id=6 tile=(4,0) script=/wcww-wc.s
+  id=7 tile=(3,0) script=/wcww-wc.s
+  id=8 tile=(1,27) script=/wcww-ddt.s
+  id=9 tile=(2,27) script=/wcww-ddt.s
+  id=10 tile=(3,27) script=/wcww-ddt.s
+  id=11 tile=(4,27) script=/wcww-ddt.s
+  id=12 tile=(5,27) script=/wcww-ddt.s
+  id=13 tile=(6,27) script=/wcww-ddt.s
+EVE xxgys-cazj/cazj_event.eve (14 events)
+  id=0 tile=(1,0) script=/cazj-xtzm.s
+  id=1 tile=(2,0) script=/cazj-xtzm.s
+  id=2 tile=(3,0) script=/cazj-xtzm.s
+  id=3 tile=(4,0) script=/cazj-xtzm.s
+  id=4 tile=(5,0) script=/cazj-xtzm.s
+  id=5 tile=(6,0) script=/cazj-xtzm.s
+  id=6 tile=(7,0) script=/cazj-xtzm.s
+  id=7 tile=(28,0) script=/cazj-swhl.s
+  id=8 tile=(29,0) script=/cazj-swhl.s
+  id=9 tile=(30,0) script=/cazj-swhl.s
+  id=10 tile=(31,0) script=/cazj-swhl.s
+  id=11 tile=(32,0) script=/cazj-swhl.s
+  id=12 tile=(33,0) script=/cazj-swhl.s
+  id=13 tile=(34,0) script=/cazj-swhl.s
+EVE xxgys-cdzj/cdzj_event.eve (3 events)
+  id=0 tile=(14,0) script=/cdzj-mysck.s
+  id=1 tile=(15,0) script=/cdzj-mysck.s
+  id=2 tile=(16,0) script=/cdzj-mysck.s
+EVE xxgys-cszj/cszj_event.eve (3 events)
+  id=0 tile=(8,79) script=/cszj-mysck.s
+  id=1 tile=(9,79) script=/cszj-mysck.s
+  id=2 tile=(10,79) script=/cszj-mysck.s
+EVE xxgys-mysck/mysck_event.eve (12 events)
+  id=0 tile=(7,0) script=/mysck-ydzw.s
+  id=1 tile=(8,0) script=/mysck-ydzw.s
+  id=2 tile=(9,0) script=/mysck-ydzw.s
+  id=3 tile=(29,39) script=/mysck-cazj.s
+  id=4 tile=(30,39) script=/mysck-cazj.s
+  id=5 tile=(31,39) script=/mysck-cazj.s
+  id=6 tile=(9,39) script=/mysck-cdzj.s
+  id=7 tile=(10,39) script=/mysck-cdzj.s
+  id=8 tile=(11,39) script=/mysck-cdzj.s
+  id=9 tile=(32,0) script=/mysck-cszj.s
+  id=10 tile=(33,0) script=/mysck-cszj.s
+  id=11 tile=(34,0) script=/mysck-cszj.s
+EVE xxgys-swhl/swhl_event.eve (0 events)
+EVE xxgys-xtzm/xtzm_event.eve (5 events)
+  id=0 tile=(41,99) script=/xtzm-cazj.s
+  id=1 tile=(42,99) script=/xtzm-cazj.s
+  id=2 tile=(43,99) script=/xtzm-cazj.s
+  id=3 tile=(44,99) script=/xtzm-cazj.s
+  id=4 tile=(45,99) script=/xtzm-cazj.s
+EVE xxgys-ydzw/ydzw_event.eve (0 events)
+EVE yhs-bzzj/bzzj_event.eve (3 events)
+  id=0 tile=(11,99) script=/bzzj-slzf.s
+  id=1 tile=(12,99) script=/bzzj-slzf.s
+  id=2 tile=(13,99) script=/bzzj-slzf.s
+EVE yhs-lhzj/lhzj_event.eve (0 events)
+EVE yhs-slzf/slzf_event.eve (23 events)
+  id=0 tile=(5,8) script=/slzf-xg.s
+  id=1 tile=(6,8) script=/slzf-xg.s
+  id=2 tile=(7,8) script=/slzf-xg.s
+  id=3 tile=(17,17) script=/slzf-lhzj.s
+  id=4 tile=(18,17) script=/slzf-lhzj.s
+  id=5 tile=(19,17) script=/slzf-lhzj.s
+  id=6 tile=(16,0) script=/slzf-bzzj.s
+  id=7 tile=(17,0) script=/slzf-bzzj.s
+  id=8 tile=(18,0) script=/slzf-bzzj.s
+  id=9 tile=(19,0) script=/slzf-bzzj.s
+  id=10 tile=(39,16) script=/slzf-zzzj.s
+  id=11 tile=(39,17) script=/slzf-zzzj.s
+  id=12 tile=(39,18) script=/slzf-zzzj.s
+  id=13 tile=(39,19) script=/slzf-zzzj.s
+  id=14 tile=(16,39) script=/slzf-zzzf.s
+  id=15 tile=(17,39) script=/slzf-zzzf.s
+  id=16 tile=(18,39) script=/slzf-zzzf.s
+  id=17 tile=(19,39) script=/slzf-zzzf.s
+  id=18 tile=(0,16) script=/slzf-znzj.s
+  id=19 tile=(0,17) script=/slzf-znzj.s
+  id=20 tile=(0,18) script=/slzf-znzj.s
+  id=21 tile=(0,19) script=/slzf-znzj.s
+  id=22 tile=(0,20) script=/slzf-znzj.s
+EVE yhs-xg/xg_event.eve (3 events)
+  id=0 tile=(34,0) script=/xg-slzf.s
+  id=1 tile=(35,0) script=/xg-slzf.s
+  id=2 tile=(36,0) script=/xg-slzf.s
+EVE yhs-znzj/znzj_event.eve (3 events)
+  id=0 tile=(84,41) script=/znzj-slzf.s
+  id=1 tile=(84,42) script=/znzj-slzf.s
+  id=2 tile=(84,43) script=/znzj-slzf.s
+EVE yhs-zzzf/zzzf_event.eve (4 events)
+  id=0 tile=(3,0) script=/zzzf-slzf.s
+  id=1 tile=(4,0) script=/zzzf-slzf.s
+  id=2 tile=(5,0) script=/zzzf-slzf.s
+  id=3 tile=(6,0) script=/zzzf-slzf.s
+EVE yhs-zzzj/zzzj_event.eve (5 events)
+  id=0 tile=(0,11) script=/zzzj-slzf.s
+  id=1 tile=(0,12) script=/zzzj-slzf.s
+  id=2 tile=(0,13) script=/zzzj-slzf.s
+  id=3 tile=(0,14) script=/zzzj-slzf.s
+  id=4 tile=(0,15) script=/zzzj-slzf.s
+EVE ys-boss/boss_event.eve (0 events)
+EVE ys-by/by_event.eve (18 events)
+  id=0 tile=(14,0) script=/by-xboss.s
+  id=1 tile=(15,0) script=/by-xboss.s
+  id=2 tile=(16,0) script=/by-xboss.s
+  id=3 tile=(17,0) script=/by-xboss.s
+  id=4 tile=(18,0) script=/by-xboss.s
+  id=5 tile=(19,0) script=/by-xboss.s
+  id=6 tile=(20,0) script=/by-xboss.s
+  id=7 tile=(21,0) script=/by-xboss.s
+  id=8 tile=(22,0) script=/by-xboss.s
+  id=9 tile=(23,0) script=/by-xboss.s
+  id=10 tile=(8,38) script=/by-dm.s
+  id=11 tile=(9,38) script=/by-dm.s
+  id=12 tile=(10,38) script=/by-dm.s
+  id=13 tile=(11,38) script=/by-dm.s
+  id=14 tile=(12,38) script=/by-dm.s
+  id=15 tile=(13,38) script=/by-dm.s
+  id=16 tile=(15,38) script=/by-dm.s
+  id=17 tile=(14,38) script=/by-dm.s
+EVE ys-dm/dm_event.eve (4 events)
+  id=0 tile=(8,0) script=/dm-by.s
+  id=1 tile=(9,0) script=/dm-by.s
+  id=2 tile=(10,0) script=/dm-by.s
+  id=3 tile=(11,0) script=/dm-by.s
+EVE ys-dx/dx_event.eve (0 events)
+EVE ys-dx2/dx2_event.eve (0 events)
+EVE ys-xboss/xboss_event.eve (5 events)
+  id=0 tile=(6,24) script=/xboss-by.s
+  id=1 tile=(7,24) script=/xboss-by.s
+  id=2 tile=(8,24) script=/xboss-by.s
+  id=3 tile=(9,24) script=/xboss-by.s
+  id=4 tile=(10,24) script=/xboss-by.s
+OBJ emd-dyrd/dyrd_object.obj (114 objects)
+  type=6 sub=1 pos=(157,215) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(202,321) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(216,426) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(189,528) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(94,610) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(66,884) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(6,791) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(22,1024) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(32,1232) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(116,1126) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(186,1223) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(242,1150) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(288,1036) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(189,994) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(153,926) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(210,839) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(293,770) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(372,699) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(395,499) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(403,413) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(606,378) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(587,296) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(492,268) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(422,304) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(380,241) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(370,173) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(452,211) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(667,272) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(602,579) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(652,703) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(767,760) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(675,829) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(543,902) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(466,1024) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(551,1065) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(639,1006) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(755,1055) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(872,1226) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(749,1188) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(995,1195) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(1030,1090) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(1093,1043) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(1081,951) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(963,832) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(984,756) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(914,611) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(785,661) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(871,466) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(774,379) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(783,260) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(839,144) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(780,19) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(495,64) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(269,5) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(164,80) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(11,82) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(73,72) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(357,34) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(532,31) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(798,86) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(637,257) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(802,286) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(806,361) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(559,185) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(392,181) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(613,421) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(561,555) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(847,670) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(888,559) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(955,743) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1006,860) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(948,660) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1067,1079) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1030,1164) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(938,1233) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(809,1222) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(722,1156) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(639,1038) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(487,921) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(608,859) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(686,767) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(467,430) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(393,626) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(178,866) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(42,980) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(95,214) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(71,1185) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(602,1078) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=2 sub=0 pos=(271,154) id=0 param=30
+  type=2 sub=0 pos=(341,308) id=0 param=30
+  type=2 sub=0 pos=(526,355) id=0 param=30
+  type=2 sub=0 pos=(702,95) id=0 param=30
+  type=2 sub=0 pos=(731,439) id=0 param=30
+  type=2 sub=0 pos=(734,614) id=0 param=30
+  type=2 sub=0 pos=(323,539) id=0 param=30
+  type=2 sub=0 pos=(220,653) id=0 param=30
+  type=2 sub=0 pos=(72,708) id=0 param=30
+  type=2 sub=0 pos=(31,1099) id=0 param=30
+  type=2 sub=0 pos=(195,1096) id=0 param=30
+  type=2 sub=0 pos=(108,1044) id=0 param=26
+  type=2 sub=0 pos=(121,859) id=0 param=26
+  type=2 sub=0 pos=(141,746) id=0 param=26
+  type=2 sub=0 pos=(314,625) id=0 param=26
+  type=2 sub=0 pos=(362,430) id=0 param=26
+  type=2 sub=0 pos=(272,431) id=0 param=26
+  type=2 sub=0 pos=(426,349) id=0 param=26
+  type=2 sub=0 pos=(241,227) id=0 param=26
+  type=2 sub=0 pos=(365,79) id=0 param=26
+  type=2 sub=0 pos=(509,153) id=0 param=26
+  type=2 sub=0 pos=(658,103) id=0 param=26
+  type=2 sub=0 pos=(755,163) id=0 param=26
+  type=2 sub=0 pos=(731,310) id=0 param=26
+  type=2 sub=0 pos=(655,528) id=0 param=26
+  type=2 sub=0 pos=(821,522) id=0 param=26
+OBJ emd-emst/emst_object.obj (65 objects)
+  type=6 sub=0 pos=(132,657) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(82,705) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(97,561) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(257,505) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(297,535) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(320,588) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(305,626) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(312,456) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(348,503) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(17,463) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(68,485) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(160,385) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(15,385) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(238,310) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(326,345) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(94,342) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(263,570) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(377,728) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(430,763) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(511,700) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(483,746) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(575,723) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(709,699) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(284,287) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(196,254) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(54,227) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(403,444) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(393,489) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(559,642) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(741,567) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(696,591) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(695,751) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(22,137) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(154,173) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(398,306) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(344,263) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(447,230) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(451,321) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(428,365) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(646,317) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(736,358) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(718,407) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(455,407) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(631,241) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(714,193) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(787,216) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(737,229) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(326,18) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(400,40) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(432,84) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(131,28) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(69,13) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(118,88) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(174,9) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(10,23) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(284,9) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=2 sub=0 pos=(59,380) id=0 param=29
+  type=2 sub=0 pos=(160,511) id=0 param=29
+  type=2 sub=0 pos=(280,656) id=0 param=29
+  type=2 sub=0 pos=(371,508) id=0 param=29
+  type=2 sub=0 pos=(580,465) id=0 param=29
+  type=2 sub=0 pos=(628,653) id=0 param=29
+  type=2 sub=0 pos=(513,321) id=0 param=29
+  type=2 sub=0 pos=(573,119) id=0 param=29
+  type=2 sub=0 pos=(312,91) id=0 param=29
+OBJ emd-jlcx/jlcx_object.obj (0 objects)
+OBJ emd-lxzl/lxzl_object.obj (78 objects)
+  type=6 sub=0 pos=(25,75) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(138,10) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(108,115) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(133,190) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(115,363) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(224,338) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(130,406) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(250,249) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(389,142) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(259,61) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(254,169) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(446,20) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(531,90) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(570,203) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(515,282) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(495,357) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(544,425) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(345,411) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(322,477) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(499,584) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(324,547) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(324,676) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(510,705) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(502,817) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(294,856) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(340,931) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(423,860) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(322,761) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(156,760) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(101,852) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(127,987) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(29,857) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(96,689) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(248,619) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(95,587) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(5,642) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(8,486) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(172,493) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(7,394) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(12,127) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(105,51) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(158,158) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(125,291) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(257,209) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(276,81) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(101,395) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(19,341) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(157,248) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(21,460) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(121,418) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(139,549) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(19,701) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(121,599) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(137,728) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(253,663) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(301,723) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(354,531) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(310,448) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(315,377) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(347,229) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(422,143) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(507,34) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(579,93) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(523,227) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(537,320) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(515,388) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(553,473) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(537,558) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(490,626) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(500,725) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(535,784) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(482,860) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(368,855) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(335,990) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(253,1075) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(118,884) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(34,931) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=1 pos=(7,769) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+OBJ emd-lyrd/lyrd_object.obj (119 objects)
+  type=6 sub=0 pos=(35,140) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(118,184) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(161,289) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(242,365) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(130,428) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(80,564) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(138,679) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(110,747) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(75,851) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(13,966) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(177,996) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(158,920) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(96,1150) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(236,1099) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(347,966) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(484,915) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(413,834) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(570,749) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(670,708) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(574,620) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(411,644) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(771,824) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(695,868) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(650,936) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(588,971) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(584,1060) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(455,1131) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(903,816) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(998,882) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1023,790) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1018,608) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(901,1020) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(999,1124) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1177,1118) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1236,1026) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1199,917) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1157,842) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1147,714) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1269,805) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1156,622) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1142,466) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1054,425) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(911,545) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(860,677) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(849,457) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(733,552) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(904,407) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(863,302) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(987,260) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(951,337) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1076,366) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(778,217) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(690,260) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(561,209) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(501,144) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(404,151) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(369,228) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(361,338) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(317,435) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(402,476) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(530,516) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(648,434) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(759,374) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(256,247) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(183,10) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(394,59) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(468,0) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(634,49) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(674,120) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(797,66) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(974,70) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1135,140) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1148,252) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1228,371) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1150,378) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=2 sub=0 pos=(482,48) id=0 param=27
+  type=2 sub=0 pos=(708,159) id=0 param=27
+  type=2 sub=0 pos=(602,78) id=0 param=27
+  type=2 sub=0 pos=(639,153) id=0 param=27
+  type=2 sub=0 pos=(872,204) id=0 param=27
+  type=2 sub=0 pos=(980,122) id=0 param=27
+  type=2 sub=0 pos=(1104,227) id=0 param=27
+  type=2 sub=0 pos=(1066,140) id=0 param=27
+  type=2 sub=0 pos=(927,325) id=0 param=27
+  type=2 sub=0 pos=(1103,338) id=0 param=27
+  type=2 sub=0 pos=(974,509) id=0 param=27
+  type=2 sub=0 pos=(1083,511) id=0 param=27
+  type=2 sub=0 pos=(981,708) id=0 param=27
+  type=2 sub=0 pos=(1088,652) id=0 param=27
+  type=2 sub=0 pos=(1221,722) id=0 param=27
+  type=2 sub=0 pos=(1111,852) id=0 param=27
+  type=2 sub=0 pos=(801,712) id=0 param=27
+  type=2 sub=0 pos=(772,582) id=0 param=27
+  type=2 sub=0 pos=(801,427) id=0 param=27
+  type=2 sub=0 pos=(611,492) id=0 param=27
+  type=2 sub=0 pos=(527,553) id=0 param=27
+  type=2 sub=0 pos=(227,615) id=0 param=27
+  type=2 sub=0 pos=(395,513) id=0 param=27
+  type=2 sub=0 pos=(209,472) id=0 param=27
+  type=2 sub=0 pos=(140,498) id=0 param=27
+  type=2 sub=0 pos=(544,816) id=0 param=27
+  type=2 sub=0 pos=(530,961) id=0 param=27
+  type=2 sub=0 pos=(674,763) id=0 param=27
+  type=2 sub=0 pos=(412,1024) id=0 param=27
+  type=2 sub=0 pos=(221,1038) id=0 param=27
+  type=2 sub=0 pos=(327,1042) id=0 param=31
+  type=2 sub=0 pos=(525,1001) id=0 param=31
+  type=2 sub=0 pos=(616,797) id=0 param=31
+  type=2 sub=0 pos=(811,624) id=0 param=31
+  type=2 sub=0 pos=(648,580) id=0 param=31
+  type=2 sub=0 pos=(262,517) id=0 param=31
+  type=2 sub=0 pos=(314,571) id=0 param=31
+  type=2 sub=0 pos=(898,717) id=0 param=31
+  type=2 sub=0 pos=(977,569) id=0 param=31
+  type=2 sub=0 pos=(1058,977) id=0 param=31
+  type=2 sub=0 pos=(968,1015) id=0 param=31
+  type=2 sub=0 pos=(927,159) id=0 param=31
+  type=2 sub=0 pos=(1057,193) id=0 param=31
+  type=2 sub=0 pos=(805,154) id=0 param=31
+OBJ emd-rycx/rycx_object.obj (124 objects)
+  type=6 sub=0 pos=(236,25) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(388,4) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(505,26) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(637,47) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(773,110) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(729,42) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(828,154) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(925,82) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(985,9) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1109,70) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1099,148) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1100,261) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1065,364) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1085,450) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1009,501) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(956,535) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(976,620) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(967,684) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1007,776) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1058,877) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1087,955) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1061,1076) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(1112,1016) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(900,1077) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(733,1078) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(642,1099) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(515,1073) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(444,1090) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(457,1014) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(340,1012) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(353,1091) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(247,1015) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(108,994) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(193,941) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(232,902) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(15,955) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(46,791) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(103,723) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(204,749) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(150,617) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(211,681) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(150,794) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(58,657) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(37,594) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(70,466) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(189,484) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(316,499) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(440,464) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(516,477) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(471,594) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(41,389) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(71,267) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(38,179) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(135,214) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(152,351) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(213,261) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(279,367) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(215,202) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(277,143) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(439,132) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(499,170) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(428,348) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(511,327) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(570,335) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(592,232) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(656,222) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(785,256) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(627,406) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(721,477) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(804,408) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(903,390) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(977,360) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(926,248) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(596,526) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(572,616) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(590,677) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(527,740) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(846,570) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(833,654) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(786,836) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(847,916) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(774,964) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(640,971) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(503,890) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(361,863) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=6 sub=0 pos=(283,785) id=0 param=/npcpic/yj.sprite,/npcpic/yj
+  type=2 sub=0 pos=(291,86) id=0 param=31
+  type=2 sub=0 pos=(556,82) id=0 param=31
+  type=2 sub=0 pos=(853,190) id=0 param=31
+  type=2 sub=0 pos=(499,403) id=0 param=31
+  type=2 sub=0 pos=(1002,107) id=0 param=31
+  type=2 sub=0 pos=(1066,237) id=0 param=31
+  type=2 sub=0 pos=(997,218) id=0 param=31
+  type=2 sub=0 pos=(1021,419) id=0 param=31
+  type=2 sub=0 pos=(918,550) id=0 param=31
+  type=2 sub=0 pos=(905,760) id=0 param=31
+  type=2 sub=0 pos=(916,922) id=0 param=31
+  type=2 sub=0 pos=(1001,956) id=0 param=31
+  type=2 sub=0 pos=(925,1014) id=0 param=31
+  type=2 sub=0 pos=(751,1023) id=0 param=31
+  type=2 sub=0 pos=(513,923) id=0 param=31
+  type=2 sub=0 pos=(132,852) id=0 param=31
+  type=2 sub=0 pos=(291,940) id=0 param=31
+  type=2 sub=0 pos=(92,788) id=0 param=31
+  type=2 sub=0 pos=(104,625) id=0 param=31
+  type=2 sub=0 pos=(146,412) id=0 param=31
+  type=2 sub=0 pos=(331,406) id=0 param=31
+  type=2 sub=0 pos=(356,195) id=0 param=31
+  type=2 sub=0 pos=(373,74) id=0 param=28
+  type=2 sub=0 pos=(547,135) id=0 param=28
+  type=2 sub=0 pos=(693,127) id=0 param=28
+  type=2 sub=0 pos=(980,152) id=0 param=28
+  type=2 sub=0 pos=(1023,388) id=0 param=28
+  type=2 sub=0 pos=(874,444) id=0 param=28
+  type=2 sub=0 pos=(1058,160) id=0 param=28
+  type=2 sub=0 pos=(914,664) id=0 param=28
+  type=2 sub=0 pos=(942,969) id=0 param=28
+  type=2 sub=0 pos=(983,882) id=0 param=28
+  type=2 sub=0 pos=(563,1001) id=0 param=28
+  type=2 sub=0 pos=(296,884) id=0 param=28
+  type=2 sub=0 pos=(82,856) id=0 param=28
+  type=2 sub=0 pos=(92,567) id=0 param=28
+  type=2 sub=0 pos=(354,311) id=0 param=28
+  type=2 sub=0 pos=(95,301) id=0 param=28
+OBJ emd-xszd/xszd_object.obj (19 objects)
+  type=2 sub=0 pos=(579,531) id=0 param=30
+  type=2 sub=0 pos=(651,452) id=0 param=30
+  type=2 sub=0 pos=(538,384) id=0 param=30
+  type=2 sub=0 pos=(652,291) id=0 param=30
+  type=2 sub=0 pos=(624,157) id=0 param=30
+  type=2 sub=0 pos=(499,84) id=0 param=30
+  type=2 sub=0 pos=(699,233) id=0 param=30
+  type=2 sub=0 pos=(311,114) id=0 param=30
+  type=2 sub=0 pos=(331,256) id=0 param=30
+  type=2 sub=0 pos=(194,381) id=0 param=30
+  type=2 sub=0 pos=(265,453) id=0 param=30
+  type=2 sub=0 pos=(359,525) id=0 param=30
+  type=2 sub=0 pos=(57,484) id=0 param=30
+  type=2 sub=0 pos=(115,475) id=0 param=30
+  type=2 sub=0 pos=(52,241) id=0 param=30
+  type=2 sub=0 pos=(103,204) id=0 param=30
+  type=2 sub=0 pos=(73,160) id=0 param=30
+  type=2 sub=0 pos=(271,179) id=0 param=30
+  type=2 sub=0 pos=(707,125) id=0 param=30
+OBJ fb-rylk/rylk_object.obj (0 objects)
+OBJ fb-yhzd/yhzd_object.obj (0 objects)
+OBJ fb-yyys/yyys_object.obj (0 objects)
+OBJ md-dmd/dmd_object.obj (0 objects)
+OBJ md-gdmc/gdmc_object.obj (19 objects)
+  type=2 sub=0 pos=(276,403) id=0 param=9,13
+  type=2 sub=0 pos=(199,343) id=0 param=9,13
+  type=2 sub=0 pos=(211,705) id=0 param=9,13
+  type=2 sub=0 pos=(444,699) id=0 param=9,13
+  type=2 sub=0 pos=(616,743) id=0 param=9,13
+  type=2 sub=0 pos=(501,837) id=0 param=9,13
+  type=2 sub=0 pos=(778,622) id=0 param=9,13
+  type=2 sub=0 pos=(707,530) id=0 param=9,13
+  type=2 sub=0 pos=(708,650) id=0 param=9,13
+  type=2 sub=0 pos=(837,686) id=0 param=9,13
+  type=2 sub=0 pos=(761,437) id=0 param=9,13
+  type=2 sub=0 pos=(617,371) id=0 param=9,13
+  type=2 sub=0 pos=(778,797) id=0 param=9,13
+  type=2 sub=0 pos=(854,829) id=0 param=9,13
+  type=2 sub=0 pos=(377,524) id=0 param=9,13
+  type=2 sub=0 pos=(433,603) id=0 param=9,13
+  type=2 sub=0 pos=(285,751) id=0 param=9,13
+  type=2 sub=0 pos=(816,270) id=0 param=9,13
+  type=2 sub=0 pos=(750,355) id=0 param=9,13
+OBJ md-mxyd/mxyd_object.obj (18 objects)
+  type=2 sub=0 pos=(789,71) id=0 param=9
+  type=2 sub=0 pos=(843,296) id=0 param=9
+  type=2 sub=0 pos=(865,188) id=0 param=9
+  type=2 sub=0 pos=(1051,747) id=0 param=9
+  type=2 sub=0 pos=(745,740) id=0 param=9
+  type=2 sub=0 pos=(739,454) id=0 param=14
+  type=2 sub=0 pos=(1019,464) id=0 param=14
+  type=2 sub=0 pos=(988,728) id=0 param=14
+  type=2 sub=0 pos=(316,71) id=0 param=9
+  type=2 sub=0 pos=(433,164) id=0 param=9
+  type=2 sub=0 pos=(444,95) id=0 param=14
+  type=2 sub=0 pos=(828,584) id=0 param=14
+  type=2 sub=0 pos=(896,475) id=0 param=14
+  type=2 sub=0 pos=(715,538) id=0 param=9
+  type=2 sub=0 pos=(892,688) id=0 param=9
+  type=2 sub=0 pos=(1027,583) id=0 param=9
+  type=2 sub=0 pos=(535,574) id=0 param=14
+  type=2 sub=0 pos=(247,568) id=0 param=14
+OBJ md-nhzt/nhzt_object.obj (0 objects)
+OBJ md-sshl/sshl_object.obj (0 objects)
+OBJ md-tqzl/tqzl_object.obj (19 objects)
+  type=0 sub=0 pos=(49,168) id=0 param=
+  type=0 sub=0 pos=(79,219) id=0 param=
+  type=0 sub=0 pos=(51,263) id=0 param=
+  type=0 sub=0 pos=(174,187) id=0 param=
+  type=0 sub=0 pos=(174,265) id=0 param=
+  type=0 sub=0 pos=(228,225) id=0 param=
+  type=0 sub=0 pos=(259,262) id=0 param=
+  type=0 sub=0 pos=(257,180) id=0 param=
+  type=0 sub=0 pos=(377,176) id=0 param=
+  type=0 sub=0 pos=(437,174) id=0 param=
+  type=0 sub=0 pos=(505,172) id=0 param=
+  type=0 sub=0 pos=(376,265) id=0 param=
+  type=0 sub=0 pos=(441,266) id=0 param=
+  type=0 sub=0 pos=(504,263) id=0 param=
+  type=0 sub=0 pos=(472,195) id=0 param=
+  type=0 sub=0 pos=(473,239) id=0 param=
+  type=0 sub=0 pos=(711,180) id=0 param=
+  type=0 sub=0 pos=(712,229) id=0 param=
+  type=0 sub=0 pos=(714,267) id=0 param=
+OBJ md-wlzt/wlzt_object.obj (0 objects)
+OBJ md-wzcx/wzcx_object.obj (21 objects)
+  type=2 sub=0 pos=(93,272) id=0 param=10,14
+  type=2 sub=0 pos=(283,322) id=0 param=10,14
+  type=2 sub=0 pos=(126,349) id=0 param=10,14
+  type=2 sub=0 pos=(731,286) id=0 param=10,14
+  type=2 sub=0 pos=(934,314) id=0 param=10,14
+  type=2 sub=0 pos=(834,201) id=0 param=10,14
+  type=2 sub=0 pos=(992,203) id=0 param=10,14
+  type=2 sub=0 pos=(590,842) id=0 param=10,14
+  type=2 sub=0 pos=(736,795) id=0 param=10,14
+  type=2 sub=0 pos=(608,688) id=0 param=10,14
+  type=2 sub=0 pos=(649,761) id=0 param=10,14
+  type=2 sub=0 pos=(61,892) id=0 param=10,14
+  type=2 sub=0 pos=(203,894) id=0 param=10,14
+  type=2 sub=0 pos=(149,804) id=0 param=10,14
+  type=2 sub=0 pos=(38,807) id=0 param=10,14
+  type=2 sub=0 pos=(218,374) id=0 param=10,14
+  type=2 sub=0 pos=(852,275) id=0 param=10,14
+  type=2 sub=0 pos=(711,201) id=0 param=10,14
+  type=2 sub=0 pos=(728,674) id=0 param=10,14
+  type=2 sub=0 pos=(344,777) id=0 param=10,14
+  type=2 sub=0 pos=(544,331) id=0 param=10,14
+OBJ wc/wc_object.obj (4 objects)
+  type=6 sub=0 pos=(503,669) id=0 param=/map/shu.sprite,/map/shu.png
+  type=6 sub=0 pos=(630,642) id=0 param=/map/shu.sprite,/map/shu.png
+  type=6 sub=0 pos=(150,695) id=0 param=/map/shu.sprite,/map/shu.png
+  type=6 sub=0 pos=(446,272) id=0 param=/map/shu.sprite,/map/shu.png
+OBJ wcww/wcww_object.obj (19 objects)
+  type=2 sub=0 pos=(409,259) id=0 param=50
+  type=2 sub=0 pos=(460,315) id=0 param=50
+  type=2 sub=0 pos=(486,230) id=0 param=50
+  type=6 sub=0 pos=(18,365) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(18,429) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(11,275) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(47,305) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(18,185) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(12,64) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(11,4) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(206,67) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(289,7) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(456,32) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(515,94) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(535,26) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(489,7) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(548,134) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(501,51) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+  type=6 sub=0 pos=(554,75) id=0 param=/map/yezishu.sprite,/map/yezishu.png
+OBJ xxgys-cazj/cazj_object.obj (0 objects)
+OBJ xxgys-cdzj/cdzj_object.obj (0 objects)
+OBJ xxgys-cszj/cszj_object.obj (46 objects)
+  type=2 sub=0 pos=(110,994) id=0 param=34
+  type=2 sub=0 pos=(258,1111) id=0 param=34
+  type=2 sub=0 pos=(62,1131) id=0 param=34
+  type=2 sub=0 pos=(220,1030) id=0 param=34
+  type=2 sub=0 pos=(542,1099) id=0 param=34
+  type=2 sub=0 pos=(755,1069) id=0 param=34
+  type=2 sub=0 pos=(864,1147) id=0 param=34
+  type=2 sub=0 pos=(861,1021) id=0 param=34
+  type=2 sub=0 pos=(1099,1126) id=0 param=34
+  type=2 sub=0 pos=(1315,1204) id=0 param=34
+  type=2 sub=0 pos=(1491,1172) id=0 param=34
+  type=2 sub=0 pos=(1392,1001) id=0 param=34
+  type=2 sub=0 pos=(1280,919) id=0 param=34
+  type=2 sub=0 pos=(1534,1061) id=0 param=34
+  type=2 sub=0 pos=(1339,634) id=0 param=34
+  type=2 sub=0 pos=(1532,588) id=0 param=34
+  type=2 sub=0 pos=(1337,443) id=0 param=34
+  type=2 sub=0 pos=(1515,405) id=0 param=34
+  type=2 sub=0 pos=(733,637) id=0 param=34
+  type=2 sub=0 pos=(895,668) id=0 param=34
+  type=2 sub=0 pos=(817,572) id=0 param=34
+  type=2 sub=0 pos=(492,628) id=0 param=34
+  type=2 sub=0 pos=(148,689) id=0 param=34
+  type=2 sub=0 pos=(303,590) id=0 param=34
+  type=2 sub=0 pos=(175,487) id=0 param=34
+  type=2 sub=0 pos=(76,401) id=0 param=34
+  type=2 sub=0 pos=(294,410) id=0 param=34
+  type=2 sub=0 pos=(487,399) id=0 param=34
+  type=2 sub=0 pos=(340,106) id=0 param=34
+  type=2 sub=0 pos=(219,70) id=0 param=34
+  type=2 sub=0 pos=(623,125) id=0 param=34
+  type=2 sub=0 pos=(730,101) id=0 param=34
+  type=2 sub=0 pos=(1178,103) id=0 param=34
+  type=2 sub=0 pos=(1433,208) id=0 param=34
+  type=2 sub=0 pos=(481,109) id=0 param=38
+  type=2 sub=0 pos=(477,280) id=0 param=38
+  type=2 sub=0 pos=(224,580) id=0 param=38
+  type=2 sub=0 pos=(85,530) id=0 param=38
+  type=2 sub=0 pos=(925,577) id=0 param=38
+  type=2 sub=0 pos=(1418,405) id=0 param=38
+  type=2 sub=0 pos=(1425,115) id=0 param=38
+  type=2 sub=0 pos=(1126,646) id=0 param=38
+  type=2 sub=0 pos=(798,831) id=0 param=38
+  type=2 sub=0 pos=(791,1168) id=0 param=38
+  type=2 sub=0 pos=(1362,1110) id=0 param=38
+  type=2 sub=0 pos=(1544,948) id=0 param=38
+OBJ xxgys-mysck/mysck_object.obj (0 objects)
+OBJ xxgys-swhl/swhl_object.obj (0 objects)
+OBJ xxgys-xtzm/xtzm_object.obj (27 objects)
+  type=2 sub=0 pos=(240,335) id=0 param=33
+  type=2 sub=0 pos=(556,137) id=0 param=33
+  type=2 sub=0 pos=(1014,142) id=0 param=33
+  type=2 sub=0 pos=(720,253) id=0 param=33
+  type=2 sub=0 pos=(718,457) id=0 param=33
+  type=2 sub=0 pos=(1279,264) id=0 param=33
+  type=2 sub=0 pos=(1234,529) id=0 param=33
+  type=2 sub=0 pos=(1375,682) id=0 param=33
+  type=2 sub=0 pos=(1155,738) id=0 param=33
+  type=2 sub=0 pos=(1446,493) id=0 param=33
+  type=2 sub=0 pos=(1337,937) id=0 param=33
+  type=2 sub=0 pos=(1242,1148) id=0 param=33
+  type=2 sub=0 pos=(379,1234) id=0 param=33
+  type=2 sub=0 pos=(105,1203) id=0 param=33
+  type=2 sub=0 pos=(234,1378) id=0 param=33
+  type=2 sub=0 pos=(156,1327) id=0 param=33
+  type=2 sub=0 pos=(232,1172) id=0 param=33
+  type=2 sub=0 pos=(211,605) id=0 param=33
+  type=2 sub=0 pos=(311,686) id=0 param=33
+  type=2 sub=0 pos=(96,662) id=0 param=33
+  type=2 sub=0 pos=(215,674) id=0 param=37
+  type=2 sub=0 pos=(325,587) id=0 param=37
+  type=2 sub=0 pos=(585,642) id=0 param=37
+  type=2 sub=0 pos=(890,641) id=0 param=37
+  type=2 sub=0 pos=(1225,669) id=0 param=37
+  type=2 sub=0 pos=(1432,563) id=0 param=37
+  type=2 sub=0 pos=(1035,1154) id=0 param=37
+OBJ xxgys-ydzw/ydzw_object.obj (0 objects)
+OBJ yhs-bzzj/bzzj_object.obj (39 objects)
+  type=6 sub=0 pos=(201,1117) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(272,1118) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(402,1179) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(402,1246) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(653,1249) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(653,1180) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(794,1493) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(1051,1495) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(1300,662) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(1111,662) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(932,661) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(735,662) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(657,661) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(304,598) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(178,598) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(341,662) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(864,132) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(585,134) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(235,71) id=0 param=/map/deng.sprite,/map/deng.png
+  type=3 sub=3 pos=(144,1189) id=0 param=4,5
+  type=3 sub=3 pos=(175,1189) id=0 param=4,5
+  type=3 sub=3 pos=(295,1184) id=0 param=4,5
+  type=3 sub=3 pos=(329,1184) id=0 param=4,5
+  type=3 sub=3 pos=(889,1502) id=0 param=4,5
+  type=3 sub=3 pos=(1100,1364) id=0 param=4,5
+  type=3 sub=3 pos=(1252,671) id=0 param=4,5
+  type=3 sub=3 pos=(972,670) id=0 param=4,5
+  type=3 sub=3 pos=(812,671) id=0 param=4,5
+  type=3 sub=3 pos=(568,670) id=0 param=4,5
+  type=3 sub=3 pos=(400,669) id=0 param=4,5
+  type=6 sub=0 pos=(114,837) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(433,836) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(110,662) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(109,749) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(637,265) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(736,264) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(493,139) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(367,139) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(209,661) id=0 param=/map/deng.sprite,/map/deng.png
+OBJ yhs-lhzj/lhzj_object.obj (0 objects)
+OBJ yhs-slzf/slzf_object.obj (8 objects)
+  type=6 sub=0 pos=(479,136) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(139,136) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(513,253) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(502,345) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(93,250) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(93,360) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(229,376) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(378,377) id=0 param=/map/deng.sprite,/map/deng.png
+OBJ yhs-xg/xg_object.obj (20 objects)
+  type=6 sub=0 pos=(25,509) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(523,234) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(607,233) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(304,433) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(414,434) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(548,423) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(114,233) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(264,520) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(187,521) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(70,519) id=0 param=/map/deng.sprite,/map/deng.png
+  type=2 sub=0 pos=(304,266) id=0 param=21
+  type=2 sub=0 pos=(411,265) id=0 param=21
+  type=2 sub=0 pos=(569,212) id=0 param=17
+  type=2 sub=0 pos=(502,257) id=0 param=17
+  type=2 sub=0 pos=(614,257) id=0 param=17
+  type=6 sub=0 pos=(120,508) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(393,220) id=0 param=/map/lz.sprite,/map/lz.png
+  type=2 sub=0 pos=(297,530) id=0 param=17
+  type=2 sub=0 pos=(381,526) id=0 param=17
+  type=2 sub=0 pos=(454,524) id=0 param=17
+OBJ yhs-znzj/znzj_object.obj (38 objects)
+  type=6 sub=0 pos=(1257,652) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(951,1064) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(1059,1062) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(1159,938) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(1089,1495) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(916,1498) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(621,1495) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(872,1486) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(166,1191) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(585,1193) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(304,1190) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(489,509) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(650,92) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(745,92) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(929,140) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(995,152) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(789,153) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(703,105) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(464,103) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(350,106) id=0 param=/map/deng.sprite,/map/deng.png
+  type=3 sub=3 pos=(496,171) id=0 param=12
+  type=3 sub=3 pos=(531,171) id=0 param=12
+  type=3 sub=3 pos=(566,171) id=0 param=12
+  type=3 sub=3 pos=(600,171) id=0 param=12
+  type=3 sub=3 pos=(291,174) id=0 param=12
+  type=3 sub=3 pos=(326,174) id=0 param=12
+  type=6 sub=0 pos=(592,519) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(536,520) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(121,829) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(752,227) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(485,520) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(445,838) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(367,839) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(238,840) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(450,1190) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(975,1484) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(841,926) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(1064,925) id=0 param=/map/lz.sprite,/map/lz.png
+OBJ yhs-zzzf/zzzf_object.obj (19 objects)
+  type=6 sub=0 pos=(408,92) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(505,92) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(761,92) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(153,1036) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(569,1036) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(296,1036) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(329,1308) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(372,1308) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(553,1307) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(168,1307) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(457,91) id=0 param=/map/lz.sprite,/map/lz.png
+  type=2 sub=0 pos=(144,675) id=0 param=17
+  type=2 sub=0 pos=(425,301) id=0 param=17
+  type=2 sub=0 pos=(682,360) id=0 param=17
+  type=2 sub=0 pos=(758,263) id=0 param=17
+  type=2 sub=0 pos=(546,276) id=0 param=21
+  type=2 sub=0 pos=(665,278) id=0 param=21
+  type=2 sub=0 pos=(37,675) id=0 param=17
+  type=2 sub=0 pos=(84,590) id=0 param=21
+OBJ yhs-zzzj/zzzj_object.obj (81 objects)
+  type=6 sub=0 pos=(25,172) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(233,556) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(345,637) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(40,1180) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(201,1180) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(457,1596) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(825,1437) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(1129,1595) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(1722,2188) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(1776,2187) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(970,2155) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(586,2155) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(644,636) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(1031,59) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(665,972) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(245,2172) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(41,2090) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(180,2090) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(985,1596) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(1416,1403) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(1321,2188) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(1513,316) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(1808,316) id=0 param=/map/lz.sprite,/map/lz.png
+  type=6 sub=0 pos=(43,566) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(142,566) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(138,746) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(240,745) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(105,1196) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(285,1192) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(296,1607) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(506,1608) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(720,1447) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(691,1719) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(808,1720) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(703,2167) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(783,2166) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(191,2167) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(187,2253) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(1226,1606) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(1505,1416) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(1569,2200) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(1478,2201) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(1605,328) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(1761,330) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(1603,542) id=0 param=/map/deng.sprite,/map/deng.png
+  type=6 sub=0 pos=(1789,540) id=0 param=/map/deng.sprite,/map/deng.png
+  type=3 sub=3 pos=(44,800) id=0 param=4,5,12
+  type=3 sub=3 pos=(130,801) id=0 param=4,5,12
+  type=3 sub=3 pos=(255,801) id=0 param=4,5,12
+  type=3 sub=3 pos=(60,1313) id=0 param=4,5,12
+  type=3 sub=3 pos=(147,1311) id=0 param=4,5,12
+  type=3 sub=3 pos=(204,1311) id=0 param=4,5,12
+  type=3 sub=3 pos=(288,1310) id=0 param=4,5,12
+  type=3 sub=3 pos=(639,1521) id=0 param=4,5,12
+  type=3 sub=3 pos=(678,1521) id=0 param=4,5,12
+  type=3 sub=3 pos=(866,1522) id=0 param=4,5,12
+  type=3 sub=3 pos=(902,1522) id=0 param=4,5,12
+  type=3 sub=3 pos=(617,1062) id=0 param=4,5,12
+  type=3 sub=3 pos=(747,1062) id=0 param=4,5,12
+  type=3 sub=3 pos=(855,1062) id=0 param=4,5,12
+  type=3 sub=3 pos=(865,1786) id=0 param=4,5,12
+  type=3 sub=3 pos=(624,1788) id=0 param=4,5,12
+  type=3 sub=3 pos=(593,2206) id=0 param=4,5,12
+  type=3 sub=3 pos=(650,2206) id=0 param=4,5,12
+  type=3 sub=3 pos=(866,2206) id=0 param=4,5,12
+  type=3 sub=3 pos=(923,2205) id=0 param=4,5,12
+  type=3 sub=3 pos=(53,2236) id=0 param=4,5,12
+  type=3 sub=3 pos=(123,2235) id=0 param=4,5,12
+  type=3 sub=3 pos=(1419,1795) id=0 param=4,5,12
+  type=3 sub=3 pos=(1605,1796) id=0 param=4,5,12
+  type=3 sub=3 pos=(1603,1646) id=0 param=4,5,12
+  type=3 sub=3 pos=(1584,1440) id=0 param=4,5,12
+  type=3 sub=3 pos=(1642,545) id=0 param=4,5,12
+  type=3 sub=3 pos=(1754,542) id=0 param=4,5,12
+  type=3 sub=3 pos=(1651,333) id=0 param=4,5,12
+  type=3 sub=3 pos=(1726,332) id=0 param=4,5,12
+  type=3 sub=3 pos=(1608,432) id=0 param=4,5,12
+  type=3 sub=3 pos=(1771,433) id=0 param=4,5,12
+  type=3 sub=3 pos=(1666,2252) id=0 param=4,5,12
+  type=3 sub=3 pos=(1425,2256) id=0 param=4,5,12
+  type=3 sub=3 pos=(1290,2258) id=0 param=4,5,12
+OBJ ys-boss/boss_object.obj (0 objects)
+OBJ ys-by/by_object.obj (11 objects)
+  type=2 sub=0 pos=(81,383) id=0 param=2,6
+  type=2 sub=0 pos=(202,414) id=0 param=2,6
+  type=2 sub=0 pos=(194,271) id=0 param=2,6
+  type=2 sub=0 pos=(52,217) id=0 param=2,6
+  type=2 sub=0 pos=(133,104) id=0 param=2,6
+  type=2 sub=0 pos=(318,55) id=0 param=2,6
+  type=2 sub=0 pos=(372,199) id=0 param=2,6
+  type=2 sub=0 pos=(220,112) id=0 param=2,6
+  type=2 sub=0 pos=(419,329) id=0 param=2,6
+  type=2 sub=0 pos=(463,482) id=0 param=2,6
+  type=2 sub=0 pos=(507,47) id=0 param=2,6
+OBJ ys-dm/dm_object.obj (5 objects)
+  type=2 sub=0 pos=(25,101) id=0 param=1,5
+  type=2 sub=0 pos=(153,117) id=0 param=1,5
+  type=2 sub=0 pos=(296,84) id=0 param=1,5
+  type=2 sub=0 pos=(118,83) id=0 param=1,5
+  type=2 sub=0 pos=(199,81) id=0 param=1,5
+OBJ ys-dx/dx_object.obj (19 objects)
+  type=3 sub=2 pos=(251,117) id=0 param=1,3,15
+  type=3 sub=2 pos=(643,112) id=0 param=1,3,15
+  type=3 sub=2 pos=(613,350) id=0 param=1,3,15
+  type=3 sub=2 pos=(762,349) id=0 param=1,3,15
+  type=3 sub=2 pos=(516,674) id=0 param=1,3,15
+  type=3 sub=2 pos=(759,672) id=0 param=1,3,15
+  type=3 sub=2 pos=(621,800) id=0 param=1,3,15
+  type=2 sub=0 pos=(131,153) id=0 param=3,7
+  type=2 sub=0 pos=(246,156) id=0 param=3,7
+  type=2 sub=0 pos=(183,84) id=0 param=3,7
+  type=2 sub=0 pos=(101,115) id=0 param=3,7
+  type=2 sub=0 pos=(649,192) id=0 param=3,7
+  type=2 sub=0 pos=(717,74) id=0 param=3,7
+  type=2 sub=0 pos=(748,247) id=0 param=3,7
+  type=2 sub=0 pos=(681,302) id=0 param=3,7
+  type=2 sub=0 pos=(603,688) id=0 param=3,7
+  type=2 sub=0 pos=(739,770) id=0 param=3,7
+  type=2 sub=0 pos=(686,639) id=0 param=3,7
+  type=2 sub=0 pos=(498,704) id=0 param=3,7
+OBJ ys-dx2/dx2_object.obj (12 objects)
+  type=2 sub=0 pos=(104,105) id=0 param=4,8
+  type=2 sub=0 pos=(158,199) id=0 param=4,8
+  type=2 sub=0 pos=(55,192) id=0 param=4,8
+  type=2 sub=0 pos=(120,293) id=0 param=4,8
+  type=2 sub=0 pos=(48,261) id=0 param=4,8
+  type=2 sub=0 pos=(847,104) id=0 param=4,8
+  type=2 sub=0 pos=(935,240) id=0 param=4,8
+  type=2 sub=0 pos=(847,283) id=0 param=4,8
+  type=2 sub=0 pos=(897,326) id=0 param=4,8
+  type=2 sub=0 pos=(836,179) id=0 param=4,8
+  type=2 sub=0 pos=(497,533) id=0 param=4,8
+  type=2 sub=0 pos=(585,567) id=0 param=4,8
+OBJ ys-xboss/xboss_object.obj (0 objects)

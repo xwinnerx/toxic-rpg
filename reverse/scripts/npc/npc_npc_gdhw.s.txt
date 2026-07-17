@@ -1,0 +1,142 @@
+// /npc/npc_gdhw.s
+// stackSize=0
+
+function touch (frame=3, stmts=136) {
+     0: push 9
+     1: api map_getMissionLabel(9)
+     2: push RC
+     3: push 56
+     4: RB = pop()
+     5: RA = pop()
+     6: if (RA < RB) goto 9
+     7: push 0
+     8: goto 10
+     9: push 1
+    10: RA = pop()
+    11: if (RA == 0) goto 17
+    12: push "左护卫：对不起，阿历克斯队长！如果您没有通行证的话，不可以进入陛下寝宫！"
+    13: push 29
+    14: push 4
+    15: api main_say("左护卫：对不起，阿历克斯队长！如果您没有通行证的话，不可以进入陛下寝宫！", 29, 4)
+    16: goto 134
+    17: push 4
+    18: api map_getMissionLabel(4)
+    19: push RC
+    20: push 0
+    21: RB = pop()
+    22: RA = pop()
+    23: if (RA == RB) goto 26
+    24: push 0
+    25: goto 27
+    26: push 1
+    27: RA = pop()
+    28: if (RA == 0) goto 79
+    29: push "左护卫：阿历克斯！最近恶魔岛出现的事情太多了，但是最棘手的就是一群不死亡魂的出现！我需要一名勇敢的战士去战胜他们！你可以吗？"
+    30: push 29
+    31: push 4
+    32: api main_say("左护卫：阿历克斯！最近恶魔岛出现的事情太多了，但是最棘手的就是一群不死亡魂的出现！我需要一名勇敢的战士去战胜他们！你可以吗？", 29, 4)
+    33: push "接受任务吗？"
+    34: push "是,否"
+    35: api main_toSelectSay("接受任务吗？", "是,否")
+    36: api main_getSelect()
+    37: push RC
+    38: push 0
+    39: RB = pop()
+    40: RA = pop()
+    41: if (RA == RB) goto 44
+    42: push 0
+    43: goto 45
+    44: push 1
+    45: RA = pop()
+    46: if (RA == 0) goto 74
+    47: push 4
+    48: push 0
+    49: api map_setMissionNpc(4, 0)
+    50: push 5
+    51: push 1
+    52: api event_setLabel(5, 1)
+    53: push "左护卫：恶魔岛的溶洞出现一群不死亡魂！我需要你做的事情就是让这种不死亡魂变成死的！就可以了！砍，烧，刺还是用魔法！只要让他们变成死的就可以！明白了吧？！"
+    54: push 29
+    55: push 4
+    56: api main_say("左护卫：恶魔岛的溶洞出现一群不死亡魂！我需要你做的事情就是让这种不死亡魂变成死的！就可以了！砍，烧，刺还是用魔法！只要让他们变成死的就可以！明白了吧？！", 29, 4)
+    57: push 4
+    58: push "不死亡魂"
+    59: push "前往恶魔岛溶洞内击杀不死亡魂"
+    60: api map_addMission(4, "不死亡魂", "前往恶魔岛溶洞内击杀不死亡魂")
+    61: push 4
+    62: push 2
+    63: push "不死亡魂|左护卫|前往恶魔岛溶洞，击杀不死亡魂（#425262728/10）"
+    64: api map_setMissionLabel(4, 2, "不死亡魂|左护卫|前往恶魔岛溶洞，击杀不死亡魂（#425262728/10）")
+    65: push "前往恶魔岛溶洞，击杀十名不死亡魂"
+    66: push 2000
+    67: push 500
+    68: push 0
+    69: api main_toCue("前往恶魔岛溶洞，击杀十名不死亡魂", 2000, 500, 0)
+    70: push 4
+    71: push "slbswh"
+    72: api map_setMissionScript(4, "slbswh")
+    73: goto 78
+    74: push "左护卫：阿历克斯！你也软弱了吗？"
+    75: push 29
+    76: push 4
+    77: api main_say("左护卫：阿历克斯！你也软弱了吗？", 29, 4)
+    78: goto 134
+    79: push 4
+    80: api map_getMissionLabel(4)
+    81: push RC
+    82: push 2
+    83: RB = pop()
+    84: RA = pop()
+    85: if (RA == RB) goto 88
+    86: push 0
+    87: goto 89
+    88: push 1
+    89: RA = pop()
+    90: if (RA == 0) goto 96
+    91: push "左护卫：那群不死亡魂还活着，我需要的是死的！"
+    92: push 29
+    93: push 4
+    94: api main_say("左护卫：那群不死亡魂还活着，我需要的是死的！", 29, 4)
+    95: goto 134
+    96: push 4
+    97: api map_getMissionLabel(4)
+    98: push RC
+    99: push 3
+   100: RB = pop()
+   101: RA = pop()
+   102: if (RA == RB) goto 105
+   103: push 0
+   104: goto 106
+   105: push 1
+   106: RA = pop()
+   107: if (RA == 0) goto 130
+   108: push 4
+   109: push 0
+   110: api map_setMissionNpc(4, 0)
+   111: push 5
+   112: push 2
+   113: api event_setLabel(5, 2)
+   114: push "左护卫：我已经得到线报了，拿着这些东西！这些东西是你应得的！"
+   115: push 29
+   116: push 4
+   117: api main_say("左护卫：我已经得到线报了，拿着这些东西！这些东西是你应得的！", 29, 4)
+   118: push 3000
+   119: api main_addMoney(3000)
+   120: push "获得3000金币"
+   121: push 2000
+   122: push 500
+   123: push 0
+   124: api main_toCue("获得3000金币", 2000, 500, 0)
+   125: push 4
+   126: api map_setOnlyMission(4)
+   127: push 4
+   128: api map_removeMission(4)
+   129: goto 134
+   130: push "左护卫：对不起，阿历克斯队长！如果您没有通行证的话，不可以进入陛下寝宫！"
+   131: push 29
+   132: push 4
+   133: api main_say("左护卫：对不起，阿历克斯队长！如果您没有通行证的话，不可以进入陛下寝宫！", 29, 4)
+   134: api main_return()
+   135: return
+}
+

@@ -1,0 +1,20 @@
+// /map/emd-rycx/rycx-lyrd.s
+// stackSize=0
+
+function main (frame=3, stmts=14) {
+     0: push 1
+     1: api main_toEffect(1)
+     2: api main_clearScript()
+     3: push "/map/emd-lyrd/lyrd.ini"
+     4: api map_loadMap("/map/emd-lyrd/lyrd.ini")
+     5: push 19
+     6: push 67
+     7: push 0
+     8: api map_setPlayerTo(19, 67, 0)
+     9: push 0
+    10: api map_setPlayerDir(0)
+    11: push "/map/emd-lyrd/emd-lyrd.s"
+    12: api temp_loadMapScript("/map/emd-lyrd/emd-lyrd.s")
+    13: return
+}
+

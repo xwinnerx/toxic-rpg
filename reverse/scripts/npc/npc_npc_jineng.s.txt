@@ -1,0 +1,166 @@
+// /npc/npc_jineng.s
+// stackSize=0
+
+function main (frame=3, stmts=160) {
+     0: push 0
+     1: api map_setControl(0)
+     2: push 0
+     3: api map_isEnemyRun(0)
+     4: push "恭喜您获得第一项技能"
+     5: push 2000
+     6: push 500
+     7: push 0
+     8: api main_toCue("恭喜您获得第一项技能", 2000, 500, 0)
+     9: push "按\27，9，*或者#键\0都可以\2释放技能\0，每项\2快捷键\0相对应\2一项技能\0。"
+    10: push 0
+    11: push 1
+    12: RB = pop()
+    13: RA = pop()
+    14: RA = RA - RB
+    15: push RA
+    16: push 4
+    17: api main_say("按\27，9，*或者#键\0都可以\2释放技能\0，每项\2快捷键\0相对应\2一项技能\0。", 0, 1, RA, 4)
+    18: push "\2技能与技能\0之间\2无法切换\0，如果你想使用\2另一项技能\0只能使用\2另外空闲\0的\2快捷键\0！"
+    19: push 0
+    20: push 1
+    21: RB = pop()
+    22: RA = pop()
+    23: RA = RA - RB
+    24: push RA
+    25: push 4
+    26: api main_say("\2技能与技能\0之间\2无法切换\0，如果你想使用\2另一项技能\0只能使用\2另外空闲\0的\2快捷键\0！", 0, 1, RA, 4)
+    27: push "\2获得技能\0的方法只有一项，就是通过所佩戴的\2武器升级\0来获得技能。"
+    28: push 0
+    29: push 1
+    30: RB = pop()
+    31: RA = pop()
+    32: RA = RA - RB
+    33: push RA
+    34: push 4
+    35: api main_say("\2获得技能\0的方法只有一项，就是通过所佩戴的\2武器升级\0来获得技能。", 0, 1, RA, 4)
+    36: push "武器拥有\2熟练度\0，每把武器的熟练度不同。"
+    37: push 0
+    38: push 1
+    39: RB = pop()
+    40: RA = pop()
+    41: RA = RA - RB
+    42: push RA
+    43: push 4
+    44: api main_say("武器拥有\2熟练度\0，每把武器的熟练度不同。", 0, 1, RA, 4)
+    45: push "越\2强大的武器\0，那么它的\2熟练度也将越高\0。并且每把武器拥有\2两项技能\0，\2初级技能\0以及\2终极技能\0。并且技能为\2随机出现\0。"
+    46: push 0
+    47: push 1
+    48: RB = pop()
+    49: RA = pop()
+    50: RA = RA - RB
+    51: push RA
+    52: push 4
+    53: api main_say("越\2强大的武器\0，那么它的\2熟练度也将越高\0。并且每把武器拥有\2两项技能\0，\2初级技能\0以及\2终极技能\0。并且技能为\2随机出现\0。", 0, 1, RA, 4)
+    54: push "下面教您如何使用技能"
+    55: push 0
+    56: push 1
+    57: RB = pop()
+    58: RA = pop()
+    59: RA = RA - RB
+    60: push RA
+    61: push 4
+    62: api main_say("下面教您如何使用技能", 0, 1, RA, 4)
+    63: push "首先，按\2左软键\0打开\2装备栏\0。"
+    64: push 0
+    65: push 1
+    66: RB = pop()
+    67: RA = pop()
+    68: RA = RA - RB
+    69: push RA
+    70: push 4
+    71: api main_say("首先，按\2左软键\0打开\2装备栏\0。", 0, 1, RA, 4)
+    72: api map_toPropMenu()
+    73: push "接着，按数字“2”键把\2选择框\0移到装备栏里。"
+    74: push 0
+    75: push 1
+    76: RB = pop()
+    77: RA = pop()
+    78: RA = RA - RB
+    79: push RA
+    80: push 4
+    81: api main_say("接着，按数字“2”键把\2选择框\0移到装备栏里。", 0, 1, RA, 4)
+    82: push 13
+    83: api map_setMenuKey(13)
+    84: push "然后，先后按数字“6”，“8”键把选择框移到刚才\2获得的技能处\0。"
+    85: push 0
+    86: push 1
+    87: RB = pop()
+    88: RA = pop()
+    89: RA = RA - RB
+    90: push RA
+    91: push 4
+    92: api main_say("然后，先后按数字“6”，“8”键把选择框移到刚才\2获得的技能处\0。", 0, 1, RA, 4)
+    93: push 16
+    94: api map_setMenuKey(16)
+    95: sleep(500 ms)
+    96: push 14
+    97: api map_setMenuKey(14)
+    98: push "这时，按数字“5”键\2选中\0技能，旁边就弹出\2设置快捷键\0的选择栏。"
+    99: push 0
+   100: push 1
+   101: RB = pop()
+   102: RA = pop()
+   103: RA = RA - RB
+   104: push RA
+   105: push 4
+   106: api main_say("这时，按数字“5”键\2选中\0技能，旁边就弹出\2设置快捷键\0的选择栏。", 0, 1, RA, 4)
+   107: push 17
+   108: api map_setMenuKey(17)
+   109: push "按数字“5”键，打开设置快捷键的控制菜单。"
+   110: push 0
+   111: push 1
+   112: RB = pop()
+   113: RA = pop()
+   114: RA = RA - RB
+   115: push RA
+   116: push 4
+   117: api main_say("按数字“5”键，打开设置快捷键的控制菜单。", 0, 1, RA, 4)
+   118: push 17
+   119: api map_setMenuKey(17)
+   120: push "您在可以\2*、#、7或者9\0四个键中选择一个\2释放该技能的快捷键\0。比如说选择“#”键，则需要按数字“8”键把选择框移动到“#”处。"
+   121: push 0
+   122: push 1
+   123: RB = pop()
+   124: RA = pop()
+   125: RA = RA - RB
+   126: push RA
+   127: push 4
+   128: api main_say("您在可以\2*、#、7或者9\0四个键中选择一个\2释放该技能的快捷键\0。比如说选择“#”键，则需要按数字“8”键把选择框移动到“#”处。", 0, 1, RA, 4)
+   129: push 14
+   130: api map_setMenuKey(14)
+   131: push "按数字“5”键，释放此技能的快捷键就设置为“#”键了。"
+   132: push 0
+   133: push 1
+   134: RB = pop()
+   135: RA = pop()
+   136: RA = RA - RB
+   137: push RA
+   138: push 4
+   139: api main_say("按数字“5”键，释放此技能的快捷键就设置为“#”键了。", 0, 1, RA, 4)
+   140: push 17
+   141: api map_setMenuKey(17)
+   142: push "好了，接下来用你的技能\2大显身手\0吧。"
+   143: push 0
+   144: push 1
+   145: RB = pop()
+   146: RA = pop()
+   147: RA = RA - RB
+   148: push RA
+   149: push 4
+   150: api main_say("好了，接下来用你的技能\2大显身手\0吧。", 0, 1, RA, 4)
+   151: push 19
+   152: api map_setMenuKey(19)
+   153: push 19
+   154: api map_setMenuKey(19)
+   155: push 1
+   156: api map_isEnemyRun(1)
+   157: push 1
+   158: api map_setControl(1)
+   159: return
+}
+
