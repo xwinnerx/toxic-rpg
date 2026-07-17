@@ -104,7 +104,7 @@ The port mirrors the original's structure: **the scripts are the control flow; D
 - **`i18n/`** — `prologue_ru.dart` (hand-written), `cutscene_ru.dart` (**GENERATED** — edit `tool/i18n_src/*.json`, then `gen_cutscene_ru.dart`). Keys are normalized to strip the engine's inline `\N` colour codes.
 - **`main.dart`** — renders everything in the **240×320 design space** (letterboxed to integer-ish scale), owns the boot/scene flow and input.
 
-**Timing:** all gameplay/animation runs on a **fixed step** (Flame has none built-in). **Always clamp `dt`** (`dt.clamp(0, 0.1)` + drop the backlog) — an un-clamped boot/font-load spike fast-forwards whole scenes (`PORTING_NOTES` P6). The book/UI clock is the original's 80 ms; `engine/timing.dart` still assumes 40 ms for the game step — unresolved, verify against the oracle.
+**Timing:** all gameplay/animation runs on a **fixed step** (Flame has none built-in). The step is the engine frame: **`kFrameSeconds = 0.080`** in `engine/timing.dart` — the single source of truth (`af.java:43` `public static short a = (short)80`; bytecode `bipush 80; putstatic Field a:S`). Every speed in the game is px/**frame**, so don't introduce a second clock. **Always clamp `dt`** (`dt.clamp(0, 0.1)` + drop the backlog) — an un-clamped boot/font-load spike fast-forwards whole scenes (`PORTING_NOTES` P6/P22).
 
 **Font:** GNU Unifont, **subset** to Latin+Cyrillic+punct (`assets/fonts/unifont-ru.otf`, ~26 KB) — the full 5.3 MB font stalls CanvasKit-web init. Applied via `kFont` / `bookFontFamily`.
 

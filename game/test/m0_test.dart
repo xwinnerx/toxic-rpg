@@ -59,7 +59,7 @@ void main() {
     test('one exact step runs one tick', () {
       var ticks = 0;
       final s = FixedStepper();
-      expect(s.advance(kLogicalTickSeconds, () => ticks++), 1);
+      expect(s.advance(kFrameSeconds, () => ticks++), 1);
       expect(ticks, 1);
     });
 
@@ -69,16 +69,26 @@ void main() {
       final ran = s.advance(10.0, () => ticks++); // 10s would be 250 ticks
       expect(ran, lessThanOrEqualTo(5));
       expect(ticks, ran);
-      expect(s.pending, lessThan(kLogicalTickSeconds)); // backlog dropped
+      expect(s.pending, lessThan(kFrameSeconds)); // backlog dropped
     });
 
     test('accumulates fractional dt across calls', () {
       var ticks = 0;
       final s = FixedStepper();
-      s.advance(0.03, () => ticks++); // <1 step
+      const half = kFrameSeconds / 2;
+      s.advance(half, () => ticks++); // <1 step
       expect(ticks, 0);
-      s.advance(0.03, () => ticks++); // 0.06 total → 1 step
+      s.advance(half, () => ticks++); // a whole frame accumulated → 1 step
       expect(ticks, 1);
+    });
+
+    test('the step IS the engine frame — af.a = 80 ms, not the assumed 40', () {
+      // af.java:43 `public static short a = (short)80;` (bytecode static init:
+      // bipush 80 → putstatic Field a:S). Every speed in the game is px/frame,
+      // so halving the step would run the whole game at double speed.
+      expect(kFrameSeconds, 0.080);
+      expect(kFrameMs, 80);
+      expect(FixedStepper().step, kFrameSeconds);
     });
   });
 

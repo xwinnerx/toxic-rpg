@@ -321,11 +321,33 @@ skeptic against the bytecode (several first-pass claims were refuted).
 
 ---
 
+### P22 — The frame is 80 ms; the port's 40 ms was an assumption, now RESOLVED
+- **Was:** `timing.dart` shipped `kLogicalTickSeconds = 0.040` with the comment
+  *"the exact target frame-ms sits behind obfuscated static init … could NOT be
+  pinned by static analysis. 40 ms (25 fps) is the ASSUMED J2ME-era default"*.
+  Every speed in the game is px/**frame**, so a wrong step runs the whole game
+  at the wrong speed — the book already hard-coded 80 ms to compensate, leaving
+  two clocks in one port.
+- **Why it stayed unpinned:** the sleep in `af.run` reads `(long)a`, and the
+  obvious `static long a` in `af` is only ever `System.currentTimeMillis()` (an
+  input timer) — searching for the long finds nothing. The **cast** is the tell:
+  the frame target is a **short**. Bytecode: `getstatic Field a:S; i2l; lcmp`.
+- **Resolved [S]:** `af.java:43` — `public static short a = (short)80;`, and the
+  class's static init is literally `bipush 80; putstatic Field a:S`. It is
+  re-asserted as 80 at `af.java:384` and `af.java:686`. The loop is
+  `e()` → `repaint()` → `sleep(a - elapsed - 2)`.
+- **The only exception is not a baseline:** `af.a(Graphics,int,int)` (a radial
+  burst effect) drops the frame to **200 ms** while its own counter is in
+  `[150,170]` and restores 80 otherwise — a deliberate slow-motion beat, not
+  device adaptation. Out of scope until that effect is ported; do not
+  generalise it into the clock.
+- **Fix:** one source of truth — `kFrameSeconds = 0.080` / `kFrameMs = 80` in
+  `engine/timing.dart`. `BookScene.frameMs` (misnamed: it is SECONDS) and the
+  dialogue typewriter now alias it, and `main.dart`'s dead `FixedStepper` field
+  is gone. `m0_test` asserts the constant with its citation.
+
 ## Open follow-ups (noted, deferred)
 - **Layer depth:** the map's `s.a(Graphics)` is a **multi-pass** renderer
   (`this.a % 3` selects tile vs sprite passes) — `layer_1` is a foreground layer
   drawn around sprites. The port bakes both layers flat under the player; proper
   foreground layering belongs with the sprite/actor system (M4/M5).
-- **Frame time reconciliation:** the book uses 80 ms (`af.a`); `game/lib/engine/
-  timing.dart` still assumes 40 ms for the game step — verify both against the
-  J2ME oracle.

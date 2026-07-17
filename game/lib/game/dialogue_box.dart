@@ -41,7 +41,6 @@ class DialogueRenderer {
   static const double fontSize = 11;
   static const double lineH = fontSize + 2; // b.b = af.a + 2
   static const int visibleLines = 3; // b.g — the style arg passed by af (g = 3)
-  static const double frameSec = 0.08; // af.a — the engine's 80 ms frame
 
   // ---- text state, ported from `b` (which owns layout AND drawing) ----
   //

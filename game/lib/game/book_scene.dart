@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 
+import '../engine/timing.dart';
 import '../formats/sprite.dart';
 import 'mosaic_transition.dart';
 import 'sprite_renderer.dart';
@@ -72,8 +73,10 @@ class BookScene {
   static const double lineH = 14;
   static const double fadeBand = 30;
 
-  // --- native pacing (frame clock af.a = 80 ms) ---
-  static const double frameMs = 0.08;
+  // --- native pacing (the engine frame, af.a = 80 ms) ---
+  /// Seconds per engine frame. Named `frameMs` historically but measured in
+  /// SECONDS — kept as an alias so callers keep working; prefer [kFrameSeconds].
+  static const double frameMs = kFrameSeconds;
   static const double scrollPerFrame = 2; // af.b: this.j -= 2
   static const int loadingFrames = 12; // f.b: B ~1..12 → 100%
 

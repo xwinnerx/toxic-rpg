@@ -1,25 +1,38 @@
 /// Fixed logical timestep (foundation contract #3).
 ///
-/// The original ran a fixed frame-time sleep loop (`af.run`): update → repaint →
-/// `sleep(target - elapsed)`. ALL entity/camera speeds are px/FRAME and script
-/// `sleep` is real wall-clock ms, so the remaster must advance game logic on a
-/// fixed step to reproduce speed 1:1.
+/// The original runs a fixed frame-time sleep loop (`af.run`):
+/// `e()` (update) → `repaint()` → `sleep(target - elapsed - 2)`. ALL entity,
+/// camera and effect speeds are px/FRAME and script `sleep` is real wall-clock
+/// ms, so the remaster must advance game logic on this exact step to reproduce
+/// speed 1:1.
 ///
-/// ⚠ The exact target frame-ms sits behind obfuscated static init in `af.java`
-/// (`static long a`) and could NOT be pinned by static analysis. 40 ms (25 fps)
-/// is the assumed J2ME-era default and is consistent with `setCameraSpeed=30`
-/// px/frame (~750 px/s). VERIFY against the J2ME oracle before final tuning.
-const double kLogicalTickSeconds = 0.040; // ASSUMED 25 fps — verify vs oracle
+/// **The frame target is 80 ms**, settled at bytecode level (this was an open
+/// question — the port previously ASSUMED 40 ms, which was never in the source):
+///   * `af.java:43` — `public static short a = (short)80;`
+///   * `af.class` static init — `bipush 80; putstatic Field a:S`
+///   * `af.run` compares against it via `getstatic Field a:S; i2l` — the field
+///     is a **short**, which is why searching for the `long` near the sleep
+///     (`a:J`, only ever `currentTimeMillis()`) found nothing.
+///   * it is re-asserted as 80 at `af.java:384` and `af.java:686`.
+///
+/// The one exception is not a baseline: `af.a(Graphics,int,int)` — a radial
+/// burst effect — drops the frame to **200 ms** while its own counter is in
+/// [150,170] and restores 80 otherwise. That is a deliberate slow-motion beat,
+/// not device adaptation; it is out of scope until that effect is ported.
+const double kFrameSeconds = 0.080; // af.a — the engine frame (12.5 fps)
+
+/// Milliseconds per engine frame, for the APIs that want ms (`AnimPlayer.step`).
+const double kFrameMs = kFrameSeconds * 1000;
 
 /// Accumulator that turns a variable render `dt` into whole fixed ticks
 /// (Flame has no built-in fixed step). Clamps `dt` and caps steps/frame to
-/// avoid the "spiral of death" after a GC/background pause.
+/// avoid the "spiral of death" after a GC/background pause (PORTING_NOTES P6).
 class FixedStepper {
   final double step;
   final int maxStepsPerFrame;
   double _acc = 0;
 
-  FixedStepper({this.step = kLogicalTickSeconds, this.maxStepsPerFrame = 5});
+  FixedStepper({this.step = kFrameSeconds, this.maxStepsPerFrame = 5});
 
   double get pending => _acc;
 

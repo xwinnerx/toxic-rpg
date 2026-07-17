@@ -65,7 +65,6 @@ const _headings = {2: 'Об игре', 1: 'Управление'};
 class MenuGame extends FlameGame with KeyboardEvents {
   final ScriptEngine engine = ScriptEngine();
   final GameWorld gameWorld = GameWorld();
-  final FixedStepper stepper = FixedStepper();
 
   MenuModel? menu;
   GameState? started;
@@ -228,7 +227,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
   /// Same clamp/backlog rule as the typewriter (P6).
   void _stepRoutes(double dt) {
     _routeAcc += dt.clamp(0.0, 0.1);
-    const frame = DialogueRenderer.frameSec;
+    const frame = kFrameSeconds;
     if (_routeAcc > frame * 4) _routeAcc = frame;
     while (_routeAcc >= frame) {
       _routeAcc -= frame;
@@ -265,7 +264,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
     _dlg!.sync(d);
     if (d.cue) return;
     _typeAcc += dt.clamp(0.0, 0.1);
-    const frame = DialogueRenderer.frameSec;
+    const frame = kFrameSeconds;
     if (_typeAcc > frame * 4) _typeAcc = frame; // drop a backlog spike
     while (_typeAcc >= frame) {
       _typeAcc -= frame;
