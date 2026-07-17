@@ -9,10 +9,13 @@ import 'package:toxic_rpg/formats/bobj.dart';
 import 'package:toxic_rpg/formats/bset.dart';
 import 'package:toxic_rpg/formats/sprite.dart';
 import 'package:toxic_rpg/game/book_scene.dart';
+import 'package:toxic_rpg/game/cutscene.dart';
 import 'package:toxic_rpg/game/dialogue_box.dart';
 import 'package:toxic_rpg/game/sprite_renderer.dart';
 import 'package:toxic_rpg/game/world.dart';
 import 'package:toxic_rpg/i18n/prologue_ru.dart';
+import 'package:toxic_rpg/script/s_module.dart';
+import 'package:toxic_rpg/script/vm.dart';
 
 // Renders BookScene frames to PNGs offline (headless), independent of the flaky
 // browser preview. Inspect the PNGs in the scratchpad dir. NOT a pass/fail test —
@@ -125,6 +128,23 @@ void main() {
         sel: 0);
     await dumpDlg('golden_dialogue_cue',
         const Dialogue('Издалека донёсся торопливый топот шагов', cue: true));
+
+    // End-to-end: run the real wcww.s cutscene to its first line → the box shows
+    // the actual translated soldier line.
+    final engine = ScriptEngine();
+    final world = GameWorld();
+    registerGameHandlers(engine, world);
+    registerCutsceneHandlers(engine, world);
+    final wcww = SModule.parse(
+        '/map/wcww/wcww.s',
+        File('$_root/reverse/converted/scripts/map/wcww/wcww.s')
+            .readAsBytesSync());
+    engine.addModule(wcww);
+    engine.spawn(wcww, 'main');
+    engine.tick(0); // run to the first blocking dialogue
+    if (world.dialogue != null) {
+      await dumpDlg('golden_cutscene_live', world.dialogue!);
+    }
 
     // ignore: avoid_print
     print('goldens written to $_outDir');
