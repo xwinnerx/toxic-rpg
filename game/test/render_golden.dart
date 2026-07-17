@@ -148,16 +148,24 @@ void main() {
       k6.draw(c, 12, 247, 72, 21); // the speaker plate geometry
     });
 
-    // Same say line but WITHOUT the next-arrow sprite → isolates the arrow.
+    // Proper one-variable-at-a-time isolation of the stray panel.
+    const shortSay = Dialogue('Солдат: Капитан Алекс, идёмте.', speakerId: 6);
+    const longSay = Dialogue(
+        'Солдат: Капитан Алекс, давайте передохнём здесь! Даже самые наглые из '
+        'этих тварей не осмелятся сюда сунуться. Скорее проверьте, на месте ли '
+        'Кровавая луна…',
+        speakerId: 6);
     final dlgNoArrow = DialogueRenderer(k6, font: 'Unifont');
-    await _dump('golden_dialogue_noarrow', (c) {
-      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
-          ui.Paint()..color = const ui.Color(0xFF3B5A2E));
-      dlgNoArrow.render(
-          c,
-          const Dialogue('Солдат: Капитан Алекс, давайте передохнём здесь!',
-              speakerId: 6));
-    });
+    Future<void> iso(String name, DialogueRenderer r, Dialogue d) =>
+        _dump(name, (c) {
+          c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+              ui.Paint()..color = const ui.Color(0xFF3B5A2E));
+          r.render(c, d);
+        });
+    // A: LONG text, no arrow  → artifact ⇒ blamed on the text
+    await iso('golden_iso_a_long_noarrow', dlgNoArrow, longSay);
+    // B: SHORT text, WITH arrow → artifact ⇒ blamed on the arrow
+    await iso('golden_iso_b_short_arrow', dlg, shortSay);
 
     // End-to-end: run the real wcww.s cutscene to its first line → the box shows
     // the actual translated soldier line.
