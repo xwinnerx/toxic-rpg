@@ -17,6 +17,8 @@ import 'game/cutscene.dart';
 import 'game/dialogue_box.dart';
 import 'game/enemy.dart';
 import 'game/enemy_handlers.dart';
+import 'game/combat.dart';
+import 'game/actor.dart';
 import 'formats/db.dart';
 import 'i18n/prologue_ru.dart';
 import 'game/sprite_renderer.dart';
@@ -103,6 +105,13 @@ class MenuGame extends FlameGame with KeyboardEvents {
   final Map<int, AnimPlayer> _npcAnim = {};
   final Map<int, AnimPlayer> _enemyAnim = {}; // keyed by enemy handle
 
+  // The player's /effect.sprite overlay — its current frame IS the attack
+  // hitbox (f.B). Lockstep with the body anim (both 37 anims).
+  SpriteSheet? _effectSheet;
+  ui.Image? _effectPng;
+  AnimPlayer? _effectAnim;
+  bool _attacking = false; // a swing is in flight (FIRE)
+
   void _ensureNpcArt(String sprite, String png) {
     if (sprite.isEmpty ||
         _npcArt.containsKey(sprite) ||
@@ -143,7 +152,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
       // Dev fast-path: ?scene=map / ?scene=book boot straight into that scene so a
       // single fresh-load screenshot can capture the live render.
       final scene = Uri.base.queryParameters['scene'];
-      if (scene == 'map' || scene == 'book') {
+      if (scene == 'map' || scene == 'book' || scene == 'fight') {
         started = GameState.newGame();
         final start = await _loadScript('/gamess/start.s', 'start.s');
         engine.addModule(start);
@@ -161,6 +170,18 @@ class MenuGame extends FlameGame with KeyboardEvents {
           await _enterMap();
           inGame = true;
         }
+        // Dev: ?scene=fight spawns a live goblin next to the player and hands
+        // control over, so First Blood combat can be exercised without the
+        // event-flag gate. Not a shipping path.
+        if (scene == 'fight') {
+          gameWorld.control = true;
+          gameWorld.enemiesRun = true;
+          final t = gameWorld.enemyDb?.type(1);
+          if (t != null) {
+            gameWorld.enemies.add(Enemy(t, 1, gameWorld.player.tileX + 1,
+                gameWorld.player.tileY, dir: Dir.left));
+          }
+        }
       }
     } catch (e, st) {
       status = 'Ошибка загрузки: $e';
@@ -174,9 +195,56 @@ class MenuGame extends FlameGame with KeyboardEvents {
       final d = await rootBundle.load('assets/gamedb/enemy.db');
       gameWorld.enemyDb = EnemyDb(DbTable.parse(
           d.buffer.asUint8List(d.offsetInBytes, d.lengthInBytes)));
+      // Player base stats from actor.db row "1" (attack 5, defence 0 — O1).
+      final ad = await rootBundle.load('assets/gamedb/actor.db');
+      final actor = DbTable.parse(
+          ad.buffer.asUint8List(ad.offsetInBytes, ad.lengthInBytes));
+      final row = actor.lookupId(1);
+      gameWorld.playerCombat = Combatant(
+        attack: row == null ? 5 : actor.intAt(row, 3),
+        defence: 0,
+        hitRate: 100,
+        hp: 45,
+      );
+      // The /effect.sprite overlay is the player's hit volume.
+      final ed = await rootBundle.load('assets/effect.sprite');
+      _effectSheet = SpriteSheet.parse(
+          ed.buffer.asUint8List(ed.offsetInBytes, ed.lengthInBytes));
+      _effectPng = await _loadImage('assets/effect.png');
+      _effectAnim = AnimPlayer(_effectSheet!);
     } catch (e) {
       // ignore: avoid_print
       print('enemy.db load failed: $e'); // addEnemy stays a no-op
+    }
+  }
+
+  /// The player attack anim base per facing (aj.j, d==0): D 8, L 11, U 14, R 17.
+  /// Both the body and the effect overlay play this — the effect's current
+  /// frame carries the hitbox.
+  static int _attackAnimBase(int dir) {
+    switch (dir) {
+      case Dir.up:
+        return 14;
+      case Dir.left:
+        return 11;
+      case Dir.right:
+        return 17;
+      default:
+        return 8; // down
+    }
+  }
+
+  /// FIRE — start a swing if in control and not already mid-swing. The keypress
+  /// deals no damage (f.g); all damage is resolved in the per-frame hit scan.
+  void _fire() {
+    if (!inGame || gameWorld.dialogue != null || !gameWorld.control) return;
+    if (_attacking || _effectAnim == null || _effectSheet == null) return;
+    final base = _attackAnimBase(gameWorld.player.dir)
+        .clamp(0, _effectSheet!.anims.length - 1);
+    _attacking = true;
+    _effectAnim!.setAnim(base);
+    if (_heroSheet != null) {
+      _heroAnim?.setAnim(base.clamp(0, _heroSheet!.anims.length - 1));
     }
   }
 
@@ -267,10 +335,15 @@ class MenuGame extends FlameGame with KeyboardEvents {
       gameWorld.stepRoutes();
       gameWorld.stepFrame();
       _annAnim?.step(frame * 1000); // the fire/'0' teach hint animates
+      _stepAttack(frame); // FIRE swing: scan hits, end on anim done
       final ha = _heroAnim, hs = _heroSheet;
       if (ha != null && hs != null) {
-        final want = gameWorld.player.animIndex.clamp(0, hs.anims.length - 1);
-        if (ha.animIndex != want) ha.setAnim(want);
+        // While swinging, the body plays the attack anim (set by _fire); don't
+        // let the walk/stand anim overwrite it.
+        if (!_attacking) {
+          final want = gameWorld.player.animIndex.clamp(0, hs.anims.length - 1);
+          if (ha.animIndex != want) ha.setAnim(want);
+        }
         ha.step(frame * 1000);
       }
       for (final n in gameWorld.npcs) {
@@ -303,6 +376,24 @@ class MenuGame extends FlameGame with KeyboardEvents {
           ..bodyAnimDone = ap.isLastFrame;
       }
     }
+  }
+
+  /// One frame of an in-flight swing: step the effect anim, scan for hits
+  /// against every enemy, and end the swing when the anim completes.
+  void _stepAttack(double frame) {
+    if (!_attacking) return;
+    final effect = _effectSheet, anim = _effectAnim;
+    final combat = gameWorld.playerCombat;
+    if (effect == null || anim == null || combat == null) {
+      _attacking = false;
+      return;
+    }
+    anim.step(frame * 1000);
+    if (gameWorld.enemies.isNotEmpty) {
+      scanPlayerHits(effect, anim.spriteFrame, gameWorld.player.px,
+          gameWorld.player.py, combat, gameWorld.enemies, gameWorld.combatRng);
+    }
+    if (anim.isLastFrame) _attacking = false;
   }
 
   /// `b.a(Graphics)` types one character per engine frame (80 ms, af.a). Clamp
@@ -542,6 +633,8 @@ class MenuGame extends FlameGame with KeyboardEvents {
         gameWorld.movePlayer(-1, 0);
       } else if (k == LogicalKeyboardKey.arrowRight) {
         gameWorld.movePlayer(1, 0);
+      } else if (k == LogicalKeyboardKey.enter || k == LogicalKeyboardKey.space) {
+        _fire(); // FIRE — swing
       }
       return KeyEventResult.handled;
     }
@@ -688,6 +781,13 @@ class MenuGame extends FlameGame with KeyboardEvents {
     ents.sort((a, b) => a.$1.compareTo(b.$1));
     for (final e in ents) {
       e.$2();
+    }
+
+    // The swing's /effect.sprite overlay, drawn over the player at its anchor.
+    if (_attacking && _effectSheet != null && _effectPng != null) {
+      renderSpriteFrame(canvas, _effectSheet!, _effectPng!,
+          _effectAnim!.spriteFrame, gameWorld.player.px - cx,
+          gameWorld.player.py - cy, _gamePaint);
     }
 
     _drawTeachHint(canvas, gameWorld.player.px - cx, gameWorld.player.py - cy);

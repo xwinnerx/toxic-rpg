@@ -5,6 +5,7 @@ import '../script/vm.dart';
 import '../state/flags.dart';
 import 'actor.dart';
 import 'camera_fx.dart';
+import 'combat.dart';
 import 'effects.dart';
 import 'enemy.dart';
 import 'enemy_ai.dart';
@@ -82,6 +83,12 @@ class GameWorld {
   bool enemiesVisible = true; // f.j — map_showEnemy/hideEnemy (GLOBAL)
   bool enemiesRun = true; // f.r — map_isEnemyRun (GLOBAL AI gate)
   bool isBackTown = false; // f.n — gates map_addEnemy entirely
+
+  /// The player's combat stats (`f.p()` builds the player as an `aj`). Base
+  /// from actor.db (attack 5, defence 0); **O1** — unequipped this deals 1/hit
+  /// into an 80 HP goblin. The Sergeant Major's `map_wearEquip` before the
+  /// fight is what fixes it (deferred to M5 step 13). Set by the controller.
+  Combatant? playerCombat;
 
   int lastEnemyIndexByType(int typeId) {
     for (var i = enemies.length - 1; i >= 0; i--) {

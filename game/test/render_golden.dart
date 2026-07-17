@@ -282,6 +282,25 @@ void main() {
       }
     });
 
+    // M5 combat: the hero mid-swing (actor1 attack-right anim 17 + the
+    // effect.sprite overlay whose frame IS the hitbox) beside a goblin — what a
+    // live First Blood frame looks like.
+    final effect = SpriteSheet.parse(
+        File('$_root/heroes-of-warcraft-dota/effect.sprite').readAsBytesSync());
+    final effectPng = await _decode('$_root/heroes-of-warcraft-dota/effect.png');
+    await _dump('golden_combat', (c) {
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+          ui.Paint()..color = const ui.Color(0xFF3B5A2E));
+      final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+      renderSpriteFrame(
+          c, dj, djPng, AnimPlayer(dj, anim: 0).spriteFrame, 150, 175, p);
+      final base = 17; // attack-right
+      renderSpriteFrame(c, hero, heroPng,
+          AnimPlayer(hero, anim: base).spriteFrame, 110, 175, p);
+      renderSpriteFrame(c, effect, effectPng,
+          AnimPlayer(effect, anim: base).spriteFrame, 110, 175, p);
+    });
+
     // End-to-end: run the real wcww.s cutscene to its first line → the box shows
     // the actual translated soldier line.
     final engine = ScriptEngine();
