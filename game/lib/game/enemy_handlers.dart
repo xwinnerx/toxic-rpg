@@ -52,4 +52,12 @@ void registerEnemyHandlers(ScriptEngine e, GameWorld w) {
 
   // map_setIsBackTown(bool) — gates addEnemy entirely (f.java's `n`).
   e.on('map_setIsBackTown', (c, a) => w.isBackTown = a[0].i != 0);
+
+  // map_getNowEnemyNum() — the real GETTER (i2.g(b.size())): RC = live count.
+  e.on('map_getNowEnemyNum', (c, a) => c.reg(2).setInt(w.enemies.length));
+
+  // map_getEnemyNum(n) — NOT a getter: it BLOCKS until enemies.length <= n and
+  // resumes RC = 1. `1290: api map_getEnemyNum(loc[5])` gates the sword's
+  // reward line; a stub that returned RC=0 without blocking would skip it.
+  e.on('map_getEnemyNum', (c, a) => w.armEnemyNumWait(a[0].i, c));
 }

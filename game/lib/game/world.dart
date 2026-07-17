@@ -90,6 +90,38 @@ class GameWorld {
   /// fight is what fixes it (deferred to M5 step 13). Set by the controller.
   Combatant? playerCombat;
 
+  // ---- map_getEnemyNum (the "wait until ≤ N enemies remain" gate) ----
+  // f.java: getEnemyNum arms a SINGLE process-wide slot (h = ctx, t = target)
+  // and suspends; `f.x()` resumes it when `enemies.length <= t`. The sentinel
+  // t = -1 guards it (the handler clamps negatives to 0, so a script can never
+  // arm -1). It ALWAYS resumes RC = 1 (h.b(true), a hardcoded 1) — there is no
+  // h.b(false) anywhere, so the `if (RA == 0) goto` after every call site is
+  // dead code. **Leaving RC stale here silently skips the sword's reward line.**
+  ScriptContext? _enemyNumCtx;
+  int _enemyNumTarget = -1;
+
+  bool get waitingOnEnemyNum => _enemyNumTarget != -1;
+
+  /// `map_getEnemyNum(n)` — arm the wait and suspend. Resumes for real from
+  /// [pollEnemyNumWait]; the ≥1-frame minimum is inherent (the check only runs
+  /// in the per-frame tick, never at dispatch).
+  void armEnemyNumWait(int target, ScriptContext c) {
+    _enemyNumTarget = target < 0 ? 0 : target;
+    _enemyNumCtx = c;
+    c.suspend();
+  }
+
+  /// `f.x()` — resume the armed wait once few enough enemies remain, with RC=1.
+  void pollEnemyNumWait() {
+    if (_enemyNumTarget != -1 && enemies.length <= _enemyNumTarget) {
+      final c = _enemyNumCtx;
+      _enemyNumCtx = null;
+      _enemyNumTarget = -1;
+      c?.reg(2).setInt(1); // h.b(true) — RC = 1, always
+      c?.resume(); // h.a(true)
+    }
+  }
+
   int lastEnemyIndexByType(int typeId) {
     for (var i = enemies.length - 1; i >= 0; i--) {
       if (enemies[i].type.id == typeId) return i;
@@ -249,6 +281,7 @@ class GameWorld {
   /// and corpse reaping. The player→enemy hit scan is driven by the render
   /// layer (it needs the live effect/body frames); this handles everything else.
   void stepCombat() {
+    pollEnemyNumWait(); // f.x(): resume a script waiting on the enemy count
     if (enemies.isEmpty) return;
     final target = AiTarget(player.x, player.y);
     for (final e in enemies) {

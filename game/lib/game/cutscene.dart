@@ -39,9 +39,8 @@ void registerCutsceneHandlers(ScriptEngine e, GameWorld w) {
 
   e.on('map_showMapName', (c, a) => w.mapName = a[0].s);
 
-  // Return-valued stubs (no enemies/missions yet → 0).
-  e.on('map_getNowEnemyNum', (c, a) => c.reg(2).setInt(0));
-  e.on('map_getEnemyNum', (c, a) => c.reg(2).setInt(0));
+  // Return-valued stub (missions not ported yet → 0). getNowEnemyNum /
+  // getEnemyNum are LIVE in registerEnemyHandlers (M5 step 11).
   e.on('map_getMissionLabel', (c, a) => c.reg(2).setInt(0));
 
   // Everything else in the cutscene vocabulary: consume args, no-op for now.
