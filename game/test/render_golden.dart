@@ -364,6 +364,33 @@ void main() {
       renderSpriteFrame(c, npc, npcPng, sBody.spriteFrame, 110, 220, p);
     });
 
+    // M6-B: the hero's sword overlay (f.p(): aj.a(sword)) — sword.sprite pairs
+    // 1:1 with actor1 (138 frames each), drawn at the same anchor so it sits in
+    // his hand for every pose. Top row Alex + sword2_0; bottom the Erix skin +
+    // sword0_1. Four facings (stand): D0 L1 U2 R3.
+    final sword = SpriteSheet.parse(
+        File('$_root/heroes-of-warcraft-dota/sword.sprite').readAsBytesSync());
+    final sword2 = await _decode('$_root/heroes-of-warcraft-dota/sword2_0.png');
+    final sword01 = await _decode('$_root/heroes-of-warcraft-dota/sword0_1.png');
+    final becomeSkin = await _decode('assets/actor1_p0.png');
+    await _dump('golden_hero_sword', (c) {
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+          ui.Paint()..color = const ui.Color(0xFF3B5A2E));
+      final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+      const stand = [2, 0, 1, 3]; // Actor._standByDir, indexed by Dir U D L R
+      for (var d = 0; d < 4; d++) {
+        final anim = stand[d];
+        final bf = AnimPlayer(hero, anim: anim).spriteFrame;
+        final sf = AnimPlayer(sword, anim: anim).spriteFrame;
+        // Alex + normal sword.
+        renderSpriteFrame(c, hero, heroPng, bf, 40.0 + d * 52, 120, p);
+        renderSpriteFrame(c, sword, sword2, sf, 40.0 + d * 52, 120, p);
+        // Erix skin + become sword.
+        renderSpriteFrame(c, hero, becomeSkin, bf, 40.0 + d * 52, 220, p);
+        renderSpriteFrame(c, sword, sword01, sf, 40.0 + d * 52, 220, p);
+      }
+    });
+
     // M6-B: the transformation. Alex (actor1) beside the pre-baked Erix become
     // skin (actor1_p0), same sprite geometry — what map_beginBecome swaps to.
     final becomePng =

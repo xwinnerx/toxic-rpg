@@ -88,6 +88,10 @@ class MenuGame extends FlameGame with KeyboardEvents {
   SpriteSheet? _heroSheet;
   ui.Image? _heroPng;
   ui.Image? _heroBecomePng; // actor1_p0 — the Erix become skin
+  SpriteSheet? _swordSheet; // the hero's sword overlay (f.p(): aj.a(sword))
+  ui.Image? _swordPng; // sword2_0 — normal
+  ui.Image? _swordBecomePng; // sword0_1 — become
+  AnimPlayer? _heroSwordAnim;
   AnimPlayer? _heroAnim;
 
   // The tutorial hint (f.java `e(int,int)`): image id 46 = "key" (/key.png,
@@ -289,6 +293,16 @@ class MenuGame extends FlameGame with KeyboardEvents {
       // sprite geometry, swapped in when map_beginBecome completes.
       _heroBecomePng = await _loadImage('assets/actor1_p0.png');
       _heroAnim = AnimPlayer(_heroSheet!);
+
+      // The hero's sword (f.p(): aj.a(j.a("/sword.sprite","sword2_0"))) — a
+      // lockstep overlay drawn in his hand for every pose (paired 1:1 with
+      // actor1's 138 frames). become swaps its palette to sword0_1.
+      final swd = await rootBundle.load('assets/sword.sprite');
+      _swordSheet = SpriteSheet.parse(
+          swd.buffer.asUint8List(swd.offsetInBytes, swd.lengthInBytes));
+      _swordPng = await _loadImage('assets/sword2_0.png');
+      _swordBecomePng = await _loadImage('assets/sword0_1.png');
+      _heroSwordAnim = AnimPlayer(_swordSheet!);
 
       _keyPng = await _loadImage('assets/key.png');
       final ad = await rootBundle.load('assets/ann.sprite');
@@ -911,6 +925,17 @@ class MenuGame extends FlameGame with KeyboardEvents {
     if (sheet != null && png != null && anim != null) {
       renderSpriteFrame(
           canvas, sheet, png, anim.spriteFrame, x, y, _gamePaint);
+      // The sword, in lockstep with the body pose (same frame index, since
+      // sword.sprite pairs 1:1 with actor1's frames); sword0_1 while transformed.
+      final sword = _swordSheet, sa = _heroSwordAnim;
+      final spng = (gameWorld.becomeShowForm && _swordBecomePng != null)
+          ? _swordBecomePng
+          : _swordPng;
+      if (sword != null && sa != null && spng != null) {
+        if (sa.animIndex != anim.animIndex) sa.setAnim(anim.animIndex);
+        sa.setFrame(anim.frame);
+        renderSpriteFrame(canvas, sword, spng, sa.spriteFrame, x, y, _gamePaint);
+      }
       return;
     }
     final fill = Paint()..color = const Color(0xFFEBB24A);
