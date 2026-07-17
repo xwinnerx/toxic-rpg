@@ -1,11 +1,13 @@
 import '../engine/camera.dart';
 import '../engine/input.dart';
+import '../engine/rng.dart';
 import '../script/vm.dart';
 import '../state/flags.dart';
 import 'actor.dart';
 import 'camera_fx.dart';
 import 'effects.dart';
 import 'enemy.dart';
+import 'enemy_ai.dart';
 import 'tile_map.dart';
 
 /// The player actor. Pixel-positioned like every other actor (`f.java` drives
@@ -55,6 +57,7 @@ class GameWorld {
   final Camera camera = Camera();
   final ScreenEffects fx = ScreenEffects();
   final Keys keys = Keys(); // ap — the MIDP key bitmask
+  final JavaRandom combatRng = JavaRandom(0x5DEECE66D); // t.a — the gameplay stream
   final Flags flags = Flags();
 
   /// Script-spawned NPCs (`map_addNpc`), keyed by the script's own id.
@@ -223,6 +226,7 @@ class GameWorld {
   /// Do NOT re-install bounds here: scripts own them via `map_setCamera`.
   void stepFrame() {
     tickTeach(keys); // the engine checks taught keys in its input phase
+    stepCombat(); // enemies think, act, and die
     final camResumed = camera.step();
     fx.tickTremor(camera); // writes camera.y raw, after the clamps, on purpose
     final bsResumed = fx.tickBlackScreen();
@@ -231,6 +235,40 @@ class GameWorld {
     camResumed?.resume();
     bsResumed?.resume();
     keys.endFrame(); // release synthesized (touch) taps
+  }
+
+  /// One frame of the enemy side of `f.d()`/`f.B()` (M5): i-frames, the melee
+  /// brain (gated by the global `enemiesRun`), the per-state anim progression,
+  /// and corpse reaping. The player→enemy hit scan is driven by the render
+  /// layer (it needs the live effect/body frames); this handles everything else.
+  void stepCombat() {
+    if (enemies.isEmpty) return;
+    final target = AiTarget(player.x, player.y);
+    for (final e in enemies) {
+      e.tickIframes(); // aj.e(): decrement i-frames, refresh canBeHit
+      if (enemiesRun) {
+        // Surround slots (f.d): one per living enemy, capped at the 4 around the
+        // player. For M5's 2 goblins this is slot 0 (above) and 1 (below).
+        final slot = _surroundSlot(enemies.indexOf(e).clamp(0, 3));
+        runMeleeAi(e, e.type.aiSub, slot.$1, slot.$2, target, combatRng);
+      }
+      tickEnemyState(e); // attack/hurt/die anim progression
+    }
+    enemies.removeWhere((e) => e.reapableCorpse);
+  }
+
+  /// `f.d()` surround slots around the player: above / below / left / right.
+  (double, double) _surroundSlot(int i) {
+    switch (i) {
+      case 0:
+        return (player.x, player.y - 24);
+      case 1:
+        return (player.x, player.y + 24);
+      case 2:
+        return (player.x - 30, player.y);
+      default:
+        return (player.x + 30, player.y);
+    }
   }
 
   // ---- cutscene dialogue (M4a) ----

@@ -294,6 +294,13 @@ class MenuGame extends FlameGame with KeyboardEvents {
         final want = en.animIndexForState.clamp(0, art.$1.anims.length - 1);
         if (ap.animIndex != want) ap.setAnim(want);
         ap.step(frame * 1000);
+        // Feed the hit test + state machine the exact drawn frame and whether
+        // this state's anim just completed (aj.i/g sequence on ac.c()/ac.b()).
+        en
+          ..bodySheet = art.$1
+          ..bodyImage = art.$2
+          ..bodyFrame = ap.spriteFrame
+          ..bodyAnimDone = ap.isLastFrame;
       }
     }
   }

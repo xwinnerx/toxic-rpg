@@ -111,7 +111,16 @@ class Enemy extends Actor {
   /// which CFR prints identically.
   int rangeX = 50, rangeY = 30;
 
-  int cooldown = 0; // aj.f:B — counts down between swings
+  /// `aj.d:S` / `aj.e:S` — aggro half-width/height, ctor default 100 (do NOT
+  /// confuse `aj.e:S` with the STATIC `aj.e` = the cooldown threshold 30).
+  int aggroW = 100, aggroH = 100;
+
+  int cooldown = 0; // aj.f:B — the swing timer (attacks when it reaches 30)
+  int chase = 0; // aj.c:S — chase persistence / give-up counter
+  int wander = 0; // aj.g:B — leash wander counter AND the knockdown slide index
+  bool returningHome = false; // aj.q:Z — walking back to the spawn anchor
+  static const int t = 7; // aj.t:B — never reassigned; the i-frame base (t+1 = 8)
+  static const int cooldownReady = 30; // aj.e (STATIC) — the attack threshold
 
   /// The enemy's current body sprite + frame, set by the render/update loop
   /// each frame (the same AnimPlayer that draws it), so the hit test collides
@@ -120,6 +129,15 @@ class Enemy extends Actor {
   SpriteSheet? bodySheet;
   ui.Image? bodyImage;
   int bodyFrame = 0;
+
+  /// Whether the enemy's current body ANIM just reached its last frame, set by
+  /// the render loop from the AnimPlayer. `aj.i()`/`aj.g()` sequence the
+  /// hurt→die and die→corpse transitions on this (`ac.c()` / `ac.b()`).
+  bool bodyAnimDone = false;
+
+  /// `aj.b:B` post-death phase reached its end → the corpse is removed.
+  bool corpseDone = false;
+  bool get reapableCorpse => state == EnemyState.die && corpseDone;
 
   Enemy(this.type, this.handle, int tileX, int tileY, {int dir = Dir.down})
       : homeX = spriteAnchorX(tileX),
@@ -144,7 +162,11 @@ class Enemy extends Actor {
   int get iframes => combat.iframes; // aj.a:I
   set iframes(int v) => combat.iframes = v;
   bool get knockedDown => combat.knockedDown; // aj.a:Z
+  set knockedDown(bool v) => combat.knockedDown = v;
   bool get invulnerable => combat.invulnerable; // aj.b:Z
+
+  /// `f.k` — the current wander leg length (frames), rolled by the leash.
+  int wanderDuration = 6;
 
   /// `aj.e()`'s i-frame tick: `if (a:I > 0) { a:I--; c:Z = false } else c:Z = true`.
   /// [canBeHit] (`c:Z`) is what `f.B()` gates on — true only when i-frames are 0,
