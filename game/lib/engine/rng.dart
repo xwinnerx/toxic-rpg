@@ -34,6 +34,10 @@ class JavaRandom {
 
   int _hi = 0, _lo = 0; // the 48-bit seed, as 2×24 bits
 
+  /// Draw counter — the trace-parity contract is order + COUNT + value, so
+  /// combat asserts the number of draws per hit against a seeded Java oracle.
+  int draws = 0;
+
   JavaRandom(int seed) {
     setSeed(seed);
   }
@@ -79,7 +83,10 @@ class JavaRandom {
 
   /// `t.d(n)` — `Math.abs(nextInt()) % n`. Can return a NEGATIVE value (see the
   /// class doc); `n == 0` throws exactly as Java's `%` does.
-  int d(int n) => javaAbs(nextInt()).remainder(n);
+  int d(int n) {
+    draws++;
+    return javaAbs(nextInt()).remainder(n);
+  }
 
   /// `t.a(lo, hi)` — an INCLUSIVE range built on [d]; one draw.
   int range(int lo, int hi) => d(javaAbs(hi - lo) + 1) + (lo < hi ? lo : hi);
