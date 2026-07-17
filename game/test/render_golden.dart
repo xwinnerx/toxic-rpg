@@ -518,6 +518,181 @@ void main() {
       renderSpriteFrame(c, skill12, skill12Png, refs[2], 180, 140, p);
     });
 
+    // M6-C LIVE INTEGRATION: play the REAL wcww.s (skill.db + sheets wired
+    // exactly like main.dart) to the doomsday and storm moments, then render
+    // the whole world the way _drawGame composes it — NPCs, hero, skill
+    // copies y-sorted together, effects as the flat overlay.
+    {
+      final eng2 = ScriptEngine();
+      final w2 = GameWorld()
+        ..skillDb = skillDb
+        ..skillSheets = (b) => skillSheet(b);
+      registerGameHandlers(eng2, w2);
+      registerCameraHandlers(eng2, w2);
+      registerEnemyHandlers(eng2, w2);
+      registerCutsceneHandlers(eng2, w2);
+      final m2 = SModule.parse(
+          '/map/wcww/wcww.s',
+          File('$_root/reverse/converted/scripts/map/wcww/wcww.s')
+              .readAsBytesSync());
+      eng2.addModule(m2);
+      eng2.spawn(m2, 'main');
+      w2.player.tileX = 4; // start.s: map_setPlayerTo(4, 27)
+      w2.player.tileY = 27;
+
+      final heroAp = AnimPlayer(hero);
+      final npcSheets = <String, SpriteSheet>{};
+      final npcAnims = <int, AnimPlayer>{};
+      final npcOver = <int, AnimPlayer>{};
+      var now = 0;
+
+      SpriteSheet sheetOf(String path) => npcSheets.putIfAbsent(
+          path,
+          () => SpriteSheet.parse(
+              File('$_root/heroes-of-warcraft-dota$path').readAsBytesSync()));
+
+      void frame() {
+        eng2.tick(now);
+        w2.stepRoutes();
+        w2.stepFrame();
+        w2.player.stepAnim(heroAp, null, 80);
+        for (final n in w2.npcs) {
+          if (n.spritePath.isEmpty) continue;
+          final ap = npcAnims.putIfAbsent(n.id, () => AnimPlayer(sheetOf(n.spritePath)));
+          AnimPlayer? ov;
+          if (n.overlaySprite != null) {
+            ov = npcOver.putIfAbsent(n.id, () => AnimPlayer(sheetOf(n.overlaySprite!)));
+          }
+          n.stepAnim(ap, ov, 80);
+        }
+        now += 80;
+      }
+
+      // Advance the cinematic like a fast player (cutscene_test's proven
+      // flow). NOTE: do NOT gate the dismissal on !anyWalking — the ambush
+      // goblins' collision-blocked routes never complete, so anyWalking stays
+      // true from the ambush onwards and a "polite" wait deadlocks.
+      bool runUntil(bool Function() cond, int budget) {
+        for (var i = 0; i < budget; i++) {
+          if (cond()) return true;
+          if (w2.teaching) {
+            w2.keys.mask = w2.teachKeys!.last;
+            w2.stepFrame();
+            w2.keys.reset();
+          } else if (w2.dialogue != null) {
+            if (w2.dialogue!.options != null) {
+              w2.chooseSelect(1);
+            } else {
+              w2.advanceDialogue();
+            }
+          }
+          frame();
+        }
+        return false;
+      }
+
+      Future<void> dumpWorld(String name) async {
+        final cx = w2.camera.x.toDouble(), cy = w2.camera.y.toDouble();
+        final pngs = <String, ui.Image>{};
+        for (final n in w2.npcs) {
+          if (!n.alive || n.pngPath.isEmpty) continue;
+          pngs[n.pngPath] ??=
+              await _decode('$_root/heroes-of-warcraft-dota${n.pngPath}');
+          final op = n.overlayPng;
+          if (op != null) {
+            pngs[op] ??= await _decode('$_root/heroes-of-warcraft-dota$op');
+          }
+        }
+        await _dump(name, (c) {
+          c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+              ui.Paint()..color = const ui.Color(0xFF2B3A26));
+          final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+          final ents = <(double, void Function())>[];
+          for (final n in w2.npcs) {
+            final ap = npcAnims[n.id];
+            if (!n.alive || ap == null) continue;
+            if (!n.tickBlink()) continue;
+            final sheet = npcSheets[n.spritePath]!;
+            final png = pngs[n.pngPath];
+            if (png == null) continue;
+            final ov = npcOver[n.id];
+            final ovSheet =
+                n.overlaySprite == null ? null : npcSheets[n.overlaySprite!];
+            final ovPng = n.overlayPng == null ? null : pngs[n.overlayPng!];
+            ents.add((n.y, () {
+              renderSpriteFrame(
+                  c, sheet, png, ap.spriteFrame, n.x - cx, n.y - cy, p);
+              if (ov != null && ovSheet != null && ovPng != null) {
+                renderSpriteFrame(
+                    c, ovSheet, ovPng, ov.spriteFrame, n.x - cx, n.y - cy, p);
+              }
+            }));
+          }
+          ents.add((w2.player.py, () {
+            renderSpriteFrame(
+                c,
+                hero,
+                w2.becomeShowForm ? becomeSkin : heroPng,
+                heroAp.spriteFrame,
+                w2.player.px - cx,
+                w2.player.py - cy,
+                p);
+          }));
+          for (final sp in w2.skills) {
+            final art = sp.spriteBase == '/skill7' ? skill7 : skill8;
+            final artPng = sp.spriteBase == '/skill7' ? skill7Png : skill8Png;
+            for (final k in sp.copies) {
+              if (k == null || !k.visible) continue;
+              ents.add((k.y.toDouble(), () {
+                renderSpriteFrame(
+                    c, art, artPng, k.ap.spriteFrame, k.x - cx, k.y - cy, p);
+              }));
+            }
+            final b = sp.burst;
+            if (b != null && sp.burstVisible) {
+              ents.add(((sp.burstY + cy).toDouble(), () {
+                renderSpriteFrame(c, art, artPng, b.spriteFrame,
+                    sp.burstX.toDouble(), sp.burstY.toDouble(), p);
+              }));
+            }
+          }
+          ents.sort((a, b) => a.$1.compareTo(b.$1));
+          for (final e2 in ents) {
+            e2.$2();
+          }
+          for (final layer in w2.fxEffects) {
+            for (var fi = layer.length - 1; fi >= 0; fi--) {
+              final fe = layer[fi];
+              renderSpriteFrame(c, skill12, skill12Png, fe.ap.spriteFrame,
+                  fe.x - cx, fe.y - cy, p);
+            }
+          }
+        });
+      }
+
+      bool skillVisible(int id) => w2.skills.any((s) =>
+          s.def.id == id && s.copies.any((k) => k != null && k.visible));
+
+      if (runUntil(() => skillVisible(13), 6000)) {
+        for (var i = 0; i < 8; i++) {
+          frame(); // let the ring fill in
+        }
+        await dumpWorld('golden_death_live_doom');
+      } else {
+        // ignore: avoid_print
+        print('golden_death_live_doom: doomsday never became visible!');
+      }
+      if (runUntil(() => skillVisible(17), 6000)) {
+        for (var i = 0; i < 6; i++) {
+          frame(); // a few bolts at once
+        }
+        await dumpWorld('golden_death_live_storm');
+      } else {
+        // ignore: avoid_print
+        print('golden_death_live_storm: the storm never became visible!');
+      }
+    }
+
     // ignore: avoid_print
     print('goldens written to $_outDir');
   });
