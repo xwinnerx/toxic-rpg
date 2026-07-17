@@ -64,6 +64,43 @@ class AnimPlayer {
     frame = 0;
     _accMs = 0;
     _first = true;
+    _endLatch = false; // ac.a(int): e:Z / f:Z cleared
+    _sfLatch = false;
+  }
+
+  /// Jump to a specific frame without resetting the anim (ac.b(int)); used to
+  /// FREEZE a finished cartoon on its last pose (al.e() state 10 → c.b(g()-1)).
+  void setFrame(int f) => frame = f.clamp(0, frameCount - 1);
+  void holdLastFrame() => setFrame(frameCount - 1);
+
+  // ac.c():Z — the "one full playthrough completed" latch, read once per frame
+  // by the cartoon state machine (al.e() state 10). The engine bakes a repeat
+  // count `a:B` that is ALWAYS 1 (ac() ctor: `iconst_1`), so this fires on the
+  // tick the anim wraps back to frame 0 having shown its last frame — no
+  // multi-loop accumulation to model.
+  bool _endLatch = false; // ac e:Z
+  bool _sfLatch = false; // ac f:Z — single-frame anims toggle instead of wrap
+
+  /// `ac.c()` — true exactly once per completed frame cycle. Has side effects
+  /// (the latches), so call it at most once per step, only while sequencing a
+  /// cartoon on it.
+  bool loopComplete() {
+    if (frameCount == 1) {
+      // g()==1: no wrap ever happens, so alternate ticks stand in for a cycle.
+      if (_sfLatch) {
+        _endLatch = true;
+        _sfLatch = false;
+      } else {
+        _sfLatch = true;
+      }
+    } else if (frame >= frameCount - 1) {
+      _endLatch = true;
+    }
+    if (_endLatch && frame == 0) {
+      _endLatch = false;
+      return true; // b:B decrements 1→0, resets to a:B(=1): one cycle done
+    }
+    return false;
   }
 
   /// Advance by one logical step of [stepMs] (the engine's ~80 ms frame). Anims

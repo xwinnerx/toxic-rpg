@@ -103,6 +103,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
   final Map<String, (SpriteSheet, ui.Image)> _npcArt = {};
   final Set<String> _npcArtPending = {};
   final Map<int, AnimPlayer> _npcAnim = {};
+  final Map<int, AnimPlayer> _npcOverlay = {}; // al.k — map_addNpcSprite overlays
   final Map<int, AnimPlayer> _enemyAnim = {}; // keyed by enemy handle
 
   // The player's /effect.sprite overlay — its current frame IS the attack
@@ -350,24 +351,30 @@ class MenuGame extends FlameGame with KeyboardEvents {
       _annAnim?.step(frame * 1000); // the fire/'0' teach hint animates
       final ha = _heroAnim, hs = _heroSheet;
       if (ha != null && hs != null) {
-        // While swinging, the body plays the attack anim (set by _fire); don't
-        // let the walk/stand anim overwrite it.
+        // While swinging (interactive M5 attack), _fire owns the body anim.
+        // Otherwise al.e() drives it — cartoon/action from the cutscene script,
+        // else stand/walk-by-facing.
         if (!_attacking) {
-          final want = gameWorld.player.animIndex.clamp(0, hs.anims.length - 1);
-          if (ha.animIndex != want) ha.setAnim(want);
+          gameWorld.player.stepAnim(ha, null, frame * 1000);
+        } else {
+          ha.step(frame * 1000);
         }
-        ha.step(frame * 1000);
       }
       for (final n in gameWorld.npcs) {
         _ensureNpcArt(n.spritePath, n.pngPath);
         final art = _npcArt[n.spritePath];
         if (art == null) continue;
         final ap = _npcAnim.putIfAbsent(n.id, () => AnimPlayer(art.$1));
-        // Static NPCs (e.g. smir.sprite) ship a single anim — clamp rather
-        // than index a walk cycle they don't have.
-        final want = n.animIndex.clamp(0, art.$1.anims.length - 1);
-        if (ap.animIndex != want) ap.setAnim(want);
-        ap.step(frame * 1000);
+        // al.k — the lockstep weapon/effect overlay (map_addNpcSprite).
+        AnimPlayer? ov;
+        if (n.overlaySprite != null) {
+          _ensureNpcArt(n.overlaySprite!, n.overlayPng ?? '');
+          final oart = _npcArt[n.overlaySprite!];
+          if (oart != null) {
+            ov = _npcOverlay.putIfAbsent(n.id, () => AnimPlayer(oart.$1));
+          }
+        }
+        n.stepAnim(ap, ov, frame * 1000);
       }
       // Enemies share the same lazy art cache; their anim follows STATE
       // (idle/walk/attack/hurt/die), not just facing.
@@ -776,10 +783,19 @@ class MenuGame extends FlameGame with KeyboardEvents {
       final ap = _npcAnim[n.id];
       if (!n.alive || art == null || ap == null) continue;
       if (!n.tickBlink()) continue; // al.d(): map_setNpcFlash skips odd draws
+      final oart = n.overlaySprite == null ? null : _npcArt[n.overlaySprite!];
+      final ov = _npcOverlay[n.id];
       ents.add((
         n.y,
-        () => renderSpriteFrame(canvas, art.$1, art.$2, ap.spriteFrame,
-            n.x - cx, n.y - cy, _gamePaint)
+        () {
+          renderSpriteFrame(
+              canvas, art.$1, art.$2, ap.spriteFrame, n.x - cx, n.y - cy, _gamePaint);
+          // al.k drawn over the body at the same anchor, in lockstep.
+          if (oart != null && ov != null) {
+            renderSpriteFrame(canvas, oart.$1, oart.$2, ov.spriteFrame,
+                n.x - cx, n.y - cy, _gamePaint);
+          }
+        }
       ));
     }
     if (gameWorld.enemiesVisible) {

@@ -1,11 +1,24 @@
 import '../engine/camera.dart';
 import '../script/vm.dart';
+import 'sprite_renderer.dart';
 
 /// Facing codes — read off `al.f()`'s route logic, which assigns `this.j`
 /// per direction letter: `'U' → 0`, `'D' → 1`, `'L' → 2`, `'R' → 3`
 /// (CFR renders the first two as `(ac)false` / `(ac)true`).
 class Dir {
   static const int up = 0, down = 1, left = 2, right = 3;
+}
+
+/// Which of `al.e()`'s per-frame anim behaviours an actor is in.
+enum AnimMode {
+  /// x.k==0 default: stand/walk anim follows facing + motion (animIndex).
+  follow,
+
+  /// setNpcAction/setPlayerAction: hold one anim (e(n); l(0), saunter off).
+  action,
+
+  /// setNpcCartoon/setPlayerCartoon: the state-10 repeating-gesture machine.
+  cartoon,
 }
 
 /// A map actor — the port of `al` (NPC) plus the movement half of its base `x`.
@@ -44,6 +57,33 @@ class Actor implements CameraTarget {
   int blinkK = 0; // al.K — counts DRAWS, not frames
   int blinkLen = 10; // al.L — the engine's default
   bool vanish = false; // al.p
+
+  // ---- cartoon / action animation (al.e() state machine, x.k) ----
+  // The engine unifies idle / route / cartoon under one per-frame `al.e()`
+  // dispatch on `x.k`. The port keeps routes in step() (al.f/state 30) and
+  // models the rest here: [AnimMode.follow] is x.k==0's stand/walk-by-facing,
+  // [AnimMode.cartoon] is state 10 (setNpcCartoon), [AnimMode.action] is a
+  // one-shot held pose (setNpcAction → e(n); l(0) with saunter off).
+  AnimMode _mode = AnimMode.follow;
+  AnimMode get animMode => _mode;
+
+  // al.c(F,G,D) cartoon params: play action D for F full cycles, stand G frames
+  // between bursts, repeating until replaced; F==0 = play once then freeze on
+  // the last frame (or switch to the queued next action J).
+  int _cF = 0, _cG = 0, _cD = 0, _cE = 0, _cH = 0, _cI = 0;
+  int _nextAction = -1; // al.J — queued follow-up action (setNpcNextAction)
+  bool _cN = false; // al.n — the cartoon is finishing (holding its last frame)
+  int _heldAnim = 0; // the anim an AnimMode.action pose sits on
+
+  /// `x.y` — a whole-actor MIDP draw transform set by setNpcLayout; -1/0 = none.
+  /// (Applied by the renderer; the prologue only ever passes 0, i.e. no-op.)
+  int transform = -1;
+  bool hasTransform = false; // x.h
+
+  /// `al.k` (the overlay animator) source, set by map_addNpcSprite: a second
+  /// sprite (e.g. `/djgw` weapon) drawn over the body in lockstep — same anim
+  /// index and frame as the body every tick (al.e(int) sets both).
+  String? overlaySprite, overlayPng;
 
   /// The sprite the actor draws with; ids/paths are resolved by the caller.
   final String spritePath, pngPath, label;
@@ -109,6 +149,8 @@ class Actor implements CameraTarget {
     _step = 0;
     _state = 1;
     _restoreDir = dir;
+    _mode = AnimMode.follow; // walking shows the stand/walk-by-facing anims
+    _cN = false;
     if (block && ctx != null) {
       _blocked = ctx;
       ctx.suspend();
@@ -184,5 +226,103 @@ class Actor implements CameraTarget {
       _state = 1;
     }
     return null;
+  }
+
+  // ---- cartoon / action commands (al.c / setAction / setNextAction) ----
+
+  /// `al.c(F,G,D)` (setNpcCartoon/setPlayerCartoon): enter the state-10 machine.
+  void cartoon(int f, int g, int d) {
+    _cF = f;
+    _cG = g;
+    _cD = d;
+    _cE = 0;
+    _cH = g; // H starts AT G, so the first burst plays with no lead-in delay
+    _cN = false;
+    _cI = 0;
+    _nextAction = -1;
+    _mode = AnimMode.cartoon;
+  }
+
+  /// `al: e(n); l(0)` (setNpcAction/setPlayerAction): hold a single anim.
+  void setAction(int n) {
+    _heldAnim = n;
+    _mode = AnimMode.action;
+  }
+
+  /// `al.J = n` (setNpcNextAction): the action a finishing cartoon switches to.
+  void setNextAction(int n) => _nextAction = n;
+
+  /// `al.k = j.a(sprite, png)` (map_addNpcSprite): attach a lockstep overlay.
+  void setOverlaySprite(String sprite, String png) {
+    overlaySprite = sprite;
+    overlayPng = png;
+  }
+
+  /// One 80 ms frame of `al.e()`'s animation half (routes stay in [step]).
+  /// [body] is the actor's own animator (`x.c`); [overlay] is `al.k`, kept in
+  /// lockstep. The caller owns both (they carry the sprite sheets).
+  void stepAnim(AnimPlayer body, AnimPlayer? overlay, double ms) {
+    body.step(ms); // x.e(): advance the body animator every frame
+    switch (_mode) {
+      case AnimMode.cartoon:
+        _cartoonStep(body);
+        break;
+      case AnimMode.action:
+        _setAnim(body, _heldAnim);
+        break;
+      case AnimMode.follow:
+        _setAnim(body, animIndex);
+        break;
+    }
+    if (overlay != null) {
+      if (overlay.animIndex != body.animIndex) overlay.setAnim(body.animIndex);
+      overlay.setFrame(body.frame); // al.e(int): k mirrors c's frame exactly
+    }
+  }
+
+  /// `al/x.e(int)` — set the body anim, guarding out-of-range ids (the engine
+  /// silently ignores `n >= animCount`).
+  void _setAnim(AnimPlayer body, int n) {
+    if (n < 0 || n >= body.animCount) return;
+    body.setAnim(n);
+  }
+
+  /// `al.e()` state 10 — the cartoon gesture. Plays action D for F full cycles
+  /// (counted via [AnimPlayer.loopComplete]), rests G frames, and repeats;
+  /// F==0 plays once then freezes on the last frame (or switches to J).
+  void _cartoonStep(AnimPlayer body) {
+    if (_cN) {
+      // Finishing: freeze on the last pose, or hand off to the queued action.
+      if (_nextAction == -1) {
+        body.holdLastFrame();
+      } else {
+        // e(J); l(0): with saunter off, state 0 HOLDS the anim — same as
+        // setAction(J), not a revert to the facing's stand anim.
+        setAction(_nextAction);
+        _nextAction = -1;
+      }
+      _cE++;
+      return;
+    }
+    if (_cH >= _cG) {
+      _setAnim(body, _cD); // e(D) — no-op once already on D, so it keeps looping
+      if (_cF != 0 || _cI == 1) {
+        if (!body.loopComplete()) return; // wait for a full cycle (!c.c())
+        if (_cI != 0) {
+          _cI--;
+          return;
+        }
+        _cE++;
+        if (_cE < _cF) return; // more cycles to go
+        _setAnim(body, _standByDir[dir]); // burst done → stand facing j
+        _cE = 0;
+        _cH = 0; // then rest G frames and burst again
+      } else {
+        if (!body.isLastFrame) return; // F==0: play once (!c.b())…
+        _cN = true; // …then freeze / hand off
+      }
+    } else {
+      _cH++; // resting between bursts
+    }
   }
 }

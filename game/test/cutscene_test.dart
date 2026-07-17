@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:toxic_rpg/game/actor.dart';
 import 'package:toxic_rpg/game/camera_fx.dart';
 import 'package:toxic_rpg/game/enemy_handlers.dart';
 import 'package:toxic_rpg/game/cutscene.dart';
@@ -106,6 +107,45 @@ void main() {
         expect(n.y % 16, 0, reason: 'S = (tileY+1)*16');
         expect(n.dir, inInclusiveRange(0, 3));
       }
+    });
+
+    test('M6-A: the fight cartoons drive actors into cartoon/action + overlays',
+        () {
+      // The prologue ambush (ip 419-595): setPlayerCartoon/Action, setNpcCartoon
+      // on the soldiers + goblins, and addNpcSprite (the djgw weapon overlay).
+      // On a fresh world (event label 0 == 0) the whole fight branch runs.
+      _now = 0;
+      var playerActed = false, npcCartooned = false, overlayAttached = false;
+      String? overlaySeen;
+      runToDialogue();
+      var guard = 0;
+      while ((world.dialogue != null || world.teaching) && guard++ < 500) {
+        if (world.player.animMode != AnimMode.follow) playerActed = true;
+        for (final n in world.npcs) {
+          if (n.animMode == AnimMode.cartoon) npcCartooned = true;
+          if (n.overlaySprite != null) overlaySeen = n.overlaySprite;
+        }
+        overlayAttached = overlayAttached || overlaySeen != null;
+        if (world.teaching) {
+          satisfyTeach();
+          runToDialogue();
+          continue;
+        }
+        if (world.dialogue!.options != null) {
+          world.chooseSelect(1); // 否 — skip the tutorial; the fight is already past
+        } else {
+          world.advanceDialogue();
+        }
+        runToDialogue();
+      }
+      expect(playerActed, isTrue,
+          reason: 'setPlayerCartoon/Action drove the hero (sword swing)');
+      expect(npcCartooned, isTrue,
+          reason: 'setNpcCartoon drove the soldiers/goblins (attack poses)');
+      expect(overlayAttached, isTrue,
+          reason: 'addNpcSprite attached the djgw weapon overlay');
+      expect(overlaySeen, contains('djgw'),
+          reason: 'the overlay is the goblin weapon sprite');
     });
 
     test('a blocking route gates the script: no walking → no progress', () {
