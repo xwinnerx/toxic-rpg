@@ -62,8 +62,22 @@ javap -p -c "heroes-of-warcraft-dota/f.class"                      # inspect an 
 java -jar reverse/cfr.jar "heroes-of-warcraft-dota" --outputdir reverse/decompiled
 java reverse/tools/RcDump.java "heroes-of-warcraft-dota" reverse/scripts   # unpack .rc + disassemble .s
 java reverse/tools/EveDump.java "heroes-of-warcraft-dota/map" > reverse/scripts/evedump.txt
+java reverse/tools/RngRef.java > reverse/converted/rng_ref.txt   # the JDK vector test/rng_test.dart diffs
 grep -rhoE "api [a-zA-Z_]+" reverse/scripts --include="*.txt" | sed 's/^api //' | sort | uniq -c | sort -rn
 ```
+
+**The JDK is a real oracle for anything numeric.** `java.util.Random`, integer
+maths and `Math.abs` overflow are all reproducible offline — write a 5-line Java
+reference and diff it, rather than reasoning about Java semantics from Dart
+(`reverse/tools/RngRef.java` is the template). This is separate from the *game*
+oracle (running the jar in J2ME Loader), which is still not stood up (F0-S6).
+
+**Python: use `py`, never `python`.** Python is installed (3.14 default, 3.12
+also registered — `py -0` lists them), but `python`/`python3` resolve to a
+Microsoft Store execution alias that fails, because `…\Microsoft\WindowsApps`
+precedes the real install in PATH. Also: never pass text containing backticks
+through `py -c "…"` in a double-quoted Bash string — Bash eats them as command
+substitution. Use a `<<'EOF'` heredoc, or Write/Edit for docs.
 
 ## Original game architecture (the crux)
 
@@ -80,9 +94,9 @@ A single-threaded MIDlet whose content is **entirely data/script-driven**, not h
 
 | Ext | Magic | Purpose |
 |-----|-------|---------|
-| `.sprite` | `SPRX` | modules → frames (signed offsets, MIDP transforms) → anims; pairs 1:1 with an indexed `.png` |
+| `.sprite` | `SPRX` | modules → frames (signed offsets, MIDP transforms) → anims; pairs 1:1 with an indexed `.png`. A frame's **group-2 rects are its hit volumes** (`ac.a()`), not metadata — zero w/h = "cannot hit this frame" |
 | `.rc` | `RC` | packed script archive (`map.rc`, `npc.rc`, `gamess.rc`) — holds **only** the 163 `.s` scripts |
-| `.db` | `DB` | balance tables (`gamedb/`); UTF-16BE column names + int rows |
+| `.db` | `DB` | balance tables (`gamedb/`); loader `u.java`. Endianness is **per-file, from a flag byte**; data is **row-major**; values come out unsigned+stringified |
 | `.lay` / `.set` | `BLAY` / `BSET` | tilemap layers (2 bytes/cell: attr/flip + index) / tileset + collision flags |
 | `.obj` / `.eve` | `BOBJ` / `BEVE` | object placements / event triggers → script paths |
 | `.plte` | — | runtime palette-swap tables; pre-baked in `reverse/converted/recolored/` |

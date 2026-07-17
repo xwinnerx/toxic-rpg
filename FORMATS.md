@@ -96,9 +96,41 @@ Event behaviour lives in the referenced `.s` script → gated on the script VM (
 
 Compiled `.s` layout (see `RcDump.java` + `gamess_*.s.txt`): string/constant pool (2-byte-len UTF-8 entries = api-command names + literal dialog text) → function table (name + instruction count) → opcode+operand bytecode. Stack ops: `push` / `api <name>` / `return` / jumps. Disassembly is human-readable; the VM semantics (opcode meanings + the 229 api-commands) are what F3 reimplements.
 
-## DB — balance tables  · `gamedb/*.db` (7 files) · **confidence: medium, confirm loader before relying**
+## DB — balance tables  · `gamedb/*.db` (7 files) · loader `u.java` · **confidence: SOLID** (F1-S1 closed)
 
-From hexdump (`actor.db`): `'DB'` magic + version `01 01` + 4-byte total file length (matches file size) + row/column counts + a schema of length-prefixed UTF-16BE column names (incl. Chinese) + typed integer rows. Self-describing; best converted once to JSON/CSV. **TODO (F1):** locate and transcribe the exact DB reader (referenced by `ad`/`aj`/`ao`/`r.java`) to confirm column typing and endianness before trusting numeric parity.
+The reader is **`u.java`** — `u.a(String path)`. `t.a(path)`/`t.a(u, key)` are thin
+wrappers, which is why greps for `.db` only ever hit `ad`/`aj`/`ao`/`r.java`.
+
+```
+u16 magic      == 0x4442 'DB'      ← read BIG-endian ALWAYS (u.java hardcodes le=0 here)
+u8  version    == 1                (else the loader returns null)
+u8  flags      → le  = (flags & 0x80) >> 7    0 = BIG-endian for EVERYTHING after
+                → enc = flags & 0xF            must be 1 (UTF-16); else null
+i32 totalLen                       (== file size)
+u8  keyColIndex                    (must be < colCount)
+u8  colCount
+u16 rowCount
+colCount × { u8 type, <string> name }                    ← the schema
+rowCount × colCount × <value>                            ← ROW-major on disk
+```
+`<string>` = `u16 byteLen` then `byteLen/2` chars, **each char read as an
+endian-aware u16** (not a byte blob). `<value>` by column `type`:
+**1** = u8 · **2** = u16 · **3** = i32 · **4** = `<string>`.
+
+Traps:
+- **The endianness is per-file, from the flag byte** — do not assume. Every
+  shipped table has `flags = 0x01` → `le = 0` → **big-endian**, but the reader
+  supports both and the magic is big-endian *regardless*.
+- **On disk it is row-major** (row outer, column inner) even though `u` stores
+  each column as its own array. Reading column-major silently yields garbage.
+- **Values come out UNSIGNED and STRINGIFIED.** `u.a(int row)` returns a
+  `String[]` of every column via `"" + (v & 0xFF)` / `& 0xFFFF` — the whole API
+  boundary is strings, which is why callers like `aj.a(int)` parse them back.
+- The key column is `keyColIndex`; `u` builds a `key → rowIndex` hashtable from
+  its stringified value. `u.a(String)` looks up that key.
+
+Verified against `enemy.db`: `magic=0x4442 ver=1 flags=0x01 (BIG, UTF-16)
+len=16890 (== file size) keyCol=0 cols=32 rows=88`.
 
 ## SPRX — sprite/animation sheets  · loader `ac.java` · 106 files · **BIG-ENDIAN** · validated across all 106 by `Export.java`
 
@@ -113,13 +145,24 @@ i32  frameCount
    i32 n7, i32 n8, i32 n9                 (group counts)
    i16[4] box                            (frame bounding box x,y,w,h)
    n7 × { i16 module, i16 dx, i16 dy, i16 transform }   ← DRAWABLE placements (signed offsets)
-   n8 × { i16 ×4 }                       (aux group 2 — collision/attach)
-   n9 × { i16 ×2 }                       (aux group 3)
+   n8 × { i16 x, i16 y, i16 w, i16 h }   ← group 2 = the frame's COLLISION RECTS
+   n9 × { i16 ×2 }                       (group 3 — unused by all 106 sprites)
 i32  animCount
  animCount × { i32 n10, u8 type, i32 param, n10 × (type==1 ? {i16 frame, i16 dur} : {i16 frame}) }
 ```
 
 The 8 MIDP `drawRegion` transforms are the `transform` field per part; `ac.java` fields `a[8][8]`/`b[8][4]` are the composition/corner-remap tables (transcribe for the renderer). Dart loader: `game/lib/formats/sprite.dart` (golden-tested vs `logoSecond.sprite`).
+
+**⚠ Group 2 is the combat system, not metadata.** `ac.a()` (ac.java:302-312)
+takes the **first** group-2 rect as that frame's hit volume, and `ac.a(ac)`
+(:407-414) AABB-tests two sprites' current rects offset by their world
+positions via `t.a(int ×8)` (t.java:383-388 — **inclusive** `<=`, and a zero w
+or h short-circuits to false). A zero w/h therefore means *"cannot hit this
+frame"*: that is how the engine gates damage to a swing's active frames instead
+of by a timer. **52 of 106 sprites / 758 frames** carry them — the port
+discarded all of them until M5 (PORTING\_NOTES P25). The data also settles the
+hit model: `sword.sprite` has **zero** volumes, so the blade is not the hitbox —
+the player's is the `effect.sprite` overlay. Per-sprite counts: `SPRITES.md`.
 
 **8 MIDP `drawRegion` transforms** are applied per module; `ac.java` carries the exact permutation tables (transcribe verbatim for F2):
 
