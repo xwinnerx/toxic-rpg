@@ -349,27 +349,31 @@ Port: `engine/input.dart` (`Keys` = the `ap` mask, F0-S5), the handler in
 ### P25 — The sprite loader was DISCARDING every hitbox (758 frames)
 - **Symptom:** none yet — combat had not been reached. It would have surfaced as
   "attacks never connect" and cost a day of debugging the wrong system.
-- **Cause:**  read a frame's group-2 and group-3 shorts and
-  threw both away, with the comment . That label was a guess. Group 2 is
-  the frame's **collision rects**:  (ac.java:302-312) takes the FIRST of
-  them as the hit volume, and  (ac.java:407-414) AABB-tests two
+- **Cause:** `formats/sprite.dart` read a frame's group-2 and group-3 shorts and
+  threw both away under a `// aux` comment. That label was a **guess**. Group 2
+  is the frame's **collision rects**: `ac.a()` (ac.java:302-312) takes the FIRST
+  of them as the hit volume, and `ac.a(ac)` (ac.java:407-414) AABB-tests two
   sprites' current rects offset by their world positions.
 - **Scale (measured, not estimated):** **52 of 106 sprites / 758 frames** carry
   hit volumes. Group 3: **0 of 106** — unused by every shipped sprite, so
   skipping it is correct (it must still be consumed to stay aligned).
-- **Fix:** keep them (, ), plus  and
-   in .  (t.java:383-388) is
-  **inclusive** () and short-circuits on a zero w/h — port it literally.
+- **Fix:** keep them (`SpriteFrame.rects` / `rect0`), plus `aabbOverlap` and
+  `spritesCollide` in `sprite_renderer.dart`. `t.a(int ×8)` (t.java:383-388) is
+  **inclusive** (`<=`, so touching boxes hit) and short-circuits on a zero w/h —
+  port it literally.
 - **A zero w/h means "cannot hit this frame"** — that is how the engine gates
-  damage to a swing's active frames rather than by a timer.  has
-  both live and empty volumes, which is the shape the model predicts.
-- **The data settles what the sword does:**  has **ZERO** hit
-  volumes across 138 frames, so it cannot be the hitbox. The player's hit volume
-  is the  overlay.  now carries a hitbox column, so
-  this is checkable without re-deriving it.
-- **Method note:** the gap was found by *measuring the loader against the
-  format*, not by reading the port. Any / on a field you did
-  not identify is a bug waiting for the milestone that needs it.
+  damage to a swing's active frames rather than by a timer. `effect.sprite` has
+  both live and empty volumes, which is the shape that model predicts.
+- **The data settles what the sword does:** `sword.sprite` has **ZERO** hit
+  volumes across 138 frames, so the blade cannot be the hitbox — the player's hit
+  volume is the `effect.sprite` overlay. `SPRITES.md` now carries a hitbox
+  column, so this is checkable without re-deriving it.
+- **Asset gotcha:** `sword.sprite` ships **no `sword.png`**. `f.p()` loads it as
+  `j.a("/sword.sprite", "sword2_0")` — the 2nd arg is a base **NAME**, not a
+  path (`sword2_0.png`; 9 `sword*_*.png` variants exist for the weapon tiers).
+- **Method note:** this was found by *measuring the loader against the format*,
+  not by reading the port. Any `// aux` or `// unused` on a field you did not
+  identify is a bug waiting for the milestone that needs it.
 
 ## Verification
 
