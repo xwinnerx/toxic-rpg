@@ -19,7 +19,12 @@ import 'tile_map.dart';
 /// it through the same `al`/`x` route code as NPCs — see `setPlayerRoute`), so
 /// tile coords are a view onto the pixel anchor, not the other way round.
 class Player extends Actor {
-  Player() : super(-1, 0, 0, dir: Dir.up);
+  Player() : super(-1, 0, 0, dir: Dir.up) {
+    // aj.java:111-112: the player walks 4 px/frame (n=4, o=4) — NOT x.java's
+    // 6 px NPC default. Routes drive the player through the same speeds.
+    speedX = 4;
+    speedY = 4;
+  }
 
   // Inverse of spriteAnchorX/Y (`tileX*16+8`, `(tileY+1)*16`).
   int get tileX => ((x - kTile / 2) / kTile).round();
@@ -435,22 +440,184 @@ class GameWorld {
       ..snapToPlayer(player);
   }
 
-  /// Move by a tile step if control is enabled; clamps to the map and sets facing.
-  void movePlayer(int dx, int dy) {
-    if (!control) return;
-    if (dx > 0) {
-      player.dir = Dir.right;
-    } else if (dx < 0) {
-      player.dir = Dir.left;
-    } else if (dy > 0) {
-      player.dir = Dir.down;
-    } else if (dy < 0) {
-      player.dir = Dir.up;
+  // ---- free-roam walking (M3's tile-teleport movePlayer replaced) ----
+  // The original walks PIXELS: f.e()'s held-key branches (f.java:736-763) set
+  // facing + state l(1) each frame; al.e() state 1 (al.java:~205-240) then
+  // steps speed px along the facing via f.a(x,dx,dy,false) — substepped moves
+  // with tile probes (f.b/f.c), NPC-box probes, snap-to-edge, and a corner
+  // SLIDE: a blocked axis with one clear corner sidesteps perpendicular,
+  // playing the slide direction's walk anim.
+
+  /// `f.f[4]` — the last blocker's edges: [0] top-1 / maxY-1, [1] bottom /
+  /// minY, [2] left / maxX, [3] right / minX (tile, actor and bounds records
+  /// all use this layout; the mover snaps against `f[axis^1]`).
+  final List<int> _wallEdges = [0, 0, 0, 0];
+
+  /// One 80 ms frame of held-key walking. Key priority is the original's
+  /// else-if order: LEFT, RIGHT, UP, DOWN (f.java:736-754; FIRE is handled by
+  /// the controller). Returns true while a direction key drives the player.
+  bool stepPlayerWalk() {
+    final p = player;
+    // NB: no `teaching` gate — map_setTeachKey ENABLES control precisely so
+    // the player can practise the movement keys.
+    if (!control ||
+        dialogue != null ||
+        p.walking || // a scripted route owns the actor (state 30)
+        p.casting ||
+        p.animMode != AnimMode.follow) {
+      p.manualWalk = false;
+      return false;
     }
-    final maxX = mapCols > 0 ? mapCols - 1 : 1 << 20;
-    final maxY = mapRows > 0 ? mapRows - 1 : 1 << 20;
-    player.tileX = (player.tileX + dx).clamp(0, maxX);
-    player.tileY = (player.tileY + dy).clamp(0, maxY);
+    if (keys.peek(Keys.mLeft)) {
+      p.dir = Dir.left;
+    } else if (keys.peek(Keys.mRight)) {
+      p.dir = Dir.right;
+    } else if (keys.peek(Keys.mUp)) {
+      p.dir = Dir.up;
+    } else if (keys.peek(Keys.mDown)) {
+      p.dir = Dir.down;
+    } else {
+      p.manualWalk = false; // f.f(): a.a(false) — back to stand
+      return false;
+    }
+    p.manualWalk = true;
+    _walkStep(p);
+    return true;
+  }
+
+  /// `al.e()` state 1: the axis step, then the corner slide when blocked with
+  /// a usable hint. Walk anims: D4 L5 U6 R7 (stand + 4).
+  void _walkStep(Actor a) {
+    switch (a.dir) {
+      case Dir.up: // case 0: move -y; slide left(2)/right(3)
+      case Dir.down: // case 1: move +y; e(l==2 ? 5 : 7)
+        _movePixel(a, 0, a.dir == Dir.up ? -a.speedY : a.speedY);
+        if (!a.movedClear && a.slideHint != -1) {
+          a.slideAnim = a.slideHint == 2 ? 5 : 7;
+          _movePixel(a, a.slideHint == 2 ? -a.speedX : a.speedX, 0);
+        }
+        break;
+      case Dir.left: // case 2: move -x; slide up(0)/down(1): e(!l ? 6 : 4)
+      case Dir.right: // case 3: move +x
+        _movePixel(a, a.dir == Dir.left ? -a.speedX : a.speedX, 0);
+        if (!a.movedClear && a.slideHint != -1) {
+          a.slideAnim = a.slideHint == 0 ? 6 : 4;
+          _movePixel(a, 0, a.slideHint == 0 ? -a.speedY : a.speedY);
+        }
+        break;
+    }
+  }
+
+  /// `f.a(x x2, int dx, int dy, boolean)` (f.java:884-1005) — the pixel move.
+  /// Substeps of `max(remaining, 4)` px; each substep probes NPC boxes (the
+  /// original blocks the player on vector `a` = the NPC vector — NOT on
+  /// enemies, f.java:533 tests those only for enemy movers) and the map
+  /// (X: 2 probes at the leading edge's top + feet corners; Y: 3 probes at
+  /// left/center/right of the leading edge). A block snaps flush against the
+  /// recorded edge and leaves the slide hint in [Actor.slideHint].
+  void _movePixel(Actor e, int dx, int dy) {
+    var sx = e.x.round(), sy = e.y.round();
+    final w = e.collW, h = e.collH;
+    final halfW = w ~/ 2;
+    final top = sy - h; // s8 — fixed at entry, exactly like the original
+    e.movedClear = true;
+    if (dx != 0) {
+      var done = 0;
+      while (done < dx.abs()) {
+        final step = (dx.abs() - done) < 4 ? 4 : (dx.abs() - done);
+        final neg = dx <= 0;
+        if (!_npcsClear(e, sx - halfW + (neg ? -step : step), top, w, h)) {
+          sx = _wallEdges[neg ? 3 : 2] + (neg ? halfW : -halfW);
+          e.movedClear = false;
+          e.slideHint = -1;
+          break;
+        }
+        final leadX = sx + (neg ? -(step + halfW) : step + halfW);
+        final topOk = _tileWalkable(leadX, top);
+        final feetOk = _tileWalkable(leadX, sy);
+        if (!topOk || !feetOk) {
+          sx = _wallEdges[neg ? 3 : 2] + (neg ? halfW : -halfW);
+          e.movedClear = false;
+          // l = topClear ? 0 (slide up) : feetClear ? 1 (slide down) : -1
+          e.slideHint = topOk ? 0 : (feetOk ? 1 : -1);
+          break;
+        }
+        sx += neg ? -step : step;
+        done += step;
+      }
+    }
+    if (dy != 0) {
+      var done = 0;
+      while (done < dy.abs()) {
+        final step = (dy.abs() - done) < 4 ? 4 : (dy.abs() - done);
+        final neg = dy <= 0;
+        if (!_npcsClear(e, sx - halfW, top + (neg ? -step : step), w, h)) {
+          sy = _wallEdges[neg ? 1 : 0] + (neg ? h : 0);
+          e.movedClear = false;
+          e.slideHint = -1;
+          break;
+        }
+        final leadY = neg ? top - step : sy + step;
+        final leftOk = _tileWalkable(sx - halfW, leadY);
+        final centerOk = _tileWalkable(sx, leadY);
+        final rightOk = _tileWalkable(sx + halfW - 1, leadY);
+        if (!leftOk || !centerOk || !rightOk) {
+          sy = _wallEdges[neg ? 1 : 0] + (neg ? h : 0);
+          e.movedClear = false;
+          // l = left&center clear ? 2 (slide left) : right&center ? 3 : -1
+          e.slideHint = leftOk && centerOk ? 2 : (rightOk && centerOk ? 3 : -1);
+          break;
+        }
+        sy += neg ? -step : step;
+        done += step;
+      }
+    }
+    e.x = sx.toDouble();
+    e.y = sy.toDouble();
+  }
+
+  /// `f.b(x,y)` + `f.c(col,row)`: map bounds, then every layer's tile attr
+  /// (`ai.a()` — first BSET byte != 0 = walkable). Records the blocker's
+  /// edges. Without a map (headless tests) everything inside is walkable.
+  bool _tileWalkable(int px, int py) {
+    final wPx = mapCols * kTile, hPx = mapRows * kTile;
+    if (wPx > 0 && (px < 0 || px >= wPx || py < 0 || py >= hPx)) {
+      _wallEdges[0] = hPx - 1;
+      _wallEdges[1] = 0;
+      _wallEdges[2] = wPx;
+      _wallEdges[3] = 0;
+      return false;
+    }
+    final m = map;
+    if (m == null || m.layers.isEmpty) return true;
+    final col = px ~/ kTile, row = py ~/ kTile;
+    if (m.cellWalkable(col, row)) return true;
+    _wallEdges[0] = row * kTile - 1; // f.c: the blocked TILE's edges
+    _wallEdges[1] = (row + 1) * kTile;
+    _wallEdges[2] = col * kTile;
+    _wallEdges[3] = (col + 1) * kTile;
+    return false;
+  }
+
+  /// The NPC-vector half of `f.a(int,int,int,int,int)` (f.java:570-593):
+  /// AABB vs each live NPC's box; a hit records PADDED edges (top-3,
+  /// bottom+2, left-1, right+2 — f.java:586-589) and blocks.
+  bool _npcsClear(Actor mover, int x, int y, int w, int h) {
+    for (final n in npcs) {
+      if (identical(n, mover) || !n.alive) continue;
+      if (n.hasTransform && n.transform == 0) continue; // x2.h && y==0 skip
+      final nx = n.x.round(), ny = n.y.round();
+      if (!aabbOverlap(x, y, w, h, nx - n.collW ~/ 2, ny - n.collH, n.collW,
+          n.collH)) {
+        continue;
+      }
+      _wallEdges[0] = ny - n.collH - 3;
+      _wallEdges[1] = ny + 2;
+      _wallEdges[2] = nx - n.collW ~/ 2 - 1;
+      _wallEdges[3] = nx + n.collW ~/ 2 + 2;
+      return false;
+    }
+    return true;
   }
 
   /// One 80 ms frame of the camera + screen effects, in the original's order

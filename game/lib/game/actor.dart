@@ -47,6 +47,22 @@ class Actor implements CameraTarget {
   /// `x.n` / `x.o` — per-axis speed in px/frame; the engine defaults both to 6.
   int speedX = 6, speedY = 6;
 
+  // ---- free-roam walking (f.e() held keys + al.e() state 1 + f.a(x,dx,dy)) --
+  /// True while a direction key drives the actor this frame — picks the walk
+  /// anims in follow mode exactly like a route step does.
+  bool manualWalk = false;
+
+  /// The corner-slide's own walk anim for THIS frame (al.e state 1 plays the
+  /// slide direction's anim, not the facing's); -1 = none. Consumed once.
+  int slideAnim = -1;
+
+  /// `x.f` — the last pixel move completed unblocked.
+  bool movedClear = true;
+
+  /// `x.l` — the wall-slide hint from the last blocked move: -1 hard block,
+  /// 0/1 slide up/down (from an X move), 2/3 slide left/right (from a Y move).
+  int slideHint = 0;
+
   /// `x.q` / `x.r` — the collision box: width `q`, height `r`, anchored
   /// x-centred and bottom-up as `(posX - q/2, posY - r, q, r)` (f.a(x,x)).
   /// map_addNpc stamps every NPC (and f.p() the player) with 20×10.
@@ -147,7 +163,7 @@ class Actor implements CameraTarget {
   /// it for their attack/hurt/die groups: `group * 4 + dirSlot`.
   int get dirSlot => _standByDir[dir];
 
-  int get animIndex => dirSlot + (moving ? 4 : 0);
+  int get animIndex => dirSlot + (moving || manualWalk ? 4 : 0);
 
   /// `al.d(int,int)` — call once per DRAW. false = skip drawing this actor.
   bool tickBlink() {
@@ -319,7 +335,12 @@ class Actor implements CameraTarget {
         _setAnim(body, _heldAnim);
         break;
       case AnimMode.follow:
-        _setAnim(body, animIndex);
+        if (slideAnim >= 0) {
+          _setAnim(body, slideAnim); // the corner slide's own walk anim
+          slideAnim = -1;
+        } else {
+          _setAnim(body, animIndex);
+        }
         break;
     }
     if (overlay != null) {

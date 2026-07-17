@@ -407,6 +407,29 @@ bytecode — CFR renders ~10 different `ao` fields as `this.a`/`this.f`.
   immediately and never poses the NPC — the script cartoons the caster itself.
   Placement always runs AT dispatch, so copies snapshot the cast-time position.
 
+### P27 — Free-roam movement was still the M3 tile-teleport stub
+
+- **Symptom (user-reported, live):** the hero "jumps by cells" instead of
+  walking, and the sword freezes — because `movePlayer` did `tileX += dx` per
+  key EVENT and the body never left its stand anim.
+- **The original** (f.java:736-763 + al.java state 1 + f.a(x,dx,dy) at
+  :884-1005): a held key, POLLED each 80 ms frame, sets facing + walk anim and
+  moves **4 px/frame** (`aj.java:111-112` — the player overrides x.java's 6 px
+  NPC default; scripted player routes use the same 4!). The move substeps
+  `max(remaining, 4)` px; X probes the map at the leading edge's top+feet
+  corners, Y at left/center/right (`f.b`→`f.c`: walkable = BSET attr byte
+  `a != 0`, per-LAYER); a block snaps flush against the recorded edge
+  (`f.f[4]`) and leaves a slide hint `x.l` — the next thing state 1 does is
+  **sidestep around the corner**, playing the slide direction's walk anim.
+- **Entity blocking:** the player collides with the NPC vector (padded edges
+  top−3/bottom+2/left−1/right+2, f.java:586-589) but **NOT with enemies** —
+  f.java:533 tests the enemy vector only for enemy movers. Do not "fix" that.
+- **Port:** `world.stepPlayerWalk()`/`_walkStep`/`_movePixel`/`_tileWalkable`
+  (world.dart), `TileMap.cellWalkable` + retained layers/tilesets,
+  `Actor.manualWalk/slideAnim/movedClear/slideHint`. Keyboard/touch now only
+  feed the MIDP mask; the fixed step consumes it. `walk_test.dart` runs the
+  probes against the real wcww layers.
+
 ## Verification
 
 ### P10 — Browser preview screenshots hang; engine sometimes won't attach

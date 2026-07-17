@@ -376,6 +376,11 @@ class MenuGame extends FlameGame with KeyboardEvents {
     while (_routeAcc >= frame) {
       _routeAcc -= frame;
       gameWorld.stepRoutes();
+      // f.e()'s held-key walk (the input phase runs before the camera step in
+      // stepFrame, so the camera eases onto the NEW position this frame). A
+      // swing owns the body (else-if in the original input chain), so no
+      // walking mid-attack.
+      if (inGame && !_attacking) gameWorld.stepPlayerWalk();
       gameWorld.stepFrame();
       _annAnim?.step(frame * 1000); // the fire/'0' teach hint animates
       final ha = _heroAnim, hs = _heroSheet;
@@ -573,14 +578,12 @@ class MenuGame extends FlameGame with KeyboardEvents {
       final ddx = dx - psx, ddy = dy - psy;
       // Synthesize the keypad bit too, so the tutorial gate is passable by
       // touch. The original's teach is keypad-only (see PORTING_NOTES P23).
+      // The tap only synthesizes the key mask — stepPlayerWalk picks it up on
+      // the next fixed frame and takes one real pixel step (walk + collide).
       if (ddx.abs() > ddy.abs()) {
-        final right = ddx > 0;
-        gameWorld.keys.tap(right ? Keys.right : Keys.left);
-        gameWorld.movePlayer(right ? 1 : -1, 0);
+        gameWorld.keys.tap(ddx > 0 ? Keys.right : Keys.left);
       } else {
-        final down = ddy > 0;
-        gameWorld.keys.tap(down ? Keys.down : Keys.up);
-        gameWorld.movePlayer(0, down ? 1 : -1);
+        gameWorld.keys.tap(ddy > 0 ? Keys.down : Keys.up);
       }
       return;
     }
@@ -686,15 +689,9 @@ class MenuGame extends FlameGame with KeyboardEvents {
         }
         return KeyEventResult.handled;
       }
-      if (k == LogicalKeyboardKey.arrowUp) {
-        gameWorld.movePlayer(0, -1);
-      } else if (k == LogicalKeyboardKey.arrowDown) {
-        gameWorld.movePlayer(0, 1);
-      } else if (k == LogicalKeyboardKey.arrowLeft) {
-        gameWorld.movePlayer(-1, 0);
-      } else if (k == LogicalKeyboardKey.arrowRight) {
-        gameWorld.movePlayer(1, 0);
-      } else if (k == LogicalKeyboardKey.enter || k == LogicalKeyboardKey.space) {
+      // Held arrows are already in the MIDP mask (press/release above) —
+      // stepPlayerWalk consumes it every 80 ms frame; nothing to do per event.
+      if (k == LogicalKeyboardKey.enter || k == LogicalKeyboardKey.space) {
         _fire(); // FIRE — swing
       }
       return KeyEventResult.handled;

@@ -50,26 +50,41 @@ void main() {
       world.player.tileY = 27;
     });
 
-    test('moves per direction, sets facing, clamps to the map', () {
-      world.movePlayer(1, 0);
-      expect(world.player.tileX, 5);
-      expect(world.player.dir, 3); // right
+    test('walks 4 px per held-key frame, sets facing + walk anim', () {
+      // f.e() held-key branch + al.e() state 1: pixel steps, NOT tile jumps.
+      world.player.tileX = 10;
+      world.player.tileY = 14;
+      final x0 = world.player.px;
+      world.keys.press(16); // the right-arrow bit — mRight covers it
+      expect(world.stepPlayerWalk(), isTrue);
+      expect(world.player.px, x0 + 4, reason: 'aj.java:111 — 4 px/frame');
+      expect(world.player.dir, 3);
+      expect(world.player.manualWalk, isTrue, reason: 'walk anim selected');
+      expect(world.player.animIndex, 7, reason: 'walk-right = stand R(3) + 4');
+      world.keys.release(16);
+      expect(world.stepPlayerWalk(), isFalse, reason: 'f.f(): back to stand');
+      expect(world.player.manualWalk, isFalse);
+      expect(world.player.animIndex, 3);
+    });
 
-      world.movePlayer(0, 1); // already at bottom row (27) → clamped
-      expect(world.player.tileY, 27);
-
-      world.movePlayer(0, -1);
-      expect(world.player.tileY, 26);
-      expect(world.player.dir, 0); // up — al.f(): 'U'→0, 'D'→1, 'L'→2, 'R'→3
-
-      world.movePlayer(-10, 0); // clamp to left edge
-      expect(world.player.tileX, 0);
+    test('clamps flush against the map bounds (f.b edge record)', () {
+      world.player.tileX = 1; // px 24
+      world.player.tileY = 14;
+      world.keys.press(15); // left
+      for (var i = 0; i < 20; i++) {
+        world.stepPlayerWalk();
+      }
+      // Snap = minX(0) + collW/2 — the box sits flush inside the map.
+      expect(world.player.px, 10);
+      expect(world.player.movedClear, isFalse);
     });
 
     test('no movement while control is disabled', () {
       world.control = false;
-      world.movePlayer(1, 0);
-      expect(world.player.tileX, 4);
+      world.keys.press(16);
+      final x0 = world.player.px;
+      expect(world.stepPlayerWalk(), isFalse);
+      expect(world.player.px, x0);
     });
 
     test('camera eases onto the player and lands EXACTLY (f.e arrival test)',

@@ -31,7 +31,34 @@ class TileMap {
   final MapDescriptor descriptor;
   final ui.Image image; // full rendered tile layers, cols*tileW × rows*tileH
   final List<MapSprite> objects; // BOBJ decorations, drawn dynamically (y-sorted)
-  TileMap(this.descriptor, this.image, this.objects);
+
+  /// Retained for walkability (`f.c(int,int)` iterates every layer's tile
+  /// attr): the raw layers + their tilesets, in descriptor order.
+  final List<BlayLayer> layers;
+  final List<Bset> tilesets;
+
+  TileMap(this.descriptor, this.image, this.objects,
+      {this.layers = const [], this.tilesets = const []});
+
+  /// `f.c(col,row)` — true when EVERY layer's tile at the cell is walkable
+  /// (`ai.a()`: the first attr byte != 0). An empty cell passes. (The second
+  /// `s.a && ai.a() > 0` roof-mode condition is not ported — no ported map
+  /// sets it.) Does NOT record collision edges — the caller does (world).
+  bool cellWalkable(int col, int row) {
+    if (col < 0 || col >= descriptor.cols || row < 0 || row >= descriptor.rows) {
+      return false;
+    }
+    for (var i = 0; i < layers.length; i++) {
+      final cell = layers[i].cellAt(col, row);
+      final tsi = BlayLayer.tilesetIndex(cell);
+      if (tsi < 0 || tsi >= tilesets.length) continue;
+      final ti = BlayLayer.tileIndex(cell);
+      final tiles = tilesets[tsi].tiles;
+      if (ti < 0 || ti >= tiles.length) continue;
+      if (tiles[ti].a == 0) return false; // !ai.a() → blocked
+    }
+    return true;
+  }
 
   int get pixelWidth => image.width;
   int get pixelHeight => image.height;
@@ -63,7 +90,8 @@ class TileMap {
 
     final image = await _flatten(layers, tilesets);
     final objects = await _loadObjects(descriptor, dirs);
-    return TileMap(descriptor, image, objects);
+    return TileMap(descriptor, image, objects,
+        layers: layers, tilesets: [for (final t in tilesets) t.bset]);
   }
 
   /// Parse the map's BOBJ and load each sprite-object (type carries
