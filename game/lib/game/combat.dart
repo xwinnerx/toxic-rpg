@@ -129,8 +129,9 @@ HitResult resolveHit(Combatant attacker, Combatant victim, JavaRandom rng,
 }
 
 /// A spark spawned by a connecting hit — `f.a(0, 5, victim, 1)` puts
-/// `/skill12.sprite` anim 5 on the victim. The scan returns these so the caller
-/// can play them; the anim id is fixed for the player's normal swing.
+/// `/skill12.sprite` anim 5 on the victim, ONE loop. [x]/[y] are the spawner's
+/// layer-0 anchor: the victim's mid-body `(o, p − curFrameHeight/2)` —
+/// feed them straight to `GameWorld.spawnEffectAt(0, animIndex, x, y, 1)`.
 class HitSpark {
   final double x, y;
   final int animIndex;
@@ -206,7 +207,11 @@ List<HitSpark> scanPlayerHits(
     resolveHit(player, en.combat, rng, attackerIsPlayer: true);
     en.iframes = 3; // aj.a = 3 — one hit per 4 frames
     if (en.hp <= 0) en.state = EnemyState.hurt; // die decided at hurt-anim end
-    sparks.add(HitSpark(en.x, en.y, sparkAnim));
+    // The effect spawner's anchor: mid-body of the victim's CURRENT frame
+    // (f.a(IILx;I)V layer 0: (o, p − x.c.n()/2); box = top,bottom,left,right).
+    final bodyBox = en.bodySheet!.frames[bodyFrame].box;
+    sparks.add(
+        HitSpark(en.x, en.y - (bodyBox[1] - bodyBox[0]) ~/ 2, sparkAnim));
   }
   return sparks;
 }

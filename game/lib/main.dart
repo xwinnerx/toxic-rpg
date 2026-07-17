@@ -231,6 +231,16 @@ class MenuGame extends FlameGame with KeyboardEvents {
           ed.buffer.asUint8List(ed.offsetInBytes, ed.lengthInBytes));
       _effectPng = await _loadImage('assets/effect.png');
       _effectAnim = AnimPlayer(_effectSheet!);
+      // skill.db + the skill sprites (ao's spx table): the death-intro casts
+      // (13 → /skill7, 17 → /skill8) and the shared /skill12 effect template
+      // (f.a:Lac, loaded from ao.a[11] during the map-load state machine).
+      final skd = await rootBundle.load('assets/gamedb/skill.db');
+      gameWorld.skillDb = DbTable.parse(
+          skd.buffer.asUint8List(skd.offsetInBytes, skd.lengthInBytes));
+      for (final s in const ['/skill7', '/skill8', '/skill12']) {
+        _ensureNpcArt('$s.sprite', '$s.png');
+      }
+      gameWorld.skillSheets = (base) => _npcArt['$base.sprite']?.$1;
     } catch (e) {
       // ignore: avoid_print
       print('enemy.db load failed: $e'); // addEnemy stays a no-op
@@ -432,8 +442,12 @@ class MenuGame extends FlameGame with KeyboardEvents {
     }
     anim.step(frame * 1000);
     if (gameWorld.enemies.isNotEmpty) {
-      scanPlayerHits(effect, anim.spriteFrame, gameWorld.player.px,
-          gameWorld.player.py, combat, gameWorld.enemies, gameWorld.combatRng);
+      // Each connecting hit spawns its /skill12 spark (f.a(0, 5, victim, 1)).
+      for (final s in scanPlayerHits(effect, anim.spriteFrame,
+          gameWorld.player.px, gameWorld.player.py, combat, gameWorld.enemies,
+          gameWorld.combatRng)) {
+        gameWorld.spawnEffectAt(0, s.animIndex, s.x.round(), s.y.round(), 1);
+      }
     }
     if (anim.isLastFrame) _attacking = false;
   }
@@ -833,9 +847,52 @@ class MenuGame extends FlameGame with KeyboardEvents {
       () => _drawPlayer(
           canvas, gameWorld.player.px - cx, gameWorld.player.py - cy)
     ));
+    // Skill copies (ao): EVERY copy y-sorts with the actors — j's depth queue
+    // keys them all by screen y whether they ride the world array (t=1) or
+    // ao.a(Graphics) (t=0); the t param only changes bookkeeping. Delayed
+    // copies are invisible (ac.a:Z), not frozen.
+    for (final sp in gameWorld.skills) {
+      final art = _npcArt['${sp.spriteBase}.sprite'];
+      if (art != null) {
+        for (final c in sp.copies) {
+          if (c == null || !c.visible) continue;
+          ents.add((
+            c.y.toDouble(),
+            () => renderSpriteFrame(canvas, art.$1, art.$2, c.ap.spriteFrame,
+                c.x - cx.toDouble(), c.y - cy.toDouble(), _gamePaint)
+          ));
+        }
+      }
+      // The end-burst is glued to the SCREEN (ao.b(int) stores post-camera
+      // coords); key it back into world space so it still sorts by depth.
+      final b = sp.burst;
+      final bart =
+          sp.burstBase == null ? null : _npcArt['${sp.burstBase}.sprite'];
+      if (b != null && sp.burstVisible && bart != null) {
+        ents.add((
+          (sp.burstY + cy).toDouble(),
+          () => renderSpriteFrame(canvas, bart.$1, bart.$2, b.spriteFrame,
+              sp.burstX.toDouble(), sp.burstY.toDouble(), _gamePaint)
+        ));
+      }
+    }
     ents.sort((a, b) => a.$1.compareTo(b.$1));
     for (final e in ents) {
       e.$2();
+    }
+
+    // The /skill12 effect layers — a FLAT overlay above every actor (queue key
+    // 2000), layer 0 then 1; newest draws first so older effects paint on top
+    // (f.i(Graphics), f.java:6100-6112).
+    final fxArt = _npcArt['/skill12.sprite'];
+    if (fxArt != null) {
+      for (final layer in gameWorld.fxEffects) {
+        for (var fi = layer.length - 1; fi >= 0; fi--) {
+          final fe = layer[fi];
+          renderSpriteFrame(canvas, fxArt.$1, fxArt.$2, fe.ap.spriteFrame,
+              fe.x - cx, fe.y - cy, _gamePaint);
+        }
+      }
     }
 
     // Become ramp (f.j): the transform dims the scene to a spotlight; the

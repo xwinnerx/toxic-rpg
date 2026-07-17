@@ -19,7 +19,11 @@ class SpritePart {
 /// (The original also carries two secondary groups — collision/aux rects — which
 /// we consume but don't yet need for rendering; [g] keeps their counts.)
 class SpriteFrame {
-  final List<int> box; // 4 shorts (x, y, w, h)
+  // 4 shorts (top, bottom, left, right) = (minY, maxY, minX, maxX) — NOT
+  // x,y,w,h. ac.java:337-359: i()/j() add the y-pos to box[0]/box[1] and
+  // n()=box[1]-box[0] is the height; k()/l() add the x-pos to box[2]/box[3]
+  // and m()=box[3]-box[2] is the width.
+  final List<int> box;
   final List<int> g; // [n7, n8, n9] group counts
   final List<SpritePart> parts; // group 1 (drawable placements)
 

@@ -4,10 +4,13 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:toxic_rpg/engine/camera.dart';
 import 'package:toxic_rpg/engine/input.dart';
+import 'package:toxic_rpg/engine/rng.dart';
 import 'package:toxic_rpg/formats/blay.dart';
 import 'package:toxic_rpg/formats/bobj.dart';
 import 'package:toxic_rpg/formats/bset.dart';
+import 'package:toxic_rpg/formats/db.dart';
 import 'package:toxic_rpg/formats/sprite.dart';
 import 'package:toxic_rpg/game/actor.dart';
 import 'package:toxic_rpg/game/book_scene.dart';
@@ -15,6 +18,8 @@ import 'package:toxic_rpg/game/camera_fx.dart';
 import 'package:toxic_rpg/game/enemy_handlers.dart';
 import 'package:toxic_rpg/game/cutscene.dart';
 import 'package:toxic_rpg/game/dialogue_box.dart';
+import 'package:toxic_rpg/game/effects.dart';
+import 'package:toxic_rpg/game/skill_effect.dart';
 import 'package:toxic_rpg/game/ui_frame.dart';
 import 'package:toxic_rpg/game/sprite_renderer.dart';
 import 'package:toxic_rpg/game/world.dart';
@@ -406,6 +411,111 @@ void main() {
       c.drawRect(const ui.Rect.fromLTWH(0, 180, 240, 140),
           ui.Paint()..color = const ui.Color(0xB8000000));
       renderSpriteFrame(c, hero, becomePng, frame, 120, 270, p);
+    });
+
+    // M6-C: the death-intro visuals — the REAL SkillPlayer (ao) ticked to a
+    // mid-flight frame, drawn exactly as main.dart draws it.
+    final skillDb = DbTable.parse(
+        File('$_root/heroes-of-warcraft-dota/gamedb/skill.db')
+            .readAsBytesSync());
+    SpriteSheet skillSheet(String base) => SpriteSheet.parse(
+        File('$_root/heroes-of-warcraft-dota$base.sprite').readAsBytesSync());
+    final skill7 = skillSheet('/skill7');
+    final skill7Png = await _decode('$_root/heroes-of-warcraft-dota/skill7.png');
+    final skill8 = skillSheet('/skill8');
+    final skill8Png = await _decode('$_root/heroes-of-warcraft-dota/skill8.png');
+    final skill12 = skillSheet('/skill12');
+    final skill12Png =
+        await _decode('$_root/heroes-of-warcraft-dota/skill12.png');
+
+    SkillPlayer cast(int id, Actor caster) => SkillPlayer(
+        SkillDef.load(skillDb, id, facing: caster.dir)!, caster,
+        camera: Camera(),
+        fx: ScreenEffects(),
+        rng: JavaRandom(4242),
+        sheets: (b) => skillSheet(b))
+      ..init();
+
+    void drawSkill(
+        ui.Canvas c, SkillPlayer sp, SpriteSheet sheet, ui.Image png) {
+      final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+      for (final k in sp.copies) {
+        if (k == null || !k.visible) continue;
+        renderSpriteFrame(
+            c, sheet, png, k.ap.spriteFrame, k.x.toDouble(), k.y.toDouble(), p);
+      }
+      final b = sp.burst;
+      if (b != null && sp.burstVisible) {
+        renderSpriteFrame(c, sheet, png, b.spriteFrame, sp.burstX.toDouble(),
+            sp.burstY.toDouble(), p);
+      }
+    }
+
+    // Skill 13 "Doomsday": the /skill7 flame ring around channelling Erix —
+    // 26 ticks in: delays expired, hold done, the ring has begun to spiral.
+    await _dump('golden_doomsday', (c) {
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+          ui.Paint()..color = const ui.Color(0xFF3B5A2E));
+      final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+      final erix = Actor(-1, 120, 190, dir: Dir.down);
+      final sp = cast(13, erix);
+      for (var t = 0; t < 26; t++) {
+        sp.tick();
+      }
+      // The g=4 channel pose (aj.k(): dir down → anim 32).
+      renderSpriteFrame(
+          c, hero, becomeSkin, AnimPlayer(hero, anim: 32).spriteFrame, 120, 190, p);
+      drawSkill(c, sp, skill7, skill7Png);
+    });
+
+    // ... and the finale: copy 0's removal hands off to the anim-3 burst.
+    await _dump('golden_doomsday_burst', (c) {
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+          ui.Paint()..color = const ui.Color(0xFF3B5A2E));
+      final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+      final erix = Actor(-1, 120, 190, dir: Dir.down);
+      final sp = cast(13, erix);
+      var guard = 0;
+      while (!sp.burstVisible && guard++ < 200) {
+        sp.tick();
+      }
+      sp.tick(); // one more so the remaining copies advance past the handoff
+      renderSpriteFrame(
+          c, hero, becomeSkin, AnimPlayer(hero, anim: 32).spriteFrame, 120, 190, p);
+      drawSkill(c, sp, skill7, skill7Png);
+    });
+
+    // Skill 17 "Lightning Storm": Dracula's /skill8 bolts on the 3×3 screen
+    // grid — 12 ticks in: copy 0 impacting, copies 1-2 still falling.
+    await _dump('golden_storm', (c) {
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+          ui.Paint()..color = const ui.Color(0xFF243B2E));
+      final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+      final dracula = Actor(22, 120, 90, dir: Dir.down);
+      final sp = cast(17, dracula);
+      for (var t = 0; t < 12; t++) {
+        sp.tick();
+      }
+      renderSpriteFrame(
+          c, hero, becomeSkin, AnimPlayer(hero, anim: 2).spriteFrame, 120, 260, p);
+      drawSkill(c, sp, skill8, skill8Png);
+    });
+
+    // map_addNpcEffect: the /skill12 anim-12 burst (frames 28→30, one per
+    // 80 ms) — the drain (0,10) over Erix and a goblin hit, all three stages.
+    await _dump('golden_drain_effect', (c) {
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+          ui.Paint()..color = const ui.Color(0xFF3B5A2E));
+      final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+      renderSpriteFrame(
+          c, hero, becomeSkin, AnimPlayer(hero, anim: 0).spriteFrame, 60, 160, p);
+      renderSpriteFrame(c, djg, djgPng, AnimPlayer(djg, anim: 0).spriteFrame,
+          180, 160, p);
+      // Anim 12's three frames, growing: over the hero mid-body (o, p−n()/2).
+      final refs = skill12.anims[12].refs;
+      renderSpriteFrame(c, skill12, skill12Png, refs[0], 60, 140, p);
+      renderSpriteFrame(c, skill12, skill12Png, refs[1], 120, 140, p);
+      renderSpriteFrame(c, skill12, skill12Png, refs[2], 180, 140, p);
     });
 
     // ignore: avoid_print

@@ -71,6 +71,21 @@ void registerCutsceneHandlers(ScriptEngine e, GameWorld w) {
     n.hasTransform = true;
   });
 
+  // ---- skills + effect entities (M6-C, the death-intro visuals) ----
+  // addNpcEffect(targetId, loops) — f.java:1812-1819 pops loops FIRST. The
+  // anim is the CONSTANT 12 of /skill12; the script's number is a repeat
+  // count, NOT an effect selector. Target id 0 = the player (static aj).
+  e.on('map_addNpcEffect', (c, a) {
+    final loops = fromEnd(a, 0), id = fromEnd(a, 1);
+    final t = id == 0 ? w.player : w.npcById(id);
+    if (t != null) w.spawnActorEffect(0, 12, t, loops);
+  });
+  // playSkill(skillId) — the player casts; gated on his cast anim (aj.k()).
+  e.on('map_playSkill', (c, a) => w.playSkill(a[0].i));
+  // npcPlaySkill(npcId, skillId) — pops skillId first; enqueues immediately.
+  e.on('map_npcPlaySkill',
+      (c, a) => w.npcPlaySkill(fromEnd(a, 1), fromEnd(a, 0)));
+
   // ---- transformation (f.P/Q/S become driver) ----
   // setBecome(sprite, png): prime the transform (prologue passes ""/"").
   e.on('map_setBecome', (c, a) => w.armBecome());
@@ -98,9 +113,8 @@ const List<String> _stubbed = [
   // registerGameHandlers (M4b). These are the rest of that vocabulary.
   'map_setPlayerSpeed', 'map_setPlayerAlive',
   // Camera + screen effects are LIVE in registerCameraHandlers (M4c).
-  // Screen / visual effects (M4e)
-  'map_addNpcEffect',
-  'map_playSkill', 'map_npcPlaySkill', 'map_addArrowXY',
+  // addNpcEffect / playSkill / npcPlaySkill are LIVE above (M6-C).
+  'map_addArrowXY',
   // Combat + missions: addEnemy/removeEnemy/show/hide/isEnemyRun/setEnemyDir
   // are LIVE in registerEnemyHandlers (M5).
   'map_setMissionNpc', 'map_addMoreScript', 'map_addBldg',

@@ -1,6 +1,8 @@
 import '../engine/camera.dart';
 import '../engine/input.dart';
 import '../engine/rng.dart';
+import '../formats/db.dart';
+import '../formats/sprite.dart';
 import '../script/vm.dart';
 import '../state/flags.dart';
 import 'actor.dart';
@@ -9,6 +11,8 @@ import 'combat.dart';
 import 'effects.dart';
 import 'enemy.dart';
 import 'enemy_ai.dart';
+import 'skill_effect.dart';
+import 'sprite_renderer.dart';
 import 'tile_map.dart';
 
 /// The player actor. Pixel-positioned like every other actor (`f.java` drives
@@ -217,6 +221,146 @@ class GameWorld {
   List<String> lore = const [];
   String? mapName; // map_showMapName
 
+  // ---- skills + effect entities (ao / f.a(IILx;I)V — M6-C) ----
+  /// `/gamedb/skill.db`, injected by the controller (null → skills no-op).
+  DbTable? skillDb;
+
+  /// Resolves a sprite base path ("/skill7") to its loaded sheet; injected by
+  /// the controller (assets) / tests (files). Null → skill visuals no-op.
+  SpriteSheet? Function(String base)? skillSheets;
+
+  /// `f.m` — the active-skill tick list (`f.C()` runs each per frame).
+  final List<SkillPlayer> skills = [];
+
+  /// `f.a:[Vector` — the two effect layers. Layer 1 is only used by the
+  /// skill-hit path (ea2); every scripted effect is layer 0.
+  final List<List<FxEffect>> fxEffects = [[], []];
+
+  // The player-cast slot (static f.a:Lao) + aj.g — the cast-phase counter.
+  SkillPlayer? _playerCast;
+  int _castG = 0;
+
+  /// True while any skill is live (incl. an armed, not-yet-released player
+  /// cast) — the diag/tests' "the intro is actually playing" probe.
+  bool get anySkillActive => skills.isNotEmpty || _playerCast != null;
+
+  /// `map_playSkill(skillId)` (f.java:1924-1929): pose the player (l(3) +
+  /// the facing's cast anim) and ARM the skill — it starts ticking only when
+  /// the cast anim completes a cycle (aj.k()). The whole placement runs NOW,
+  /// so the copies snapshot the cast-time position.
+  void playSkill(int skillId) {
+    final def = SkillDef.load(skillDb, skillId, facing: player.dir);
+    if (def == null) return;
+    _playerCast = _makeSkill(def, player);
+    _castG = def.time == 0 ? 0 : 4; // player.g = (ao.c==0) ? 0 : 4
+    _playerCastPose();
+    player.casting = true;
+    player.onCastCycle = _onPlayerCastCycle;
+  }
+
+  /// `map_npcPlaySkill(npcId, skillId)` (f.java:1949-1959): NO pose is set on
+  /// the NPC (scripts cartoon the caster themselves) and the skill enqueues
+  /// IMMEDIATELY — Dracula's storm starts the same frame.
+  void npcPlaySkill(int npcId, int skillId) {
+    final n = npcById(npcId);
+    if (n == null) return; // "normalNpcVector id null:" — a logged no-op
+    final def = SkillDef.load(skillDb, skillId, facing: n.dir);
+    if (def == null) return;
+    skills.add(_makeSkill(def, n));
+  }
+
+  SkillPlayer _makeSkill(SkillDef def, Actor caster) => SkillPlayer(def, caster,
+      camera: camera,
+      fx: fx,
+      rng: combatRng,
+      sheets: skillSheets,
+      enemies: enemies,
+      enemiesVisible: enemiesVisible)
+    ..init();
+
+  /// aj.k()'s cast anims by facing `j`: dir 1(D)→28+g, 0(U)→30+g, 2(L)→29+g,
+  /// 3(R)→31+g — anims 28-31 for g=0, 32-35 for the channelled g=4.
+  void _playerCastPose() {
+    const base = [30, 28, 29, 31]; // index = Dir.up/down/left/right
+    player.setAction(base[player.dir] + _castG);
+  }
+
+  /// The g-phase machine of `aj.k()` (fires once per completed cast-anim
+  /// cycle): g==0 → release + switch to the hold pose; g==1 → back to stand;
+  /// g==4 → release, stay posed until the skill's finish restores us (f.C()).
+  void _onPlayerCastCycle() {
+    final sp = _playerCast;
+    if (sp == null) {
+      player.casting = false;
+      return;
+    }
+    if (_castG == 0) {
+      skills.add(sp);
+      const hold = [14, 8, 11, 17]; // aj.k() g==0 hold anims, Dir-indexed
+      player.setAction(hold[player.dir]);
+    } else if (_castG == 1) {
+      player.casting = false;
+      player.clearAction(); // a(true) — back to the facing's stand
+    } else if (_castG != 4) {
+      return; // g >= 5 — the channel holds; nothing more to do
+    } else {
+      skills.add(sp); // g==4: release, keep the cast anim looping
+    }
+    _castG++;
+  }
+
+  /// `f.C()` — tick every live skill; a finished player cast releases the
+  /// caster from the pose (caster.k==3 → a(true)) and frees the slot.
+  void tickSkills() {
+    for (final s in skills) {
+      s.tick();
+    }
+    skills.removeWhere((s) {
+      if (s.active) return false;
+      if (identical(s, _playerCast)) {
+        if (player.casting) {
+          player.casting = false;
+          player.clearAction();
+        }
+        _playerCast = null;
+      }
+      return true;
+    });
+  }
+
+  /// `f.a(int layer, int anim, x target, int loops)` (f.java:3619-3637) — the
+  /// effect spawner behind map_addNpcEffect / the skill-hit ea1/ea2 path.
+  /// Layer 0 anchors at (o, p − curFrameH/2); layer 1 at (+5, +10) from that.
+  /// The anim is a `/skill12` anim index; -1 spawns nothing.
+  void spawnActorEffect(int layer, int anim, Actor target, int loops) =>
+      spawnEffectAt(
+          layer,
+          anim,
+          target.x.round() + (layer == 0 ? 0 : 5),
+          target.y.round() - target.curFrameH ~/ 2 + (layer == 0 ? 0 : 10),
+          loops);
+
+  /// The coordinate form (combat hit sparks pass the victim's mid-body).
+  void spawnEffectAt(int layer, int anim, int x, int y, int loops) {
+    if (anim == -1) return;
+    final sheet = skillSheets?.call('/skill12');
+    if (sheet == null || anim < 0 || anim >= sheet.anims.length) return;
+    fxEffects[layer].add(FxEffect(x, y, AnimPlayer(sheet, anim: anim), loops));
+  }
+
+  /// The effect half of the frame tick (f.java:3071-3081): advance each `ac`
+  /// clone; `ac.c()` trips once per completed cycle — the loop count hits 0 →
+  /// removed BEFORE that frame draws. Iterated backwards, like the vector scan.
+  void tickEffects() {
+    for (final layer in fxEffects) {
+      for (var i = layer.length - 1; i >= 0; i--) {
+        final e = layer[i];
+        e.ap.step(80);
+        if (e.ap.loopComplete() && --e.loops <= 0) layer.removeAt(i);
+      }
+    }
+  }
+
   // ---- become / transformation (f.P/Q/S driver, f.j(Graphics)) ----
   // Alex → the dark "Erix" form. setBecome arms it (Q), beginBecome starts a
   // ~4.9 s BLOCKING ramp (P, S += 75/frame to > 4500) then flips the hero to
@@ -318,6 +462,8 @@ class GameWorld {
     tickTeach(keys); // the engine checks taught keys in its input phase
     tickBecome(); // f.j: the transformation ramp (resumes the blocked script)
     stepCombat(); // enemies think, act, and die
+    tickSkills(); // f.C(): the ao skill players
+    tickEffects(); // then the /skill12 effect layers (f.java:3071-3081)
     final camResumed = camera.step();
     fx.tickTremor(camera); // writes camera.y raw, after the clamps, on purpose
     final bsResumed = fx.tickBlackScreen();

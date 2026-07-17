@@ -1,10 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:toxic_rpg/formats/db.dart';
+import 'package:toxic_rpg/formats/sprite.dart';
 import 'package:toxic_rpg/game/actor.dart';
 import 'package:toxic_rpg/game/camera_fx.dart';
 import 'package:toxic_rpg/game/enemy_handlers.dart';
 import 'package:toxic_rpg/game/cutscene.dart';
+import 'package:toxic_rpg/game/sprite_renderer.dart';
 import 'package:toxic_rpg/game/world.dart';
 import 'package:toxic_rpg/script/s_module.dart';
 import 'package:toxic_rpg/script/vm.dart';
@@ -22,10 +25,22 @@ void main() {
   group('wcww.s cutscene (M4a dialogue backbone)', () {
     late ScriptEngine engine;
     late GameWorld world;
+    late AnimPlayer heroAnim; // drives the player's cast-anim gate (aj.k())
+
+    // The skill system reads real data: skill.db + the /skillN sheets (M6-C).
+    SpriteSheet? sheet(String base) {
+      final f = File('$_root/heroes-of-warcraft-dota$base.sprite');
+      return f.existsSync() ? SpriteSheet.parse(f.readAsBytesSync()) : null;
+    }
 
     void init() {
       engine = ScriptEngine();
-      world = GameWorld();
+      world = GameWorld()
+        ..skillDb = DbTable.parse(
+            File('$_root/heroes-of-warcraft-dota/gamedb/skill.db')
+                .readAsBytesSync())
+        ..skillSheets = sheet;
+      heroAnim = AnimPlayer(sheet('/actor1')!);
       registerGameHandlers(engine, world);
       registerCameraHandlers(engine, world);
       registerEnemyHandlers(engine, world);
@@ -38,6 +53,9 @@ void main() {
     setUp(init);
 
     var _now = 0;
+    // A per-frame probe for tests that must observe transient state (an active
+    // skill, a live effect) that can start AND finish between dialogues.
+    void Function()? onFrame;
     // Drive the VM *and* the actors on the engine's 80 ms frame until dialogue
     // appears or nothing can progress. Routes must be pumped: a blocking
     // map_setNpcRoute suspends the script until the walk lands (al.f), so a
@@ -46,11 +64,15 @@ void main() {
     void runToDialogue() {
       for (var i = 0; i < 20000; i++) {
         if (world.dialogue != null) return;
-        if (engine.idle && !world.anyWalking) return;
+        if (engine.idle && !world.anyWalking && !world.anySkillActive) return;
         engine.tick(_now);
         world.stepRoutes();
 
         world.stepFrame(); // camera + fx run on the same 80 ms frame
+        // The hero's animator runs every frame (main.dart does the same) —
+        // without it map_playSkill never releases: the cast anim gates it.
+        world.player.stepAnim(heroAnim, null, 80);
+        onFrame?.call();
         _now += 80; // af.a — the frame the sleeps are counted in
       }
     }
@@ -173,6 +195,64 @@ void main() {
       expect(world.heroBecome, isFalse,
           reason: 'playerChange(0) reverts to Alex by the end');
       expect(world.becomeArmed, isFalse, reason: 'the ramp cleaned up');
+    });
+
+    test('M6-C: the death intro plays — both skills cast, effects spawn', () {
+      // The visuals the "интро смерти" complaint was about: playSkill(13) —
+      // Erix's doomsday killing the goblin ring (gated on his cast anim),
+      // npcPlaySkill(22,17) — Dracula's lightning storm, and the addNpcEffect
+      // /skill12 bursts (goblin hits 3-6, the drain (0,10)). These start AND
+      // finish between dialogues, so they are sampled per-frame via [onFrame].
+      _now = 0;
+      var sawDoom = false, sawStorm = false, sawEffect = false;
+      var sawDoomCopies = false, sawStormBolts = 0;
+      onFrame = () {
+        for (final s in world.skills) {
+          if (s.def.id == 13) {
+            sawDoom = true;
+            if (s.copies.any((c) => c != null && c.visible)) {
+              sawDoomCopies = true;
+            }
+          }
+          if (s.def.id == 17) {
+            sawStorm = true;
+            var vis = 0;
+            for (final c in s.copies) {
+              if (c != null && c.visible) vis++;
+            }
+            if (vis > sawStormBolts) sawStormBolts = vis;
+          }
+        }
+        if (world.fxEffects[0].isNotEmpty) sawEffect = true;
+      };
+      runToDialogue();
+      var guard = 0;
+      while ((world.dialogue != null || world.teaching) && guard++ < 500) {
+        if (world.teaching) {
+          satisfyTeach();
+          runToDialogue();
+          continue;
+        }
+        if (world.dialogue!.options != null) {
+          world.chooseSelect(1);
+        } else {
+          world.advanceDialogue();
+        }
+        runToDialogue();
+      }
+      onFrame = null;
+      expect(sawDoom, isTrue,
+          reason: 'playSkill(13) released through the cast-anim gate');
+      expect(sawDoomCopies, isTrue, reason: 'the /skill7 ring became visible');
+      expect(sawStorm, isTrue, reason: "npcPlaySkill(22,17) — Dracula's storm");
+      expect(sawStormBolts, greaterThanOrEqualTo(2),
+          reason: 'the staggered /skill8 bolts overlapped on screen');
+      expect(sawEffect, isTrue,
+          reason: 'addNpcEffect spawned /skill12 layer-0 bursts');
+      expect(world.skills, isEmpty, reason: 'every skill ran to completion');
+      expect(world.fxEffects[0], isEmpty, reason: 'every effect expired');
+      expect(world.anySkillActive, isFalse,
+          reason: 'no armed player cast left behind');
     });
 
     test('a blocking route gates the script: no walking → no progress', () {

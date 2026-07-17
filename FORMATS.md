@@ -143,7 +143,7 @@ i32  moduleCount
 i32  frameCount
  frameCount × frame:
    i32 n7, i32 n8, i32 n9                 (group counts)
-   i16[4] box                            (frame bounding box x,y,w,h)
+   i16[4] box                            (frame bounds: top,bottom,left,right = minY,maxY,minX,maxX — ac.java:337-359: n()=box[1]-box[0]=height, m()=box[3]-box[2]=width)
    n7 × { i16 module, i16 dx, i16 dy, i16 transform }   ← DRAWABLE placements (signed offsets)
    n8 × { i16 x, i16 y, i16 w, i16 h }   ← group 2 = the frame's COLLISION RECTS
    n9 × { i16 ×2 }                       (group 3 — unused by all 106 sprites)

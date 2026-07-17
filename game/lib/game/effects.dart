@@ -45,11 +45,17 @@ class ScreenEffects {
   }
 
   /// `f.y()` — runs AFTER the camera integrator and writes the origin RAW:
-  /// the shake deliberately bypasses both camera clamps.
+  /// the shake deliberately bypasses both camera clamps. Mode 2 (the other
+  /// axis) is what the skill system uses: `ao` type 12 arms `f.a(2,1,0)` at
+  /// its hold-time mark; a `frames` of **0 runs until replaced** — the skills
+  /// stop it explicitly with `f.a(0,2,0)`. (Modes 3/4 are unused by any
+  /// ported call site and stay unimplemented.)
   void tickTremor(Camera cam) {
     frame++;
     if (tremorMode == 1) {
       cam.y += frame.isEven ? tremorAmp : -tremorAmp;
+    } else if (tremorMode == 2) {
+      cam.x += frame.isEven ? tremorAmp : -tremorAmp;
     }
     if (tremorLeft > 0 && --tremorLeft == 0) tremorMode = 0;
   }

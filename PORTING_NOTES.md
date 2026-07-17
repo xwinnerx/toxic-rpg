@@ -375,6 +375,38 @@ Port: `engine/input.dart` (`Keys` = the `ap` mask, F0-S5), the handler in
   not by reading the port. Any `// aux` or `// unused` on a field you did not
   identify is a bug waiting for the milestone that needs it.
 
+### P26 — Skills/effects (`ao` + `f.a(IILx;I)V`): five traps the names set up
+
+The M6-C port of `map_playSkill`/`map_npcPlaySkill`/`map_addNpcEffect`
+(`game/lib/game/skill_effect.dart`). Every one of these was only visible in
+bytecode — CFR renders ~10 different `ao` fields as `this.a`/`this.f`.
+
+- **`grep "toEffect" f.java` finds nothing** because the dispatcher strips the
+  `main_`/`map_` prefix before comparing (`f.a(i,String)` matches `"playSkill"`,
+  not `"map_playSkill"`) — and `main_*` commands live in **af**, not f
+  (af.java:822). Grep for the SUFFIX when hunting a handler.
+- **`map_addNpcEffect(id, n)`'s `n` is a LOOP COUNT, not an effect id.** The
+  anim is the constant **12** of `/skill12.sprite` for every call
+  (f.java:1812-1819 → `a(0, 12, target, n)`); `n` lands in `ac.b:B`, the
+  cycles-before-removal counter. The goblins' 3/4/5/6 are staggered *durations*.
+- **`t.a(int)`'s sine has period 1000** (milli-turns; quadrant folds at
+  250/500/750 + a 2-term Taylor, t.java:35-55) — but `ao`'s angle tables ARE in
+  degrees: every call converts with `1000*deg/360`. Port both halves verbatim
+  and diff against a JDK oracle (`skill_test.dart` bakes the vectors).
+- **`t=0` skills are NOT an overlay.** Everything draws through `j`'s
+  depth-sorted command queue; skill copies pass their screen y as the key on
+  BOTH paths (world array for t=1, `ao.a(Graphics)` for t=0), so they y-sort
+  with the actors either way. The **effect entities** are the overlay — they
+  enqueue at constant key **2000** (f.java:6100-6112), above every actor.
+  (First drafted as "t=0 → draw on top"; an adversarial bytecode re-check of
+  `j.a`/`j.b`/`ac.a(III)` refuted it before it shipped.)
+- **`playSkill` is fire-and-forget but its ao is NOT ticked at dispatch** — it
+  sits in a static slot until the player's cast anim completes a cycle
+  (`aj.k()` state k==3: anims 28-31, or 32-35 for `time≠0` channels, by
+  facing; the finish restores the pose via `f.C()`). `npcPlaySkill` enqueues
+  immediately and never poses the NPC — the script cartoons the caster itself.
+  Placement always runs AT dispatch, so copies snapshot the cast-time position.
+
 ## Verification
 
 ### P10 — Browser preview screenshots hang; engine sometimes won't attach

@@ -95,6 +95,17 @@ class Actor implements CameraTarget {
   /// index and frame as the body every tick (al.e(int) sets both).
   String? overlaySprite, overlayPng;
 
+  /// `x.c.n()` — the CURRENT frame's bbox height (box[1]-box[0]), fed back by
+  /// [stepAnim] each tick. The effect spawner anchors at `y - curFrameH/2`
+  /// (f.a(IILx;I)V); 0 (never animated / empty box) degrades to the feet line.
+  int curFrameH = 0;
+
+  /// The cast gate of `aj.k()` state k==3 (map_playSkill): while [casting], an
+  /// [AnimMode.action] pose that completes a cycle fires [onCastCycle] — the
+  /// world's g-phase machine releases the armed [SkillPlayer] there.
+  bool casting = false;
+  void Function()? onCastCycle;
+
   /// The sprite the actor draws with; ids/paths are resolved by the caller.
   final String spritePath, pngPath, label;
 
@@ -282,6 +293,13 @@ class Actor implements CameraTarget {
   /// `al.J = n` (setNpcNextAction): the action a finishing cartoon switches to.
   void setNextAction(int n) => _nextAction = n;
 
+  /// `al.a(true)` — leave a held pose: `l(0)` + the facing's stand anim, i.e.
+  /// back to [AnimMode.follow] (the skill system restores the caster with it).
+  void clearAction() {
+    _mode = AnimMode.follow;
+    _cN = false;
+  }
+
   /// `al.k = j.a(sprite, png)` (map_addNpcSprite): attach a lockstep overlay.
   void setOverlaySprite(String sprite, String png) {
     overlaySprite = sprite;
@@ -307,6 +325,14 @@ class Actor implements CameraTarget {
     if (overlay != null) {
       if (overlay.animIndex != body.animIndex) overlay.setAnim(body.animIndex);
       overlay.setFrame(body.frame); // al.e(int): k mirrors c's frame exactly
+    }
+    // ac.n() of the drawn frame — box order is (top, bottom, left, right).
+    final fb = body.sheet.frames[body.spriteFrame].box;
+    curFrameH = fb[1] - fb[0];
+    // aj.k(): the cast release rides the SAME once-per-tick ac.c() latch the
+    // cartoon machine uses; casting only ever pairs with a held action pose.
+    if (casting && _mode == AnimMode.action && body.loopComplete()) {
+      onCastCycle?.call();
     }
   }
 
