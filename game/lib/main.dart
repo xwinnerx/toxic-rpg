@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 import 'engine/timing.dart';
 import 'formats/sprite.dart';
 import 'game/book_scene.dart';
+import 'game/camera_fx.dart';
 import 'game/cutscene.dart';
 import 'game/dialogue_box.dart';
 import 'i18n/prologue_ru.dart';
@@ -118,6 +119,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
       final mainmenu = await _loadScript('/gamess/mainmenu.s', 'mainmenu.s');
       engine.addModule(mainmenu);
       registerGameHandlers(engine, gameWorld); // map_*/start.s commands
+      registerCameraHandlers(engine, gameWorld); // camera + screen fx (M4c)
       registerCutsceneHandlers(engine, gameWorld); // main_say/toCue/… (M4a)
       await _loadStartAssets(); // book illustration, ready before New Game
       menu = MenuModel(engine)
@@ -215,13 +217,14 @@ class MenuGame extends FlameGame with KeyboardEvents {
       _typeDialogue(dt);
       _stepRoutes(dt);
       gameWorld.tickCutscene(dt);
-      stepper.advance(dt, gameWorld.updateCamera);
     }
   }
 
-  double _routeAcc = 0; // actor route accumulator (al.f() runs once per frame)
+  double _routeAcc = 0; // the 80 ms engine frame (af.a)
 
-  /// `al.f()` walks every actor one step per engine frame (80 ms, af.a).
+  /// One engine frame (80 ms, af.a) of everything the original runs in
+  /// `af.e()` AFTER the VM step: actor routes (`al.f()`), then the camera
+  /// integrator + screen effects (`f.d()` → `f.e()` → `f.y()`), then anims.
   /// Same clamp/backlog rule as the typewriter (P6).
   void _stepRoutes(double dt) {
     _routeAcc += dt.clamp(0.0, 0.1);
@@ -230,6 +233,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
     while (_routeAcc >= frame) {
       _routeAcc -= frame;
       gameWorld.stepRoutes();
+      gameWorld.stepFrame();
       final ha = _heroAnim, hs = _heroSheet;
       if (ha != null && hs != null) {
         final want = gameWorld.player.animIndex.clamp(0, hs.anims.length - 1);
@@ -507,6 +511,22 @@ class MenuGame extends FlameGame with KeyboardEvents {
     if ((inGame || showMapUnderBook) && gameWorld.map != null) {
       _drawGame(canvas);
     }
+    // Screen effects sit above the world and below the UI (f.c: the flash
+    // strobe then the letterbox bars, both z=2000 in screen space). The tremor
+    // is NOT here — it offsets the camera, so only the world shakes.
+    if (inGame) {
+      final fx = gameWorld.fx;
+      if (fx.flashVisible) {
+        canvas.drawRect(const Rect.fromLTWH(0, 0, _dw, _dh),
+            Paint()..color = Color(0xFF000000 | fx.flashColor));
+      }
+      if (fx.bsEnabled && fx.bsJ > 0) {
+        final bars = Paint()..color = const Color(0xFF000000);
+        final h = fx.bsJ.toDouble();
+        canvas.drawRect(Rect.fromLTWH(0, 0, _dw, h), bars);
+        canvas.drawRect(Rect.fromLTWH(0, _dh - h, _dw, h), bars);
+      }
+    }
     if (inGame && gameWorld.dialogue != null) {
       _dlg?.render(canvas, gameWorld.dialogue!, selection: _dlgSelection);
     }
@@ -524,7 +544,9 @@ class MenuGame extends FlameGame with KeyboardEvents {
 
   void _drawGame(Canvas canvas) {
     final map = gameWorld.map!;
-    final cx = gameWorld.camera.x, cy = gameWorld.camera.y;
+    // The engine's camera is integer (short) — world→screen is a plain integer
+    // translate, never sub-pixel.
+    final cx = gameWorld.camera.x.toDouble(), cy = gameWorld.camera.y.toDouble();
     canvas.drawImageRect(
       map.image,
       Rect.fromLTWH(cx, cy, _dw, _dh),
@@ -546,6 +568,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
       final art = _npcArt[n.spritePath];
       final ap = _npcAnim[n.id];
       if (!n.alive || art == null || ap == null) continue;
+      if (!n.tickBlink()) continue; // al.d(): map_setNpcFlash skips odd draws
       ents.add((
         n.y,
         () => renderSpriteFrame(canvas, art.$1, art.$2, ap.spriteFrame,

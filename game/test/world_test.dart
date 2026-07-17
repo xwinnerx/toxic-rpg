@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:toxic_rpg/engine/camera.dart';
 import 'package:toxic_rpg/game/world.dart';
 import 'package:toxic_rpg/script/s_module.dart';
 import 'package:toxic_rpg/script/vm.dart';
@@ -71,15 +72,21 @@ void main() {
       expect(world.player.tileX, 4);
     });
 
-    test('camera eases to centre on the player within map bounds', () {
-      world.player.tileX = 20;
-      world.player.tileY = 14;
+    test('camera eases onto the player and lands EXACTLY (f.e arrival test)',
+        () {
+      world.camera
+        ..mapPxW = 35 * kTile
+        ..mapPxH = 28 * kTile
+        ..setBoundsPx(0, 0, 35 * kTile, 28 * kTile)
+        ..target = world.player;
+      world.player.tileX = 20; // px 328
+      world.player.tileY = 14; // py 240
       for (var i = 0; i < 500; i++) {
-        world.updateCamera();
+        world.stepFrame();
       }
-      // player pixel anchor centred, clamped so the 240×320 view stays on-map
-      expect(world.camera.x, greaterThanOrEqualTo(0));
-      expect(world.camera.y, greaterThanOrEqualTo(0));
+      // The arrival test is `==`, so the integrator must land dead on target —
+      // a float/rounding drift here would hang every blocking map_setMapView.
+      expect([world.camera.x, world.camera.y], [328 - 120, 240 - 160]);
     });
   });
 }

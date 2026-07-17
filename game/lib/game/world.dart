@@ -2,6 +2,8 @@ import '../engine/camera.dart';
 import '../script/vm.dart';
 import '../state/flags.dart';
 import 'actor.dart';
+import 'camera_fx.dart';
+import 'effects.dart';
 import 'tile_map.dart';
 
 /// The player actor. Pixel-positioned like every other actor (`f.java` drives
@@ -49,6 +51,7 @@ class GameWorld {
 
   final Player player = Player();
   final Camera camera = Camera();
+  final ScreenEffects fx = ScreenEffects();
   final Flags flags = Flags();
 
   /// Script-spawned NPCs (`map_addNpc`), keyed by the script's own id.
@@ -101,12 +104,17 @@ class GameWorld {
   String? pendingScript; // temp_toScript
 
   /// Called by the controller once a [TileMap] has loaded for [pendingMapPath].
+  /// Installs the loader defaults: whole-map bounds + `f.o()`'s instant
+  /// recenter on the player in actor mode.
   void onMapLoaded(TileMap m) {
     map = m;
     mapCols = m.descriptor.cols;
     mapRows = m.descriptor.rows;
-    camera.setBoundsTiles(0, 0, mapCols, mapRows);
-    camera.centerOn(player.px, player.py);
+    camera
+      ..mapPxW = mapCols * kTile
+      ..mapPxH = mapRows * kTile
+      ..setBoundsPx(0, 0, mapCols * kTile, mapRows * kTile)
+      ..snapToPlayer(player);
   }
 
   /// Move by a tile step if control is enabled; clamps to the map and sets facing.
@@ -127,10 +135,18 @@ class GameWorld {
     player.tileY = (player.tileY + dy).clamp(0, maxY);
   }
 
-  /// One camera step, easing toward the player (call each fixed tick).
-  void updateCamera() {
-    if (mapCols > 0) camera.setBoundsTiles(0, 0, mapCols, mapRows);
-    camera.follow(player.px, player.py);
+  /// One 80 ms frame of the camera + screen effects, in the original's order
+  /// (`af.e()`: the VM steps first, then `f.d()` → `f.e()` → `f.y()`), so a
+  /// context resumed by an arrival runs on the NEXT frame — as in the engine.
+  /// Do NOT re-install bounds here: scripts own them via `map_setCamera`.
+  void stepFrame() {
+    final camResumed = camera.step();
+    fx.tickTremor(camera); // writes camera.y raw, after the clamps, on purpose
+    final bsResumed = fx.tickBlackScreen();
+    fx.tickFlash();
+    npcs.removeWhere((n) => n.reapable); // f.z()
+    camResumed?.resume();
+    bsResumed?.resume();
   }
 
   // ---- cutscene dialogue (M4a) ----
@@ -191,7 +207,14 @@ void registerGameHandlers(ScriptEngine e, GameWorld w) {
     w.player.dir = a[2].i;
   });
   e.on('map_setPlayerDir', (c, a) => w.player.dir = a[0].i);
-  e.on('map_setControl', (c, a) => w.control = a[0].i == 1);
+  // setControl is ALSO a camera command: f.java's setControl(1) re-attaches the
+  // camera to the player (`this.a((x)a, i2, false)`) — that is how the camera is
+  // handed back after a cutscene pan, 103× across the game. setControl(0) only
+  // clears the flag and leaves the camera where the script pointed it.
+  e.on('map_setControl', (c, a) {
+    w.control = a[0].i == 1;
+    if (w.control) aimCamera(w, w.player, c, false);
+  });
   e.on('temp_loadMapScript', (c, a) => w.mapScriptPath = a[0].s); // Tier-0: stubbed
   e.on('temp_toScript', (c, a) => w.pendingScript = a[0].s);
 

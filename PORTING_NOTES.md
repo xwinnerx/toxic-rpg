@@ -252,6 +252,59 @@ handlers in `world.dart`, art/rendering in `main.dart`.
   `typeof args === 'string' ? JSON.parse(args) : args`. For ~50 short lines,
   translating by hand was faster and safer than orchestrating.
 
+## Cutscene camera + screen effects (M4c — `f.e()` / `f.y()` / `f.I()` / `f.g()`)
+
+Port: `engine/camera.dart` (rewritten), `game/effects.dart`, `game/camera_fx.dart`.
+Spec came from a 36-agent read of the source, every claim re-checked by a
+skeptic against the bytecode (several first-pass claims were refuted).
+
+### P20 — Camera names lie; read the code, not the name
+- **`map_setCamera` does not move the camera.** It writes a **bounds RECT**:
+  four shorts, each `arg * 16` (`f.java:1515-1519`) — tiles → px. 45 calls, all
+  with `a0<=a2 && a1<=a3`.
+- **`map_setCameraSpeed` default is 10**, from f's static init (`a = (byte)10`).
+  The port had an invented `speed = 4`. Only 3 calls exist game-wide (8/12/30).
+- **`map_setControl(1)` is also a camera command** — it re-attaches the camera to
+  the player (`this.a((x)a, i2, false)`); that is how the camera is handed back
+  after a pan, 103× across the game. `setControl(0)` only clears the flag.
+- **`map_setBlackScreen` is a cinematic LETTERBOX, not a fade** — two opaque
+  black `fillRect`s (colour is a hardcoded 0), growing by `stepPx`/frame.
+  **Close** resets the bars to 0 and grows to `K`; **open** decrements BOTH `K`
+  and `J`, so `targetBarPx` is the amount to RETRACT and the resting height is
+  `J - K`. That is how `(1,1,160,5)` → `(1,0,110,5)` leaves a 50 px letterbox.
+- **`map_playFlash` is a black STROBE, not a white flash** — fills the screen on
+  EVEN frames only (6.25 Hz). All 3 calls pass `"000000"`.
+- **`map_setNpcFlash` is a visibility BLINK, not a tint** — no colour at all: odd
+  draws are skipped, and with `vanish` the NPC goes invisible and `f.z()` then
+  deletes it. `map_setNpcFlash(1,5,1,18)` = "blink NPC 18 for 6 draws, then
+  remove it".
+- **`map_tremorScreen(duration)` takes only a duration** — the dispatch is
+  `f.a(1, 2, e())`, so mode 1 and amplitude 2 are **hardcoded**. It is a
+  constant-amplitude square wave on **camera Y only**, flipping every 80 ms
+  frame: no randomness, no decay, no X axis. It bypasses both camera clamps
+  (raw field write). Shake modes 2/3/4 exist in the switch but nothing ever
+  assigns them — dead code, don't port. **There is no device vibrator anywhere
+  in the game** — do not add haptics.
+
+### P21 — The camera integrator must be INTEGER or blocking pans hang
+- `f.e()` (f.java:470-507) is: target → **clamp #1** (the `setCamera` rect) →
+  step → `s.a()` **clamp #2** (the MAP) → `if (cam == target && blocked != null)
+  resume`. **The two clamps are different and must stay separate.**
+- Motion has three phases, not an ease: `|rem| >= 2*speed` → step **= speed**;
+  `|rem| < 2*speed` → step `= |rem|/2` (integer); `n <= 2` → **step the full
+  remainder** (exact snap). The snap is what makes the `==` arrival test fire —
+  **a float lerp or different rounding deadlocks every blocking `map_setMapView`
+  forever**, since nothing times it out. Keep everything `int`.
+- Blocking here is the same `suspend()/resume()` contract as dialogue (P11) and
+  routes (P18): the shared gate is `f.a(i, boolean)` (f.java:274-281). Only
+  **`map_setMapView`** and **`map_setBlackScreen`** actually block in the shipped
+  game; `setViewToPlayer`/`setViewToNpc` take a flag but every real call passes 0.
+- The VM steps BEFORE the camera each frame (`af.e()`), so a context resumed by
+  an arrival runs on the NEXT frame. `GameWorld.stepFrame()` preserves that.
+- Faithful oddity kept: the `else` branch of the gate drops a pending context
+  **without resuming it**, and grid targets use `16*P+8` on both axes while the
+  player anchor is `(x*16+8, (y+1)*16)` — an 8 px vertical settle. Don't "fix".
+
 ## Verification
 
 ### P10 — Browser preview screenshots hang; engine sometimes won't attach

@@ -60,13 +60,10 @@ const List<String> _stubbed = [
   'map_addNpcSprite', 'map_setPlayerSpeed',
   'map_setNpcLayout', 'map_setNpcAction', 'map_setNpcNextAction',
   'map_setPlayerAction', 'map_setPlayerAlive',
-  // Camera (M4c)
-  'map_setCamera', 'map_setViewToPlayer', 'map_setViewToNpc',
-  'map_setCameraSpeed',
+  // Camera + screen effects are LIVE in registerCameraHandlers (M4c).
   // Screen / visual effects (M4e)
   'map_addNpcEffect', 'map_setNpcCartoon', 'map_setPlayerCartoon',
-  'map_setNpcFlash', 'map_playSkill', 'map_npcPlaySkill', 'map_tremorScreen',
-  'map_setBlackScreen', 'map_playFlash', 'map_addArrowXY',
+  'map_playSkill', 'map_npcPlaySkill', 'map_addArrowXY',
   // Combat + missions (M4e / M5)
   'map_addEnemy', 'map_showEnemy', 'map_hideEnemy', 'map_isEnemyRun',
   'map_setMissionNpc', 'map_addMoreScript', 'map_addBldg',

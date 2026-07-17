@@ -10,6 +10,7 @@ import 'package:toxic_rpg/formats/bset.dart';
 import 'package:toxic_rpg/formats/sprite.dart';
 import 'package:toxic_rpg/game/actor.dart';
 import 'package:toxic_rpg/game/book_scene.dart';
+import 'package:toxic_rpg/game/camera_fx.dart';
 import 'package:toxic_rpg/game/cutscene.dart';
 import 'package:toxic_rpg/game/dialogue_box.dart';
 import 'package:toxic_rpg/game/ui_frame.dart';
@@ -212,11 +213,27 @@ void main() {
       }
     });
 
+    // M4c screen effects over the hero: the cinematic letterbox (setBlackScreen
+    // = two opaque black bars, NOT a fade) at its three real resting heights,
+    // and the playFlash strobe frame (a black full-screen fill, not white).
+    await _dump('golden_letterbox', (c) {
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+          ui.Paint()..color = const ui.Color(0xFF3B5A2E));
+      final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+      renderSpriteFrame(c, hero, heroPng, AnimPlayer(hero, anim: 0).spriteFrame,
+          120, 190, p);
+      final black = ui.Paint()..color = const ui.Color(0xFF000000);
+      const j = 50.0; // the (1,0,110,5) resting letterbox
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, j), black);
+      c.drawRect(const ui.Rect.fromLTWH(0, 320 - j, 240, j), black);
+    });
+
     // End-to-end: run the real wcww.s cutscene to its first line → the box shows
     // the actual translated soldier line.
     final engine = ScriptEngine();
     final world = GameWorld();
     registerGameHandlers(engine, world);
+    registerCameraHandlers(engine, world);
     registerCutsceneHandlers(engine, world);
     final wcww = SModule.parse(
         '/map/wcww/wcww.s',

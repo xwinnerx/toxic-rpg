@@ -23,9 +23,12 @@ class Dir {
 ///     was blocked on the walk);
 ///   * state 2 — advance x toward `t` by `n` and y toward `u` by `o`
 ///     (both default **6 px/frame**, `x.java`); on arrival step++ → state 1.
-class Actor {
+class Actor implements CameraTarget {
   final int id;
-  double x, y; // x.o / x.p — pixel pos
+  @override
+  double x;
+  @override
+  double y; // x.o / x.p — pixel pos
   int dir;
 
   /// `x.n` / `x.o` — per-axis speed in px/frame; the engine defaults both to 6.
@@ -33,6 +36,14 @@ class Actor {
 
   /// `x.g` — setNpcAlive; a dead actor is not drawn or ticked.
   bool alive = true;
+
+  // ---- map_setNpcFlash (al.o/K/L/p) — a VISIBILITY BLINK, not a tint. No
+  // colour is involved: odd draws are skipped. With [vanish] the actor goes
+  // permanently invisible when the blink ends and f.z() then removes it.
+  bool blinking = false; // al.o
+  int blinkK = 0; // al.K — counts DRAWS, not frames
+  int blinkLen = 10; // al.L — the engine's default
+  bool vanish = false; // al.p
 
   /// The sprite the actor draws with; ids/paths are resolved by the caller.
   final String spritePath, pngPath, label;
@@ -69,6 +80,20 @@ class Actor {
   /// `shibing.sprite` anims 0–3 are the 4 idle loops, 4–7 the 4 walk cycles.
   static const List<int> _standByDir = [2, 0, 1, 3]; // index = Dir.*
   int get animIndex => _standByDir[dir] + (moving ? 4 : 0);
+
+  /// `al.d(int,int)` — call once per DRAW. false = skip drawing this actor.
+  bool tickBlink() {
+    if (!blinking) return true;
+    if (blinkK > blinkLen) {
+      if (vanish) return false;
+      blinking = false;
+    }
+    blinkK++;
+    return blinkK.isEven; // odd draws are hidden
+  }
+
+  /// `f.z()`'s removal test — a vanished actor is dropped from the NPC list.
+  bool get reapable => vanish && blinkK > blinkLen;
 
   /// `al.a(i, "setRoute")` — walk [route]; if [block] the script [ctx] is
   /// suspended and resumed when the last step lands.

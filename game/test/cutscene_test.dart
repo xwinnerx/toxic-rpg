@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:toxic_rpg/game/camera_fx.dart';
 import 'package:toxic_rpg/game/cutscene.dart';
 import 'package:toxic_rpg/game/world.dart';
 import 'package:toxic_rpg/script/s_module.dart';
@@ -24,6 +25,7 @@ void main() {
       engine = ScriptEngine();
       world = GameWorld();
       registerGameHandlers(engine, world);
+      registerCameraHandlers(engine, world);
       registerCutsceneHandlers(engine, world);
       final m = _wcww();
       engine.addModule(m);
@@ -44,6 +46,8 @@ void main() {
         if (engine.idle && !world.anyWalking) return;
         engine.tick(_now);
         world.stepRoutes();
+
+        world.stepFrame(); // camera + fx run on the same 80 ms frame
         _now += 80; // af.a — the frame the sleeps are counted in
       }
     }
