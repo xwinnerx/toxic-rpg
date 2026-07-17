@@ -14,9 +14,28 @@ class Player {
   double get py => spriteAnchorY(tileY).toDouble();
 }
 
+/// One line of cutscene dialogue (M4a). [speakerId] is the NPC id whose portrait
+/// shows (0 = player/narrator); [cue] lines are timed subtitles (`main_toCue`)
+/// that auto-advance, others advance on a tap (`main_say`); [options] non-null
+/// makes it a choice prompt (`main_toSelectSay`).
+class Dialogue {
+  final String text;
+  final int speakerId;
+  final int faceDir;
+  final bool cue;
+  final int durationMs;
+  final List<String>? options;
+  const Dialogue(this.text,
+      {this.speakerId = 0,
+      this.faceDir = 0,
+      this.cue = false,
+      this.durationMs = 0,
+      this.options});
+}
+
 /// The in-world game state (the beginning of the f/ad "game screen"), driven by
-/// the map_* / main_* script commands. Tier-0 scope: load a map, place & move a
-/// player, follow with the camera. Combat/NPCs/cinematics come later.
+/// the map_* / main_* script commands. Now runs the map cutscene (M4a): the VM
+/// blocks on `main_say`/`toCue`/`toSelectSay` and resumes on input.
 class GameWorld {
   TileMap? map;
   int mapCols = 0;
@@ -28,10 +47,18 @@ class GameWorld {
 
   bool control = false;
   List<String> lore = const [];
+  String? mapName; // map_showMapName
+
+  // Active cutscene dialogue + the suspended VM context waiting on it.
+  Dialogue? dialogue;
+  ScriptContext? _dlgCtx;
+  int lastSelect = 0; // result of the last main_toSelectSay
+  double _cueTimer = 0;
+  bool get dialogueActive => dialogue != null;
 
   // Intents the VM sets that the async controller acts on.
   String? pendingMapPath; // map_loadMap
-  String? mapScriptPath; // temp_loadMapScript (Tier-0: not executed)
+  String? mapScriptPath; // temp_loadMapScript — the map cutscene to run
   String? pendingScript; // temp_toScript
 
   /// Called by the controller once a [TileMap] has loaded for [pendingMapPath].
@@ -65,6 +92,45 @@ class GameWorld {
   void updateCamera() {
     if (mapCols > 0) camera.setBoundsTiles(0, 0, mapCols, mapRows);
     camera.follow(player.px, player.py);
+  }
+
+  // ---- cutscene dialogue (M4a) ----
+
+  /// Show [d] and suspend the VM context [c] (null for a non-blocking cue) until
+  /// the player advances or the cue times out.
+  void beginDialogue(Dialogue d, ScriptContext? c) {
+    dialogue = d;
+    _dlgCtx = c;
+    _cueTimer = d.durationMs / 1000.0;
+    c?.suspend();
+  }
+
+  /// Advance a tap-to-continue line (ignored while a choice is pending).
+  void advanceDialogue() {
+    if (dialogue?.options != null) return;
+    _resumeDialogue();
+  }
+
+  /// Pick option [i] of a choice prompt; feeds `main_getSelect`.
+  void chooseSelect(int i) {
+    if (dialogue?.options == null) return;
+    lastSelect = i;
+    _resumeDialogue();
+  }
+
+  void _resumeDialogue() {
+    dialogue = null;
+    final c = _dlgCtx;
+    _dlgCtx = null;
+    c?.resume();
+  }
+
+  /// Auto-advance timed cues; call each frame while a cutscene is active.
+  void tickCutscene(double dt) {
+    if (dialogue != null && dialogue!.cue && _dlgCtx != null) {
+      _cueTimer -= dt;
+      if (_cueTimer <= 0) _resumeDialogue();
+    }
   }
 }
 
