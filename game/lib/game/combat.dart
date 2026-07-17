@@ -1,4 +1,7 @@
 import '../engine/rng.dart';
+import '../formats/sprite.dart';
+import 'enemy.dart';
+import 'sprite_renderer.dart';
 
 /// A participant in the damage formula — the stat surface `f.a(x, aj)` touches.
 /// Both enemies and the player are `aj`s in the original; this is the subset
@@ -123,3 +126,62 @@ HitResult resolveHit(Combatant attacker, Combatant victim, JavaRandom rng,
   }
   return HitResult(false, crit, staggered, 0, victim.hp);
 }
+
+/// A spark spawned by a connecting hit — `f.a(0, 5, victim, 1)` puts
+/// `/skill12.sprite` anim 5 on the victim. The scan returns these so the caller
+/// can play them; the anim id is fixed for the player's normal swing.
+class HitSpark {
+  final double x, y;
+  final int animIndex;
+  const HitSpark(this.x, this.y, this.animIndex);
+}
+
+/// The player→enemy hit scan — the port of `f.B()`'s player half (f.java:3560+
+/// / spec §3.7). **There is NO attack-state check**: the player damages any
+/// hittable enemy whose body overlaps the player's `/effect.sprite` CURRENT
+/// frame. Idle/walk effect frames carry empty collision rects, so they simply
+/// cannot connect — the gate is entirely data-driven by the anim.
+///
+/// [effectSheet]/[effectFrame] are the player's effect overlay; [px]/[py] its
+/// world anchor. Each hittable enemy that overlaps takes one [resolveHit] and
+/// is put into i-frames (`iframes = 3` → hittable again on the 4th frame).
+/// Returns the sparks to play.
+List<HitSpark> scanPlayerHits(
+  SpriteSheet effectSheet,
+  int effectFrame,
+  double px,
+  double py,
+  Combatant player,
+  List<Enemy> enemies,
+  JavaRandom rng, {
+  int sparkAnim = 5,
+}) {
+  final sparks = <HitSpark>[];
+  final erect = effectSheet.frames[effectFrame].rect0;
+  if (erect == null || erect[2] == 0 || erect[3] == 0) return sparks; // no volume this frame
+
+  // Iterate BACKWARDS like the engine's vector scan.
+  for (var i = enemies.length - 1; i >= 0; i--) {
+    final en = enemies[i];
+    // Skip list: dying/emerging/dead, and (M5-relevant) already in i-frames.
+    if (en.state == EnemyState.die || en.state == EnemyState.emerge) continue;
+    if (!en.canBeHit) continue; // c:Z — enemy is mid-i-frame
+    final bodyFrame = _bodyFrame(en);
+    if (bodyFrame == null) continue;
+    if (!spritesCollide(effectSheet, effectFrame, px.round(), py.round(),
+        en.bodySheet!, bodyFrame, en.x.round(), en.y.round())) {
+      continue;
+    }
+    resolveHit(player, en.combat, rng, attackerIsPlayer: true);
+    en.iframes = 3; // aj.a = 3 — one hit per 4 frames
+    if (en.hp <= 0) en.state = EnemyState.hurt; // die decided at hurt-anim end
+    sparks.add(HitSpark(en.x, en.y, sparkAnim));
+  }
+  return sparks;
+}
+
+/// The enemy's current body frame, if its sheet + frame are known. The caller
+/// wires [Enemy.bodySheet]/[Enemy.bodyFrame] from the render layer (the same
+/// AnimPlayer that draws it), so the hit test uses the exact drawn frame.
+int? _bodyFrame(Enemy en) =>
+    en.bodySheet == null ? null : en.bodyFrame;

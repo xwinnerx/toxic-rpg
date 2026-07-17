@@ -1,6 +1,10 @@
+import 'dart:ui' as ui;
+
 import '../engine/camera.dart';
 import '../formats/db.dart';
+import '../formats/sprite.dart';
 import 'actor.dart';
+import 'combat.dart';
 
 /// `x.k:B` — the actor state byte, written by `al.l(int)`.
 ///
@@ -93,8 +97,10 @@ class Enemy extends Actor {
   /// it is NOT the live position (which starts equal to it).
   final int homeX, homeY;
 
-  int hp; // aj.k:S
-  int maxHp; // aj.i:S
+  /// The mutable combat state (HP, i-frames, knockdown, invuln) + the stats the
+  /// damage formula reads. Lives here so `resolveHit` mutates the enemy directly.
+  final Combatant combat;
+
   int state = EnemyState.idle; // x.k:B
 
   /// `x.q` / `x.r` — the body box. `map_addEnemy` sets 20×10 for both M5 types.
@@ -106,33 +112,56 @@ class Enemy extends Actor {
   int rangeX = 50, rangeY = 30;
 
   int cooldown = 0; // aj.f:B — counts down between swings
-  int iframes = 0; // aj.a:I — gates f.B()'s scan via c:Z
-  bool knockedDown = false; // aj.a:Z — suppresses damage, not the reaction
-  bool invulnerable = false; // aj.b:Z — map_setPlayerInv; returns before damage
+
+  /// The enemy's current body sprite + frame, set by the render/update loop
+  /// each frame (the same AnimPlayer that draws it), so the hit test collides
+  /// against the exact drawn frame's rect. `image` is unused by the hit test —
+  /// kept so a caller has everything to draw from one place.
+  SpriteSheet? bodySheet;
+  ui.Image? bodyImage;
+  int bodyFrame = 0;
 
   Enemy(this.type, this.handle, int tileX, int tileY, {int dir = Dir.down})
       : homeX = spriteAnchorX(tileX),
         homeY = spriteAnchorY(tileY),
-        hp = type.hp,
-        maxHp = type.hp,
+        combat = Combatant(
+          attack: type.attack,
+          defence: type.defence,
+          hitRate: type.hitRate,
+          crit: type.crit,
+          dodge: type.dodge,
+          aiSub: type.aiSub,
+          hp: type.hp,
+        ),
         super(type.id, spriteAnchorX(tileX).toDouble(),
             spriteAnchorY(tileY).toDouble(),
             dir: dir, spritePath: type.spritePath, pngPath: type.pngPath);
 
-  bool get isDead => state == EnemyState.die;
+  // Combat-state views (the fields moved into [combat]).
+  int get hp => combat.hp;
+  set hp(int v) => combat.hp = v;
+  int get maxHp => combat.maxHp;
+  int get iframes => combat.iframes; // aj.a:I
+  set iframes(int v) => combat.iframes = v;
+  bool get knockedDown => combat.knockedDown; // aj.a:Z
+  bool get invulnerable => combat.invulnerable; // aj.b:Z
 
-  /// `aj.b(int)` (aj.java:962-970) — HP is ADDITIVE and clamped, and the clamp
-  /// ORDER matters: `k += n; if (k<0) k=0; else if (k>i) k=i; k = max(m, k)`.
-  /// `m` is the HP floor, written only by `map_getEnemyHp` → 0 for every M5
-  /// enemy. Damage arrives NEGATIVE.
-  void addHp(int delta) {
-    hp += delta;
-    if (hp < 0) {
-      hp = 0;
-    } else if (hp > maxHp) {
-      hp = maxHp;
+  /// `aj.e()`'s i-frame tick: `if (a:I > 0) { a:I--; c:Z = false } else c:Z = true`.
+  /// [canBeHit] (`c:Z`) is what `f.B()` gates on — true only when i-frames are 0,
+  /// so a hit's `iframes = 3` blocks re-hits for the next 3 frames (one hit / 4).
+  bool canBeHit = true;
+  void tickIframes() {
+    if (combat.iframes > 0) {
+      combat.iframes--;
+      canBeHit = false;
+    } else {
+      canBeHit = true;
     }
   }
+
+  bool get isDead => state == EnemyState.die;
+
+  void addHp(int delta) => combat.addHp(delta);
 
   /// The anim for the current state + facing.
   int get animIndexForState {
