@@ -98,6 +98,38 @@ Port lives in `game/lib/game/book_scene.dart` (+ `sprite_renderer.dart`,
 
 ---
 
+## Map cutscene (M4a — `wcww.s`)
+
+The map's `.s` script (loaded by `temp_loadMapScript`) is the opening cinematic
++ tutorial: ~1356 statements, ~60 commands. Port: `game/lib/game/cutscene.dart`
+(handlers), `dialogue_box.dart` (UI), `i18n/cutscene_ru.dart` (text).
+
+### P11 — Dialogue must block the script, not the frame
+- The engine's `af.say`/`toCue`/`toSelectSay` **pause the VM** and resume on
+  input. Built on the VM's `ScriptContext.suspend()`/`resume()`: the handler
+  suspends the context and stashes it; a tap calls `resume()`; the next
+  `engine.tick(nowMs)` runs it to the next block. Drive the engine each frame
+  with a real ms clock (sleeps need it); clamp dt (P6) here too.
+- `map_setControl(0/1)` is driven BY the script (0 in the cinematic, 1 at the
+  end) — don't force `control = true` on map load.
+
+### P12 — Translation keys vs runtime emphasis codes
+- `main_say` strings embed emphasis codes: control bytes `\x02`/`\x00` at
+  runtime, rendered as literal `\2`/`\0` in the disassembly. Neither matches the
+  other. Fix: key `cutsceneRu` on `normCutscene(s)` which strips BOTH
+  (`[\x00-\x1f]` and `\\[0-9]`), and normalise at lookup. Only ~3 of 50 lines
+  have codes, but a byte-exact map would silently miss them.
+- Dialogue is Russian: `i18n/cutscene_ru.dart` is GENERATED
+  (`tool/gen_cutscene_ru.dart` from `tool/i18n_src/*.json`) — edit the JSON.
+
+### P13 — Workflow `args` must be a real JSON value, not a string
+- Passing the 50 lines to a translation Workflow, `args` arrived **stringified**;
+  `lines.slice()` chopped the JSON *string* into char-slices → 240+ garbage
+  agents, ~10M tokens wasted, then a crash on `lines.map`. Either pass `args` as
+  an actual array (verify it's not re-encoded) or guard with
+  `typeof args === 'string' ? JSON.parse(args) : args`. For ~50 short lines,
+  translating by hand was faster and safer than orchestrating.
+
 ## Verification
 
 ### P10 — Browser preview screenshots hang; engine sometimes won't attach
