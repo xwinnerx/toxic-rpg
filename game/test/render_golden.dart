@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:toxic_rpg/engine/input.dart';
 import 'package:toxic_rpg/formats/blay.dart';
 import 'package:toxic_rpg/formats/bobj.dart';
 import 'package:toxic_rpg/formats/bset.dart';
@@ -226,6 +227,39 @@ void main() {
       const j = 50.0; // the (1,0,110,5) resting letterbox
       c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, j), black);
       c.drawRect(const ui.Rect.fromLTWH(0, 320 - j, 240, j), black);
+    });
+
+    // The tutorial hint (f.e(int,int)): one 22×22 tile per PENDING key, around
+    // the player's screen position. Left pane = all four still to press, right
+    // pane = after up+left were pressed (they wink out one by one).
+    final keyPng = await _decode('$_root/heroes-of-warcraft-dota/key.png');
+    void hint(ui.Canvas c, double px, double py, List<int> pending) {
+      final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+      void tile(double sx, double dx, double dy, bool bottom) => c.drawImageRect(
+          keyPng,
+          ui.Rect.fromLTWH(sx, 0, 22, 22),
+          ui.Rect.fromLTWH(dx - 11, bottom ? dy - 22 : dy, 22, 22),
+          p);
+      for (final m in pending) {
+        if (m == Keys.mUp) tile(0, px, py - 40, true);
+        if (m == Keys.mLeft) tile(22, px - 35, py - 22, false);
+        if (m == Keys.mDown) tile(44, px, py + 10, false);
+        if (m == Keys.mRight) tile(66, px + 35, py - 22, false);
+      }
+    }
+
+    await _dump('golden_teach_hint', (c) {
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+          ui.Paint()..color = const ui.Color(0xFF3B5A2E));
+      final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+      // All four pending.
+      renderSpriteFrame(c, hero, heroPng, AnimPlayer(hero, anim: 0).spriteFrame,
+          70, 110, p);
+      hint(c, 70, 110, [Keys.mUp, Keys.mLeft, Keys.mDown, Keys.mRight]);
+      // Up + left already pressed → only down/right remain.
+      renderSpriteFrame(c, hero, heroPng, AnimPlayer(hero, anim: 0).spriteFrame,
+          170, 240, p);
+      hint(c, 170, 240, [Keys.mDown, Keys.mRight]);
     });
 
     // End-to-end: run the real wcww.s cutscene to its first line → the box shows

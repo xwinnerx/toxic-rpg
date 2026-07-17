@@ -83,6 +83,14 @@ class MenuGame extends FlameGame with KeyboardEvents {
   SpriteSheet? _heroSheet;
   ui.Image? _heroPng;
   AnimPlayer? _heroAnim;
+
+  // The tutorial hint (f.java `e(int,int)`): image id 46 = "key" (/key.png,
+  // 88×22 = four 22×22 tiles) for the D-pad, and the animated /ann.sprite for
+  // the fire/'0' keys. Anchored to the player's SCREEN position.
+  ui.Image? _keyPng;
+  SpriteSheet? _annSheet;
+  ui.Image? _annPng;
+  AnimPlayer? _annAnim;
   bool inGame = false;
 
   // NPC art, loaded lazily: map_addNpc names its sprite/png by path, and NPCs
@@ -179,6 +187,13 @@ class MenuGame extends FlameGame with KeyboardEvents {
       _heroPng = await _loadImage('assets/actor1.png');
       _heroAnim = AnimPlayer(_heroSheet!);
 
+      _keyPng = await _loadImage('assets/key.png');
+      final ad = await rootBundle.load('assets/ann.sprite');
+      _annSheet = SpriteSheet.parse(
+          ad.buffer.asUint8List(ad.offsetInBytes, ad.lengthInBytes));
+      _annPng = await _loadImage('assets/ann.png');
+      _annAnim = AnimPlayer(_annSheet!);
+
       final nd = await rootBundle.load('assets/ui/next.sprite');
       _dlg = DialogueRenderer(k6,
           nextSheet: SpriteSheet.parse(
@@ -234,6 +249,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
       _routeAcc -= frame;
       gameWorld.stepRoutes();
       gameWorld.stepFrame();
+      _annAnim?.step(frame * 1000); // the fire/'0' teach hint animates
       final ha = _heroAnim, hs = _heroSheet;
       if (ha != null && hs != null) {
         final want = gameWorld.player.animIndex.clamp(0, hs.anims.length - 1);
@@ -627,11 +643,61 @@ class MenuGame extends FlameGame with KeyboardEvents {
       e.$2();
     }
 
+    _drawTeachHint(canvas, gameWorld.player.px - cx, gameWorld.player.py - cy);
+
     _hint.render(
         canvas,
         'wcww (${gameWorld.player.tileX},${gameWorld.player.tileY}) · Ур. ${started?.level ?? 1}',
         Vector2(6, 6));
     _hint.render(canvas, 'тап/стрелки — идти', Vector2(6, _dh - 14));
+  }
+
+  /// The tutorial key hint — a 1:1 port of `f.e(int,int)` (f.java:6007), which
+  /// is called with the player's SCREEN position (`f.a.o - a.d()`, `f.a.p - a.e()`).
+  ///
+  /// One icon per key still PENDING, so the arrows wink out one by one as the
+  /// player presses them. `/key.png` is 88×22 = four 22×22 tiles laid out
+  /// up(0) · left(22) · down(44) · right(66); fire and '0' use the animated
+  /// `/ann.sprite` instead. MIDP anchors: 33 = BOTTOM|HCENTER, 17 = TOP|HCENTER.
+  void _drawTeachHint(Canvas canvas, double px, double py) {
+    final pending = gameWorld.teachKeys;
+    final key = _keyPng;
+    if (pending == null || key == null) return;
+
+    void tile(double srcX, double dx, double dy, {required bool bottom}) {
+      // anchor: HCENTER on x; BOTTOM (33) or TOP (17) on y.
+      canvas.drawImageRect(
+          key,
+          Rect.fromLTWH(srcX, 0, 22, 22),
+          Rect.fromLTWH(dx - 11, bottom ? dy - 22 : dy, 22, 22),
+          _gamePaint);
+    }
+
+    for (var i = pending.length - 1; i >= 0; i--) {
+      switch (pending[i]) {
+        case Keys.mUp:
+          tile(0, px, py - 40, bottom: true);
+          break;
+        case Keys.mLeft:
+          tile(22, px - 35, py - 22, bottom: false);
+          break;
+        case Keys.mDown:
+          tile(44, px, py + 10, bottom: false);
+          break;
+        case Keys.mRight:
+          tile(66, px + 35, py - 22, bottom: false);
+          break;
+        case Keys.mFire:
+        case 2: // the '0' key
+          final sheet = _annSheet, img = _annPng, anim = _annAnim;
+          if (sheet == null || img == null || anim == null) break;
+          final want = pending[i] == Keys.mFire ? 0 : 1;
+          if (anim.animIndex != want) anim.setAnim(want);
+          renderSpriteFrame(
+              canvas, sheet, img, anim.spriteFrame, px, py + 20, _gamePaint);
+          break;
+      }
+    }
   }
 
   /// The hero, drawn from its own sprite (f.java `p()`: "/actor1.sprite").
