@@ -4,95 +4,121 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repository is
 
-This is **not** a normal application codebase and has **no build system, tests, or git**. It is a **reverse-engineering / port-prep workspace** for an obfuscated J2ME (MIDP-1.0 / CLDC-1.0) mobile game, **"真魔兽无双DOTA英雄" / "Heroes Of Warcraft DOTA"** (action-RPG, vendor PFUmobile, built with J2ME Polish 2.0.1, 2008).
+A **reverse-engineering workspace + an in-progress port** of an obfuscated J2ME (MIDP-1.0 / CLDC-1.0) mobile game, **"真魔兽无双DOTA英雄" / "Heroes Of Warcraft DOTA"** (action-RPG, vendor PFUmobile, J2ME Polish 2.0.1, 2008).
 
-**End goal:** a modern Russian-language remaster on **Flutter + Flame**. No target Flutter project exists yet — the work so far is decompilation, custom-format decoding, and asset extraction to de-risk that port.
+**Goal:** a Russian-language remaster on **Flutter + Flame**, living in `game/` (package `toxic_rpg`). There is no original source — everything derives from the compiled, obfuscated `.jar`, which is also the **parity oracle** (run it in J2ME Loader / FreeJ2ME and diff behaviour).
 
-**Planning docs (read these before porting):**
-- **`PLAN.md`** — stepwise execution plan (F0–F9), guiding principles validated against comparable remakes (ScummVM, OpenRCT2, Flash→HTML5), tooling notes, and live progress checkboxes.
-- **`FORMATS.md`** — authoritative binary-format contract for the Dart loaders, transcribed from the real loader classes (exact per-field endianness — do not assume global endianness). BLAY/BSET specs are validated across all files by `reverse/tools/Export.java`.
-- **`SPRITES.md`** — GENERATED inventory of all 106 `.sprite` files (modules/frames/anims, MIDP transform histogram, paired PNG size). Regenerate with `dart run tool/gen_sprite_catalog.dart` from `game/`. Check it before porting anything that renders a sprite — it tells you which transforms/anim types you must support.
-- **`PORTING_NOTES.md`** — problem → cause → solution log of non-obvious gotchas already hit (SPRX rotate transforms, the `ac`/`af.b` book animator, the `ae` mosaic transition, dt-clamp fast-forward, font/CanvasKit limits, verification workflow). Read before re-porting UI/animation so these aren't rediscovered the slow way.
+Git is on `main`. `game/` builds and has ~65 tests. No Android SDK is installed (fine for `flutter test`; needed for APK builds).
 
-**The Flutter port project lives in `game/`** (package `toxic_rpg`, `flame: ^1.37.0`). Dart format loaders are in `game/lib/formats/` (unit-tested against Java golden vectors in `game/test/formats_test.dart`); the tilemap renderer is `game/lib/game/tile_map.dart`; the **script VM** is `game/lib/script/` (`s_module.dart` loader, `vm.dart` interpreter+scheduler, `value.dart`), trace-parity-tested against `begin.s`/`mainmenu.s` in `game/test/vm_test.dart`. Build order and the VM/coord/save contracts are in `PLAN.md` (see "Build order").
+## The one rule that matters: port 1:1 from the source
 
-**⚠ Load `.s` scripts from `reverse/converted/scripts/` (the `.rc`-unpacked, authoritative copies), NOT the loose `heroes-of-warcraft-dota/gamess/*.s` — those can be stale** (loose `mainmenu.s` is an older 1588-byte build missing content; see FORMATS.md). **Flutter 3.44.6 is installed at `C:\Users\devpx\flutter\bin` but NOT on PATH** — prepend it (PowerShell: `$env:PATH = "C:\Users\devpx\flutter\bin;" + $env:PATH`), then `flutter test`. **No Android SDK** is installed (fine for `flutter test`; needed for APK builds).
+**Do not invent styles, frames, animations, timings, or layouts. Read the decompiled class and port it.** Every time this was skipped it produced visibly wrong output and cost more time than reading would have:
 
-There is no original source code — everything derives from the compiled, obfuscated `.jar`.
+- UI panels/borders are **assets**, never hand-drawn — the `am` class loads a `/ui/kN.ini` 9-patch (see `PORTING_NOTES.md` P14).
+- Animations come from the sprite's own anim table via the `ac` player, not hand-rolled frame ranges (P1/P3).
+- Fonts, colours, geometry and frame timing all have concrete values in the source (`b.java` palette, `af.a = 80` ms, `Font.getFont(0,0,8)`).
 
-## Toolchain & common commands
+When something looks wrong, the answer is almost always in `reverse/decompiled/` — go read it.
 
-Everything runs on **JDK 25** (`java`, `javap`) using **single-file source execution** (`java Foo.java`). Paths contain a space (`toxic rpg`), so quote them. Run from the workspace root: `C:/Users/devpx/workspace/toxic rpg`.
+**Planning / reference docs (read before porting):**
+- **`PLAN.md`** — stepwise plan (F0–F9) + **"Build order"** milestones (M0–M6) and the locked VM/coord/save contracts. Live progress checkboxes.
+- **`PORTING_NOTES.md`** — problem → cause → solution log of gotchas already hit (SPRX rotate transforms, the `ac`/`af.b` book animator, `ae` mosaic transition, dt-clamp fast-forward, UI-frames-are-assets, font/CanvasKit limits). **Read before touching UI/animation.**
+- **`FORMATS.md`** — authoritative binary contract for the Dart loaders, transcribed from the real loader classes (**exact per-field endianness — do not assume a global one**).
+- **`SPRITES.md`** — GENERATED inventory of all 106 sprites (modules/frames/anims, transform histogram). Tells you which MIDP transforms and anim types you must support. Regenerate: `dart run tool/gen_sprite_catalog.dart`.
+
+**⚠ Load `.s` scripts from `reverse/converted/scripts/`** (the `.rc`-unpacked, authoritative copies), **not** the loose `heroes-of-warcraft-dota/gamess/*.s` — those can be stale (loose `mainmenu.s` is an older 1588-byte build missing content).
+
+## Commands
+
+**Flutter is NOT on PATH** — prepend it first (paths contain a space, so quote them):
 
 ```bash
-# Inspect an obfuscated class (no decompiler needed) — signatures + bytecode
-javap -p -c "heroes-of-warcraft-dota/f.class"
+export PATH="/c/Users/devpx/flutter/bin:$PATH"   # bash;  PowerShell: $env:PATH = "C:\Users\devpx\flutter\bin;" + $env:PATH
+cd "C:/Users/devpx/workspace/toxic rpg/game"
+```
 
-# Decompile all classes with the bundled CFR 0.152 (already done → reverse/decompiled/)
+```bash
+flutter test                                  # all ~65 tests
+flutter test test/vm_test.dart                # one file
+flutter test --plain-name "camera eases"      # one test by name substring
+flutter analyze lib/                          # lint (3 pre-existing infos in script/vm.dart are expected)
+
+# Visual verification — renders scenes to PNGs headlessly (a generator, not pass/fail).
+# Use this instead of the browser: the preview pane hangs on the animating CanvasKit app.
+flutter test test/render_golden.dart          # → PNGs in the scratchpad dir (path is in the file)
+
+# Generators / inspectors (all from game/)
+dart run tool/gen_sprite_catalog.dart         # → ../SPRITES.md
+dart run tool/dump_sprite.dart ../heroes-of-warcraft-dota/start.sprite   # frames/anims + transform histogram
+dart run tool/gen_cutscene_ru.dart            # regenerate lib/i18n/cutscene_ru.dart from tool/i18n_src/*.json
+```
+
+**Running the app:** dev server config is in `.claude/launch.json` (`game-web`, port 8090). `main.dart` honours dev query params: **`?scene=map`** boots straight into the wcww map and **`?scene=book`** into the prologue book — one fresh-navigate screenshot then captures that scene (the pane usually only survives the first capture).
+
+**RE toolchain** — JDK 25, single-file source execution, run from the workspace root:
+
+```bash
+javap -p -c "heroes-of-warcraft-dota/f.class"                      # inspect an obfuscated class
 java -jar reverse/cfr.jar "heroes-of-warcraft-dota" --outputdir reverse/decompiled
-
-# Re-unpack .rc containers AND disassemble .s scripts to readable pseudocode
-#   → writes INDEX.txt + reverse/scripts/**/<name>.s.txt
-java reverse/tools/RcDump.java "heroes-of-warcraft-dota" reverse/scripts
-
-# Dump every map's .eve (event cells) and .obj (spawns)
+java reverse/tools/RcDump.java "heroes-of-warcraft-dota" reverse/scripts   # unpack .rc + disassemble .s
 java reverse/tools/EveDump.java "heroes-of-warcraft-dota/map" > reverse/scripts/evedump.txt
-
-# Full inventory of script API commands (the backbone of the game — see Architecture)
 grep -rhoE "api [a-zA-Z_]+" reverse/scripts --include="*.txt" | sed 's/^api //' | sort | uniq -c | sort -rn
 ```
 
-**Parity reference:** the original `heroes-of-warcraft-dota.jar` run in a J2ME emulator (J2ME Loader on Android; FreeJ2ME / KEmulator on desktop) is the ground truth for any reimplementation. Keep it runnable and diff behavior against it — especially combat timing and script effects.
+## Original game architecture (the crux)
 
-## Repository layout
+A single-threaded MIDlet whose content is **entirely data/script-driven**, not hard-coded.
 
-- `heroes-of-warcraft-dota.jar` — the original game (shippable/runnable as-is in an emulator).
-- `heroes-of-warcraft-dota/` — the unpacked jar: obfuscated `*.class`, custom binary assets, `META-INF/MANIFEST.MF` (entry `MIDlet-1: …,basic.BeginMidlet`).
-- `reverse/` — all reverse-engineering output:
-  - `cfr.jar` — the CFR decompiler.
-  - `tools/` — `RcDump.java` (rc unpack + `.s` disassembler), `EveDump.java` (`.eve`/`.obj` dumper). **These are the source of truth for the reversed binary formats.**
-  - `decompiled/` — CFR output, one `.java` per class (readable, see gotcha below).
-  - `scripts/` — human-readable `.s.txt` disassemblies of all 163 scripts, plus `INDEX.txt` (rc directory) and `evedump.txt`.
-  - `converted/` — asset conversions: `scripts/` (unpacked raw `.s`), `recolored/` (26 pre-baked palette-swapped PNGs), `preview/` (rendered full-map PNGs proving the tilemap pipeline), `zh_strings.json` + `i18n_batches/` + `i18n_parts/` (extracted Chinese strings for translation).
-  - `jar/` — a second copy of the unpacked jar (working copy for the tools).
+**Runtime spine:** `basic.BeginMidlet` → `af` (Canvas + Runnable game loop: tick → repaint → sleep to a fixed **80 ms** frame, `af.a`). Screens subclass `v`; `f` is the ~7,200-line battle god-class; `ad` the map/menu screen. Key UI classes: **`b`** (dialogue box), **`am`** (UI 9-patch frame), **`ac`** (animated sprite player), **`ae`** (mosaic transition).
 
-## Game architecture (the big picture)
+**Two script subsystems drive ~all gameplay — reimplementing them IS the port:**
 
-The game is a single-threaded J2ME MIDlet whose entire content is **data/script-driven**, not hard-coded. Understanding it requires connecting the engine classes to the script and format layers below.
+1. **Compiled `.s` VM.** A stack machine (`push`/`api`/`return`/jumps) dispatching **~229 named API commands** into the engine via `y.a(i, String)`, implemented across screen classes. Groups: `map_*` (146), `main_*` (52), `note_*`, `event_*`/`temp_*`/`bm_*`. Hottest: `main_say` (×565), `map_addEnemy` (×515), `main_toCue` (×332).
+2. **Map event triggers.** `.eve` cells (coordinate-anchored) launch `.s` scripts; `.obj` records place sprites. Missions/cutscenes/dialogue/spawns are all authored here — almost no gameplay logic exists outside scripts.
 
-**Runtime spine:** `basic.BeginMidlet` (MIDlet entry) → `af` (the `Canvas` + `Runnable` game loop: `run()` ticks logic → `repaint()` → sleeps to a fixed frame time). Screens/states subclass an abstract base `v` (declares the paint/update methods) and are swapped by the loop. `f` is the ~7,200-line **battle god-class**; `ad` is the large map/menu screen.
-
-**The two script subsystems drive ~all gameplay** (this is the crux of any port):
-
-1. **Compiled `.s` script VM.** A tiny stack machine (`push` / `api` / `return` / jumps) whose bytecode lives in `.s` files (packed in the `.rc` containers, also present loose). It dispatches **~229 named API commands** into the engine via interface `y.a(i, String)`, implemented across many screen classes (`z`, `ab`, `al`, `ar`, `d`, `p`, …), each handling the commands relevant to it. Reversed in `i.java` (VM) / `m.java` (module loader) / `an.java` (rc), per `RcDump.java`. Command groups (from the inventory command above): `map_*` (146 — world: enemies, NPCs, missions, camera, player), `main_*` (52 — global: money, inventory, menus, music), `note_*` (16 — shop/hints), `event_*`/`temp_*`/`bm_*` + VM built-ins. Hottest: `main_say` (dialogue, ×565), `map_addEnemy` (×515), `main_toCue` (×332). **Reimplementing these commands is the bulk of the port.**
-2. **Map event triggers.** Coordinate-anchored `.eve` cells launch `.s` scripts; `.obj` records place sprites/decorations. Every mission, cutscene, dialogue tree, and spawn is authored in scripts + these blobs — there is almost no gameplay logic outside them.
-
-**Custom binary asset formats** (all big-endian `DataInputStream`, **uncompressed, unencrypted** — no zip/crypto anywhere). Decoders live in the `tools/`; confirm exact byte layout there or via `javap` rather than trusting magic-string greps (magics are read as byte comparisons, not string literals):
+**Binary formats** (uncompressed, unencrypted; per-field endianness — check `FORMATS.md`/the tools, not magic-string greps):
 
 | Ext | Magic | Purpose |
 |-----|-------|---------|
-| `.sprite` | `SPRX` | Sprite sheets: modules → frames (signed offsets) → animations; pairs 1:1 with an indexed `.png` |
-| `.rc` | `RC` | Packed script/asset archive (`map.rc`, `npc.rc`, `gamess.rc`); members also present loose on disk |
-| `.db` | `DB` | Balance tables (`gamedb/`: actor, enemy, skill, weapon, mission, physic, recovery); UTF-16BE column names + int rows |
-| `.lay` | `BLAY` | Tilemap layers (2 bytes/cell: attr/flip + tile index) |
-| `.obj` | `BOBJ` | Map object/decoration placements |
-| `.eve` | `BEVE` | Map event triggers → script paths |
-| `.set` | `BSET` | Tileset definitions + per-tile collision flags |
-| `.plte` | — | Runtime palette-swap tables (recolor indexed PNGs); pre-baked in `converted/recolored/` |
+| `.sprite` | `SPRX` | modules → frames (signed offsets, MIDP transforms) → anims; pairs 1:1 with an indexed `.png` |
+| `.rc` | `RC` | packed script archive (`map.rc`, `npc.rc`, `gamess.rc`) — holds **only** the 163 `.s` scripts |
+| `.db` | `DB` | balance tables (`gamedb/`); UTF-16BE column names + int rows |
+| `.lay` / `.set` | `BLAY` / `BSET` | tilemap layers (2 bytes/cell: attr/flip + index) / tileset + collision flags |
+| `.obj` / `.eve` | `BOBJ` / `BEVE` | object placements / event triggers → script paths |
+| `.plte` | — | runtime palette-swap tables; pre-baked in `reverse/converted/recolored/` |
+| `/ui/kN.ini` | — | **9-patch UI frame defs — ASCII + GBK comments, NOT UTF-16** (map `.ini`s are UTF-16LE) |
 
-Art is **186 indexed (palette) PNGs** + **106 `.sprite` sheets**; music is **12 Standard MIDI files** in `music/`.
+## Port architecture (`game/`)
 
-## Asset completeness (audited)
+The port mirrors the original's structure: **the scripts are the control flow; Dart supplies handlers + renderers.** Do not hand-write a scene state machine — the boot chain drives it:
 
-Extraction is **byte-complete: 610 files in the `.jar` = 610 in `heroes-of-warcraft-dota/`** — no asset was lost unpacking, and the `.rc` containers hold **only** the 163 `.s` scripts (no packed images). Every sprite/PNG referenced by scripts, `.obj` dumps, and `.db` tables (97 paths) plus every image literal in the decompiled engine (63 paths) resolves on disk — **with one exception**. So you have exactly the sprites the original game shipped.
+`begin.s` → `mainmenu.s` → `start.s` (prologue book + `map_loadMap`) → `/map/<id>/<id>.s` (map cutscene).
 
-- **Enemies/skills/effects load by numeric id, not by path** — e.g. `map_addEnemy(30, 557, …)`. This makes ~32 sprites (bosses `ss`/`ssboss`, `kls`, `wushi`, `skill2…13`, effects) look "orphaned" by a literal-path grep, but they are all present and correct. NPCs, by contrast, pass explicit paths (`map_addNpc(74, "/npcpic/shibing.sprite", …)`).
-- **`box.sprite` / `box.png` is the one referenced-but-absent asset — and it is absent from the original `.jar` too** (never shipped). It appears only at indices 0–1 of the drop-sprite table in `q.java` (`static String[] a = {"/box.sprite", "/box.sprite", "/gc.sprite", …}`), used at `f.java:1163` / `f.java:1975`. Real drops use indices 2–4 (`gc`/`kdw`/`mtong`), and the boss reward box uses a **different, present** asset `npcpic/dbox.sprite` via `map_addBossBox`. Treat `box` indices 0–1 as dead/cut slots: when building the drop system (F5), confirm they are unreachable and leave them empty, or supply a placeholder — do not go looking for the missing file.
+- **`script/`** — `s_module.dart` (loader), `vm.dart` (`ScriptEngine` + `ScriptContext`), `value.dart`. Trace-parity-tested against real bytecode.
+  - `engine.tick(nowMs)` runs each context to its next yield. **`runToIdle()` only works for scripts that return** (boot/menu); a cutscene that blocks must be ticked with a real wall-clock each frame.
+  - **`ScriptContext.suspend()` / `resume()` is the only way to block a script on UI** (dialogue, teach-keys, camera arrival). A handler suspends and stashes the context; input resumes it.
+  - **An unregistered command makes `dispatch` throw** — handlers live in two places: `registerGameHandlers` (`game/world.dart`: map/player/flags/save) and `registerCutsceneHandlers` (`game/cutscene.dart`: dialogue + arg-consuming stubs for the not-yet-ported commands).
+- **`game/`** — `tile_map.dart` (BLAY+BSET → one flattened image), `sprite_renderer.dart` (`renderSpriteFrame` + `AnimPlayer`, the `ac` port), `ui_frame.dart` (`am`/`kN.ini` 9-patch), `book_scene.dart` (prologue book/loader/`ae` transition), `dialogue_box.dart` (the `b` class port), `mosaic_transition.dart`, `world.dart` (`GameWorld` + dialogue state).
+- **`formats/`** — Dart loaders, golden-tested against Java-exported vectors (`reverse/tools/Export.java`).
+- **`state/`** — 3-tier save (per-slot / meta / in-RAM event) mirroring `f.java`; progression is **flag-based** (`event_setLabel`), the VM state is never serialized.
+- **`i18n/`** — `prologue_ru.dart` (hand-written), `cutscene_ru.dart` (**GENERATED** — edit `tool/i18n_src/*.json`, then `gen_cutscene_ru.dart`). Keys are normalized to strip the engine's inline `\N` colour codes.
+- **`main.dart`** — renders everything in the **240×320 design space** (letterboxed to integer-ish scale), owns the boot/scene flow and input.
 
-## Critical gotchas for future work
+**Timing:** all gameplay/animation runs on a **fixed step** (Flame has none built-in). **Always clamp `dt`** (`dt.clamp(0, 0.1)` + drop the backlog) — an un-clamped boot/font-load spike fast-forwards whole scenes (`PORTING_NOTES` P6). The book/UI clock is the original's 80 ms; `engine/timing.dart` still assumes 40 ms for the game step — unresolved, verify against the oracle.
 
-- **Decompiled `.java` is readable but NOT recompilable.** Obfuscation is name-collision only (single-letter names; e.g. `f` has 24 distinct fields all named `a` of different types — legal bytecode, illegal Java). 39 files carry CFR's "Duplicate member names" note. Use `decompiled/` to *understand* logic and port it to the target language; do not try to compile or mechanically transpile it. Control flow and strings are **not** obfuscated (only 2 of ~800 methods failed to decompile).
-- **Palette-swap has no synchronous Flutter equivalent** — the game patches PNG PLTE bytes and re-decodes at runtime. Ship the pre-baked `converted/recolored/` PNGs (or a shader) instead.
-- **MIDI won't play on Flutter/modern Android.** Pre-render the 12 `.mid` to OGG offline.
-- **SMS code is monetization for consumables, not a launch gate.** `XConnection`/`XMessage` + `gamess/sms.s` send premium SMS (banned on Google Play, dead shortcodes). Cut it and replace with in-game currency.
-- **Text layout is metric-driven** (`Font.stringWidth`). Russian/CJK glyph widths differ, so menus/dialogs need re-tuning after translation.
+**Font:** GNU Unifont, **subset** to Latin+Cyrillic+punct (`assets/fonts/unifont-ru.otf`, ~26 KB) — the full 5.3 MB font stalls CanvasKit-web init. Applied via `kFont` / `bookFontFamily`.
+
+## Asset notes
+
+Extraction is **byte-complete** (610 files in the jar = 610 unpacked). Everything referenced resolves on disk **except `box.sprite`/`box.png`, which the original never shipped** — it sits at indices 0–1 of the drop table in `q.java`; real drops use indices 2–4. Treat those slots as dead; don't hunt for the file.
+
+**Enemies/skills/effects load by numeric id, not path** (`map_addEnemy(30, 557, …)`), so ~32 sprites look "orphaned" to a path grep but are present. NPCs pass explicit paths. Image ids likewise index `ah.c[]` (e.g. `ah.c[170] = "ui/jindu"`).
+
+## Critical gotchas
+
+- **Decompiled `.java` is readable but NOT recompilable.** Obfuscation is name-collision only (e.g. `f` has 24 distinct fields named `a`). Use it to *understand* and port; never transpile. Control flow and strings are not obfuscated.
+- **Palette-swap has no synchronous Flutter equivalent** (the game patches PLTE bytes and re-decodes). Ship the pre-baked `converted/recolored/` PNGs or use a shader.
+- **MIDI won't play on Flutter/modern Android** — pre-render the 12 `.mid` to OGG offline.
+- **SMS code is monetization for consumables, not a launch gate** (`XConnection`/`XMessage` + `gamess/sms.s`). Cut it; replace with in-game currency.
+- **Text layout is metric-driven** (`Font.stringWidth`) — Russian/CJK widths differ, so menus/dialogs need re-tuning after translation.
+- **The browser preview is unreliable** for this app (CanvasKit never idles; dwds intermittently fails to attach). Prefer the golden renderer; see `PORTING_NOTES` P10.
