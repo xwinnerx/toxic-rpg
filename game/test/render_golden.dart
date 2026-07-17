@@ -23,7 +23,7 @@ import 'package:toxic_rpg/script/vm.dart';
 // a visual-proof generator: `flutter test test/render_golden.dart`.
 const _root = '..';
 const _outDir =
-    r'C:\Users\devpx\AppData\Local\Temp\claude\C--Users-devpx-workspace-toxic-rpg\a0359452-61fa-4657-b1b3-857a54c5d524\scratchpad';
+    r'C:\Users\devpx\AppData\Local\Temp\claude\C--Users-devpx-workspace-toxic-rpg\ec8302d2-2e4b-43e1-b94b-7cb3090f6e8c\scratchpad';
 
 const _lore = [
   '战争一直存在/n随着大陆上/n第一批人类的出现而出现/n人类与动物的战争/n人类与人类的战争/n人类与恶魔的战争/n帝国曾经拥有光一样的辉煌/n当时这一切都外表/n光鲜的外表下是恐怖的诅咒',
@@ -122,10 +122,12 @@ void main() {
     final dlg = DialogueRenderer(k6,
         nextSheet: nextSheet, nextPng: nextPng, font: 'Unifont');
 
+    // Static shots show the fully-typed page (the app types 1 char/80 ms).
     Future<void> dumpDlg(String name, Dialogue d, {int sel = 0}) => _dump(name,
         (c) {
       c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
           ui.Paint()..color = const ui.Color(0xFF3B5A2E)); // stand-in for the map
+      dlg..sync(d)..showAll();
       dlg.render(c, d, selection: sel);
     });
     await dumpDlg(
@@ -148,24 +150,35 @@ void main() {
       k6.draw(c, 12, 247, 72, 21); // the speaker plate geometry
     });
 
-    // Proper one-variable-at-a-time isolation of the stray panel.
-    const shortSay = Dialogue('Солдат: Капитан Алекс, идёмте.', speakerId: 6);
+    // Typing + paging (b.a(Graphics) / b.f()): a long line must not be
+    // truncated at 3 lines — it pages. These prove both states.
     const longSay = Dialogue(
         'Солдат: Капитан Алекс, давайте передохнём здесь! Даже самые наглые из '
         'этих тварей не осмелятся сюда сунуться. Скорее проверьте, на месте ли '
         'Кровавая луна…',
         speakerId: 6);
-    final dlgNoArrow = DialogueRenderer(k6, font: 'Unifont');
-    Future<void> iso(String name, DialogueRenderer r, Dialogue d) =>
-        _dump(name, (c) {
-          c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
-              ui.Paint()..color = const ui.Color(0xFF3B5A2E));
-          r.render(c, d);
-        });
-    // A: LONG text, no arrow  → artifact ⇒ blamed on the text
-    await iso('golden_iso_a_long_noarrow', dlgNoArrow, longSay);
-    // B: SHORT text, WITH arrow → artifact ⇒ blamed on the arrow
-    await iso('golden_iso_b_short_arrow', dlg, shortSay);
+    Future<void> dumpState(String name, void Function() setup) => _dump(name,
+        (c) {
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+          ui.Paint()..color = const ui.Color(0xFF3B5A2E));
+      setup();
+      dlg.render(c, longSay);
+    });
+    // Mid-typing: 24 frames in, only part of page 1 is on screen.
+    await dumpState('golden_dialogue_typing', () {
+      dlg.sync(longSay);
+      for (var i = 0; i < 24; i++) {
+        dlg.step();
+      }
+    });
+    // Page 2 — the tail the old truncating renderer silently dropped.
+    await dumpState('golden_dialogue_page2', () {
+      dlg
+        ..sync(longSay)
+        ..showAll()
+        ..advance() // page 1 full → page on
+        ..showAll();
+    });
 
     // End-to-end: run the real wcww.s cutscene to its first line → the box shows
     // the actual translated soldier line.

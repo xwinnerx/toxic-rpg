@@ -40,7 +40,72 @@ class DialogueRenderer {
   static const double pad = 8; // b.l
   static const double fontSize = 11;
   static const double lineH = fontSize + 2; // b.b = af.a + 2
-  static const int visibleLines = 3; // the style arg passed by af (g = 3)
+  static const int visibleLines = 3; // b.g — the style arg passed by af (g = 3)
+  static const double frameSec = 0.08; // af.a — the engine's 80 ms frame
+
+  // ---- text state, ported from `b` (which owns layout AND drawing) ----
+  //
+  // The engine lays text out on a FIXED CHARACTER GRID: `b.a(String)` computes
+  // `j = (boxW - pad*2) / charW` chars per line, where `charW = af.b + 1` and
+  // `af.b = font.stringWidth("宽")` (af.java:1259) — i.e. the width of a CJK
+  // cell. That grid only works because every Chinese glyph is one cell wide.
+  // Cyrillic is half-width, so the same grid would yield ~16 chars/line and
+  // absurd spacing; this is the documented "text layout is metric-driven,
+  // re-tune after translation" case, so we word-wrap by measured width instead.
+  // Everything else below IS the original: 1 char/frame typing, 3-line pages.
+  List<String> _lines = const [];
+  Dialogue? _cur;
+  int _page = 0; // b.i / g — index of the current 3-line page
+  int _revealed = 0; // chars typed on this page (b.a[] + b.h, collapsed)
+
+  /// Adopt [d] as the live line, re-laying it out — the port of `b.a(String)`.
+  /// Idempotent: re-syncing the same Dialogue keeps the typing/paging state.
+  void sync(Dialogue d) {
+    if (identical(_cur, d)) return;
+    _cur = d;
+    _page = 0;
+    _revealed = 0;
+    _lines = d.cue
+        ? const []
+        : _wrap(splitSpeaker(d.text).$2, boxW - pad * 2);
+  }
+
+  int get _pageStart => _page * visibleLines;
+  bool get _lastPage => _pageStart + visibleLines >= _lines.length;
+
+  /// Chars on the current page (the typing target).
+  int get _pageChars {
+    var n = 0;
+    for (var i = _pageStart; i < _lines.length && i < _pageStart + visibleLines; i++) {
+      n += _lines[i].length;
+    }
+    return n;
+  }
+
+  bool get pageComplete => _revealed >= _pageChars;
+
+  /// True once the whole line has been shown — `b.d`. Only then does a tap
+  /// close the box (and only then does a select list appear, `b.c(Graphics)`
+  /// case 3).
+  bool get atEnd => _cur == null || _cur!.cue || (_lastPage && pageComplete);
+
+  /// Type one more character — `b.a(Graphics)` does this once per 80 ms frame.
+  void step() {
+    if (!pageComplete) _revealed++;
+  }
+
+  /// A tap/OK — the port of `b.f()`: first fill the page, then page on.
+  void advance() {
+    if (!pageComplete) {
+      _revealed = _pageChars; // h = g; a[i..] = j
+    } else if (!_lastPage) {
+      _page++; // i += g
+      _revealed = 0; // h = 1
+    }
+  }
+
+  /// Reveal everything (for static goldens/screenshots).
+  void showAll() => _revealed = _pageChars;
 
   double get boxX => 4;
   double get boxW => vw - 8; // af.b - 8
@@ -56,9 +121,11 @@ class DialogueRenderer {
     return (s.substring(0, i).trim(), s.substring(i + 1).trim());
   }
 
-  /// Render [d]; [revealed] = characters typed so far, [page] = 3-line page.
+  /// Render [d] at its current typing/paging state (call [sync] first, or let
+  /// this do it) — the port of `b.f(Graphics)`.
   void render(ui.Canvas canvas, Dialogue d,
-      {int revealed = 1 << 30, int page = 0, int selection = 0, bool up = false}) {
+      {int selection = 0, bool up = false}) {
+    sync(d);
     final (name, body) = splitSpeaker(d.text);
 
     if (d.cue) {
@@ -75,21 +142,20 @@ class DialogueRenderer {
     final x = boxX, y = boxY(up), w = boxW, h = boxH;
     frame.draw(canvas, x, y, w, h);
 
-    // Text: wrap → page → type out, honouring \N colour runs.
-    final lines = _wrap(body, w - pad * 2);
-    final start = page * visibleLines;
+    // Text: the current page, typed out, honouring \N colour runs.
     var shown = 0;
     for (var i = 0; i < visibleLines; i++) {
-      final li = start + i;
-      if (li >= lines.length) break;
-      final full = lines[li];
-      final take = (revealed - shown).clamp(0, full.length);
+      final li = _pageStart + i;
+      if (li >= _lines.length) break;
+      final full = _lines[li];
+      final take = (_revealed - shown).clamp(0, full.length);
       shown += full.length;
       if (take <= 0) break;
       _runs(canvas, full.substring(0, take), x + pad, y + pad + i * lineH);
     }
 
-    if (d.options != null) {
+    // The select list only appears once the text has fully shown (b.c case 3).
+    if (d.options != null && atEnd) {
       for (var i = 0; i < d.options!.length; i++) {
         final oy = y + pad + (visibleLines - d.options!.length + i) * lineH;
         final sel = i == selection;

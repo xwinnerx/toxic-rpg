@@ -142,6 +142,52 @@ The map's `.s` script (loaded by `temp_loadMapScript`) is the opening cinematic
   `{0xFFFCCC, 0xFFFF00, 0x00FFFF, 0x00FF00, 0xFF00FF, 0xC0C0C0, 0x00FFFF,
   0xFFFFFF, 0}` — so `\2…\0` = a cyan highlight, default cream `0xFFFCCC`.
 
+### P15 — Long dialogue was silently TRUNCATED (no typing, no paging)
+- **Symptom:** a `main_say` line longer than 3 wrapped lines showed its first 3
+  lines and the rest was never seen — a tap resumed the VM and the box closed.
+  Text was being lost, not merely mis-styled.
+- **Cause:** `DialogueRenderer.render` accepted `revealed`/`page` params but
+  **nobody ever drove them** (`main.dart` always rendered `page: 0`), and
+  `advanceDialogue()` resumed the script on the first tap. The `b` class is not
+  a passive renderer — it **owns the text state machine**:
+  - `b.a(String)` lays the text out and resets `i` (page top), `h` (lines
+    started), `a[]` (per-line revealed chars), `k` (total lines);
+  - `b.a(Graphics)` **types one char per 80 ms frame** (`a[n6]++` per call) and
+    sets `d = true` when the last char is drawn;
+  - `b.f()` is the tap: **not yet full → fill the page** (`h = g`, `a[i..] = j`);
+    **full + more lines → page** (`i += g`, `h = 1`); **`d` → close** (`e = 4`).
+  - `b.c(Graphics)` case 3: a select list only appears once `d` is set — the
+    choices must NOT show while the question is still typing.
+- **Fix:** the state moved INTO `dialogue_box.dart` (as in the original — `b` is
+  layout+draw+input): `sync()` / `step()` / `advance()` / `atEnd` /
+  `pageComplete`, driven from `main.dart` on the 80 ms frame
+  (`DialogueRenderer.frameSec`, clamp dt + drop backlog per P6). Covered by
+  `test/dialogue_box_test.dart` (the load-bearing one: **no line is lost across
+  the pages**) and the `golden_dialogue_typing` / `golden_dialogue_page2` shots.
+- **Deliberate deviation (the one place 1:1 is impossible):** the engine lays
+  text on a **fixed CJK cell grid** — `j = (boxW - 2*pad) / charW` chars per
+  line where `charW = af.b + 1` and `af.b = font.stringWidth("宽")`
+  (`af.java:1259`). It works only because every Chinese glyph is one cell wide.
+  Cyrillic is half-width, so that grid gives ~16 chars/line and absurd gaps.
+  We word-wrap by measured width instead (CLAUDE.md's "text layout is
+  metric-driven — re-tune after translation"). Timing, paging and tap semantics
+  stay bit-for-bit.
+
+### P16 — "Bugs" measured by eyeballing a downsampled screenshot are fiction
+- **Symptom:** a "stray k6 panel on the long-text path" was chased for a while,
+  complete with a derived geometry (`x=4, w=232, y≈57, h≈197`) and a theory
+  ("a second frame draw with wrong y/h").
+- **Cause:** the whole thing came from **looking at a 240×320 PNG scaled down in
+  the transcript**. No such draw existed.
+- **Fix / method:** measure, don't squint. Two cheap moves settle it in seconds:
+  a **spy subclass** over `UiFrame.draw` printing every `(x,y,w,h)` (it showed
+  exactly 2 identical calls for short AND long text), and a **pixel scan** of
+  the golden for the frame's ground colour `0xA65B4E` (it appeared only at
+  `y=252..310` — the plate and the box, nothing else). Both disproved the
+  "artifact" outright, and the scan then surfaced the REAL bug (P15: the text
+  was cut at 3 lines). Derive geometry from the source constants, then verify
+  against pixels — never from an eyeballed thumbnail.
+
 ### P13 — Workflow `args` must be a real JSON value, not a string
 - Passing the 50 lines to a translation Workflow, `args` arrived **stringified**;
   `lines.slice()` chopped the JSON *string* into char-slices → 240+ garbage

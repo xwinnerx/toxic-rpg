@@ -160,6 +160,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
   double _csClockMs = 0; // cutscene VM wall-clock (drives sleeps)
   int _dlgSelection = 0; // highlighted choice row
   double _blink = 0; // advance-marker pulse
+  double _typeAcc = 0; // dialogue typewriter accumulator (b types 1 char/frame)
 
   @override
   void update(double dt) {
@@ -171,8 +172,28 @@ class MenuGame extends FlameGame with KeyboardEvents {
         _csClockMs += dt.clamp(0.0, 0.1) * 1000; // clamp boot/frame spikes
         engine.tick(_csClockMs.round());
       }
+      _typeDialogue(dt);
       gameWorld.tickCutscene(dt);
       stepper.advance(dt, gameWorld.updateCamera);
+    }
+  }
+
+  /// `b.a(Graphics)` types one character per engine frame (80 ms, af.a). Clamp
+  /// dt and drop the backlog so a load spike can't type a whole page (P6).
+  void _typeDialogue(double dt) {
+    final d = gameWorld.dialogue;
+    if (d == null || _dlg == null) {
+      _typeAcc = 0;
+      return;
+    }
+    _dlg!.sync(d);
+    if (d.cue) return;
+    _typeAcc += dt.clamp(0.0, 0.1);
+    const frame = DialogueRenderer.frameSec;
+    if (_typeAcc > frame * 4) _typeAcc = frame; // drop a backlog spike
+    while (_typeAcc >= frame) {
+      _typeAcc -= frame;
+      _dlg!.step();
     }
   }
 
@@ -255,10 +276,12 @@ class MenuGame extends FlameGame with KeyboardEvents {
     final dy = (pos.dy - _offY) / _scale;
 
     if (inGame) {
-      // A cutscene line is up: tap a choice row, or advance the line.
+      // A cutscene line is up: b.f() — fill the page, then page, then close.
       final d = gameWorld.dialogue;
       if (d != null) {
-        if (d.options != null) {
+        if (!(_dlg?.atEnd ?? true)) {
+          _dlg!.advance(); // still typing/paging: the tap goes to the text
+        } else if (d.options != null) {
           final i = _dlg?.optionAt(dy, d.options!.length) ?? -1;
           if (i >= 0) gameWorld.chooseSelect(i);
         } else {
@@ -324,18 +347,20 @@ class MenuGame extends FlameGame with KeyboardEvents {
     if (inGame) {
       final d = gameWorld.dialogue;
       if (d != null) {
-        if (d.options != null) {
+        final ok =
+            k == LogicalKeyboardKey.enter || k == LogicalKeyboardKey.space;
+        if (!(_dlg?.atEnd ?? true)) {
+          if (ok) _dlg!.advance(); // b.f(): fill the page, then page on
+        } else if (d.options != null) {
           if (k == LogicalKeyboardKey.arrowUp) {
             _dlgSelection = (_dlgSelection - 1) % d.options!.length;
           } else if (k == LogicalKeyboardKey.arrowDown) {
             _dlgSelection = (_dlgSelection + 1) % d.options!.length;
-          } else if (k == LogicalKeyboardKey.enter ||
-              k == LogicalKeyboardKey.space) {
+          } else if (ok) {
             gameWorld.chooseSelect(_dlgSelection.abs() % d.options!.length);
             _dlgSelection = 0;
           }
-        } else if (k == LogicalKeyboardKey.enter ||
-            k == LogicalKeyboardKey.space) {
+        } else if (ok) {
           gameWorld.advanceDialogue();
         }
         return KeyEventResult.handled;
