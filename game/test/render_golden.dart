@@ -320,6 +320,50 @@ void main() {
       await dumpDlg('golden_cutscene_live', world.dialogue!);
     }
 
+    // M6-A: the cutscene fight poses, driven through the REAL al.e() cartoon
+    // state machine (not hand-picked frames). Goblin body (djg) + its djgw
+    // weapon overlay in lockstep on an attack cartoon; the hero on a
+    // setPlayerCartoon action; a soldier held in a knocked-down setAction pose.
+    final djg = SpriteSheet.parse(
+        File('$_root/heroes-of-warcraft-dota/djg.sprite').readAsBytesSync());
+    final djgPng = await _decode('$_root/heroes-of-warcraft-dota/djg.png');
+    final djgw = SpriteSheet.parse(
+        File('$_root/heroes-of-warcraft-dota/djgw.sprite').readAsBytesSync());
+    final djgwPng = await _decode('$_root/heroes-of-warcraft-dota/djgw.png');
+    await _dump('golden_cutscene_fight', (c) {
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+          ui.Paint()..color = const ui.Color(0xFF3B5A2E));
+      final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+
+      // Goblin: run cartoon(2,0,10) a few frames and draw body + overlay at the
+      // exact anim/frame the state machine settled on.
+      final gob = Actor(18, 0, 0, dir: Dir.down)
+        ..setOverlaySprite('/djgw.sprite', '/djgw.png');
+      final gBody = AnimPlayer(djg), gOver = AnimPlayer(djgw);
+      gob.cartoon(2, 0, 10);
+      for (var i = 0; i < 3; i++) {
+        gob.stepAnim(gBody, gOver, 80);
+      }
+      renderSpriteFrame(c, djg, djgPng, gBody.spriteFrame, 60, 120, p);
+      renderSpriteFrame(c, djgw, djgwPng, gOver.spriteFrame, 60, 120, p);
+
+      // Hero: setPlayerCartoon action D=14 (a cutscene swing on actor1).
+      final h = Actor(-1, 0, 0, dir: Dir.down);
+      final hBody = AnimPlayer(hero);
+      h.cartoon(2, 0, 14);
+      for (var i = 0; i < 3; i++) {
+        h.stepAnim(hBody, null, 80);
+      }
+      renderSpriteFrame(c, hero, heroPng, hBody.spriteFrame, 140, 120, p);
+
+      // Soldier: held in a knocked-down setAction pose (action 10).
+      final sol = Actor(6, 0, 0, dir: Dir.down);
+      final sBody = AnimPlayer(npc);
+      sol.setAction(10);
+      sol.stepAnim(sBody, null, 80);
+      renderSpriteFrame(c, npc, npcPng, sBody.spriteFrame, 110, 220, p);
+    });
+
     // ignore: avoid_print
     print('goldens written to $_outDir');
   });

@@ -47,6 +47,16 @@ class Actor implements CameraTarget {
   /// `x.n` / `x.o` — per-axis speed in px/frame; the engine defaults both to 6.
   int speedX = 6, speedY = 6;
 
+  /// `x.q` / `x.r` — the collision box: width `q`, height `r`, anchored
+  /// x-centred and bottom-up as `(posX - q/2, posY - r, q, r)` (f.a(x,x)).
+  /// map_addNpc stamps every NPC (and f.p() the player) with 20×10.
+  int collW = 20, collH = 10;
+
+  /// `al.m` — collision enable, on by default. While walking, a step that would
+  /// overlap the player's box is reverted, so NPCs pile up ONE tile short of the
+  /// hero instead of walking onto him (al.f() state 2).
+  bool collision = true;
+
   /// `x.g` — setNpcAlive; a dead actor is not drawn or ticked.
   bool alive = true;
 
@@ -171,9 +181,17 @@ class Actor implements CameraTarget {
     return out;
   }
 
+  /// True if this actor's collision box overlaps [o]'s (`f.a(x,x)` = the AABB
+  /// `t.a`, inclusive). Boxes are x-centred, bottom-anchored (posX-q/2, posY-r).
+  bool collidesWith(Actor o) => aabbOverlap(
+        x.round() - collW ~/ 2, y.round() - collH, collW, collH,
+        o.x.round() - o.collW ~/ 2, o.y.round() - o.collH, o.collW, o.collH,
+      );
+
   /// One 80 ms frame of `al.f()`. Returns the script to resume, if the route
-  /// just finished a blocking walk (the caller owns the engine).
-  ScriptContext? step() {
+  /// just finished a blocking walk (the caller owns the engine). [blocker] is
+  /// the player: a step that would overlap its box is reverted (al.f state 2).
+  ScriptContext? step([Actor? blocker]) {
     if (!alive || _steps.isEmpty) return null;
 
     if (_state == 1) {
@@ -211,6 +229,7 @@ class Actor implements CameraTarget {
     }
 
     // state 2 — close on the target, per axis, at the per-axis speed.
+    final preX = x, preY = y; // al.f: `bl`/`bl2`, restored on a collision
     if (x < _tx) {
       x = (x + speedX).clamp(x, _tx);
     } else if (x > _tx) {
@@ -220,6 +239,17 @@ class Actor implements CameraTarget {
       y = (y + speedY).clamp(y, _ty);
     } else if (y > _ty) {
       y = (y - speedY).clamp(_ty, y);
+    }
+    // al.f state 2: if the step lands on the player, undo it — the actor
+    // freezes one collision-box short and never reaches its target (fine for
+    // the non-blocking approach routes the ambush uses).
+    if (collision &&
+        blocker != null &&
+        !identical(this, blocker) &&
+        collidesWith(blocker)) {
+      x = preX;
+      y = preY;
+      return null;
     }
     if (x == _tx && y == _ty) {
       _step++;

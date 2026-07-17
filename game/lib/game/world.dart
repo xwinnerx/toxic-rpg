@@ -153,7 +153,9 @@ class GameWorld {
   /// blocking its script resumes it here.
   void stepRoutes() {
     for (final a in _walkers) {
-      final resumed = a.step();
+      // NPCs collide with the player (they stop a tile short); the player is
+      // script-driven and walks freely, so it gets no blocker (al vs aj).
+      final resumed = a.step(identical(a, player) ? null : player);
       if (resumed != null) {
         resumed.resume();
         if (identical(a, player)) control = _controlAfterRoute;
