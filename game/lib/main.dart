@@ -15,6 +15,9 @@ import 'game/book_scene.dart';
 import 'game/camera_fx.dart';
 import 'game/cutscene.dart';
 import 'game/dialogue_box.dart';
+import 'game/enemy.dart';
+import 'game/enemy_handlers.dart';
+import 'formats/db.dart';
 import 'i18n/prologue_ru.dart';
 import 'game/sprite_renderer.dart';
 import 'game/tile_map.dart';
@@ -98,6 +101,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
   final Map<String, (SpriteSheet, ui.Image)> _npcArt = {};
   final Set<String> _npcArtPending = {};
   final Map<int, AnimPlayer> _npcAnim = {};
+  final Map<int, AnimPlayer> _enemyAnim = {}; // keyed by enemy handle
 
   void _ensureNpcArt(String sprite, String png) {
     if (sprite.isEmpty ||
@@ -128,7 +132,9 @@ class MenuGame extends FlameGame with KeyboardEvents {
       engine.addModule(mainmenu);
       registerGameHandlers(engine, gameWorld); // map_*/start.s commands
       registerCameraHandlers(engine, gameWorld); // camera + screen fx (M4c)
+      registerEnemyHandlers(engine, gameWorld); // map_addEnemy/… (M5)
       registerCutsceneHandlers(engine, gameWorld); // main_say/toCue/… (M4a)
+      await _loadEnemyDb(); // enemy.db → gameWorld.enemyDb (aj.a static)
       await _loadStartAssets(); // book illustration, ready before New Game
       menu = MenuModel(engine)
         ..registerHandlers()
@@ -160,6 +166,17 @@ class MenuGame extends FlameGame with KeyboardEvents {
       status = 'Ошибка загрузки: $e';
       // ignore: avoid_print
       print('onLoad failed: $e\n$st');
+    }
+  }
+
+  Future<void> _loadEnemyDb() async {
+    try {
+      final d = await rootBundle.load('assets/gamedb/enemy.db');
+      gameWorld.enemyDb = EnemyDb(DbTable.parse(
+          d.buffer.asUint8List(d.offsetInBytes, d.lengthInBytes)));
+    } catch (e) {
+      // ignore: avoid_print
+      print('enemy.db load failed: $e'); // addEnemy stays a no-op
     }
   }
 
@@ -264,6 +281,17 @@ class MenuGame extends FlameGame with KeyboardEvents {
         // Static NPCs (e.g. smir.sprite) ship a single anim — clamp rather
         // than index a walk cycle they don't have.
         final want = n.animIndex.clamp(0, art.$1.anims.length - 1);
+        if (ap.animIndex != want) ap.setAnim(want);
+        ap.step(frame * 1000);
+      }
+      // Enemies share the same lazy art cache; their anim follows STATE
+      // (idle/walk/attack/hurt/die), not just facing.
+      for (final en in gameWorld.enemies) {
+        _ensureNpcArt(en.spritePath, en.pngPath);
+        final art = _npcArt[en.spritePath];
+        if (art == null) continue;
+        final ap = _enemyAnim.putIfAbsent(en.handle, () => AnimPlayer(art.$1));
+        final want = en.animIndexForState.clamp(0, art.$1.anims.length - 1);
         if (ap.animIndex != want) ap.setAnim(want);
         ap.step(frame * 1000);
       }
@@ -632,6 +660,18 @@ class MenuGame extends FlameGame with KeyboardEvents {
         () => renderSpriteFrame(canvas, art.$1, art.$2, ap.spriteFrame,
             n.x - cx, n.y - cy, _gamePaint)
       ));
+    }
+    if (gameWorld.enemiesVisible) {
+      for (final en in gameWorld.enemies) {
+        final art = _npcArt[en.spritePath];
+        final ap = _enemyAnim[en.handle];
+        if (art == null || ap == null) continue;
+        ents.add((
+          en.y,
+          () => renderSpriteFrame(canvas, art.$1, art.$2, ap.spriteFrame,
+              en.x - cx, en.y - cy, _gamePaint)
+        ));
+      }
     }
     ents.add((
       gameWorld.player.py,

@@ -64,8 +64,8 @@ const List<String> _stubbed = [
   // Screen / visual effects (M4e)
   'map_addNpcEffect', 'map_setNpcCartoon', 'map_setPlayerCartoon',
   'map_playSkill', 'map_npcPlaySkill', 'map_addArrowXY',
-  // Combat + missions (M4e / M5)
-  'map_addEnemy', 'map_showEnemy', 'map_hideEnemy', 'map_isEnemyRun',
+  // Combat + missions: addEnemy/removeEnemy/show/hide/isEnemyRun/setEnemyDir
+  // are LIVE in registerEnemyHandlers (M5).
   'map_setMissionNpc', 'map_addMoreScript', 'map_addBldg',
   // Transformation + items (M5)
   'map_beginBecome', 'map_setBecome', 'map_playerChange', 'map_wearEquip',

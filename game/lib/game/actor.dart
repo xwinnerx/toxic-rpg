@@ -79,7 +79,14 @@ class Actor implements CameraTarget {
   /// branch re-derives the same mapping). Verified against the real sprites:
   /// `shibing.sprite` anims 0–3 are the 4 idle loops, 4–7 the 4 walk cycles.
   static const List<int> _standByDir = [2, 0, 1, 3]; // index = Dir.*
-  int get animIndex => _standByDir[dir] + (moving ? 4 : 0);
+
+  /// The anim SLOT for the current facing — every anim group is laid out
+  /// `D, L, U, R` and indexed by this (`al.a(boolean)` is the permutation
+  /// `j==1→0, j==2→1, j==0→2, j==3→3`, i.e. exactly this table). Enemies reuse
+  /// it for their attack/hurt/die groups: `group * 4 + dirSlot`.
+  int get dirSlot => _standByDir[dir];
+
+  int get animIndex => dirSlot + (moving ? 4 : 0);
 
   /// `al.d(int,int)` — call once per DRAW. false = skip drawing this actor.
   bool tickBlink() {

@@ -5,6 +5,7 @@ import '../state/flags.dart';
 import 'actor.dart';
 import 'camera_fx.dart';
 import 'effects.dart';
+import 'enemy.dart';
 import 'tile_map.dart';
 
 /// The player actor. Pixel-positioned like every other actor (`f.java` drives
@@ -61,6 +62,39 @@ class GameWorld {
   Actor? npcById(int id) {
     for (final n in npcs) {
       if (n.id == id) return n;
+    }
+    return null;
+  }
+
+  // ---- enemies (M5) ----
+  /// `f.b` — the enemy vector. Both the type- and handle-keyed lookups scan it
+  /// BACKWARDS and take the first hit, so a duplicate type resolves to the most
+  /// recently spawned one. Port that direction literally.
+  final List<Enemy> enemies = [];
+
+  /// `/gamedb/enemy.db`, injected by the controller once loaded (`aj.a(int)`
+  /// caches it in a static). Null → `map_addEnemy` is a no-op.
+  EnemyDb? enemyDb;
+
+  bool enemiesVisible = true; // f.j — map_showEnemy/hideEnemy (GLOBAL)
+  bool enemiesRun = true; // f.r — map_isEnemyRun (GLOBAL AI gate)
+  bool isBackTown = false; // f.n — gates map_addEnemy entirely
+
+  int lastEnemyIndexByType(int typeId) {
+    for (var i = enemies.length - 1; i >= 0; i--) {
+      if (enemies[i].type.id == typeId) return i;
+    }
+    return -1;
+  }
+
+  Enemy? enemyByType(int typeId) {
+    final i = lastEnemyIndexByType(typeId);
+    return i < 0 ? null : enemies[i];
+  }
+
+  Enemy? enemyByHandle(int handle) {
+    for (var i = enemies.length - 1; i >= 0; i--) {
+      if (enemies[i].handle == handle) return enemies[i];
     }
     return null;
   }

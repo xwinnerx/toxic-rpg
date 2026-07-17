@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toxic_rpg/game/camera_fx.dart';
+import 'package:toxic_rpg/game/enemy_handlers.dart';
 import 'package:toxic_rpg/game/cutscene.dart';
 import 'package:toxic_rpg/game/world.dart';
 import 'package:toxic_rpg/script/s_module.dart';
@@ -26,6 +27,7 @@ void main() {
       world = GameWorld();
       registerGameHandlers(engine, world);
       registerCameraHandlers(engine, world);
+      registerEnemyHandlers(engine, world);
       registerCutsceneHandlers(engine, world);
       final m = _wcww();
       engine.addModule(m);

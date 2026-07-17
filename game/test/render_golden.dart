@@ -12,6 +12,7 @@ import 'package:toxic_rpg/formats/sprite.dart';
 import 'package:toxic_rpg/game/actor.dart';
 import 'package:toxic_rpg/game/book_scene.dart';
 import 'package:toxic_rpg/game/camera_fx.dart';
+import 'package:toxic_rpg/game/enemy_handlers.dart';
 import 'package:toxic_rpg/game/cutscene.dart';
 import 'package:toxic_rpg/game/dialogue_box.dart';
 import 'package:toxic_rpg/game/ui_frame.dart';
@@ -262,12 +263,32 @@ void main() {
       hint(c, 170, 240, [Keys.mDown, Keys.mRight]);
     });
 
+    // M5: the First Blood goblin (enemy.db type 1 → /dj.sprite) in each of its
+    // four facings, idle. Proves the DB→sprite resolution and the D,L,U,R slot
+    // order enemies share with the actors.
+    final dj = SpriteSheet.parse(
+        File('$_root/heroes-of-warcraft-dota/dj.sprite').readAsBytesSync());
+    final djPng = await _decode('$_root/heroes-of-warcraft-dota/dj.png');
+    await _dump('golden_enemy_goblin', (c) {
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+          ui.Paint()..color = const ui.Color(0xFF3B5A2E));
+      final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+      // stand slots: D0 L1 U2 R3 (EnemyAnim.index(stand, dirSlot))
+      const dirSlot = [2, 0, 1, 3]; // U D L R -> slot (Actor._standByDir)
+      for (var d = 0; d < 4; d++) {
+        final anim = AnimPlayer(dj, anim: dirSlot[d].clamp(0, dj.anims.length - 1));
+        renderSpriteFrame(
+            c, dj, djPng, anim.spriteFrame, 40.0 + d * 52, 150, p);
+      }
+    });
+
     // End-to-end: run the real wcww.s cutscene to its first line → the box shows
     // the actual translated soldier line.
     final engine = ScriptEngine();
     final world = GameWorld();
     registerGameHandlers(engine, world);
     registerCameraHandlers(engine, world);
+    registerEnemyHandlers(engine, world);
     registerCutsceneHandlers(engine, world);
     final wcww = SModule.parse(
         '/map/wcww/wcww.s',
