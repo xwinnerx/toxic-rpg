@@ -33,13 +33,18 @@ void main() {
     setUp(init);
 
     var _now = 0;
-    // Tick (advancing the clock past any sleep()) until dialogue appears or the
-    // script finishes.
+    // Drive the VM *and* the actors on the engine's 80 ms frame until dialogue
+    // appears or nothing can progress. Routes must be pumped: a blocking
+    // map_setNpcRoute suspends the script until the walk lands (al.f), so a
+    // VM-only loop deadlocks — and `engine.idle` is true during that walk,
+    // which is why "idle" alone is not the stop condition.
     void runToDialogue() {
-      for (var i = 0; i < 200; i++) {
-        if (world.dialogue != null || engine.idle) return;
-        _now += 3000; // clear the longest sleep() (2000 ms)
+      for (var i = 0; i < 20000; i++) {
+        if (world.dialogue != null) return;
+        if (engine.idle && !world.anyWalking) return;
         engine.tick(_now);
+        world.stepRoutes();
+        _now += 80; // af.a — the frame the sleeps are counted in
       }
     }
 
@@ -47,7 +52,7 @@ void main() {
     // [pick] at the tutorial prompt. Returns the dialogue records seen.
     List<Dialogue> playThrough(int pick) {
       _now = 0;
-      engine.tick(0);
+      runToDialogue();
       final seen = <Dialogue>[];
       var guard = 0;
       while (world.dialogue != null && guard++ < 500) {
@@ -62,9 +67,50 @@ void main() {
       return seen;
     }
 
+    // NB: many addNpc calls sit behind event-flag branches (`if (RA == 0) goto`),
+    // so a fresh run spawns only some ids — assert the invariants, not an id.
+    test('map_addNpc spawns NPCs on the engine anchor with real sprite paths',
+        () {
+      _now = 0;
+      runToDialogue();
+      expect(world.npcs, isNotEmpty);
+      for (final n in world.npcs) {
+        expect(n.spritePath, endsWith('.sprite'));
+        expect(n.pngPath, endsWith('.png'));
+        expect(File('$_root/heroes-of-warcraft-dota${n.spritePath}').existsSync(),
+            isTrue,
+            reason: '${n.spritePath} must exist in the jar');
+        expect(n.x % 16, 8, reason: 'R = tileX*16 + 8');
+        expect(n.y % 16, 0, reason: 'S = (tileY+1)*16');
+        expect(n.dir, inInclusiveRange(0, 3));
+      }
+    });
+
+    test('a blocking route gates the script: no walking → no progress', () {
+      _now = 0;
+      runToDialogue();
+      // Play until the script parks on a walk (map_setNpcRoute with block=1).
+      var guard = 0;
+      while (world.dialogue != null && !world.anyWalking && guard++ < 100) {
+        world.advanceDialogue();
+        runToDialogue();
+      }
+      expect(world.anyWalking, isTrue,
+          reason: 'the cinematic really does walk actors');
+
+      // VM-only ticks can never clear it — only al.f() landing the walk does.
+      final stuck = world.dialogue;
+      for (var i = 0; i < 300; i++) {
+        engine.tick(_now);
+        _now += 80;
+      }
+      expect(world.dialogue, stuck, reason: 'no progress without route steps');
+      expect(world.anyWalking, isTrue);
+    });
+
     test('first line blocks the VM on a tap-to-continue say', () {
       _now = 0;
-      engine.tick(0);
+      runToDialogue();
       final d = world.dialogue;
       expect(d, isNotNull, reason: 'VM suspended on a main_say');
       expect(d!.cue, isFalse);

@@ -1,0 +1,156 @@
+import '../engine/camera.dart';
+import '../script/vm.dart';
+
+/// Facing codes — read off `al.f()`'s route logic, which assigns `this.j`
+/// per direction letter: `'U' → 0`, `'D' → 1`, `'L' → 2`, `'R' → 3`
+/// (CFR renders the first two as `(ac)false` / `(ac)true`).
+class Dir {
+  static const int up = 0, down = 1, left = 2, right = 3;
+}
+
+/// A map actor — the port of `al` (NPC) plus the movement half of its base `x`.
+///
+/// Position is in **map pixels**, bottom-centre anchored: `addNpc` places an
+/// actor at `R = tileX*16 + 8`, `S = (tileY+1)*16` (f.java "addNpc"), the same
+/// anchor `spriteAnchorX/Y` already encode.
+///
+/// Routes are strings of `<dir><count>` pairs, e.g. `"U6R3U1"` = up 6 tiles,
+/// right 3, up 1 (`al.f()` reads `charAt(0)`/`charAt(1)` per step, so a count
+/// is a single digit 0–9). A count of **0 means "just turn to face"**, not a
+/// move. `al.f()` is a two-state machine ticked once per 80 ms frame:
+///   * state 1 — take the next step: set the pixel target, go to state 2
+///     (or, at the end of the list, restore facing and RESUME the script that
+///     was blocked on the walk);
+///   * state 2 — advance x toward `t` by `n` and y toward `u` by `o`
+///     (both default **6 px/frame**, `x.java`); on arrival step++ → state 1.
+class Actor {
+  final int id;
+  double x, y; // x.o / x.p — pixel pos
+  int dir;
+
+  /// `x.n` / `x.o` — per-axis speed in px/frame; the engine defaults both to 6.
+  int speedX = 6, speedY = 6;
+
+  /// `x.g` — setNpcAlive; a dead actor is not drawn or ticked.
+  bool alive = true;
+
+  /// The sprite the actor draws with; ids/paths are resolved by the caller.
+  final String spritePath, pngPath, label;
+
+  Actor(this.id, this.x, this.y,
+      {this.dir = Dir.down,
+      this.spritePath = '',
+      this.pngPath = '',
+      this.label = ''});
+
+  factory Actor.atTile(int id, int tileX, int tileY,
+          {int dir = Dir.down,
+          String spritePath = '',
+          String pngPath = '',
+          String label = ''}) =>
+      Actor(id, spriteAnchorX(tileX).toDouble(), spriteAnchorY(tileY).toDouble(),
+          dir: dir, spritePath: spritePath, pngPath: pngPath, label: label);
+
+  // ---- route state (al: this.a steps, this.b index, this.c state) ----
+  List<String> _steps = const [];
+  int _step = 0;
+  int _state = 1;
+  double _tx = 0, _ty = 0;
+  int _restoreDir = Dir.down; // al.d — facing restored when the route ends
+  ScriptContext? _blocked; // al.b — the script suspended on this walk
+
+  bool get walking => _steps.isNotEmpty;
+  bool get moving => walking && _state == 2;
+
+  /// The anim to play — `al` picks the action per facing:
+  /// stand `D=0, L=1, U=2, R=3` and **walk = stand + 4** (both tables fall out
+  /// of `al.f()`: the `count == 0` turn cases give the stand set, the collision
+  /// branch re-derives the same mapping). Verified against the real sprites:
+  /// `shibing.sprite` anims 0–3 are the 4 idle loops, 4–7 the 4 walk cycles.
+  static const List<int> _standByDir = [2, 0, 1, 3]; // index = Dir.*
+  int get animIndex => _standByDir[dir] + (moving ? 4 : 0);
+
+  /// `al.a(i, "setRoute")` — walk [route]; if [block] the script [ctx] is
+  /// suspended and resumed when the last step lands.
+  void setRoute(String route, {bool block = false, ScriptContext? ctx}) {
+    _steps = parseRoute(route);
+    _step = 0;
+    _state = 1;
+    _restoreDir = dir;
+    if (block && ctx != null) {
+      _blocked = ctx;
+      ctx.suspend();
+    } else {
+      _blocked = null;
+    }
+  }
+
+  /// Split `"U6R3U1"` → `["U6","R3","U1"]`. Malformed tails are dropped.
+  static List<String> parseRoute(String s) {
+    final out = <String>[];
+    for (var i = 0; i + 1 < s.length; i += 2) {
+      final c = s[i].toUpperCase();
+      final n = s.codeUnitAt(i + 1) - 48;
+      if (!'UDLR'.contains(c) || n < 0 || n > 9) break;
+      out.add('$c$n');
+    }
+    return out;
+  }
+
+  /// One 80 ms frame of `al.f()`. Returns the script to resume, if the route
+  /// just finished a blocking walk (the caller owns the engine).
+  ScriptContext? step() {
+    if (!alive || _steps.isEmpty) return null;
+
+    if (_state == 1) {
+      if (_step >= _steps.length) {
+        dir = _restoreDir; // al.f: this.j = this.d
+        _steps = const [];
+        final b = _blocked;
+        _blocked = null;
+        return b; // al.f: this.b.a(true) — resume the blocked script
+      }
+      final s = _steps[_step];
+      final n = s.codeUnitAt(1) - 48;
+      switch (s[0]) {
+        case 'U':
+          dir = Dir.up;
+          break;
+        case 'D':
+          dir = Dir.down;
+          break;
+        case 'L':
+          dir = Dir.left;
+          break;
+        case 'R':
+          dir = Dir.right;
+          break;
+      }
+      if (n == 0) {
+        _step++; // a 0-count step only turns; no move
+        return null;
+      }
+      _tx = x + (dir == Dir.left ? -n * 16.0 : dir == Dir.right ? n * 16.0 : 0);
+      _ty = y + (dir == Dir.up ? -n * 16.0 : dir == Dir.down ? n * 16.0 : 0);
+      _state = 2;
+      return null;
+    }
+
+    // state 2 — close on the target, per axis, at the per-axis speed.
+    if (x < _tx) {
+      x = (x + speedX).clamp(x, _tx);
+    } else if (x > _tx) {
+      x = (x - speedX).clamp(_tx, x);
+    }
+    if (y < _ty) {
+      y = (y + speedY).clamp(y, _ty);
+    } else if (y > _ty) {
+      y = (y - speedY).clamp(_ty, y);
+    }
+    if (x == _tx && y == _ty) {
+      _step++;
+      _state = 1;
+    }
+    return null;
+  }
+}

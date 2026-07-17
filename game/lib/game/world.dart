@@ -1,17 +1,23 @@
 import '../engine/camera.dart';
 import '../script/vm.dart';
 import '../state/flags.dart';
+import 'actor.dart';
 import 'tile_map.dart';
 
-/// The player actor — tile position + facing. Pixel anchor is bottom-center
-/// (matches f.java: `tileX*16+8`, `(tileY+1)*16`).
-class Player {
-  int tileX = 0;
-  int tileY = 0;
-  int dir = 0; // 0 down · 1 up · 2 left · 3 right (Tier-0 convention)
+/// The player actor. Pixel-positioned like every other actor (`f.java` drives
+/// it through the same `al`/`x` route code as NPCs — see `setPlayerRoute`), so
+/// tile coords are a view onto the pixel anchor, not the other way round.
+class Player extends Actor {
+  Player() : super(-1, 0, 0, dir: Dir.up);
 
-  double get px => spriteAnchorX(tileX).toDouble();
-  double get py => spriteAnchorY(tileY).toDouble();
+  // Inverse of spriteAnchorX/Y (`tileX*16+8`, `(tileY+1)*16`).
+  int get tileX => ((x - kTile / 2) / kTile).round();
+  set tileX(int v) => x = spriteAnchorX(v).toDouble();
+  int get tileY => (y / kTile).round() - 1;
+  set tileY(int v) => y = spriteAnchorY(v).toDouble();
+
+  double get px => x;
+  double get py => y;
 }
 
 /// One line of cutscene dialogue (M4a). [speakerId] is the NPC id whose portrait
@@ -45,6 +51,39 @@ class GameWorld {
   final Camera camera = Camera();
   final Flags flags = Flags();
 
+  /// Script-spawned NPCs (`map_addNpc`), keyed by the script's own id.
+  final List<Actor> npcs = [];
+  Actor? npcById(int id) {
+    for (final n in npcs) {
+      if (n.id == id) return n;
+    }
+    return null;
+  }
+
+  /// All actors that walk on the 80 ms frame — NPCs plus the player, since
+  /// `setPlayerRoute` drives the player through the very same route code.
+  Iterable<Actor> get _walkers => [player, ...npcs];
+
+  /// True while any actor still has route legs to walk — i.e. the cutscene can
+  /// still make progress even if the VM itself is suspended on that walk.
+  bool get anyWalking => _walkers.any((a) => a.walking);
+
+  /// One 80 ms frame of every actor's route (`al.f()`). A route that was
+  /// blocking its script resumes it here.
+  void stepRoutes() {
+    for (final a in _walkers) {
+      final resumed = a.step();
+      if (resumed != null) {
+        resumed.resume();
+        if (identical(a, player)) control = _controlAfterRoute;
+      }
+    }
+  }
+
+  // setPlayerRoute takes control away (f.java: `a = false`); the script turns
+  // it back on with map_setControl, so restore to whatever it had asked for.
+  bool _controlAfterRoute = false;
+
   bool control = false;
   List<String> lore = const [];
   String? mapName; // map_showMapName
@@ -74,13 +113,13 @@ class GameWorld {
   void movePlayer(int dx, int dy) {
     if (!control) return;
     if (dx > 0) {
-      player.dir = 3;
+      player.dir = Dir.right;
     } else if (dx < 0) {
-      player.dir = 2;
+      player.dir = Dir.left;
     } else if (dy > 0) {
-      player.dir = 0;
+      player.dir = Dir.down;
     } else if (dy < 0) {
-      player.dir = 1;
+      player.dir = Dir.up;
     }
     final maxX = mapCols > 0 ? mapCols - 1 : 1 << 20;
     final maxY = mapRows > 0 ? mapRows - 1 : 1 << 20;
@@ -159,6 +198,47 @@ void registerGameHandlers(ScriptEngine e, GameWorld w) {
   // Progression flags.
   e.on('event_setLabel', (c, a) => w.flags.setLabel(a[0].i, a[1].i));
   e.on('event_getLabel', (c, a) => c.reg(2).setInt(w.flags.getLabel(a[0].i)));
+
+  // ---- NPCs + routes (M4b) ----
+  // Arg orders are read off f.java's pops (which run in REVERSE push order) and
+  // confirmed against the real bytecode in reverse/scripts/map/*.txt.
+
+  // addNpc(id, sprite, png, label, tileX, tileY, dir) — f.java "addNpc":
+  // R = tileX*16+8, S = (tileY+1)*16, s = id, j = dir, c = j.a(sprite, png).
+  e.on('map_addNpc', (c, a) {
+    w.npcs.removeWhere((n) => n.id == a[0].i); // re-adding an id replaces it
+    w.npcs.add(Actor.atTile(a[0].i, a[4].i, a[5].i,
+        dir: a[6].i, spritePath: a[1].s, pngPath: a[2].s, label: a[3].s));
+  });
+  e.on('map_removeNpc', (c, a) => w.npcs.removeWhere((n) => n.id == a[0].i));
+  e.on('map_setNpcAlive', (c, a) => w.npcById(a[0].i)?.alive = a[1].i == 1);
+  e.on('map_setNpcDir', (c, a) => w.npcById(a[0].i)?.dir = a[1].i);
+  e.on('map_setNpcSite', (c, a) {
+    final n = w.npcById(a[0].i);
+    if (n == null) return;
+    n.x = spriteAnchorX(a[1].i).toDouble();
+    n.y = spriteAnchorY(a[2].i).toDouble();
+  });
+  // setNpcSpeed(speedX, speedY, id) — id pops first, then al's "setSpeed"
+  // pops o (y) then n (x).
+  e.on('map_setNpcSpeed', (c, a) {
+    final n = w.npcById(a[2].i);
+    if (n == null) return;
+    n.speedX = a[0].i;
+    n.speedY = a[1].i;
+  });
+  // setNpcRoute(route, block, walkFlag, id) — id is LAST here (f.java pops it
+  // first, then hands the rest to al.a(i,"setRoute")). block=1 suspends the
+  // script until the walk lands.
+  e.on('map_setNpcRoute', (c, a) =>
+      w.npcById(a[3].i)?.setRoute(a[0].s, block: a[1].i == 1, ctx: c));
+  // setPlayerRoute(route, block, walkFlag) — same, no id; f.java also drops
+  // control (`a = false`) and stashes the old value to restore on arrival.
+  e.on('map_setPlayerRoute', (c, a) {
+    w._controlAfterRoute = w.control;
+    w.control = false;
+    w.player.setRoute(a[0].s, block: a[1].i == 1, ctx: c);
+  });
 
   // Commands other start.s branches touch — harmless no-ops for Tier-0.
   e.on('map_addMission', (c, a) {});

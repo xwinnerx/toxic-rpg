@@ -77,6 +77,33 @@ class MenuGame extends FlameGame with KeyboardEvents {
   DialogueRenderer? _dlg; // the /ui/k6.ini dialogue frame renderer
   bool inGame = false;
 
+  // NPC art, loaded lazily: map_addNpc names its sprite/png by path, and NPCs
+  // appear as the cutscene runs. Anim state is per-actor, art is shared.
+  final Map<String, (SpriteSheet, ui.Image)> _npcArt = {};
+  final Set<String> _npcArtPending = {};
+  final Map<int, AnimPlayer> _npcAnim = {};
+
+  void _ensureNpcArt(String sprite, String png) {
+    if (sprite.isEmpty ||
+        _npcArt.containsKey(sprite) ||
+        !_npcArtPending.add(sprite)) {
+      return;
+    }
+    () async {
+      try {
+        final sd = await rootBundle.load('assets$sprite');
+        _npcArt[sprite] = (
+          SpriteSheet.parse(
+              sd.buffer.asUint8List(sd.offsetInBytes, sd.lengthInBytes)),
+          await _loadImage('assets$png'),
+        );
+      } catch (e) {
+        // ignore: avoid_print
+        print('npc art load failed ($sprite): $e');
+      }
+    }();
+  }
+
   @override
   Future<void> onLoad() async {
     try {
@@ -173,8 +200,34 @@ class MenuGame extends FlameGame with KeyboardEvents {
         engine.tick(_csClockMs.round());
       }
       _typeDialogue(dt);
+      _stepRoutes(dt);
       gameWorld.tickCutscene(dt);
       stepper.advance(dt, gameWorld.updateCamera);
+    }
+  }
+
+  double _routeAcc = 0; // actor route accumulator (al.f() runs once per frame)
+
+  /// `al.f()` walks every actor one step per engine frame (80 ms, af.a).
+  /// Same clamp/backlog rule as the typewriter (P6).
+  void _stepRoutes(double dt) {
+    _routeAcc += dt.clamp(0.0, 0.1);
+    const frame = DialogueRenderer.frameSec;
+    if (_routeAcc > frame * 4) _routeAcc = frame;
+    while (_routeAcc >= frame) {
+      _routeAcc -= frame;
+      gameWorld.stepRoutes();
+      for (final n in gameWorld.npcs) {
+        _ensureNpcArt(n.spritePath, n.pngPath);
+        final art = _npcArt[n.spritePath];
+        if (art == null) continue;
+        final ap = _npcAnim.putIfAbsent(n.id, () => AnimPlayer(art.$1));
+        // Static NPCs (e.g. smir.sprite) ship a single anim — clamp rather
+        // than index a walk cycle they don't have.
+        final want = n.animIndex.clamp(0, art.$1.anims.length - 1);
+        if (ap.animIndex != want) ap.setAnim(want);
+        ap.step(frame * 1000);
+      }
     }
   }
 
@@ -468,6 +521,16 @@ class MenuGame extends FlameGame with KeyboardEvents {
         o.y,
         () => renderSpriteFrame(
             canvas, o.sheet, o.image, 0, o.x - cx, o.y - cy, _gamePaint)
+      ));
+    }
+    for (final n in gameWorld.npcs) {
+      final art = _npcArt[n.spritePath];
+      final ap = _npcAnim[n.id];
+      if (!n.alive || art == null || ap == null) continue;
+      ents.add((
+        n.y,
+        () => renderSpriteFrame(canvas, art.$1, art.$2, ap.spriteFrame,
+            n.x - cx, n.y - cy, _gamePaint)
       ));
     }
     ents.add((

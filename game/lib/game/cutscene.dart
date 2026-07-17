@@ -54,10 +54,10 @@ void registerCutsceneHandlers(ScriptEngine e, GameWorld w) {
 /// commands already registered by [registerGameHandlers] (map_setControl,
 /// map_setPlayerDir, event_*, main_showMap/toEffect, map_setMissionLabel, …).
 const List<String> _stubbed = [
-  // NPC entities + scripted movement (M4b)
-  'map_addNpc', 'map_addNpcSprite', 'map_removeNpc',
-  'map_setNpcRoute', 'map_setPlayerRoute',
-  'map_setNpcDir', 'map_setNpcSpeed', 'map_setPlayerSpeed',
+  // NPC entities + scripted movement: map_addNpc/removeNpc/setNpcAlive/
+  // setNpcDir/setNpcSite/setNpcSpeed/setNpcRoute/setPlayerRoute are LIVE in
+  // registerGameHandlers (M4b). These are the rest of that vocabulary.
+  'map_addNpcSprite', 'map_setPlayerSpeed',
   'map_setNpcLayout', 'map_setNpcAction', 'map_setNpcNextAction',
   'map_setPlayerAction', 'map_setPlayerAlive',
   // Camera (M4c)

@@ -61,6 +61,7 @@ flutter:
   assets:
     - assets/
     - assets/ui/
+    - assets/npcpic/
     - assets/map/
     - assets/map/emd-dyrd/
     - assets/map/wcww/

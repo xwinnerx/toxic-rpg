@@ -188,6 +188,48 @@ The map's `.s` script (loaded by `temp_loadMapScript`) is the opening cinematic
   was cut at 3 lines). Derive geometry from the source constants, then verify
   against pixels — never from an eyeballed thumbnail.
 
+## NPCs + routes (M4b — `al` / `x`)
+
+Port: `game/lib/game/actor.dart` (`Actor` = `al` + the movement half of `x`),
+handlers in `world.dart`, art/rendering in `main.dart`.
+
+### P17 — The facing convention was INVENTED and wrong (U/D swapped)
+- **Cause:** `world.dart` carried `0 down · 1 up · 2 left · 3 right` labelled
+  "(Tier-0 convention)" — i.e. made up, and `world_test` had frozen it in.
+  `al.f()` assigns `this.j` per route letter: `'U' → 0`, `'D' → 1`, `'L' → 2`,
+  `'R' → 3` (CFR prints the first two as `(ac)false`/`(ac)true`). So `map_
+  setPlayerTo(4,27,0)` means **facing UP**, which the port drew as down.
+- **Fix:** `Dir.up/down/left/right = 0/1/2/3` (`actor.dart`), `movePlayer` and
+  the test updated. Matters now that facing selects the anim.
+- **Anim tables (derived, then verified):** stand `D=0, L=1, U=2, R=3`,
+  **walk = stand + 4**. Both fall out of `al.f()` twice over (the `count == 0`
+  turn cases and the collision branch re-derive the same mapping), and the real
+  sprites agree: `shibing.sprite` anims 0–3 are the 4 idle loops, 4–7 the 4 walk
+  cycles. **But** some NPCs (`smir.sprite`) ship exactly ONE anim — clamp the
+  index or they throw.
+
+### P18 — A route BLOCKS the script (the same suspend/resume as dialogue)
+- `map_setNpcRoute(route, block, walkFlag, id)` — note **id is LAST** here
+  (f.java pops it first, then hands the rest to `al.a(i,"setRoute")`); every
+  other npc command takes id first. `block=1` → `al` stashes the context and
+  calls `i.a(false)` = suspend; when the last leg lands, `al.f()` does
+  `this.b.a(true)` = resume. `map_setPlayerRoute(route, block, walkFlag)` is the
+  same minus the id, and additionally drops control (`a = false`).
+- **Consequence for tests:** ticking only the VM **deadlocks** the cutscene, and
+  `engine.idle` is *true* while an actor walks — so "idle" alone is not a stop
+  condition. `cutscene_test` now pumps `engine.tick` **and**
+  `world.stepRoutes()` on the 80 ms frame, and `GameWorld.anyWalking` is the
+  extra guard. A test asserts the gate directly: VM-only ticks make no progress.
+- Route format: `<dir><count>` pairs, count a single digit 0–9 (`al.f()` reads
+  `charAt(0)`/`charAt(1)`); **count 0 = turn in place, no move**. Movement is
+  per-axis toward the pixel target at `x.n`/`x.o` px per frame, **default 6**
+  (`x.java`), landing exactly via `Math.min(pos+speed, target)`.
+- Arg orders come from f.java's pops, which run in **reverse push order** —
+  always confirm against the real bytecode in `reverse/scripts/map/*.txt`
+  (e.g. `map_addNpc(id, sprite, png, label, tileX, tileY, dir)`), and remember
+  many `addNpc` calls sit behind event-flag branches, so a fresh run spawns only
+  a subset (don't assert on a specific id).
+
 ### P13 — Workflow `args` must be a real JSON value, not a string
 - Passing the 50 lines to a translation Workflow, `args` arrived **stringified**;
   `lines.slice()` chopped the JSON *string* into char-slices → 240+ garbage

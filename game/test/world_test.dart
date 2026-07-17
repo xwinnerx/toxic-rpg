@@ -59,7 +59,7 @@ void main() {
 
       world.movePlayer(0, -1);
       expect(world.player.tileY, 26);
-      expect(world.player.dir, 1); // up
+      expect(world.player.dir, 0); // up — al.f(): 'U'→0, 'D'→1, 'L'→2, 'R'→3
 
       world.movePlayer(-10, 0); // clamp to left edge
       expect(world.player.tileX, 0);
