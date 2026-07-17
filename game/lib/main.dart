@@ -11,6 +11,8 @@ import 'package:flutter/services.dart';
 import 'engine/timing.dart';
 import 'formats/sprite.dart';
 import 'game/book_scene.dart';
+import 'game/cutscene.dart';
+import 'game/dialogue_box.dart';
 import 'i18n/prologue_ru.dart';
 import 'game/sprite_renderer.dart';
 import 'game/tile_map.dart';
@@ -80,6 +82,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
       final mainmenu = await _loadScript('/gamess/mainmenu.s', 'mainmenu.s');
       engine.addModule(mainmenu);
       registerGameHandlers(engine, gameWorld); // map_*/start.s commands
+      registerCutsceneHandlers(engine, gameWorld); // main_say/toCue/… (M4a)
       await _loadStartAssets(); // book illustration, ready before New Game
       menu = MenuModel(engine)
         ..registerHandlers()
@@ -141,11 +144,23 @@ class MenuGame extends FlameGame with KeyboardEvents {
     return (await codec.getNextFrame()).image;
   }
 
+  double _csClockMs = 0; // cutscene VM wall-clock (drives sleeps)
+  int _dlgSelection = 0; // highlighted choice row
+  double _blink = 0; // advance-marker pulse
+
   @override
   void update(double dt) {
     super.update(dt);
     book?.update(dt);
-    if (inGame) stepper.advance(dt, gameWorld.updateCamera);
+    if (inGame) {
+      _blink = (_blink + dt) % 1.0;
+      if (!engine.idle) {
+        _csClockMs += dt.clamp(0.0, 0.1) * 1000; // clamp boot/frame spikes
+        engine.tick(_csClockMs.round());
+      }
+      gameWorld.tickCutscene(dt);
+      stepper.advance(dt, gameWorld.updateCamera);
+    }
   }
 
   // ---- New Game / prologue flow ----
@@ -178,19 +193,42 @@ class MenuGame extends FlameGame with KeyboardEvents {
     }
   }
 
-  /// Load the map. When invoked from the book (spinner showing), notify it so it
-  /// can fade in; otherwise go straight in.
+  /// Load the map, then start its cutscene (M4a). When invoked from the book
+  /// (spinner showing), notify it so it can fade in; otherwise go straight in.
   Future<void> _enterMap() async {
     status = 'загрузка карты…';
     final path = gameWorld.pendingMapPath ?? '/map/wcww/wcww.ini';
     final parts = path.split('/');
     final mapId = parts[parts.length - 2]; // /map/<id>/<base>.ini → <id>
     gameWorld.onMapLoaded(await TileMap.load(mapId));
-    gameWorld.control = true; // Tier-0: stub past wcww.s cinematic → controllable
+    await _startCutscene(gameWorld.mapScriptPath); // temp_loadMapScript target
     if (book != null) {
       book!.notifyMapReady(); // spinner → transition (book flips inGame on finish)
     } else {
       inGame = true;
+    }
+  }
+
+  /// Load and start the map's `.s` cutscene; it runs via the engine tick and
+  /// sets `control` itself (0 during the cinematic, 1 at the end). Falls back to
+  /// a controllable map if there's no script.
+  Future<void> _startCutscene(String? scriptPath) async {
+    if (scriptPath == null) {
+      gameWorld.control = true;
+      return;
+    }
+    try {
+      final data = await rootBundle.load('assets/scripts$scriptPath');
+      final mod = SModule.parse(scriptPath,
+          data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
+      engine.addModule(mod);
+      engine.spawn(mod, 'main');
+      _csClockMs = 0;
+      engine.tick(0); // advance to the first blocking dialogue
+    } catch (e) {
+      // ignore: avoid_print
+      print('cutscene load failed: $e');
+      gameWorld.control = true;
     }
   }
 
@@ -204,6 +242,17 @@ class MenuGame extends FlameGame with KeyboardEvents {
     final dy = (pos.dy - _offY) / _scale;
 
     if (inGame) {
+      // A cutscene line is up: tap a choice row, or advance the line.
+      final d = gameWorld.dialogue;
+      if (d != null) {
+        if (d.options != null) {
+          final i = dialogueOptionAt(dy, d.options!.length);
+          if (i >= 0) gameWorld.chooseSelect(i);
+        } else {
+          gameWorld.advanceDialogue();
+        }
+        return;
+      }
       final psx = gameWorld.player.px - gameWorld.camera.x;
       final psy = gameWorld.player.py - gameWorld.camera.y;
       final ddx = dx - psx, ddy = dy - psy;
@@ -260,6 +309,24 @@ class MenuGame extends FlameGame with KeyboardEvents {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     final k = event.logicalKey;
     if (inGame) {
+      final d = gameWorld.dialogue;
+      if (d != null) {
+        if (d.options != null) {
+          if (k == LogicalKeyboardKey.arrowUp) {
+            _dlgSelection = (_dlgSelection - 1) % d.options!.length;
+          } else if (k == LogicalKeyboardKey.arrowDown) {
+            _dlgSelection = (_dlgSelection + 1) % d.options!.length;
+          } else if (k == LogicalKeyboardKey.enter ||
+              k == LogicalKeyboardKey.space) {
+            gameWorld.chooseSelect(_dlgSelection.abs() % d.options!.length);
+            _dlgSelection = 0;
+          }
+        } else if (k == LogicalKeyboardKey.enter ||
+            k == LogicalKeyboardKey.space) {
+          gameWorld.advanceDialogue();
+        }
+        return KeyEventResult.handled;
+      }
       if (k == LogicalKeyboardKey.arrowUp) {
         gameWorld.movePlayer(0, -1);
       } else if (k == LogicalKeyboardKey.arrowDown) {
@@ -329,6 +396,12 @@ class MenuGame extends FlameGame with KeyboardEvents {
     final showMapUnderBook = b != null && b.mapVisibleInTransition;
     if ((inGame || showMapUnderBook) && gameWorld.map != null) {
       _drawGame(canvas);
+    }
+    if (inGame && gameWorld.dialogue != null) {
+      renderDialogue(canvas, gameWorld.dialogue!,
+          font: kFont,
+          blink: 1 - (2 * _blink - 1).abs(), // triangle pulse
+          selection: _dlgSelection);
     }
     if (b != null) {
       b.render(canvas);

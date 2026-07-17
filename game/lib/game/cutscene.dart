@@ -1,3 +1,4 @@
+import '../i18n/cutscene_ru.dart';
 import '../script/value.dart';
 import '../script/vm.dart';
 import 'world.dart';
@@ -11,9 +12,10 @@ void registerCutsceneHandlers(ScriptEngine e, GameWorld w) {
   int face(List<Value> a) => a.isNotEmpty ? a.last.i : 0;
 
   // main_say(text, speakerId, faceDir) — also a 5-arg positioned form whose
-  // last arg is still the face dir.
+  // last arg is still the face dir. Text is shown in Russian (remaster).
   void say(ScriptContext c, List<Value> a) => w.beginDialogue(
-      Dialogue(a[0].s, speakerId: a.length > 1 ? a[1].i : 0, faceDir: face(a)),
+      Dialogue(cutsceneRuOf(a[0].s),
+          speakerId: a.length > 1 ? a[1].i : 0, faceDir: face(a)),
       c);
   e.on('main_say', (c, a) => say(c, a));
   e.on('main_sayUp', (c, a) => say(c, a));
@@ -23,13 +25,16 @@ void registerCutsceneHandlers(ScriptEngine e, GameWorld w) {
   e.on('main_toCue', (c, a) {
     final dur = a.length > 1 ? a[1].i : 1500;
     final blocks = a.last.i == 0;
-    w.beginDialogue(Dialogue(a[0].s, cue: true, durationMs: dur),
+    w.beginDialogue(
+        Dialogue(cutsceneRuOf(a[0].s), cue: true, durationMs: dur),
         blocks ? c : null);
   });
 
   // main_toSelectSay(prompt, "opt0,opt1") then main_getSelect → chosen index.
   e.on('main_toSelectSay', (c, a) => w.beginDialogue(
-      Dialogue(a[0].s, options: a[1].s.split(',')), c));
+      Dialogue(cutsceneRuOf(a[0].s),
+          options: a[1].s.split(',').map(cutsceneRuOf).toList()),
+      c));
   e.on('main_getSelect', (c, a) => c.reg(2).setInt(w.lastSelect));
 
   e.on('map_showMapName', (c, a) => w.mapName = a[0].s);

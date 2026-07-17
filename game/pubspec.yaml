@@ -65,6 +65,7 @@ flutter:
     - assets/map/emd-dyrd/
     - assets/map/wcww/
     - assets/scripts/gamess/
+    - assets/scripts/map/wcww/
 
   fonts:
     # Remaster UI/story font: GNU Unifont — a 16px bitmap font (Cyrillic + CJK)

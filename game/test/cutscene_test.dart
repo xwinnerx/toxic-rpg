@@ -20,7 +20,7 @@ void main() {
     late ScriptEngine engine;
     late GameWorld world;
 
-    setUp(() {
+    void init() {
       engine = ScriptEngine();
       world = GameWorld();
       registerGameHandlers(engine, world);
@@ -28,7 +28,9 @@ void main() {
       final m = _wcww();
       engine.addModule(m);
       engine.spawn(m, 'main');
-    });
+    }
+
+    setUp(init);
 
     var _now = 0;
     // Tick (advancing the clock past any sleep()) until dialogue appears or the
@@ -41,60 +43,51 @@ void main() {
       }
     }
 
-    test('first line blocks the VM with the soldier speaking', () {
-      _now = 0;
-      engine.tick(0); // run from the top to the first blocking command
-      expect(world.dialogue, isNotNull, reason: 'VM suspended on a main_say');
-      expect(world.dialogue!.text, contains('阿历克斯队长'));
-      expect(world.dialogue!.speakerId, 6);
-      // The map-name banner was set on the way in.
-      expect(world.mapName, '王城外围');
-    });
-
-    test('advancing steps through the scripted dialogue in order', () {
+    // Structural (translation-agnostic): play the cutscene, choosing option
+    // [pick] at the tutorial prompt. Returns the dialogue records seen.
+    List<Dialogue> playThrough(int pick) {
       _now = 0;
       engine.tick(0);
-      final lines = <String>[];
+      final seen = <Dialogue>[];
       var guard = 0;
-      while (world.dialogue != null && guard++ < 400) {
-        lines.add(world.dialogue!.text);
+      while (world.dialogue != null && guard++ < 500) {
+        seen.add(world.dialogue!);
         if (world.dialogue!.options != null) {
-          world.chooseSelect(1); // skip the tutorial ("否")
+          world.chooseSelect(pick);
         } else {
           world.advanceDialogue();
         }
         runToDialogue();
       }
-      // Reached the end without an unhandled command (else dispatch throws).
-      expect(guard, lessThan(400), reason: 'cutscene terminated');
-      expect(engine.idle, isTrue, reason: 'the main context returned');
-      // The scripted order held: soldier line, then the footsteps cue.
-      expect(lines.first, contains('阿历克斯队长'));
-      expect(lines[1], contains('脚步声'));
-      expect(lines.length, greaterThan(25), reason: 'the full cinematic played');
-      // The Yes/No tutorial prompt appeared as a choice.
-      expect(lines.any((l) => l.contains('新手教学')), isTrue);
-    });
+      return seen;
+    }
 
-    test('choosing "yes" plays the movement/attack tutorial dialogue', () {
+    test('first line blocks the VM on a tap-to-continue say', () {
       _now = 0;
       engine.tick(0);
-      var sawTutorial = false;
-      var guard = 0;
-      while (world.dialogue != null && guard++ < 400) {
-        final d = world.dialogue!;
-        if (d.options != null) {
-          world.chooseSelect(0); // "是" → tutorial
-        } else {
-          if (d.text.contains('持续移动') || d.text.contains('攻击')) {
-            sawTutorial = true;
-          }
-          world.advanceDialogue();
-        }
-        runToDialogue();
-      }
-      expect(sawTutorial, isTrue, reason: 'the teach-keys dialogue ran');
-      expect(engine.idle, isTrue);
+      final d = world.dialogue;
+      expect(d, isNotNull, reason: 'VM suspended on a main_say');
+      expect(d!.cue, isFalse);
+      expect(d.options, isNull);
+      expect(d.speakerId, 6, reason: 'the soldier speaks first');
+      expect(world.mapName, isNotNull, reason: 'map-name banner was set');
+    });
+
+    test('the full cinematic plays: cue, choice, and a clean return', () {
+      final seen = playThrough(1); // skip the tutorial
+      expect(engine.idle, isTrue, reason: 'the main context returned');
+      expect(seen.length, greaterThan(25), reason: 'the whole cinematic ran');
+      expect(seen.any((d) => d.cue), isTrue, reason: 'a timed cue appeared');
+      expect(seen.any((d) => d.options != null), isTrue,
+          reason: 'the Yes/No tutorial prompt appeared');
+    });
+
+    test('choosing "yes" adds the tutorial dialogue vs choosing "no"', () {
+      final withTut = playThrough(0).length; // 是 → tutorial branch
+      init(); // reset the VM + world for a second run
+      final without = playThrough(1).length; // 否 → skip
+      expect(withTut, greaterThan(without),
+          reason: 'the teach-keys branch adds lines');
     });
   });
 }

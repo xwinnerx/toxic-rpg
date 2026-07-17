@@ -9,7 +9,9 @@ import 'package:toxic_rpg/formats/bobj.dart';
 import 'package:toxic_rpg/formats/bset.dart';
 import 'package:toxic_rpg/formats/sprite.dart';
 import 'package:toxic_rpg/game/book_scene.dart';
+import 'package:toxic_rpg/game/dialogue_box.dart';
 import 'package:toxic_rpg/game/sprite_renderer.dart';
+import 'package:toxic_rpg/game/world.dart';
 import 'package:toxic_rpg/i18n/prologue_ru.dart';
 
 // Renders BookScene frames to PNGs offline (headless), independent of the flaky
@@ -104,6 +106,25 @@ void main() {
     }
     b5.update(0.4); // into the cover sweep
     await _dump('golden_mosaic', b5.render);
+
+    // Cutscene dialogue boxes (M4a) over a dark map-ish backdrop, in Unifont.
+    Future<void> dumpDlg(String name, Dialogue d, {int sel = 0}) => _dump(name,
+        (c) {
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+          ui.Paint()..color = const ui.Color(0xFF3B5A2E)); // stand-in for the map
+      renderDialogue(c, d, font: 'Unifont', blink: 1, selection: sel);
+    });
+    await dumpDlg(
+        'golden_dialogue_say',
+        const Dialogue(
+            'Солдат: Капитан Алекс, давайте передохнём здесь! Думаю, эти твари '
+            'не осмелятся сюда сунуться. Проверьте, на месте ли Кровавая луна…',
+            speakerId: 6));
+    await dumpDlg('golden_dialogue_select',
+        const Dialogue('Войти в обучение?', options: ['Да', 'Нет']),
+        sel: 0);
+    await dumpDlg('golden_dialogue_cue',
+        const Dialogue('Издалека донёсся торопливый топот шагов', cue: true));
 
     // ignore: avoid_print
     print('goldens written to $_outDir');
