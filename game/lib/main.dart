@@ -16,6 +16,7 @@ import 'game/dialogue_box.dart';
 import 'i18n/prologue_ru.dart';
 import 'game/sprite_renderer.dart';
 import 'game/tile_map.dart';
+import 'game/ui_frame.dart';
 import 'game/world.dart';
 import 'menu/menu_model.dart';
 import 'script/s_module.dart';
@@ -73,6 +74,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
   SpriteSheet? _startSheet; // start.sprite — the book illustration
   ui.Image? _startPng;
   ui.Image? _jindu; // ui/jindu.png — the loader bar track
+  DialogueRenderer? _dlg; // the /ui/k6.ini dialogue frame renderer
   bool inGame = false;
 
   @override
@@ -130,6 +132,17 @@ class MenuGame extends FlameGame with KeyboardEvents {
           sd.buffer.asUint8List(sd.offsetInBytes, sd.lengthInBytes));
       _startPng = await _loadImage('assets/start.png');
       _jindu = await _loadImage('assets/ui/jindu.png');
+      // The dialogue box is the game's own /ui/k6.ini frame + next.sprite arrow.
+      final k6ini = await rootBundle.load('assets/ui/k6.ini');
+      final k6 = UiFrame.parse(
+          k6ini.buffer.asUint8List(k6ini.offsetInBytes, k6ini.lengthInBytes),
+          await _loadImage('assets/ui/k6.png'));
+      final nd = await rootBundle.load('assets/ui/next.sprite');
+      _dlg = DialogueRenderer(k6,
+          nextSheet: SpriteSheet.parse(
+              nd.buffer.asUint8List(nd.offsetInBytes, nd.lengthInBytes)),
+          nextPng: await _loadImage('assets/ui/next.png'),
+          font: kFont);
     } catch (e) {
       // Non-fatal: the book falls back to text-only if the illustration is absent.
       // ignore: avoid_print
@@ -246,7 +259,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
       final d = gameWorld.dialogue;
       if (d != null) {
         if (d.options != null) {
-          final i = dialogueOptionAt(dy, d.options!.length);
+          final i = _dlg?.optionAt(dy, d.options!.length) ?? -1;
           if (i >= 0) gameWorld.chooseSelect(i);
         } else {
           gameWorld.advanceDialogue();
@@ -398,10 +411,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
       _drawGame(canvas);
     }
     if (inGame && gameWorld.dialogue != null) {
-      renderDialogue(canvas, gameWorld.dialogue!,
-          font: kFont,
-          blink: 1 - (2 * _blink - 1).abs(), // triangle pulse
-          selection: _dlgSelection);
+      _dlg?.render(canvas, gameWorld.dialogue!, selection: _dlgSelection);
     }
     if (b != null) {
       b.render(canvas);

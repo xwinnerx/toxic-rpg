@@ -122,6 +122,26 @@ The map's `.s` script (loaded by `temp_loadMapScript`) is the opening cinematic
 - Dialogue is Russian: `i18n/cutscene_ru.dart` is GENERATED
   (`tool/gen_cutscene_ru.dart` from `tool/i18n_src/*.json`) — edit the JSON.
 
+### P14 — UI panels are ASSETS (`am` + `/ui/kN.ini`), never hand-drawn
+- **I invented the dialogue panel twice** (rounded corners, made-up colours) —
+  wrong both times. The engine's boxes are the **`am` class** (ported to
+  `game/lib/game/ui_frame.dart`) loading a **`/ui/kN.ini` 9-patch**:
+  `Image=`, 4 corners `A<c><f>=(x,y,w,h)`, 4 borders `B<b><f>=(x,y,w,h,offset)`,
+  `ISGROUND` + `C0..Cn` fill colours. The `.ini` is **plain ASCII with GBK
+  comments** — NOT UTF-16 like the map `.ini`s (decode Latin-1/GBK, not UTF-16).
+- `am.d()` draw order: **ground fill → TILED borders (repeat + partial
+  remainder, not stretched) → corners on top**. Known frames: `ui/k1..k6`.
+- The **dialogue box is `/ui/k6.ini`** (`b.a()`), interior `C0 = 0xA65B4E`.
+  Geometry from `af.a(String,int,int,boolean)`: `x=4, w=af.b-8 (232),
+  h=lineH*3+16, y=af.c-lineH*3-5-16` (or `y=5` for `sayUp`), padding `l=8`.
+- Also from the source, not invented: the **speaker name** is split at the
+  fullwidth colon `：` and gets **its own k6 plate above the box**; the advance
+  marker is the animated **`/ui/next.sprite`** at `(x+w-10, y+h-8)`; text is
+  **typed out** progressively in 3 paging lines (`b.a(Graphics)`); `\N` are
+  **colour codes** into `b.java`'s palette
+  `{0xFFFCCC, 0xFFFF00, 0x00FFFF, 0x00FF00, 0xFF00FF, 0xC0C0C0, 0x00FFFF,
+  0xFFFFFF, 0}` — so `\2…\0` = a cyan highlight, default cream `0xFFFCCC`.
+
 ### P13 — Workflow `args` must be a real JSON value, not a string
 - Passing the 50 lines to a translation Workflow, `args` arrived **stringified**;
   `lines.slice()` chopped the JSON *string* into char-slices → 240+ garbage

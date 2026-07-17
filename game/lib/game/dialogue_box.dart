@@ -2,118 +2,198 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 
+import '../formats/sprite.dart';
+import 'sprite_renderer.dart';
+import 'ui_frame.dart';
 import 'world.dart';
 
-/// Renders the cutscene dialogue (M4a) over the map, in the 240×320 design space:
-///   - `main_say`      → a panel at the bottom, tap to continue (blinking »).
-///   - `main_toSelectSay` → the same panel with selectable option rows.
-///   - `main_toCue`    → a lighter centered subtitle band (timed).
-/// [blink] 0..1 pulses the advance marker; [selection] highlights a choice row.
-/// Glyphs are limited to the subset font (Latin+Cyrillic+punct) — no ▼/▶.
-void renderDialogue(ui.Canvas canvas, Dialogue d,
-    {String? font, double blink = 1, int selection = 0}) {
-  const vw = 240.0, vh = 320.0;
+/// The dialogue box, ported 1:1 from the engine's `b` class (`b.f(Graphics)`)
+/// and its setup in `af.a(String,int,int,boolean)`:
+///
+///   - the box is the **`/ui/k6.ini` frame** (`am` 9-patch), NOT a hand-drawn
+///     panel: `x=4, w=af.b-8 (232), h=lineH*3+16`, `y=af.c-lineH*3-5-16`
+///     (or `y=5` for `sayUp`);
+///   - text is **typed out** progressively, 3 visible lines that page on advance
+///     (`b.a(Graphics)`), padding `l=8`, line pitch `b = fontH+2`;
+///   - `\N` are **colour codes** indexed into [palette] (`b.java` static init);
+///   - the speaker name (split at the fullwidth colon `：`) gets **its own k6
+///     frame above the box**;
+///   - the advance marker is the animated **`/ui/next.sprite`** at
+///     `(x+w-10, y+h-8)`.
+class DialogueRenderer {
+  final UiFrame frame; // /ui/k6.ini
+  final SpriteSheet? nextSheet; // /ui/next.sprite
+  final ui.Image? nextPng;
+  final AnimPlayer? nextAnim;
+  final String? font;
 
-  if (d.cue) {
-    // Centered subtitle band (af toCue is a positioned line; we band it).
-    final lines = _wrap(d.text, vw - 40, 11, font);
-    final h = lines.length * 15.0 + 10;
-    final top = vh * 0.5 - h / 2;
-    canvas.drawRect(Rect.fromLTWH(0, top, vw, h),
-        Paint()..color = const Color(0xB3000000));
-    var y = top + 6;
-    for (final ln in lines) {
-      _line(canvas, ln, vw / 2, y, const Color(0xFFF2ECDA), 11, font,
-          center: true);
-      y += 15;
-    }
-    return;
+  DialogueRenderer(this.frame,
+      {this.nextSheet, this.nextPng, this.nextAnim, this.font});
+
+  /// `b.java` static init: the text colour palette `\0..\8`.
+  static const List<int> palette = [
+    0xFFFCCC, 0xFFFF00, 0x00FFFF, 0x00FF00, 0xFF00FF,
+    0xC0C0C0, 0x00FFFF, 0xFFFFFF, 0x000000,
+  ];
+
+  static const double vw = 240, vh = 320;
+  static const double pad = 8; // b.l
+  static const double fontSize = 11;
+  static const double lineH = fontSize + 2; // b.b = af.a + 2
+  static const int visibleLines = 3; // the style arg passed by af (g = 3)
+
+  double get boxX => 4;
+  double get boxW => vw - 8; // af.b - 8
+  double get boxH => lineH * visibleLines + 16;
+  double boxY(bool up) => up ? 5 : vh - lineH * visibleLines - 5 - 16;
+
+  /// Split "Имя: текст" / "名字：текст" → (name, body) as `b.a(String)` does
+  /// (it searches the fullwidth colon 65306); we accept the ASCII one too.
+  static (String?, String) splitSpeaker(String s) {
+    var i = s.indexOf('：');
+    if (i < 0) i = s.indexOf(':');
+    if (i <= 0 || i > 24) return (null, s);
+    return (s.substring(0, i).trim(), s.substring(i + 1).trim());
   }
 
-  // Bottom dialogue panel.
-  final box = Rect.fromLTWH(6, vh - 94, vw - 12, 88);
-  final rr = RRect.fromRectAndRadius(box, const Radius.circular(4));
-  canvas.drawRRect(rr, Paint()..color = const Color(0xE6101018));
-  canvas.drawRRect(
-      rr,
-      Paint()
-        ..color = const Color(0xFF6B6250)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.5);
+  /// Render [d]; [revealed] = characters typed so far, [page] = 3-line page.
+  void render(ui.Canvas canvas, Dialogue d,
+      {int revealed = 1 << 30, int page = 0, int selection = 0, bool up = false}) {
+    final (name, body) = splitSpeaker(d.text);
 
-  final lines = _wrap(d.text, box.width - 16, 11, font);
-  var y = box.top + 7;
-  final maxTextLines = d.options != null ? 2 : 5;
-  for (var i = 0; i < lines.length && i < maxTextLines; i++) {
-    _line(canvas, lines[i], box.left + 8, y, const Color(0xFFF2ECDA), 11, font);
-    y += 14;
-  }
-
-  if (d.options != null) {
-    for (var i = 0; i < d.options!.length; i++) {
-      final oy = box.top + 44 + i * 17;
-      final sel = i == selection;
-      if (sel) {
-        canvas.drawRect(Rect.fromLTWH(box.left + 6, oy - 1, box.width - 12, 15),
-            Paint()..color = const Color(0x33FFFFFF));
+    if (d.cue) {
+      // main_toCue is a bare positioned line in the engine — no k6 frame.
+      final lines = _wrap(body, vw - 24);
+      var y = vh * 0.5 - lines.length * lineH / 2;
+      for (final ln in lines) {
+        _text(canvas, ln, vw / 2, y, palette[0], center: true);
+        y += lineH;
       }
-      _line(canvas, '${sel ? '» ' : '   '}${d.options![i]}', box.left + 10, oy,
-          sel ? const Color(0xFFEBB24A) : const Color(0xFFB9BEC9), 11, font);
+      return;
     }
-  } else {
-    final a = 0.35 + 0.65 * blink;
-    _line(canvas, '»', box.right - 16, box.bottom - 15,
-        const Color(0xFFEBB24A).withValues(alpha: a), 11, font);
-  }
-}
 
-/// Where a tap in [options] mode lands (design-space y) → option index, or -1.
-int dialogueOptionAt(double designY, int optionCount) {
-  const box = Rect.fromLTWH(6, 320.0 - 94, 240.0 - 12, 88);
-  for (var i = 0; i < optionCount; i++) {
-    final oy = box.top + 44 + i * 17;
-    if (designY >= oy - 1 && designY <= oy + 15) return i;
-  }
-  return -1;
-}
+    final x = boxX, y = boxY(up), w = boxW, h = boxH;
+    frame.draw(canvas, x, y, w, h);
 
-List<String> _wrap(String text, double maxWidth, double size, String? font) {
-  final out = <String>[];
-  for (final para in text.split('\n')) {
-    final words = para.split(' ');
-    var line = '';
-    for (final w in words) {
-      final trial = line.isEmpty ? w : '$line $w';
-      if (_measure(trial, size, font) > maxWidth && line.isNotEmpty) {
-        out.add(line);
-        line = w;
-      } else {
-        line = trial;
+    // Text: wrap → page → type out, honouring \N colour runs.
+    final lines = _wrap(body, w - pad * 2);
+    final start = page * visibleLines;
+    var shown = 0;
+    for (var i = 0; i < visibleLines; i++) {
+      final li = start + i;
+      if (li >= lines.length) break;
+      final full = lines[li];
+      final take = (revealed - shown).clamp(0, full.length);
+      shown += full.length;
+      if (take <= 0) break;
+      _runs(canvas, full.substring(0, take), x + pad, y + pad + i * lineH);
+    }
+
+    if (d.options != null) {
+      for (var i = 0; i < d.options!.length; i++) {
+        final oy = y + pad + (visibleLines - d.options!.length + i) * lineH;
+        final sel = i == selection;
+        _text(canvas, d.options![i], x + w / 2, oy,
+            sel ? palette[1] : palette[0],
+            center: true);
       }
+    } else if (nextSheet != null && nextPng != null) {
+      // b.f: a.a(c + e - 10, d + f - 8) — the animated next arrow.
+      renderSpriteFrame(canvas, nextSheet!, nextPng!,
+          nextAnim?.spriteFrame ?? 0, x + w - 10, y + h - 8,
+          Paint()..filterQuality = FilterQuality.none);
     }
-    out.add(line);
+
+    // Speaker plate: its own k6 frame above the box (b.f last block).
+    if (name != null && name.isNotEmpty) {
+      final nw = _measure(name) + pad * 4;
+      final nh = lineH + pad;
+      final ny = y - fontSize - 2;
+      frame.draw(canvas, x + pad, ny, nw, nh);
+      _text(canvas, name, x + pad * 2 + 8, ny + pad / 2, palette[0]);
+    }
   }
-  return out;
-}
 
-double _measure(String s, double size, String? font) {
-  final tp = TextPainter(
-    text: TextSpan(text: s, style: TextStyle(fontSize: size, fontFamily: font)),
-    textDirection: TextDirection.ltr,
-  )..layout();
-  return tp.width;
-}
+  // Draw a line, switching colour on \N runs (default palette[0]).
+  void _runs(ui.Canvas canvas, String s, double x, double y) {
+    var color = palette[0];
+    var dx = x;
+    var buf = StringBuffer();
+    void flush() {
+      if (buf.isEmpty) return;
+      final t = buf.toString();
+      _text(canvas, t, dx, y, color);
+      dx += _measure(t);
+      buf = StringBuffer();
+    }
 
-void _line(ui.Canvas canvas, String s, double x, double y, Color color,
-    double size, String? font,
-    {bool center = false}) {
-  final tp = TextPainter(
-    text: TextSpan(
-        text: s,
-        style: TextStyle(
-            color: color, fontSize: size, height: 1.1, fontFamily: font)),
-    textAlign: center ? TextAlign.center : TextAlign.left,
-    textDirection: TextDirection.ltr,
-  )..layout();
-  tp.paint(canvas, Offset(center ? x - tp.width / 2 : x, y));
+    for (var i = 0; i < s.length; i++) {
+      final c = s.codeUnitAt(i);
+      if (c <= 8) {
+        // control byte = colour index
+        flush();
+        color = palette[c.clamp(0, palette.length - 1)];
+        continue;
+      }
+      buf.writeCharCode(c);
+    }
+    flush();
+  }
+
+  List<String> _wrap(String text, double maxWidth) {
+    final out = <String>[];
+    for (final para in text.split('\n')) {
+      var line = '';
+      for (final word in para.split(' ')) {
+        final trial = line.isEmpty ? word : '$line $word';
+        if (_measure(trial) > maxWidth && line.isNotEmpty) {
+          out.add(line);
+          line = word;
+        } else {
+          line = trial;
+        }
+      }
+      out.add(line);
+    }
+    return out;
+  }
+
+  double _measure(String s) {
+    final tp = TextPainter(
+      text: TextSpan(
+          text: s, style: TextStyle(fontSize: fontSize, fontFamily: font)),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    return tp.width;
+  }
+
+  void _text(ui.Canvas canvas, String s, double x, double y, int rgb,
+      {bool center = false}) {
+    if (s.isEmpty) return;
+    final tp = TextPainter(
+      text: TextSpan(
+          text: s,
+          style: TextStyle(
+              color: Color(0xFF000000 | rgb),
+              fontSize: fontSize,
+              height: 1.1,
+              fontFamily: font)),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(canvas, Offset(center ? x - tp.width / 2 : x, y));
+  }
+
+  /// Total wrapped lines for [d] (for paging).
+  int lineCount(Dialogue d) =>
+      _wrap(splitSpeaker(d.text).$2, boxW - pad * 2).length;
+
+  /// Hit-test a design-space y against the option rows → index, or -1.
+  int optionAt(double designY, int count, {bool up = false}) {
+    final y = boxY(up);
+    for (var i = 0; i < count; i++) {
+      final oy = y + pad + (visibleLines - count + i) * lineH;
+      if (designY >= oy && designY <= oy + lineH) return i;
+    }
+    return -1;
+  }
 }

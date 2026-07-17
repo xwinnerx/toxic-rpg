@@ -11,6 +11,7 @@ import 'package:toxic_rpg/formats/sprite.dart';
 import 'package:toxic_rpg/game/book_scene.dart';
 import 'package:toxic_rpg/game/cutscene.dart';
 import 'package:toxic_rpg/game/dialogue_box.dart';
+import 'package:toxic_rpg/game/ui_frame.dart';
 import 'package:toxic_rpg/game/sprite_renderer.dart';
 import 'package:toxic_rpg/game/world.dart';
 import 'package:toxic_rpg/i18n/prologue_ru.dart';
@@ -110,12 +111,22 @@ void main() {
     b5.update(0.4); // into the cover sweep
     await _dump('golden_mosaic', b5.render);
 
-    // Cutscene dialogue boxes (M4a) over a dark map-ish backdrop, in Unifont.
+    // Cutscene dialogue boxes (M4a) using the REAL /ui/k6.ini frame + next
+    // sprite, over a map-ish backdrop, in Unifont.
+    final k6 = UiFrame.parse(
+        File('$_root/heroes-of-warcraft-dota/ui/k6.ini').readAsBytesSync(),
+        await _decode('$_root/heroes-of-warcraft-dota/ui/k6.png'));
+    final nextSheet = SpriteSheet.parse(
+        File('$_root/heroes-of-warcraft-dota/ui/next.sprite').readAsBytesSync());
+    final nextPng = await _decode('$_root/heroes-of-warcraft-dota/ui/next.png');
+    final dlg = DialogueRenderer(k6,
+        nextSheet: nextSheet, nextPng: nextPng, font: 'Unifont');
+
     Future<void> dumpDlg(String name, Dialogue d, {int sel = 0}) => _dump(name,
         (c) {
       c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
           ui.Paint()..color = const ui.Color(0xFF3B5A2E)); // stand-in for the map
-      renderDialogue(c, d, font: 'Unifont', blink: 1, selection: sel);
+      dlg.render(c, d, selection: sel);
     });
     await dumpDlg(
         'golden_dialogue_say',
@@ -128,6 +139,25 @@ void main() {
         sel: 0);
     await dumpDlg('golden_dialogue_cue',
         const Dialogue('Издалека донёсся торопливый топот шагов', cue: true));
+
+    // Isolate the frame renderer: the dialogue box rect and a small name plate.
+    await _dump('golden_frame_only', (c) {
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+          ui.Paint()..color = const ui.Color(0xFF3B5A2E));
+      k6.draw(c, 4, 260, 232, 55); // the dialogue box geometry
+      k6.draw(c, 12, 247, 72, 21); // the speaker plate geometry
+    });
+
+    // Same say line but WITHOUT the next-arrow sprite → isolates the arrow.
+    final dlgNoArrow = DialogueRenderer(k6, font: 'Unifont');
+    await _dump('golden_dialogue_noarrow', (c) {
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+          ui.Paint()..color = const ui.Color(0xFF3B5A2E));
+      dlgNoArrow.render(
+          c,
+          const Dialogue('Солдат: Капитан Алекс, давайте передохнём здесь!',
+              speakerId: 6));
+    });
 
     // End-to-end: run the real wcww.s cutscene to its first line → the box shows
     // the actual translated soldier line.
