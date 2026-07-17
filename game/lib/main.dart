@@ -75,6 +75,13 @@ class MenuGame extends FlameGame with KeyboardEvents {
   ui.Image? _startPng;
   ui.Image? _jindu; // ui/jindu.png — the loader bar track
   DialogueRenderer? _dlg; // the /ui/k6.ini dialogue frame renderer
+
+  // The hero. f.java `p()` builds the player actor from "/actor1.sprite" +
+  // "/actor1.png" (then `f.b(aj)` makes it the player static). Its sword and
+  // effect overlays are combat-only — M4e.
+  SpriteSheet? _heroSheet;
+  ui.Image? _heroPng;
+  AnimPlayer? _heroAnim;
   bool inGame = false;
 
   // NPC art, loaded lazily: map_addNpc names its sprite/png by path, and NPCs
@@ -164,6 +171,12 @@ class MenuGame extends FlameGame with KeyboardEvents {
       final k6 = UiFrame.parse(
           k6ini.buffer.asUint8List(k6ini.offsetInBytes, k6ini.lengthInBytes),
           await _loadImage('assets/ui/k6.png'));
+      final hd = await rootBundle.load('assets/actor1.sprite');
+      _heroSheet = SpriteSheet.parse(
+          hd.buffer.asUint8List(hd.offsetInBytes, hd.lengthInBytes));
+      _heroPng = await _loadImage('assets/actor1.png');
+      _heroAnim = AnimPlayer(_heroSheet!);
+
       final nd = await rootBundle.load('assets/ui/next.sprite');
       _dlg = DialogueRenderer(k6,
           nextSheet: SpriteSheet.parse(
@@ -217,6 +230,12 @@ class MenuGame extends FlameGame with KeyboardEvents {
     while (_routeAcc >= frame) {
       _routeAcc -= frame;
       gameWorld.stepRoutes();
+      final ha = _heroAnim, hs = _heroSheet;
+      if (ha != null && hs != null) {
+        final want = gameWorld.player.animIndex.clamp(0, hs.anims.length - 1);
+        if (ha.animIndex != want) ha.setAnim(want);
+        ha.step(frame * 1000);
+      }
       for (final n in gameWorld.npcs) {
         _ensureNpcArt(n.spritePath, n.pngPath);
         final art = _npcArt[n.spritePath];
@@ -550,18 +569,17 @@ class MenuGame extends FlameGame with KeyboardEvents {
     _hint.render(canvas, 'тап/стрелки — идти', Vector2(6, _dh - 14));
   }
 
+  /// The hero, drawn from its own sprite (f.java `p()`: "/actor1.sprite").
+  /// Falls back to a marker only if the sheet failed to load.
   void _drawPlayer(Canvas canvas, double x, double y) {
+    final sheet = _heroSheet, png = _heroPng, anim = _heroAnim;
+    if (sheet != null && png != null && anim != null) {
+      renderSpriteFrame(
+          canvas, sheet, png, anim.spriteFrame, x, y, _gamePaint);
+      return;
+    }
     final fill = Paint()..color = const Color(0xFFEBB24A);
-    final line = Paint()
-      ..color = const Color(0xFF14100A)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1;
-    final body = RRect.fromRectAndRadius(
-        Rect.fromLTWH(x - 5, y - 13, 10, 11), const Radius.circular(2));
-    canvas.drawRRect(body, fill);
-    canvas.drawRRect(body, line);
-    canvas.drawCircle(Offset(x, y - 16), 4, fill);
-    canvas.drawCircle(Offset(x, y - 16), 4, line);
+    canvas.drawCircle(Offset(x, y - 8), 5, fill);
   }
 
   void _drawMenu(Canvas canvas, MenuModel m) {

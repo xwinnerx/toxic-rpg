@@ -208,6 +208,20 @@ handlers in `world.dart`, art/rendering in `main.dart`.
   cycles. **But** some NPCs (`smir.sprite`) ship exactly ONE anim — clamp the
   index or they throw.
 
+### P19 — The hero sprite is `/actor1.sprite`, and it is NOT guessable
+- The obvious guess from `wcww.s` is wrong: `/djg.sprite` / `/djgw.sprite` are
+  there, but they belong to **NPC 18** (`map_addNpcSprite(18, …)` attaches a
+  *secondary* sprite to `al.k`, not a player). `/tanhao.sprite` is the "!" bubble.
+- The player is built in `f.java p()`: an **`aj`** (not an `al`) from
+  `j.a("/actor1.sprite", "/actor1.png")`, plus `/sword.sprite` frame `sword2_0`
+  and `/effect.sprite` `effect` as overlays, `q = 20, r = 10`. It becomes the
+  player via `f.b(aj)` → `a = aj2`. The same static is what
+  `map_setPlayerTo` moves: `f.a(int,int)` → `a.c(x*16 + 16/2, (y+1)*16)`.
+- Sword/effect overlays are combat-only — deferred to M4e; `actor1`'s own
+  anims 0–7 cover walking. `golden_actors` renders hero + NPC in all 4 facings,
+  standing and walking: column 0 shows the BACK and column 1 the FACE, which is
+  the visual proof of P17's `U=0 / D=1`.
+
 ### P18 — A route BLOCKS the script (the same suspend/resume as dialogue)
 - `map_setNpcRoute(route, block, walkFlag, id)` — note **id is LAST** here
   (f.java pops it first, then hands the rest to `al.a(i,"setRoute")`); every

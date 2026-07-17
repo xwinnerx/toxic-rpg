@@ -8,6 +8,7 @@ import 'package:toxic_rpg/formats/blay.dart';
 import 'package:toxic_rpg/formats/bobj.dart';
 import 'package:toxic_rpg/formats/bset.dart';
 import 'package:toxic_rpg/formats/sprite.dart';
+import 'package:toxic_rpg/game/actor.dart';
 import 'package:toxic_rpg/game/book_scene.dart';
 import 'package:toxic_rpg/game/cutscene.dart';
 import 'package:toxic_rpg/game/dialogue_box.dart';
@@ -178,6 +179,37 @@ void main() {
         ..showAll()
         ..advance() // page 1 full → page on
         ..showAll();
+    });
+
+    // The hero (f.java p(): "/actor1.sprite") + a soldier NPC, in every facing,
+    // standing (top row) and walking (bottom row). Proves the sourced tables:
+    // Dir U=0 D=1 L=2 R=3; stand D0 L1 U2 R3; walk = stand + 4.
+    final hero = SpriteSheet.parse(
+        File('$_root/heroes-of-warcraft-dota/actor1.sprite').readAsBytesSync());
+    final heroPng = await _decode('$_root/heroes-of-warcraft-dota/actor1.png');
+    final npc = SpriteSheet.parse(File(
+            '$_root/heroes-of-warcraft-dota/npcpic/shibing.sprite')
+        .readAsBytesSync());
+    final npcPng =
+        await _decode('$_root/heroes-of-warcraft-dota/npcpic/shibing.png');
+    await _dump('golden_actors', (c) {
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+          ui.Paint()..color = const ui.Color(0xFF3B5A2E));
+      final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+      for (var dir = 0; dir < 4; dir++) {
+        for (var row = 0; row < 4; row++) {
+          final sheet = row < 2 ? hero : npc;
+          final img = row < 2 ? heroPng : npcPng;
+          final walking = row.isOdd;
+          final a = Actor.atTile(0, 0, 0)..dir = dir;
+          // stand index straight from the actor; +4 (walk) when the row asks.
+          final idx = (a.animIndex + (walking ? 4 : 0))
+              .clamp(0, sheet.anims.length - 1);
+          final ap = AnimPlayer(sheet, anim: idx);
+          renderSpriteFrame(c, sheet, img, ap.spriteFrame, 34.0 + dir * 56,
+              72.0 + row * 66, p);
+        }
+      }
     });
 
     // End-to-end: run the real wcww.s cutscene to its first line → the box shows
