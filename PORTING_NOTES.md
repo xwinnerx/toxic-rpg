@@ -305,6 +305,47 @@ skeptic against the bytecode (several first-pass claims were refuted).
   **without resuming it**, and grid targets use `16*P+8` on both axes while the
   player anchor is `(x*16+8, (y+1)*16)` — an 8 px vertical settle. Don't "fix".
 
+## Tutorial input (M4d — `ap` + `map_setTeachKey`)
+
+Port: `engine/input.dart` (`Keys` = the `ap` mask, F0-S5), the handler in
+`camera_fx.dart`, the gate in `world.dart`.
+
+### P23 — The key table is DATA (`/config.ini`), and a "direction" is two bits
+- `ap` holds ONE int mask: bit `i` = the key at index `i` of a table is down.
+  The table is **not code** — `af.a()` reads it from **`/config.ini`**
+  (`ap.a[i] = config.get("" + i)`, 20 entries):
+  `1..10` = `'0'..'9'` (so index = digit+1), `11='*'`, `12='#'`,
+  `13..17` = UP/DOWN/LEFT/RIGHT/FIRE (device codes −1..−5), `18/19` = the soft keys.
+- So the engine's constants **decode**, they are not magic: `UP = 8200 =
+  bit13|bit3` = the D-pad up **OR** the `'2'` key. Same shape for
+  DOWN/LEFT/RIGHT/FIRE. All ten `setTeachKey` masks were checked against the
+  table and every one matches.
+- **`ap.b(int)` is DESTRUCTIVE** — it tests *and clears* the bit. That is how
+  the engine gets edge-triggered menus out of a level-triggered mask. `ap.a(int)`
+  is a pure peek. **The teach check uses the raw field (`(ap.a & n) == 0`), i.e.
+  peek — porting it as a consume would break the "press all four" mode.**
+- Bit 0 is a **"nothing is down" flag**: `keyPressed` clears it, `keyReleased`
+  sets it (`ap.a()` = `(a & 1) == 0`). The idle mask is therefore `1`, not `0`.
+
+### P24 — `map_setTeachKey` blocks the VM but ENABLES control
+- `map_setTeachKey(key1..keyN, N, requireAll)` — variadic; the Java pops
+  `requireAll`, then `N`, then N key strings. Real calls (all in `wcww.s`):
+  `map_setTeachKey("2","4","6","8", 4, 1)`, `("5", 1, 1)`, `("0", 1, 1)`.
+- It **always blocks** (`this.d = i2; i2.a(false)`), and — opposite to
+  `setPlayerRoute` — it **turns control ON** (`this.g = a; a = true`), because
+  the player has to be able to press what is being taught. It also aims the
+  camera at the player and shows hint image **id 46 = `key`** (`/key.png`).
+- **`requireAll` is 1 in all three real calls**, and it changes the whole
+  meaning: each pressed key is **removed from the list** and the script resumes
+  only when the list empties → *"press up, down, left and right"*, not *"press
+  anything"*. With `0`, any single taught key releases it.
+- **Faithful asymmetry — do not "fix":** only the any-key branch restores
+  control (`a = this.g`) and frees the hint (`j.c(46)`); the all-keys branch
+  resumes the script and does neither.
+- **Deviation (remaster):** the original's teach is keypad-only. Touch taps
+  synthesize the matching key bit for one frame (`Keys.tap` + `endFrame`) so the
+  tutorial is passable without a keyboard.
+
 ## Verification
 
 ### P10 — Browser preview screenshots hang; engine sometimes won't attach

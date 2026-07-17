@@ -71,7 +71,7 @@ const List<String> _stubbed = [
   'map_beginBecome', 'map_setBecome', 'map_playerChange', 'map_wearEquip',
   'map_setPlayerInv', 'map_setIsSave', 'map_setHintSite',
   // Tutorial input (M4d)
-  'map_setTeachKey', 'map_setMenuKey',
+  'map_setMenuKey', // map_setTeachKey is LIVE in registerCameraHandlers (M4d)
   // Misc
   'main_loadMusic', 'map_drawPlaerState',
 ];

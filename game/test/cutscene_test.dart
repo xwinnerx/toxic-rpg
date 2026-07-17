@@ -52,6 +52,17 @@ void main() {
       }
     }
 
+    // Act as the player at a tutorial gate: press each taught key in turn.
+    // Without this, map_setTeachKey blocks the cutscene forever (by design).
+    void satisfyTeach() {
+      var guard = 0;
+      while (world.teaching && guard++ < 50) {
+        world.keys.mask = world.teachKeys!.last;
+        world.stepFrame();
+        world.keys.reset();
+      }
+    }
+
     // Structural (translation-agnostic): play the cutscene, choosing option
     // [pick] at the tutorial prompt. Returns the dialogue records seen.
     List<Dialogue> playThrough(int pick) {
@@ -59,7 +70,12 @@ void main() {
       runToDialogue();
       final seen = <Dialogue>[];
       var guard = 0;
-      while (world.dialogue != null && guard++ < 500) {
+      while ((world.dialogue != null || world.teaching) && guard++ < 500) {
+        if (world.teaching) {
+          satisfyTeach();
+          runToDialogue();
+          continue;
+        }
         seen.add(world.dialogue!);
         if (world.dialogue!.options != null) {
           world.chooseSelect(pick);
@@ -112,6 +128,45 @@ void main() {
       expect(world.anyWalking, isTrue);
     });
 
+    test('map_setTeachKey gates the script until EVERY taught key is pressed',
+        () {
+      // The tutorial branch: 1026: map_setTeachKey("2","4","6","8", 4, 1).
+      _now = 0;
+      runToDialogue();
+      var guard = 0;
+      while (world.dialogue != null && !world.teaching && guard++ < 200) {
+        if (world.dialogue!.options != null) {
+          world.chooseSelect(0); // 是 — take the tutorial
+        } else {
+          world.advanceDialogue();
+        }
+        runToDialogue();
+      }
+      expect(world.teaching, isTrue, reason: 'the cinematic reaches the teach');
+      expect(world.teachAll, isTrue, reason: 'all 3 real calls pass requireAll=1');
+      expect(world.control, isTrue,
+          reason: 'setTeachKey ENABLES control — the player must be able to press');
+      final taught = List<int>.from(world.teachKeys!);
+      expect(taught.length, greaterThan(0));
+
+      // Pressing nothing never releases it, however long the world runs.
+      for (var i = 0; i < 200; i++) {
+        engine.tick(_now);
+        world.stepFrame();
+        _now += 80;
+      }
+      expect(world.teaching, isTrue, reason: 'no keys → still gated');
+
+      // Press them one at a time: each ticks off, and only the LAST resumes.
+      for (var i = 0; i < taught.length; i++) {
+        expect(world.teaching, isTrue, reason: 'key $i of ${taught.length}');
+        world.keys.mask = taught[i]; // hold exactly this key
+        world.stepFrame();
+        world.keys.reset();
+      }
+      expect(world.teaching, isFalse, reason: 'every taught key pressed → resume');
+    });
+
     test('first line blocks the VM on a tap-to-continue say', () {
       _now = 0;
       runToDialogue();
@@ -134,6 +189,9 @@ void main() {
 
     test('choosing "yes" adds the tutorial dialogue vs choosing "no"', () {
       final withTut = playThrough(0).length; // 是 → tutorial branch
+      expect(engine.idle, isTrue,
+          reason: 'the tutorial branch also returns cleanly');
+      expect(world.teaching, isFalse, reason: 'no teach left pending');
       init(); // reset the VM + world for a second run
       final without = playThrough(1).length; // 否 → skip
       expect(withTut, greaterThan(without),

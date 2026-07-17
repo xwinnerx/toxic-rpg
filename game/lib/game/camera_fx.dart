@@ -1,4 +1,5 @@
 import '../engine/camera.dart';
+import '../engine/input.dart';
 import '../script/vm.dart';
 import 'actor.dart';
 import 'world.dart';
@@ -87,6 +88,27 @@ void registerCameraHandlers(ScriptEngine e, GameWorld w) {
   });
 
   e.on('map_drawSun', (c, a) => w.fx.sun = true);
+
+  // map_setTeachKey(key1..keyN, N, requireAll) — the tutorial gate. Variadic:
+  // the Java pops requireAll, then N, then N key strings.
+  // `1026: api map_setTeachKey("2", "4", "6", "8", 4, 1)` — press ALL four.
+  // It ALWAYS blocks, and — unlike setPlayerRoute — it ENABLES control
+  // (f.java: `this.g = a; a = true;`), because the player must be able to
+  // press what is being taught. It also aims the camera at the player.
+  e.on('map_setTeachKey', (c, a) {
+    final requireAll = a[a.length - 1].i != 0;
+    final n = a[a.length - 2].i;
+    final masks = <int>[];
+    for (var i = 0; i < n && i < a.length - 2; i++) {
+      final m = Keys.teachMask[a[i].s];
+      if (m != null) masks.add(m);
+    }
+    w.teachKeys = masks;
+    w.teachAll = requireAll;
+    w.beginTeach(c);
+    aimCamera(w, w.player, c, false); // f.java: this.a((x)a, null, false)
+    c.suspend();
+  });
 }
 
 /// `f.a(i, boolean)` — the shared block gate. The `else` branch drops a pending

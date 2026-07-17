@@ -8,6 +8,7 @@ import 'package:flame/text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'engine/input.dart';
 import 'engine/timing.dart';
 import 'formats/sprite.dart';
 import 'game/book_scene.dart';
@@ -367,10 +368,16 @@ class MenuGame extends FlameGame with KeyboardEvents {
       final psx = gameWorld.player.px - gameWorld.camera.x;
       final psy = gameWorld.player.py - gameWorld.camera.y;
       final ddx = dx - psx, ddy = dy - psy;
+      // Synthesize the keypad bit too, so the tutorial gate is passable by
+      // touch. The original's teach is keypad-only (see PORTING_NOTES P23).
       if (ddx.abs() > ddy.abs()) {
-        gameWorld.movePlayer(ddx > 0 ? 1 : -1, 0);
+        final right = ddx > 0;
+        gameWorld.keys.tap(right ? Keys.right : Keys.left);
+        gameWorld.movePlayer(right ? 1 : -1, 0);
       } else {
-        gameWorld.movePlayer(0, ddy > 0 ? 1 : -1);
+        final down = ddy > 0;
+        gameWorld.keys.tap(down ? Keys.down : Keys.up);
+        gameWorld.movePlayer(0, down ? 1 : -1);
       }
       return;
     }
@@ -415,8 +422,44 @@ class MenuGame extends FlameGame with KeyboardEvents {
     if (m.startGame) _startGame();
   }
 
+  /// Flutter key → `/config.ini` table index (F0-S5). A direction is reachable
+  /// both by its arrow and by its number key, exactly as the engine's combined
+  /// masks expect (UP = bit13|bit3 = arrow-up | '2').
+  static int? _keyIndex(LogicalKeyboardKey k) {
+    if (k == LogicalKeyboardKey.arrowUp) return Keys.up;
+    if (k == LogicalKeyboardKey.arrowDown) return Keys.down;
+    if (k == LogicalKeyboardKey.arrowLeft) return Keys.left;
+    if (k == LogicalKeyboardKey.arrowRight) return Keys.right;
+    if (k == LogicalKeyboardKey.enter || k == LogicalKeyboardKey.space) {
+      return Keys.fire;
+    }
+    if (k == LogicalKeyboardKey.escape || k == LogicalKeyboardKey.keyX) {
+      return Keys.soft1;
+    }
+    if (k == LogicalKeyboardKey.keyC) return Keys.soft2;
+    final label = k.keyLabel;
+    if (label.length == 1) {
+      final c = label.codeUnitAt(0);
+      if (c >= 0x30 && c <= 0x39) return Keys.digit(c - 0x30); // '0'..'9'
+      if (label == '*') return Keys.star;
+      if (label == '#') return Keys.hash;
+    }
+    return null;
+  }
+
   @override
   KeyEventResult onKeyEvent(KeyEvent event, Set<LogicalKeyboardKey> keysPressed) {
+    // Keep the MIDP mask in sync on BOTH edges — the engine's mask is
+    // level-triggered (ap.a), and ap.b()'s consume is what makes menus
+    // edge-triggered on top of it.
+    final idx = _keyIndex(event.logicalKey);
+    if (idx != null) {
+      if (event is KeyDownEvent) {
+        gameWorld.keys.press(idx);
+      } else if (event is KeyUpEvent) {
+        gameWorld.keys.release(idx);
+      }
+    }
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     final k = event.logicalKey;
     if (inGame) {

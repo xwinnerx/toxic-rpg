@@ -1,4 +1,5 @@
 import '../engine/camera.dart';
+import '../engine/input.dart';
 import '../script/vm.dart';
 import '../state/flags.dart';
 import 'actor.dart';
@@ -52,6 +53,7 @@ class GameWorld {
   final Player player = Player();
   final Camera camera = Camera();
   final ScreenEffects fx = ScreenEffects();
+  final Keys keys = Keys(); // ap — the MIDP key bitmask
   final Flags flags = Flags();
 
   /// Script-spawned NPCs (`map_addNpc`), keyed by the script's own id.
@@ -86,6 +88,52 @@ class GameWorld {
   // setPlayerRoute takes control away (f.java: `a = false`); the script turns
   // it back on with map_setControl, so restore to whatever it had asked for.
   bool _controlAfterRoute = false;
+
+  // ---- map_setTeachKey (the tutorial gate, f.java:1856 + :657) ----
+  /// `f.d` — the taught key masks still waiting to be pressed. Null = no teach.
+  List<int>? teachKeys;
+  ScriptContext? _teachCtx; // f.this.d — the blocked script
+  bool teachAll = false; // f.this.h — require EVERY key, not just one
+  bool _controlBeforeTeach = false; // f.this.g
+
+  bool get teaching => teachKeys != null;
+
+  /// `f.java:1860-1861` — stash control, then ENABLE it: the tutorial needs the
+  /// player able to move. (setPlayerRoute does the opposite.)
+  void beginTeach(ScriptContext c) {
+    _controlBeforeTeach = control;
+    control = true;
+    _teachCtx = c;
+  }
+
+  /// `f.java:657-683`. Reads the mask with **peek**, never consume — the teach
+  /// check is `(ap.a & n4) == 0`, not `ap.b(n4)`.
+  void tickTeach(Keys keys) {
+    final list = teachKeys;
+    if (list == null) return;
+    for (var i = list.length - 1; i >= 0; i--) {
+      if (!keys.peek(list[i])) continue;
+      if (teachAll) {
+        list.removeAt(i); // tick this key off and keep waiting for the rest
+        break;
+      }
+      // Any-one-key mode: resume AND restore control + free the hint art.
+      _endTeach(restoreControl: true);
+      return;
+    }
+    // All taught keys pressed. NOTE the asymmetry — the engine resumes here but
+    // does NOT restore control or free the hint (only the any-key branch does).
+    // Faithful; do not "fix" (see PORTING_NOTES P23).
+    if (teachAll && list.isEmpty) _endTeach(restoreControl: false);
+  }
+
+  void _endTeach({required bool restoreControl}) {
+    teachKeys = null;
+    if (restoreControl) control = _controlBeforeTeach;
+    final c = _teachCtx;
+    _teachCtx = null;
+    c?.resume();
+  }
 
   bool control = false;
   List<String> lore = const [];
@@ -140,6 +188,7 @@ class GameWorld {
   /// context resumed by an arrival runs on the NEXT frame — as in the engine.
   /// Do NOT re-install bounds here: scripts own them via `map_setCamera`.
   void stepFrame() {
+    tickTeach(keys); // the engine checks taught keys in its input phase
     final camResumed = camera.step();
     fx.tickTremor(camera); // writes camera.y raw, after the clamps, on purpose
     final bsResumed = fx.tickBlackScreen();
@@ -147,6 +196,7 @@ class GameWorld {
     npcs.removeWhere((n) => n.reapable); // f.z()
     camResumed?.resume();
     bsResumed?.resume();
+    keys.endFrame(); // release synthesized (touch) taps
   }
 
   // ---- cutscene dialogue (M4a) ----
