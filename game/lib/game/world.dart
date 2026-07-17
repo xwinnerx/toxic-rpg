@@ -371,12 +371,11 @@ class GameWorld {
   ScriptContext? _becomeCtx; // f.e — the script blocked on beginBecome
   bool heroBecome = false; // the hero currently wears the Erix skin
 
-  /// f.j: the icon cross-fades halves at S == s2/2 (s2 = 4000). Past the
-  /// midpoint the become form shows; the renderer uses this during the ramp.
+  /// f.j: the become screen swaps sheets at S == s2/2 (s2 = 4000) — past the
+  /// midpoint the Erix form shows. While [becomeArmed] the renderer replaces
+  /// the whole world with the black + row-waved silhouette screen
+  /// (become_fx.dart); this getter also covers the post-ramp in-world skin.
   bool get becomeShowForm => heroBecome || (becomeArmed && becomeTimer >= 2000);
-
-  /// 0..1 over the ramp — drives the dim overlay's alpha.
-  double get becomeProgress => (becomeTimer / 4500).clamp(0.0, 1.0);
 
   /// `map_setBecome`: prime the transform (the prologue passes empty sprite
   /// names, so there is no custom become sprite — the skin swap does the work).

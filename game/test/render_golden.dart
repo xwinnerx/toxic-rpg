@@ -13,6 +13,7 @@ import 'package:toxic_rpg/formats/bset.dart';
 import 'package:toxic_rpg/formats/db.dart';
 import 'package:toxic_rpg/formats/sprite.dart';
 import 'package:toxic_rpg/game/actor.dart';
+import 'package:toxic_rpg/game/become_fx.dart';
 import 'package:toxic_rpg/game/book_scene.dart';
 import 'package:toxic_rpg/game/camera_fx.dart';
 import 'package:toxic_rpg/game/enemy_handlers.dart';
@@ -411,6 +412,22 @@ void main() {
       c.drawRect(const ui.Rect.fromLTWH(0, 180, 240, 140),
           ui.Paint()..color = const ui.Color(0xB8000000));
       renderSpriteFrame(c, hero, becomePng, frame, 120, 270, p);
+    });
+
+    // The become SCREEN (f.j, f.java:6115): while Q is armed the world is
+    // replaced by black + the hero's 46×22 sheet-region as 22 cosine-waved
+    // rows — drawn through the REAL drawBecomeWave at four ramp moments:
+    // S=0 (intact Alex silhouette, the dark-dialogue look), S=1200 (waving),
+    // S=2000 (max shred, the sheet just swapped to Erix), S=2800 (reforming).
+    await _dump('golden_become_wave', (c) {
+      final p = ui.Paint()..filterQuality = ui.FilterQuality.none;
+      c.drawRect(const ui.Rect.fromLTWH(0, 0, 240, 320),
+          ui.Paint()..color = const ui.Color(0xFF000000));
+      const stages = [(0, 37.0), (1200, 112.0), (2000, 187.0), (2800, 262.0)];
+      for (final (timer, y) in stages) {
+        drawBecomeWave(c, becomeShowsNewSkin(timer) ? becomeSkin : heroPng,
+            97, y, timer, p);
+      }
     });
 
     // M6-C: the death-intro visuals — the REAL SkillPlayer (ao) ticked to a

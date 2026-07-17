@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 import 'engine/input.dart';
 import 'engine/timing.dart';
 import 'formats/sprite.dart';
+import 'game/become_fx.dart';
 import 'game/book_scene.dart';
 import 'game/camera_fx.dart';
 import 'game/cutscene.dart';
@@ -755,7 +756,16 @@ class MenuGame extends FlameGame with KeyboardEvents {
     final b = book;
     final showMapUnderBook = b != null && b.mapVisibleInTransition;
     if ((inGame || showMapUnderBook) && gameWorld.map != null) {
-      _drawGame(canvas);
+      // f.c(Graphics) (f.java:5747): while the become is armed (Q — from
+      // map_setBecome until the ramp lands) the world is NOT drawn at all;
+      // the whole frame is f.j()'s black screen + the waved hero silhouette.
+      // Dialogue/flash/letterbox still paint after, so the dark monologue
+      // plays over black, exactly like the original.
+      if (inGame && gameWorld.becomeArmed) {
+        _drawBecome(canvas);
+      } else {
+        _drawGame(canvas);
+      }
     }
     // Screen effects sit above the world and below the UI (f.c: the flash
     // strobe then the letterbox bars, both z=2000 in screen space). The tremor
@@ -895,17 +905,6 @@ class MenuGame extends FlameGame with KeyboardEvents {
       }
     }
 
-    // Become ramp (f.j): the transform dims the scene to a spotlight; the
-    // engine draws only the dim + the morphing hero over it. Re-draw the hero
-    // on top so he flashes through as he shifts to the Erix skin.
-    if (gameWorld.becomeArmed) {
-      final a = (gameWorld.becomeProgress * 0.72 * 255).round().clamp(0, 255);
-      canvas.drawRect(Rect.fromLTWH(0, 0, _dw, _dh),
-          Paint()..color = Color.fromARGB(a, 0, 0, 0));
-      _drawPlayer(
-          canvas, gameWorld.player.px - cx, gameWorld.player.py - cy);
-    }
-
     // The swing's /effect.sprite overlay, drawn over the player at its anchor.
     if (_attacking && _effectSheet != null && _effectPng != null) {
       renderSpriteFrame(canvas, _effectSheet!, _effectPng!,
@@ -920,6 +919,29 @@ class MenuGame extends FlameGame with KeyboardEvents {
         : 'враг HP ${gameWorld.enemies.first.hp}/${gameWorld.enemies.first.maxHp}';
     _hint.render(canvas, hud, Vector2(6, 6));
     _hint.render(canvas, 'пробел — удар · стрелки — идти', Vector2(6, _dh - 14));
+  }
+
+  /// `f.j(Graphics)` (f.java:6115-6136) — the become screen that REPLACES the
+  /// world while Q is armed: full-screen black, then the hero's spritesheet
+  /// region (0,0,46,22) at (feetX−23, feetY−22) as 22 cosine-waved rows. The
+  /// sheet is the OLD skin before the ramp midpoint, the Erix skin after; at
+  /// the midpoint the wave peaks at ±100 px — the shred-and-reassemble morph.
+  /// No HUD, no actors, no map — dialogue paints over it later, as in paint.
+  void _drawBecome(ui.Canvas canvas) {
+    canvas.drawRect(const Rect.fromLTWH(0, 0, _dw, _dh),
+        Paint()..color = const Color(0xFF000000));
+    final sheet = becomeShowsNewSkin(gameWorld.becomeTimer)
+        ? (_heroBecomePng ?? _heroPng)
+        : _heroPng;
+    if (sheet == null) return;
+    final cx = gameWorld.camera.x.toDouble(), cy = gameWorld.camera.y.toDouble();
+    drawBecomeWave(
+        canvas,
+        sheet,
+        gameWorld.player.px - cx - 23,
+        gameWorld.player.py - cy - 22,
+        gameWorld.becomeTimer,
+        _gamePaint);
   }
 
   /// The tutorial key hint — a 1:1 port of `f.e(int,int)` (f.java:6007), which
