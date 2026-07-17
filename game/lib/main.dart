@@ -200,12 +200,24 @@ class MenuGame extends FlameGame with KeyboardEvents {
       final actor = DbTable.parse(
           ad.buffer.asUint8List(ad.offsetInBytes, ad.lengthInBytes));
       final row = actor.lookupId(1);
-      gameWorld.playerCombat = Combatant(
+      final player = Combatant(
         attack: row == null ? 5 : actor.intAt(row, 3),
         defence: 0,
         hitRate: 100,
         hp: 45,
       );
+      // The prologue starting loadout (Sergeant Major's sword + armour). O1 fix
+      // via real DB stats; the full wearEquip/r system is deferred (see combat.dart).
+      final weapon = DbTable.parse(
+          (await rootBundle.load('assets/gamedb/weapon.db'))
+              .buffer
+              .asUint8List());
+      final recovery = DbTable.parse(
+          (await rootBundle.load('assets/gamedb/recovery.db'))
+              .buffer
+              .asUint8List());
+      applyStartingLoadout(player, weapon, recovery);
+      gameWorld.playerCombat = player;
       // The /effect.sprite overlay is the player's hit volume.
       final ed = await rootBundle.load('assets/effect.sprite');
       _effectSheet = SpriteSheet.parse(

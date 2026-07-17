@@ -1,4 +1,5 @@
 import '../engine/rng.dart';
+import '../formats/db.dart';
 import '../formats/sprite.dart';
 import 'enemy.dart';
 import 'sprite_renderer.dart';
@@ -134,6 +135,36 @@ class HitSpark {
   final double x, y;
   final int animIndex;
   const HitSpark(this.x, this.y, this.animIndex);
+}
+
+/// Apply the prologue starting loadout — the Sergeant Major's gifts
+/// (`npc_sgz.s`: `map_wearEquip(0,1,…)` novice sword + `(1,26,…)` leather
+/// armour) — reading the REAL stats from the DBs, not invented constants.
+///
+/// **This is the hardcoded fix for O1**, chosen over porting the full `r`
+/// equipment class (proficiency progression, the weapon-roll O2, skill grants
+/// at proficiency 2/5, the equip menu, doffEquip). Those are only 5 script
+/// calls game-wide (3 in the prologue, 2 in one boss map) and O2 needs the
+/// J2ME-Loader oracle — deferred as its own milestone. `map_wearEquip` stays a
+/// stub; this helper gives the player the prologue loadout directly so First
+/// Blood plays with the intended numbers.
+///
+///   weapon.db  item 1  (新手剑 novice sword): col8 初始攻击力 +5, col19 暴击率 +15
+///   recovery.db item 26 (皮甲 leather armour): col8 物品等级防御力 +8, col7 闪避 +15
+///
+/// So the player becomes attack 10 / defence 8 / crit 15 / dodge 15 — 6 dmg per
+/// hit into an 80 HP goblin (~14 hits) instead of 1 (O1's absurd 80).
+void applyStartingLoadout(Combatant player, DbTable weapon, DbTable recovery) {
+  final sword = weapon.lookupId(1);
+  if (sword != null) {
+    player.attack += weapon.intAt(sword, 8); // 初始攻击力
+    player.crit += weapon.intAt(sword, 19); // 暴击率
+  }
+  final armour = recovery.lookupId(26);
+  if (armour != null) {
+    player.defence += recovery.intAt(armour, 8); // 物品等级防御力 (r.java:542: z += i)
+    player.dodge += recovery.intAt(armour, 7); // 闪避
+  }
 }
 
 /// The player→enemy hit scan — the port of `f.B()`'s player half (f.java:3560+
