@@ -346,6 +346,31 @@ Port: `engine/input.dart` (`Keys` = the `ap` mask, F0-S5), the handler in
   synthesize the matching key bit for one frame (`Keys.tap` + `endFrame`) so the
   tutorial is passable without a keyboard.
 
+### P25 — The sprite loader was DISCARDING every hitbox (758 frames)
+- **Symptom:** none yet — combat had not been reached. It would have surfaced as
+  "attacks never connect" and cost a day of debugging the wrong system.
+- **Cause:**  read a frame's group-2 and group-3 shorts and
+  threw both away, with the comment . That label was a guess. Group 2 is
+  the frame's **collision rects**:  (ac.java:302-312) takes the FIRST of
+  them as the hit volume, and  (ac.java:407-414) AABB-tests two
+  sprites' current rects offset by their world positions.
+- **Scale (measured, not estimated):** **52 of 106 sprites / 758 frames** carry
+  hit volumes. Group 3: **0 of 106** — unused by every shipped sprite, so
+  skipping it is correct (it must still be consumed to stay aligned).
+- **Fix:** keep them (, ), plus  and
+   in .  (t.java:383-388) is
+  **inclusive** () and short-circuits on a zero w/h — port it literally.
+- **A zero w/h means "cannot hit this frame"** — that is how the engine gates
+  damage to a swing's active frames rather than by a timer.  has
+  both live and empty volumes, which is the shape the model predicts.
+- **The data settles what the sword does:**  has **ZERO** hit
+  volumes across 138 frames, so it cannot be the hitbox. The player's hit volume
+  is the  overlay.  now carries a hitbox column, so
+  this is checkable without re-deriving it.
+- **Method note:** the gap was found by *measuring the loader against the
+  format*, not by reading the port. Any / on a field you did
+  not identify is a bug waiting for the milestone that needs it.
+
 ## Verification
 
 ### P10 — Browser preview screenshots hang; engine sometimes won't attach

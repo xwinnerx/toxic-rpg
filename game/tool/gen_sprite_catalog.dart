@@ -27,6 +27,7 @@ void main() {
   final rows = <String>[];
   final allT = <int, int>{};
   var timed = 0, untimed = 0;
+  var spritesWithHit = 0, framesWithHit = 0;
 
   for (final f in sprites) {
     final rel = f.path
@@ -34,7 +35,7 @@ void main() {
         .split('heroes-of-warcraft-dota/')
         .last;
     String note;
-    var mod = 0, fr = 0, an = 0;
+    var mod = 0, fr = 0, an = 0, hit = 0;
     final t = <int, int>{};
     try {
       final s = SpriteSheet.parse(f.readAsBytesSync());
@@ -46,7 +47,12 @@ void main() {
           t[p.transform] = (t[p.transform] ?? 0) + 1;
           allT[p.transform] = (allT[p.transform] ?? 0) + 1;
         }
+        if (frame.rects.isNotEmpty) {
+          hit++;
+          framesWithHit++;
+        }
       }
+      if (hit > 0) spritesWithHit++;
       for (final a in s.anims) {
         if (a.type == 1) {
           timed++;
@@ -63,7 +69,8 @@ void main() {
     final tStr = (t.keys.toList()..sort())
         .map((k) => '$k×${t[k]}')
         .join(' ');
-    rows.add('| `$rel` | $mod | $fr | $an | ${tStr.isEmpty ? '—' : tStr} | '
+    rows.add('| `$rel` | $mod | $fr | $an | ${hit == 0 ? '—' : hit} | '
+        '${tStr.isEmpty ? '—' : tStr} | '
         '${sz == null ? '(no png)' : '${sz.w}×${sz.h}'} |$note');
   }
 
@@ -80,12 +87,20 @@ void main() {
     ..writeln('Rotations (4–7) swap the dest to h×w — ignoring them leaves holes')
     ..writeln('(see PORTING\\_NOTES P2).')
     ..writeln()
+    ..writeln("**Hitboxes:** a frame's group-2 rects are its COLLISION volumes")
+    ..writeln('(`ac.a()` takes the first; `ac.a(ac)` AABB-tests two sprites) — NOT')
+    ..writeln('aux data. A zero w/h means "cannot hit this frame", which is how the')
+    ..writeln("engine gates damage to a swing's active frames. Group 3 is unused by")
+    ..writeln("every shipped sprite. Note `sword.sprite` has ZERO — the player's hit")
+    ..writeln('volume is `effect.sprite`, not the blade.')
+    ..writeln()
     ..writeln('**Totals:** ${sprites.length} sprites · '
         'transforms used: ${(allT.keys.toList()..sort()).map((k) => '$k×${allT[k]}').join(', ')} · '
-        'anims: $timed timed (type 1), $untimed per-tick (type 0)')
+        'anims: $timed timed (type 1), $untimed per-tick (type 0) · '
+        'hitboxes: $spritesWithHit sprites / $framesWithHit frames')
     ..writeln()
-    ..writeln('| sprite | modules | frames | anims | transforms | png |')
-    ..writeln('|---|---:|---:|---:|---|---|');
+    ..writeln('| sprite | modules | frames | anims | hitbox frames | transforms | png |')
+    ..writeln('|---|---:|---:|---:|---:|---|---|');
   for (final r in rows) {
     b.writeln(r);
   }

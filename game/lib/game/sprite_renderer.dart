@@ -14,6 +14,27 @@ bool _swapsWH(int t) => t >= 4;
 /// **loop** (as `ac` does), so idle illustrations keep animating (e.g. birds);
 /// [isLastFrame] still fires each cycle so callers can sequence on it (page
 /// turns). Driven by the fixed step (PLAN.md F2-S4), never wall-clock.
+/// `t.a(int×8)` — the engine's AABB overlap (t.java:383-388).
+///
+/// Note it is **inclusive** on both edges (`<=`), so boxes that merely touch
+/// count as a hit, and a zero width or height short-circuits to false. Port it
+/// literally: tightening it to `<` would silently change every hit.
+bool aabbOverlap(int ax, int ay, int aw, int ah, int bx, int by, int bw, int bh) {
+  if (aw == 0 || ah == 0 || bw == 0 || bh == 0) return false;
+  return ax <= bx + bw && bx <= ax + aw && ay <= by + bh && by <= ay + ah;
+}
+
+/// `ac.a(ac)` (ac.java:407-414) — do two sprites' CURRENT frames collide, given
+/// each one's world position? The volumes are each frame's first group-2 rect.
+bool spritesCollide(SpriteSheet sa, int frameA, int ax, int ay, SpriteSheet sb,
+    int frameB, int bx, int by) {
+  final ra = sa.frames[frameA].rect0;
+  final rb = sb.frames[frameB].rect0;
+  if (ra == null || rb == null) return false;
+  return aabbOverlap(
+      ax + ra[0], ay + ra[1], ra[2], ra[3], bx + rb[0], by + rb[1], rb[2], rb[3]);
+}
+
 class AnimPlayer {
   final SpriteSheet sheet;
   int anim;

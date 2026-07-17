@@ -22,7 +22,20 @@ class SpriteFrame {
   final List<int> box; // 4 shorts (x, y, w, h)
   final List<int> g; // [n7, n8, n9] group counts
   final List<SpritePart> parts; // group 1 (drawable placements)
-  const SpriteFrame(this.box, this.g, this.parts);
+
+  /// Group 2 — the **collision rects** `[x, y, w, h]`, frame-local.
+  ///
+  /// NOT auxiliary data: `ac.a()` (ac.java:302-312) reads the FIRST of these as
+  /// the frame's hit volume, and `ac.a(ac)` (ac.java:407-414) AABB-tests two
+  /// sprites' current rects offset by their positions. A zero w or h means "no
+  /// volume this frame" and the test returns false — that is how an idle frame
+  /// simply cannot hit. 52 of the 106 sprites carry these, across 758 frames.
+  final List<List<int>> rects;
+
+  const SpriteFrame(this.box, this.g, this.parts, this.rects);
+
+  /// `ac.a()` — the frame's hit volume, or null when it has none.
+  List<int>? get rect0 => rects.isEmpty ? null : rects[0];
 }
 
 /// An animation: an ordered list of frame indices. When [type]==1 each entry is
@@ -76,13 +89,18 @@ class SpriteSheet {
       for (var j = 0; j < n7; j++) {
         parts.add(SpritePart(r.i16be(), r.i16be(), r.i16be(), r.i16be()));
       }
-      for (var j = 0; j < n8 * 4; j++) {
-        r.i16be(); // group 2 (aux)
-      }
+      // Group 2 — the collision rects. KEEP THEM: they are the hit volumes
+      // (ac.a()/ac.a(ac)); discarding them makes every attack a no-op.
+      final rects = <List<int>>[
+        for (var j = 0; j < n8; j++)
+          [r.i16be(), r.i16be(), r.i16be(), r.i16be()]
+      ];
+      // Group 3 — 2 shorts per entry. No shipped sprite uses it (measured:
+      // 0 of 106), but it must still be consumed to stay aligned.
       for (var j = 0; j < n9 * 2; j++) {
-        r.i16be(); // group 3 (aux)
+        r.i16be();
       }
-      frames.add(SpriteFrame(box, [n7, n8, n9], parts));
+      frames.add(SpriteFrame(box, [n7, n8, n9], parts, rects));
     }
 
     final animCount = r.i32be();
