@@ -22,10 +22,15 @@ enum _K { imm, str, stk, globalVar, local, reg, func, cmd, label }
 /// A decoded operand (addressing mode), per RcDump.java `operand()`/`dyn()`.
 /// Evaluates against a running [ScriptContext]; lvalue kinds also store.
 class Operand {
+  // _K/_Cursor are implementation details leaking into this public class's
+  // surface; harmless (nobody constructs Operands outside the loader), so
+  // the lint is silenced rather than widening the types' visibility.
+  // ignore: library_private_types_in_public_api
   final _K kind;
   final int index; // register 0/1/2 for reg; slot/idx otherwise
   final String? text; // str / cmd payload
   final Operand? dyn; // dynamic index add-on (types 5/7/9)
+  // ignore: library_private_types_in_public_api
   const Operand(this.kind, {this.index = 0, this.text, this.dyn});
 
   int _dynIndex(ScriptContext c) => dyn == null ? 0 : dyn!.eval(c).i;
@@ -69,6 +74,7 @@ class Operand {
     }
   }
 
+  // ignore: library_private_types_in_public_api
   static Operand read(_Cursor c, SModule m) {
     final t = c.u8();
     switch (t) {

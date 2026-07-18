@@ -41,7 +41,7 @@ cd "C:/Users/devpx/workspace/toxic rpg/game"
 flutter test                                  # all ~65 tests
 flutter test test/vm_test.dart                # one file
 flutter test --plain-name "camera eases"      # one test by name substring
-flutter analyze lib/                          # lint (3 pre-existing infos in script/vm.dart are expected)
+flutter analyze lib/                          # lint — lib/ is CLEAN (exit 0); CI (--fatal-infos by default) enforces it
 
 # Visual verification — renders scenes to PNGs headlessly (a generator, not pass/fail).
 # Use this instead of the browser: the preview pane hangs on the animating CanvasKit app.
