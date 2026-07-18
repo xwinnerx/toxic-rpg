@@ -1,0 +1,45 @@
+# CI for the Flutter port. The Dart project lives in game/ (NOT the repo
+# root), and it needs the Flutter SDK — the stock dart-lang/setup-dart
+# template fails with "Found no pubspec.yaml" here.
+#
+# The tests read the extracted game data from ../heroes-of-warcraft-dota and
+# the RE vectors from ../reverse (both committed), so a plain checkout is
+# enough — no asset download step.
+
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: game
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Pinned to the version the port is developed against (flutter --version
+      # locally); bump deliberately, not by channel drift.
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.6'
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # lib/ is held clean (3 known infos in script/vm.dart are non-fatal).
+      # test/ carries a few pre-existing lint warnings, so analyze is scoped.
+      - name: Analyze
+        run: flutter analyze lib/
+
+      - name: Run tests
+        run: flutter test
