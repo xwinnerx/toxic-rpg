@@ -119,7 +119,10 @@ void _chase(Enemy e, double tx, double ty, AiTarget p) {
     return;
   }
   // [U] O4: naive per-axis step toward the target in the chosen facing.
-  const speed = 6;
+  // 4 px/frame — aj.a(int) sets the ENEMY's n=o=4 (aj.java:111-112; the
+  // enemy.db parse never overrides them). NOT the x.java default 6, which
+  // is the player/NPC speed — the two were once swapped, don't again.
+  const speed = 4;
   switch (e.dir) {
     case Dir.right:
       e.x += speed;
