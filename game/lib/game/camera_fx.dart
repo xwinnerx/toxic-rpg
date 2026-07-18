@@ -76,7 +76,9 @@ void registerCameraHandlers(ScriptEngine e, GameWorld w) {
   });
 
   // map_setNpcFlash(enable, blinkLen, vanish, npcId) — blink then (usually)
-  // delete. `649: api map_setNpcFlash(1, 5, 1, 18)`.
+  // delete. `649: api map_setNpcFlash(1, 5, 1, 18)`. The handler's LAST step
+  // in the bytecode also nulls the weapon overlay (`putfield al.k:Lac = null`)
+  // — the ambush goblins' /djgw weapons vanish the instant the flash starts.
   e.on('map_setNpcFlash', (c, a) {
     final n = w.npcById(a[3].i);
     if (n == null) return;
@@ -84,7 +86,9 @@ void registerCameraHandlers(ScriptEngine e, GameWorld w) {
       ..vanish = a[2].i != 0
       ..blinkLen = a[1].i
       ..blinkK = 0
-      ..blinking = a[0].i != 0;
+      ..blinking = a[0].i != 0
+      ..overlaySprite = null // al.k = null
+      ..overlayPng = null;
   });
 
   e.on('map_drawSun', (c, a) => w.fx.sun = true);

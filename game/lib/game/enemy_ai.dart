@@ -119,10 +119,9 @@ void _chase(Enemy e, double tx, double ty, AiTarget p) {
     return;
   }
   // [U] O4: naive per-axis step toward the target in the chosen facing.
-  // 4 px/frame — aj.a(int) sets the ENEMY's n=o=4 (aj.java:111-112; the
-  // enemy.db parse never overrides them). NOT the x.java default 6, which
-  // is the player/NPC speed — the two were once swapped, don't again.
-  const speed = 4;
+  // The step is the enemy's OWN speed: aj.a(int) inits n=o=4 then OVERWRITES
+  // both from enemy.db col30 移动速度 (goblin id 1 → 3, sis id 85 → 4).
+  final speed = e.speedX;
   switch (e.dir) {
     case Dir.right:
       e.x += speed;
@@ -161,10 +160,28 @@ void _leash(Enemy e, AiTarget p, JavaRandom rng) {
       _standIfState1(e);
     }
   } else if (e.wander >= 10) {
+    // f.c(aj): q:Z=1, k:B=1 + aj.e(R,S) — that only writes the WALK TARGET
+    // (al.t/u); the enemy WALKS home over frames, it never teleports.
     e.returningHome = true;
     e.state = EnemyState.moveTo;
-    e.x = e.homeX.toDouble();
-    e.y = e.homeY.toDouble();
+    final sx = e.speedX.toDouble(), sy = e.speedY.toDouble();
+    if (e.x < e.homeX) {
+      e.x = (e.x + sx).clamp(e.x, e.homeX.toDouble());
+      e.dir = Dir.right;
+    } else if (e.x > e.homeX) {
+      e.x = (e.x - sx).clamp(e.homeX.toDouble(), e.x);
+      e.dir = Dir.left;
+    } else if (e.y < e.homeY) {
+      e.y = (e.y + sy).clamp(e.y, e.homeY.toDouble());
+      e.dir = Dir.down;
+    } else if (e.y > e.homeY) {
+      e.y = (e.y - sy).clamp(e.homeY.toDouble(), e.y);
+      e.dir = Dir.up;
+    }
+    if (e.x == e.homeX && e.y == e.homeY) {
+      e.returningHome = false;
+      e.state = EnemyState.idle;
+    }
   }
 }
 

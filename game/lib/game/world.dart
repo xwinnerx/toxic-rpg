@@ -47,12 +47,18 @@ class Dialogue {
   final int faceDir;
   final bool cue;
   final int durationMs;
+
+  /// Cue only — `main_toCue`'s 3rd arg: the minimum elapsed ms before the
+  /// FIRE key may skip it (af.java:576; 269 of 332 shipped calls pass 500).
+  /// A cue with [durationMs] == 0 never auto-advances — key-skip only.
+  final int minSkipMs;
   final List<String>? options;
   const Dialogue(this.text,
       {this.speakerId = 0,
       this.faceDir = 0,
       this.cue = false,
       this.durationMs = 0,
+      this.minSkipMs = 0,
       this.options});
 }
 
@@ -409,8 +415,16 @@ class GameWorld {
     c.suspend();
   }
 
+  /// `sword0_1` attached — set ONLY by the ramp's end block; `playerChange(1)`
+  /// commits the body skin alone (the original's true-branch never touches the
+  /// sword; only playerChange(0) re-attaches sword2_0).
+  bool heroSwordBecome = false;
+
   /// One 80 ms frame of `f.j`: advance the ramp; at the end resume the script
-  /// and commit the skin swap (f.a.c.a = N, sword0_1).
+  /// and commit the skin swap (f.a.c.a = N) + attach sword0_1. (The bytecode's
+  /// save/e(8)/restore around the attach is the PLAYER'S ANIM INDEX — aj.d()
+  /// = ac.e:S — being re-synced onto the fresh sword ac, NOT a camera speed;
+  /// our lockstep _drawPlayer makes that resync implicit.)
   void tickBecome() {
     if (!becomeArmed) return;
     if (becoming) becomeTimer += 75; // f.P: S += 75
@@ -421,20 +435,24 @@ class GameWorld {
       becomeArmed = false;
       becoming = false;
       becomeTimer = 0;
-      heroBecome = true; // f.a.c.a = f.a.N + sword0_1
+      heroBecome = true; // f.a.c.a = f.a.N
+      heroSwordBecome = true; // a.a(j.a("/sword.sprite","sword0_1"))
       c?.resume(); // this.e.a(true)
     }
   }
 
-  /// `map_playerChange(bl)`: bl=1 → the become skin, bl=0 → revert to Alex
-  /// (f.a.c.a = 0 + sword2_0).
-  void playerChange(bool become) => heroBecome = become;
+  /// `map_playerChange(bl)`: bl=1 → the become BODY skin only (the sword is
+  /// untouched); bl=0 → revert to Alex AND re-attach sword2_0.
+  void playerChange(bool become) {
+    heroBecome = become;
+    if (!become) heroSwordBecome = false; // only the false branch swaps swords
+  }
 
   // Active cutscene dialogue + the suspended VM context waiting on it.
   Dialogue? dialogue;
   ScriptContext? _dlgCtx;
   int lastSelect = 0; // result of the last main_toSelectSay
-  double _cueTimer = 0;
+  double _cueElapsed = 0; // seconds since the cue appeared
   bool get dialogueActive => dialogue != null;
 
   // Intents the VM sets that the async controller acts on.
@@ -449,6 +467,7 @@ class GameWorld {
     map = m;
     mapCols = m.descriptor.cols;
     mapRows = m.descriptor.rows;
+    fx.resetPerMap(); // f.E()/F(): sun/letterbox/flash are per-map state
     camera
       ..mapPxW = mapCols * kTile
       ..mapPxH = mapRows * kTile
@@ -497,15 +516,15 @@ class GameWorld {
       p.manualWalk = false; // f.f(): a.a(false) — back to stand
       return false;
     }
-    // f.e(): a held direction unconditionally takes the actor over — `l(1)`
-    // overwrites whatever `k` held (a frozen one-shot cartoon, a cast
-    // wind-up; the input branch has no k gate). Our parallel mode/casting
-    // state must follow, or the pose traps free-roam forever. An orphaned
-    // pending cast is reaped by [tickSkills].
-    if (p.animMode != AnimMode.follow) {
-      p.clearAction();
-      p.casting = false;
+    // f.g()'s input gate (bytecode): return when HP<=0, k==3 (cast wind-up),
+    // k==4 (hurt) or k==7 (level-up) — so a held key must NOT cancel a cast.
+    // States 0/1/2/10 are NOT gated: a frozen cartoon pose IS overridden by
+    // l(1). (Orphaned pending casts are still reaped by [tickSkills].)
+    if (p.casting) {
+      p.manualWalk = false;
+      return false;
     }
+    if (p.animMode != AnimMode.follow) p.clearAction();
     p.manualWalk = true;
     _walkStep(p);
     return true;
@@ -629,21 +648,45 @@ class GameWorld {
   /// AABB vs each live NPC's box; a hit records PADDED edges (top-3,
   /// bottom+2, left-1, right+2 — f.java:586-589) and blocks.
   bool _npcsClear(Actor mover, int x, int y, int w, int h) {
-    for (final n in npcs) {
+    // f.a(IIIII): the vectors scan BACKWARD (`for (i = size-1; i >= 0; --i)`)
+    // — with two overlapping blockers the LAST-added one's edges win.
+    for (var i = npcs.length - 1; i >= 0; i--) {
+      final n = npcs[i];
       if (identical(n, mover) || !n.alive) continue;
       if (n.hasTransform && n.transform == 0) continue; // x2.h && y==0 skip
-      final nx = n.x.round(), ny = n.y.round();
-      if (!aabbOverlap(x, y, w, h, nx - n.collW ~/ 2, ny - n.collH, n.collW,
-          n.collH)) {
-        continue;
+      if (!_blockEdges(n.x.round(), n.y.round(), n.collW, n.collH, x, y, w, h)) {
+        return false;
       }
-      _wallEdges[0] = ny - n.collH - 3;
-      _wallEdges[1] = ny + 2;
-      _wallEdges[2] = nx - n.collW ~/ 2 - 1;
-      _wallEdges[3] = nx + n.collW ~/ 2 + 2;
-      return false;
+    }
+    // A kind-3 mover (the player, f.p(): aj.a() puts m=3) is ALSO blocked by
+    // the enemy vector whenever f.j (enemiesVisible) — skipping dying (k==5),
+    // emerging (k==6) and dead (b!=0) enemies (f_bytecode a(IIIII)).
+    if (enemiesVisible) {
+      for (var i = enemies.length - 1; i >= 0; i--) {
+        final en = enemies[i];
+        if (en.hp <= 0 ||
+            en.state == EnemyState.die ||
+            en.state == EnemyState.emerge) {
+          continue;
+        }
+        if (!_blockEdges(
+            en.x.round(), en.y.round(), en.boxW, en.boxH, x, y, w, h)) {
+          return false;
+        }
+      }
     }
     return true;
+  }
+
+  /// One blocker test: false + padded edge record on overlap (f.java:586-589).
+  bool _blockEdges(
+      int bx, int by, int bw, int bh, int x, int y, int w, int h) {
+    if (!aabbOverlap(x, y, w, h, bx - bw ~/ 2, by - bh, bw, bh)) return true;
+    _wallEdges[0] = by - bh - 3;
+    _wallEdges[1] = by + 2;
+    _wallEdges[2] = bx - bw ~/ 2 - 1;
+    _wallEdges[3] = bx + bw ~/ 2 + 2;
+    return false;
   }
 
   /// One 80 ms frame of the camera + screen effects, in the original's order
@@ -708,13 +751,17 @@ class GameWorld {
   void beginDialogue(Dialogue d, ScriptContext? c) {
     dialogue = d;
     _dlgCtx = c;
-    _cueTimer = d.durationMs / 1000.0;
+    _cueElapsed = 0;
     c?.suspend();
   }
 
   /// Advance a tap-to-continue line (ignored while a choice is pending).
+  /// A CUE only skips once its minimum time has elapsed (af.java:576:
+  /// `now - a >= j && ap.b(FIRE)`).
   void advanceDialogue() {
-    if (dialogue?.options != null) return;
+    final d = dialogue;
+    if (d == null || d.options != null) return;
+    if (d.cue && _cueElapsed * 1000 < d.minSkipMs) return;
     _resumeDialogue();
   }
 
@@ -733,10 +780,16 @@ class GameWorld {
   }
 
   /// Auto-advance timed cues; call each frame while a cutscene is active.
+  /// A cue with durationMs == 0 never auto-advances (key-skip only).
   void tickCutscene(double dt) {
-    if (dialogue != null && dialogue!.cue && _dlgCtx != null) {
-      _cueTimer -= dt;
-      if (_cueTimer <= 0) _resumeDialogue();
+    final d = dialogue;
+    if (d != null && d.cue) {
+      _cueElapsed += dt;
+      if (_dlgCtx != null &&
+          d.durationMs > 0 &&
+          _cueElapsed * 1000 >= d.durationMs) {
+        _resumeDialogue();
+      }
     }
   }
 }
@@ -753,10 +806,13 @@ void registerGameHandlers(ScriptEngine e, GameWorld w) {
   e.on('main_toEffect', (c, a) {});
 
   e.on('map_loadMap', (c, a) => w.pendingMapPath = a[0].s);
+  // setPlayerTo(tileX, tileY, noRecenter) — the 3rd arg is a BOOLEAN "skip
+  // the instant camera recenter (f.o())", NOT a facing (facing is never
+  // touched; ~40 shipped calls pass 0 = recenter, one passes 1).
   e.on('map_setPlayerTo', (c, a) {
     w.player.tileX = a[0].i;
     w.player.tileY = a[1].i;
-    w.player.dir = a[2].i;
+    if (a[2].i == 0) w.camera.snapToPlayer(w.player); // f.o()
   });
   // setPlayerDir(dir) — f.java:2561-2563: sets the facing AND calls a(true),
   // the force-stand. A dir change ENDS whatever pose the player holds (this
@@ -818,15 +874,16 @@ void registerGameHandlers(ScriptEngine e, GameWorld w) {
   });
   // setNpcRoute(route, block, walkFlag, id) — id is LAST here (f.java pops it
   // first, then hands the rest to al.a(i,"setRoute")). block=1 suspends the
-  // script until the walk lands.
-  e.on('map_setNpcRoute', (c, a) =>
-      w.npcById(a[3].i)?.setRoute(a[0].s, block: a[1].i == 1, ctx: c));
+  // script until the walk lands; walkFlag=0 = the back-step mode (al.a:Z).
+  e.on('map_setNpcRoute', (c, a) => w.npcById(a[3].i)?.setRoute(a[0].s,
+      block: a[1].i == 1, walkAnim: a[2].i == 1, ctx: c));
   // setPlayerRoute(route, block, walkFlag) — same, no id; f.java also drops
   // control (`a = false`) and stashes the old value to restore on arrival.
   e.on('map_setPlayerRoute', (c, a) {
     w._controlAfterRoute = w.control;
     w.control = false;
-    w.player.setRoute(a[0].s, block: a[1].i == 1, ctx: c);
+    w.player
+        .setRoute(a[0].s, block: a[1].i == 1, walkAnim: a[2].i == 1, ctx: c);
   });
 
   // Commands other start.s branches touch — harmless no-ops for Tier-0.

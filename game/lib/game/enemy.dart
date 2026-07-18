@@ -46,6 +46,8 @@ class EnemyType {
   final String spritePath; // row[21] 精灵 — a full path, e.g. "/dj.sprite"
   final String pngPath; // derived from row[22] (see below)
   final int palette; // row[23] 调色板 — the palette-swap index (0 = base)
+  final int speed; // row[30] 移动速度 → x.n/x.o (overrides the initial 4)
+  final int aggro; // row[31] 视口范围 × 16 → aj.d:S/e:S half-extent
 
   const EnemyType({
     required this.id,
@@ -62,6 +64,8 @@ class EnemyType {
     required this.spritePath,
     required this.pngPath,
     required this.palette,
+    required this.speed,
+    required this.aggro,
   });
 
   factory EnemyType.fromRow(DbTable db, List<String> r) {
@@ -85,6 +89,11 @@ class EnemyType {
       pngPath: base.startsWith('/') ? '$base.png' : '/$base.png',
       palette: db.intAt(r, 23),
       aiSub: db.intAt(r, 24),
+      // aj.a(int): n/o start 4 then are OVERWRITTEN from col30 移动速度
+      // (goblin id 1 → 3 px/frame, sis id 85 → 4); col31 视口范围 × 16 =
+      // the aggro half-extent (both M5 rows: 5 → 80 px).
+      speed: db.intAt(r, 30),
+      aggro: db.intAt(r, 31) * 16,
     );
   }
 }
@@ -121,12 +130,16 @@ class Enemy extends Actor {
   /// which CFR prints identically.
   int rangeX = 50, rangeY = 30;
 
-  /// `aj.d:S` / `aj.e:S` — aggro half-width/height, ctor default 100 (do NOT
-  /// confuse `aj.e:S` with the STATIC `aj.e` = the cooldown threshold 30).
+  /// `aj.d:S` / `aj.e:S` — aggro half-width/height. The ctor's 100 is ALWAYS
+  /// overwritten by aj.a(int) with enemy.db col31 × 16 (both M5 rows: 80).
+  /// (Do NOT confuse `aj.e:S` with the STATIC `aj.e` = cooldown threshold 30.)
   int aggroW = 100, aggroH = 100;
 
-  int cooldown = 0; // aj.f:B — the swing timer (attacks when it reaches 30)
-  int chase = 0; // aj.c:S — chase persistence / give-up counter
+  // The aj ctor initialises BOTH to 20 (`f:B = 20`, `c:S = 20`) and nothing
+  // resets them at spawn — the first swing is ready after 10 in-aggro frames
+  // and the chase gate `c > 20` passes on the second brain tick.
+  int cooldown = 20; // aj.f:B — the swing timer (attacks when it reaches 30)
+  int chase = 20; // aj.c:S — chase persistence / give-up counter
   int wander = 0; // aj.g:B — leash wander counter AND the knockdown slide index
   bool returningHome = false; // aj.q:Z — walking back to the spawn anchor
   static const int t = 7; // aj.t:B — never reassigned; the i-frame base (t+1 = 8)
@@ -163,7 +176,14 @@ class Enemy extends Actor {
         ),
         super(type.id, spriteAnchorX(tileX).toDouble(),
             spriteAnchorY(tileY).toDouble(),
-            dir: dir, spritePath: type.spritePath, pngPath: type.pngPath);
+            dir: dir, spritePath: type.spritePath, pngPath: type.pngPath) {
+    // aj.a(int): the db row finishes the actor — speed (col30) and the aggro
+    // half-extents (col31 × 16) overwrite the ctor defaults.
+    speedX = type.speed;
+    speedY = type.speed;
+    aggroW = type.aggro;
+    aggroH = type.aggro;
+  }
 
   // Combat-state views (the fields moved into [combat]).
   int get hp => combat.hp;

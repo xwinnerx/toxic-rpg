@@ -3,30 +3,45 @@ import 'package:toxic_rpg/engine/camera.dart';
 import 'package:toxic_rpg/game/actor.dart';
 import 'package:toxic_rpg/game/world.dart';
 
-// al.f() state 2: a walking NPC reverts any step that would overlap the
-// player's collision box (q=20, r=10), so it stops ONE box short instead of
-// walking onto the hero — the prologue ambush "surround", not a pile-on.
+// al.f() state 2's player-overlap revert is gated on `al.m:Z` — the SAUNTER
+// enable, default FALSE (the only write is addNpcSaunter; the al ctor's
+// `iconst_1; putfield m:B` is the DIFFERENT inherited byte, a CFR collision
+// that once read as "collision on by default"). So a PLAIN routed NPC walks
+// straight through/onto the player, and only a sauntering one reverts.
 void main() {
-  test('an NPC routed onto the player stops a collision-box short', () {
+  test('a plain routed NPC walks THROUGH the player (al.m:Z default false)',
+      () {
     final w = GameWorld();
     w.player
       ..tileX = 7
       ..tileY = 14; // anchor (120, 240)
 
-    // A goblin two tiles above, routed straight down onto the player's tile.
+    // A goblin two tiles above, routed straight down ONTO the player's tile.
     final gob = Actor.atTile(19, 7, 12)..setRoute('D2');
     w.npcs.add(gob);
+    for (var i = 0; i < 100 && gob.walking; i++) {
+      w.stepRoutes();
+    }
+    expect(gob.walking, isFalse, reason: 'the route completes unobstructed');
+    expect(gob.y, w.player.y, reason: 'lands exactly on the scripted tile');
+  });
 
+  test('a SAUNTER-flagged NPC reverts the overlapping step (al.m:Z set)', () {
+    final w = GameWorld();
+    w.player
+      ..tileX = 7
+      ..tileY = 14;
+
+    final gob = Actor.atTile(19, 7, 12)
+      ..collision = true // what addNpcSaunter's al.a(String,int,byte[]) sets
+      ..setRoute('D2');
+    w.npcs.add(gob);
     for (var i = 0; i < 200; i++) {
       w.stepRoutes();
-      // It must NEVER share the player's box while approaching.
       expect(gob.collidesWith(w.player), isFalse,
-          reason: 'the goblin never walks onto the hero');
+          reason: 'the revert keeps the boxes disjoint');
     }
-    // It ends up directly above the hero (tile 13), not on him (tile 14).
-    final gTileY = (gob.y / kTile).floor() - 1;
-    expect(gTileY, 13);
-    expect(gob.y, lessThan(w.player.y), reason: 'stopped above the player');
+    expect(gob.y, lessThan(w.player.y), reason: 'frozen short, above');
   });
 
   test('a route clear of the player still lands exactly (no false stop)', () {

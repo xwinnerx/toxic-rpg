@@ -60,19 +60,36 @@ void main() {
     // A per-frame probe for tests that must observe transient state (an active
     // skill, a live effect) that can start AND finish between dialogues.
     void Function()? onFrame;
-    // Drive the VM *and* the actors on the engine's 80 ms frame until dialogue
-    // appears or nothing can progress. Routes must be pumped: a blocking
-    // map_setNpcRoute suspends the script until the walk lands (al.f), so a
-    // VM-only loop deadlocks — and `engine.idle` is true during that walk,
-    // which is why "idle" alone is not the stop condition.
+    // Every dialogue the run has shown, cues included — cues are not stopped
+    // at (they cannot be tapped before minSkipMs; the blocking ones
+    // auto-advance on the clock, exactly like the original's FIRE gate).
+    final seenAll = <Dialogue>[];
+    Dialogue? _lastSeen;
+    // Drive the VM *and* the actors on the engine's 80 ms frame until a
+    // TAPPABLE dialogue appears or nothing can progress. Routes must be
+    // pumped: a blocking map_setNpcRoute suspends the script until the walk
+    // lands (al.f), so a VM-only loop deadlocks — and `engine.idle` is true
+    // during that walk, which is why "idle" alone is not the stop condition.
     void runToDialogue() {
       for (var i = 0; i < 20000; i++) {
-        if (world.dialogue != null) return;
-        if (engine.idle && !world.anyWalking && !world.anySkillActive) return;
+        final d = world.dialogue;
+        if (d != null && !identical(d, _lastSeen)) {
+          _lastSeen = d;
+          seenAll.add(d);
+        }
+        if (d != null && !d.cue) return; // says/choices stop; cues play out
+        if (d == null && engine.idle && !world.anyWalking && !world.anySkillActive) {
+          return;
+        }
+        // Hold FIRE through cues, like a fast player: advanceDialogue's own
+        // gate refuses it until minSkipMs has elapsed (af.java:576) — also
+        // the only way past a durationMs==0 (key-only) cue.
+        if (d != null && d.cue) world.advanceDialogue();
         engine.tick(_now);
         world.stepRoutes();
 
         world.stepFrame(); // camera + fx run on the same 80 ms frame
+        world.tickCutscene(0.08); // cue elapsed/auto-advance (main does this)
         // The hero's animator runs every frame (main.dart does the same) —
         // without it map_playSkill never releases: the cast anim gates it.
         world.player.stepAnim(heroAnim, null, 80);
@@ -93,11 +110,13 @@ void main() {
     }
 
     // Structural (translation-agnostic): play the cutscene, choosing option
-    // [pick] at the tutorial prompt. Returns the dialogue records seen.
+    // [pick] at the tutorial prompt. Returns every dialogue seen (cues too —
+    // the pump records them; they are never tap-stopped).
     List<Dialogue> playThrough(int pick) {
       _now = 0;
+      seenAll.clear();
+      _lastSeen = null;
       runToDialogue();
-      final seen = <Dialogue>[];
       var guard = 0;
       while ((world.dialogue != null || world.teaching) && guard++ < 500) {
         if (world.teaching) {
@@ -105,7 +124,6 @@ void main() {
           runToDialogue();
           continue;
         }
-        seen.add(world.dialogue!);
         if (world.dialogue!.options != null) {
           world.chooseSelect(pick);
         } else {
@@ -113,7 +131,7 @@ void main() {
         }
         runToDialogue();
       }
-      return seen;
+      return List.of(seenAll);
     }
 
     // NB: many addNpc calls sit behind event-flag branches (`if (RA == 0) goto`),
@@ -265,28 +283,40 @@ void main() {
       // forms if the player lands first and collision parks the goblin one
       // box short. A slower player (the aj.a(int)=4 ENEMY speed, wrongly
       // applied once) let the goblin park inside him — this test pins it.
+      // Sample at the TAUNT — the first tappable dialogue once goblin 19
+      // exists with both walks landed. There is NO npc-vs-player collision
+      // for plain routed NPCs (al.m:Z is the saunter gate, default false):
+      // the ring is adjacent purely because the script's targets are — the
+      // player's U4 ends at (7,12), n19's D4 at (7,11), one clean tile apart.
       _now = 0;
       var checked = false;
-      var settle = 0;
-      onFrame = () {
-        if (checked) return;
+      runToDialogue();
+      var guard = 0;
+      while ((world.dialogue != null || world.teaching) && guard++ < 500) {
         final g = world.npcById(19);
-        if (g == null || world.player.walking) {
-          settle = 0;
-          return;
+        if (!checked &&
+            g != null &&
+            !g.walking &&
+            !world.player.walking &&
+            world.dialogue != null) {
+          checked = true;
+          expect(g.y, lessThan(world.player.y),
+              reason: 'goblin 19 stands ABOVE the hero (smaller feet-y)');
+          expect(g.collidesWith(world.player), isFalse,
+              reason: 'the scripted targets leave one clean tile between them');
         }
-        // The goblin's blocked D4 never "finishes" (anyWalking stays true —
-        // the known collision-park quirk), so wait for his position to have
-        // long settled instead of a walking flag.
-        if (++settle < 30) return;
-        checked = true;
-        expect(g.y, lessThan(world.player.y),
-            reason: 'goblin 19 stands ABOVE the hero (smaller feet-y)');
-        expect(g.collidesWith(world.player), isFalse,
-            reason: 'collision parked him a box short — no overlap');
-      };
-      playThrough(1);
-      onFrame = null;
+        if (world.teaching) {
+          satisfyTeach();
+          runToDialogue();
+          continue;
+        }
+        if (world.dialogue!.options != null) {
+          world.chooseSelect(1);
+        } else {
+          world.advanceDialogue();
+        }
+        runToDialogue();
+      }
       expect(checked, isTrue, reason: 'the tableau was actually sampled');
     });
 

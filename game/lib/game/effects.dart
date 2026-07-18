@@ -34,7 +34,20 @@ class ScreenEffects {
   int bsJ = 0, bsK = 50, bsW = 3;
   ScriptContext? bsBlocked;
 
-  bool sun = false; // f.A — a one-way latch
+  bool sun = false; // f.A — cleared on map teardown (E()/F()), not a latch
+
+  /// Per-map teardown (`f.k()`/`E()`/`F()`): the sun, the letterbox enable
+  /// and the flash are force-cleared; the TREMOR deliberately is NOT (no
+  /// teardown path touches E:B/b:I) — a running shake carries across maps.
+  void resetPerMap() {
+    sun = false;
+    bsEnabled = false;
+    bsClosing = false;
+    bsJ = 0;
+    bsBlocked = null;
+    flashOn = false;
+    flashEnd = 0;
+  }
 
   /// `f.a(int,int,int)` — the tremor entry point.
   void setTremor(int mode, int amp, int frames) {

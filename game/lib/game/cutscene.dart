@@ -20,13 +20,17 @@ void registerCutsceneHandlers(ScriptEngine e, GameWorld w) {
   e.on('main_say', (c, a) => say(c, a));
   e.on('main_sayUp', (c, a) => say(c, a));
 
-  // main_toCue(text, durationMs, fadeMs, blockFlag). blockFlag==0 → the script
-  // waits for the cue; otherwise it plays on and the script continues.
+  // main_toCue(text, durationMs, minSkipMs, blockFlag). blockFlag==0 → the
+  // script waits for the cue. The 3rd arg is NOT a fade: it is the minimum
+  // elapsed ms before FIRE may skip the cue (af.java:576) — nearly every
+  // shipped call passes 500. durationMs==0 = key-skip only, no auto-advance.
   e.on('main_toCue', (c, a) {
     final dur = a.length > 1 ? a[1].i : 1500;
+    final minSkip = a.length > 2 ? a[2].i : 0;
     final blocks = a.last.i == 0;
     w.beginDialogue(
-        Dialogue(cutsceneRuOf(a[0].s), cue: true, durationMs: dur),
+        Dialogue(cutsceneRuOf(a[0].s),
+            cue: true, durationMs: dur, minSkipMs: minSkip),
         blocks ? c : null);
   });
 
@@ -47,8 +51,18 @@ void registerCutsceneHandlers(ScriptEngine e, GameWorld w) {
   int fromEnd(List<Value> a, int k) => a[a.length - 1 - k].i;
 
   // setNpcCartoon(…, F, G, D, npcId): al.c(F,G,D). npcId last; then F,G,D down.
-  e.on('map_setNpcCartoon',
-      (c, a) => w.npcById(fromEnd(a, 0))?.cartoon(fromEnd(a, 1), fromEnd(a, 2), fromEnd(a, 3)));
+  // Dispatcher special clause (bytecode): after c(), npc 19 playing cartoon 16
+  // DROPS its lockstep overlay (`if (al.s==19 && D==16) al.k = null`) — the
+  // goblin's /djgw weapon disappears with its death one-shot (wcww op 633).
+  e.on('map_setNpcCartoon', (c, a) {
+    final n = w.npcById(fromEnd(a, 0));
+    if (n == null) return;
+    n.cartoon(fromEnd(a, 1), fromEnd(a, 2), fromEnd(a, 3));
+    if (n.id == 19 && fromEnd(a, 3) == 16) {
+      n.overlaySprite = null;
+      n.overlayPng = null;
+    }
+  });
   // setPlayerCartoon(…, F, G, D): a.c(F,G,D), no id (leading 4th arg unused).
   e.on('map_setPlayerCartoon',
       (c, a) => w.player.cartoon(fromEnd(a, 0), fromEnd(a, 1), fromEnd(a, 2)));
@@ -57,13 +71,16 @@ void registerCutsceneHandlers(ScriptEngine e, GameWorld w) {
       (c, a) => w.npcById(fromEnd(a, 0))?.setAction(fromEnd(a, 1)));
   // setPlayerAction(action): a.e(action); a.l(0).
   e.on('map_setPlayerAction', (c, a) => w.player.setAction(a[0].i));
-  // setNpcNextAction(action, npcId): al.J = action.
+  // setNpcNextAction(npcId, action) in PUSH order — the dispatcher pops the
+  // ACTION first (→ al.J), then the id: `694: api map_setNpcNextAction(22, 0)`
+  // = Dracula, queue stand. (The code below always indexed correctly.)
   e.on('map_setNpcNextAction',
       (c, a) => w.npcById(fromEnd(a, 1))?.setNextAction(fromEnd(a, 0)));
   // addNpcSprite(npcId, sprite, png): al.k = j.a(sprite, png) — lockstep overlay.
   e.on('map_addNpcSprite',
       (c, a) => w.npcById(a[0].i)?.setOverlaySprite(a[1].s, a[2].s));
-  // setNpcLayout(layout, npcId): al.y = layout; al.h = true (a MIDP transform).
+  // setNpcLayout(npcId, layout) in PUSH order (pop1 = layout → al.y; al.h =
+  // true) — a whole-actor MIDP transform, e.g. `map_setNpcLayout(74, 0)`.
   e.on('map_setNpcLayout', (c, a) {
     final n = w.npcById(fromEnd(a, 1));
     if (n == null) return;

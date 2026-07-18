@@ -572,6 +572,7 @@ void main() {
         eng2.tick(now);
         w2.stepRoutes();
         w2.stepFrame();
+        w2.tickCutscene(0.08); // cues need elapsed time to skip/auto-advance
         w2.player.stepAnim(heroAp, null, 80);
         for (final n in w2.npcs) {
           if (n.spritePath.isEmpty) continue;

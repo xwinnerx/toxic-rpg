@@ -55,6 +55,7 @@ void main() {
       }
       w.stepRoutes();
       w.stepFrame();
+      w.tickCutscene(0.08); // cues need elapsed time to skip/auto-advance
 
       // The instant the player comes to rest, its pixel position MUST be on the
       // grid — a route that landed off-grid would fail here.

@@ -13,8 +13,12 @@ class MosaicTransition {
   static const double vw = 240, vh = 320;
   static const int cell = 16;
   static const int maxLevel = 16;
-  static const int levelStep = 2; // grow/shrink speed per tick
-  static const int sweepStep = 3; // columns advanced per tick
+  // ae advances the sweep ONE column per 80 ms frame and every active cell's
+  // level by ONE per paint — a full direction is ~(cols+levels) ≈ 33 frames
+  // (~2.6 s), and odd levels DO render (the earlier 2/3 pacing halved the
+  // dissolve and only ever showed even patterns).
+  static const int levelStep = 1;
+  static const int sweepStep = 1;
 
   final int cols;
   final int rows;
@@ -65,7 +69,10 @@ class MosaicTransition {
       for (var r = 0; r < rows; r++) {
         final lv = level[c][r];
         if (lv <= 0) continue;
-        _dots(canvas, (c * cell).toDouble(), (r * cell).toDouble(), lv, p);
+        // ae draws every active cell TWICE — at (x, y-8) and (x-24, y) — a
+        // staggered double lattice, denser than one pattern per cell.
+        _dots(canvas, (c * cell).toDouble(), (r * cell - 8).toDouble(), lv, p);
+        _dots(canvas, (c * cell - 24).toDouble(), (r * cell).toDouble(), lv, p);
       }
     }
   }
@@ -74,7 +81,9 @@ class MosaicTransition {
   void _dots(ui.Canvas c, double x, double y, int lv, Paint p) {
     void r(double bx, double by, double w, double h) =>
         c.drawRect(Rect.fromLTWH(bx, by, w, h), p);
-    if (lv >= maxLevel) {
+    if (lv > 13) {
+      // ae: any level ABOVE 13 is the full 16px block (14/15/16 alike);
+      // levels 11-13 are the 13px circle.
       r(x, y, 16, 16);
     } else if (lv >= 11) {
       final bx = x + (cell - 13) / 2, by = y + (cell - 13) / 2;

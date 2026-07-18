@@ -99,6 +99,42 @@ mechanism is required beyond BEVE.
   mirror-rotations (4/6/7) in `renderSpriteFrame` are dead-by-data.
 - Truly dead: `klfs/klgx/klzs` (zero refs anywhere), `box.sprite` slots 0-1.
 
+## Bytecode-audit residue (2026-07-18, 8 verifiers × 402 claims → 43 hits)
+
+Fixed the same day (commit "bytecode audit fixes"): saunter-gated NPC
+collision (al.m:Z — plain routed NPCs pass through the player), the setRoute
+walkFlag back-step mode, per-enemy speed (enemy.db col30) + aggro (col31×16)
++ spawn counters 20/20, hurt-on-every-hit + face-attacker + iframes order +
+the facing broad-phase in the hit scan, leash walk-home (no teleport),
+setEnemyDir arg swap, setPlayerTo's camera flag, setNpcFlash/goblin-19
+overlay drops, toCue min-skip semantics, mosaic pacing (1/1, double lattice,
+block >13), book panel 0xD5BC5E, fx per-map reset, walk gates per f.g()
+(cast/hurt/level-up block input; cartoons do not).
+
+Still open (latent — no reachable caller, or deliberate scope):
+- **Skill type 25 EXISTS in skill.db** (ids 2/27: '17,19|18,19', spx=9) —
+  needs the e:[B secondary list + per-copy random anim pick (t.d(2)) and its
+  own tail; types 9/16/20/23/30/21/2 have their OWN tail quirks (jitter
+  respawns, drift, extra shakes) that replace the shared ac.c() logic.
+- Types 17/18/19 multiply the copy count by a screen-row factor
+  ((caster.p−26+60)/80+1) in the shared parse — no shipped rows.
+- `npcPlaySkill` also clobbers the static player-cast slot in the original.
+- Walk-time probes: the original's held-key h()/a(false) fire touch-cell
+  scripts, NPC interaction and drop pickup per frame; the mover also blocks
+  on objects (kind-6), drops (q) and the aa[] eve cells — arrives with the
+  .eve/трigger port (M7).
+- A `setNowCamera` lock also confines WALKING to the locked window (the
+  bounds statics are shared with the camera); the port walks the whole map.
+- The cue band draws on a /ui/k5.ini am frame (x=(240−w)/2, y=136, wrap
+  170px) and toSelectSay is a separate centred k6 box (row h 20, colours
+  0xF1F1B3 / 0x400000, image-202 arrows) — the port's cue/select layouts are
+  documented deviations pending the k5 asset + select rework.
+- Trace-parity: f.B() interleaves hit-resolution + AI in ONE backwards loop
+  (slot 0 = the LAST vector element; RNG draws interleave per enemy); the
+  port's split forward loops reorder both — blocks the future oracle diff.
+- aiClass col20 is comma-split with a RANDOM pick per spawn (both M5 rows
+  single-valued).
+
 ## Proposed build order
 
 - **M7 «выйти из wcww»**: eve-trigger runtime + script-tiles (addMoreScript /

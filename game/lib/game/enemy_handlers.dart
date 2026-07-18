@@ -42,12 +42,13 @@ void registerEnemyHandlers(ScriptEngine e, GameWorld w) {
   // that is the instruction that actually starts the fight.
   e.on('map_isEnemyRun', (c, a) => w.enemiesRun = a[0].i != 0);
 
-  // map_setEnemyDir(dir, handle) — f.java:2114-2123 pops dir then the handle,
-  // then `aj.j = dir; aj.a(true)` (re-assert the stand anim).
+  // map_setEnemyDir(handle, dir) — pop1 = dir means dir was pushed LAST, so
+  // the script signature is (handle, dir): message.s calls setEnemyDir(1,0) /
+  // (2,0) = "turn goblins 1 and 2 to face up". Then `aj.j = dir; aj.a(true)`.
   e.on('map_setEnemyDir', (c, a) {
-    final en = w.enemyByHandle(a[1].i);
+    final en = w.enemyByHandle(a[0].i);
     if (en == null) return;
-    en.dir = a[0].i;
+    en.dir = a[1].i;
   });
 
   // map_setIsBackTown(bool) — gates addEnemy entirely (f.java's `n`).

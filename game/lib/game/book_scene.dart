@@ -67,7 +67,9 @@ class BookScene {
   static const double panelW = 160, panelH = 90, panelTop = 65;
   double get _panelCx => vw / 2;
   double get _panelCy => panelTop + panelH / 2; // ~110
-  static const Color panelColor = Color(0xFFD5B69E); // 14007390
+  // 14007390 decimal = 0xD5BC5E (parchment yellow-tan) — the previous
+  // 0xD5B69E was a two-hex-digit mis-transcription of this same constant.
+  static const Color panelColor = Color(0xFFD5BC5E);
   static const double textTop = 190; // c/2+30
   static const double textStart = 300; // c-20
   static const double lineH = 14;

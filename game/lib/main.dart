@@ -451,7 +451,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
       // Each connecting hit spawns its /skill12 spark (f.a(0, 5, victim, 1)).
       for (final s in scanPlayerHits(effect, anim.spriteFrame,
           gameWorld.player.px, gameWorld.player.py, combat, gameWorld.enemies,
-          gameWorld.combatRng)) {
+          gameWorld.combatRng, playerDir: gameWorld.player.dir)) {
         gameWorld.spawnEffectAt(0, s.animIndex, s.x.round(), s.y.round(), 1);
       }
     }
@@ -1004,7 +1004,9 @@ class MenuGame extends FlameGame with KeyboardEvents {
       // The sword, in lockstep with the body pose (same frame index, since
       // sword.sprite pairs 1:1 with actor1's frames); sword0_1 while transformed.
       final sword = _swordSheet, sa = _heroSwordAnim;
-      final spng = (gameWorld.becomeShowForm && _swordBecomePng != null)
+      // The sword tier follows its OWN flag: sword0_1 is attached only by the
+      // become ramp's end block; playerChange(1) changes the body skin alone.
+      final spng = (gameWorld.heroSwordBecome && _swordBecomePng != null)
           ? _swordBecomePng
           : _swordPng;
       if (sword != null && sa != null && spng != null) {

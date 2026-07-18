@@ -53,6 +53,7 @@ void main() {
       }
       w.stepRoutes();
       w.stepFrame();
+      w.tickCutscene(0.08); // cues need elapsed time to skip/auto-advance
       now += 80;
       if (w.waitingOnEnemyNum) reachedWait = true;
     }
@@ -81,6 +82,7 @@ void main() {
         w.dialogue!.options != null ? w.chooseSelect(0) : w.advanceDialogue();
       }
       w.stepFrame();
+      w.tickCutscene(0.08);
       now += 80;
       if (e.idle && w.dialogue == null) break;
     }

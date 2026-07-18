@@ -61,17 +61,21 @@ class Actor implements CameraTarget {
 
   /// `x.l` — the wall-slide hint from the last blocked move: -1 hard block,
   /// 0/1 slide up/down (from an X move), 2/3 slide left/right (from a Y move).
-  int slideHint = 0;
+  /// The ctor inits it to **-1** (x_bytecode: `iconst_m1; putfield l:B`).
+  int slideHint = -1;
 
   /// `x.q` / `x.r` — the collision box: width `q`, height `r`, anchored
   /// x-centred and bottom-up as `(posX - q/2, posY - r, q, r)` (f.a(x,x)).
   /// map_addNpc stamps every NPC (and f.p() the player) with 20×10.
   int collW = 20, collH = 10;
 
-  /// `al.m` — collision enable, on by default. While walking, a step that would
-  /// overlap the player's box is reverted, so NPCs pile up ONE tile short of the
-  /// hero instead of walking onto him (al.f() state 2).
-  bool collision = true;
+  /// `al.m:Z` — the SAUNTER/patrol enable, **default FALSE** (bytecode: the
+  /// ctor's `iconst_1; putfield m:B` writes the DIFFERENT inherited byte
+  /// x.m — a CFR collision that once read as "collision on by default").
+  /// The only write is `addNpcSaunter` (al.a(String,int,byte[])). The al.f()
+  /// state-2 player-overlap revert is gated on it, so plain routed NPCs walk
+  /// straight through/onto the player in the original.
+  bool collision = false;
 
   /// `x.g` — setNpcAlive; a dead actor is not drawn or ticked.
   bool alive = true;
@@ -147,6 +151,16 @@ class Actor implements CameraTarget {
   int _restoreDir = Dir.down; // al.d — facing restored when the route ends
   ScriptContext? _blocked; // al.b — the script suspended on this walk
 
+  /// `al.a:Z` — setRoute's walkFlag (3rd script arg). With it CLEAR, a moving
+  /// leg plays the OPPOSITE direction's walk anim and never writes facing `j`
+  /// — a back-step (wcww's ambush back-away, ops 379/384/416) — and a count-0
+  /// leg does nothing at all.
+  bool routeWalkAnim = true;
+
+  /// The anim a route leg selected (al.f calls e(n) directly per leg); -1 =
+  /// none. Consumed by [stepAnim]'s follow branch while [walking].
+  int _routeAnim = -1;
+
   bool get walking => _steps.isNotEmpty;
   bool get moving => walking && _state == 2;
 
@@ -180,13 +194,16 @@ class Actor implements CameraTarget {
   bool get reapable => vanish && blinkK > blinkLen;
 
   /// `al.a(i, "setRoute")` — walk [route]; if [block] the script [ctx] is
-  /// suspended and resumed when the last step lands.
-  void setRoute(String route, {bool block = false, ScriptContext? ctx}) {
+  /// suspended and resumed when the last step lands. [walkAnim] is `al.a:Z`.
+  void setRoute(String route,
+      {bool block = false, bool walkAnim = true, ScriptContext? ctx}) {
     _steps = parseRoute(route);
     _step = 0;
     _state = 1;
     _restoreDir = dir;
-    _mode = AnimMode.follow; // walking shows the stand/walk-by-facing anims
+    routeWalkAnim = walkAnim;
+    _routeAnim = -1;
+    _mode = AnimMode.follow; // walking shows the leg-selected anims
     _cN = false;
     if (block && ctx != null) {
       _blocked = ctx;
@@ -225,32 +242,40 @@ class Actor implements CameraTarget {
       if (_step >= _steps.length) {
         dir = _restoreDir; // al.f: this.j = this.d
         _steps = const [];
+        _routeAnim = -1;
         final b = _blocked;
         _blocked = null;
         return b; // al.f: this.b.a(true) — resume the blocked script
       }
       final s = _steps[_step];
       final n = s.codeUnitAt(1) - 48;
-      switch (s[0]) {
-        case 'U':
-          dir = Dir.up;
-          break;
-        case 'D':
-          dir = Dir.down;
-          break;
-        case 'L':
-          dir = Dir.left;
-          break;
-        case 'R':
-          dir = Dir.right;
-          break;
-      }
+      final letter = s[0] == 'U'
+          ? Dir.up
+          : s[0] == 'D'
+              ? Dir.down
+              : s[0] == 'L'
+                  ? Dir.left
+                  : Dir.right;
       if (n == 0) {
-        _step++; // a 0-count step only turns; no move
+        // al.f: a count-0 leg never writes facing j — with the walkFlag set
+        // it shows the letter's STAND anim for a frame; without it, nothing.
+        if (routeWalkAnim) _routeAnim = _standByDir[letter];
+        _step++;
         return null;
       }
-      _tx = x + (dir == Dir.left ? -n * 16.0 : dir == Dir.right ? n * 16.0 : 0);
-      _ty = y + (dir == Dir.up ? -n * 16.0 : dir == Dir.down ? n * 16.0 : 0);
+      if (routeWalkAnim) {
+        dir = letter; // putfield j:B — only flagged moving legs write facing
+        _routeAnim = 4 + _standByDir[letter];
+      } else {
+        // Back-step: the OPPOSITE direction's walk anim (al.f: leg D→e(6),
+        // U→e(4), L→e(7), R→e(5)) and the facing stays as it was.
+        const opp = [Dir.down, Dir.up, Dir.right, Dir.left]; // index = Dir
+        _routeAnim = 4 + _standByDir[opp[letter]];
+      }
+      _tx = x +
+          (letter == Dir.left ? -n * 16.0 : letter == Dir.right ? n * 16.0 : 0);
+      _ty = y +
+          (letter == Dir.up ? -n * 16.0 : letter == Dir.down ? n * 16.0 : 0);
       _state = 2;
       return null;
     }
@@ -349,6 +374,10 @@ class Actor implements CameraTarget {
         if (slideAnim >= 0) {
           _setAnim(body, slideAnim); // the corner slide's own walk anim
           slideAnim = -1;
+        } else if (walking && _routeAnim >= 0) {
+          // A route leg picks its own anim (al.f e(n) per leg — incl. the
+          // walkFlag=0 back-step's opposite-direction walk).
+          _setAnim(body, _routeAnim);
         } else {
           _setAnim(body, animIndex);
         }

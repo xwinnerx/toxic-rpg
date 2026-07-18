@@ -1,6 +1,7 @@
 import '../engine/rng.dart';
 import '../formats/db.dart';
 import '../formats/sprite.dart';
+import 'actor.dart';
 import 'enemy.dart';
 import 'sprite_renderer.dart';
 
@@ -187,6 +188,9 @@ List<HitSpark> scanPlayerHits(
   List<Enemy> enemies,
   JavaRandom rng, {
   int sparkAnim = 5,
+  int playerDir = Dir.down,
+  int playerBoxW = 20,
+  int playerBoxH = 10,
 }) {
   final sparks = <HitSpark>[];
   final erect = effectSheet.frames[effectFrame].rect0;
@@ -200,13 +204,33 @@ List<HitSpark> scanPlayerHits(
     if (!en.canBeHit) continue; // c:Z — enemy is mid-i-frame
     final bodyFrame = _bodyFrame(en);
     if (bodyFrame == null) continue;
+    // f.B(): the facing-dependent BROAD phase (player.a(enemy)) runs FIRST —
+    // facing U/D: the X bands must touch; facing L/R: the body-CENTRE Y delta
+    // must fit — before the sprite volumes are even tried.
+    final vertical = playerDir == Dir.up || playerDir == Dir.down;
+    if (vertical) {
+      if ((en.x - px).abs() > playerBoxW / 2 + en.boxW / 2) continue;
+    } else {
+      if (((py - playerBoxH / 2) - (en.y - en.boxH / 2)).abs() >
+          playerBoxH / 2 + en.boxH / 2) {
+        continue;
+      }
+    }
     if (!spritesCollide(effectSheet, effectFrame, px.round(), py.round(),
         en.bodySheet!, bodyFrame, en.x.round(), en.y.round())) {
       continue;
     }
-    resolveHit(player, en.combat, rng, attackerIsPlayer: true);
-    en.iframes = 3; // aj.a = 3 — one hit per 4 frames
-    if (en.hp <= 0) en.state = EnemyState.hurt; // die decided at hurt-anim end
+    // f.a(x,aj): a:I = 3 is written BEFORE the stagger roll — a stagger
+    // OVERWRITES it with 5, so the staggered victim keeps the longer window.
+    en.iframes = 3;
+    final r = resolveHit(player, en.combat, rng, attackerIsPlayer: true);
+    // EVERY non-dodged hit staggers the victim into hurt (l(4)) facing the
+    // attacker (aj2.j = playerDir ^ 1), not just the killing blow. (The
+    // aiClass==3 && aiSub!=6 slide-table bypass has no M5 rows.)
+    if (!r.dodged) {
+      en.state = EnemyState.hurt;
+      en.dir = playerDir ^ 1; // U↔D, L↔R — face the attacker
+    }
     // The effect spawner's anchor: mid-body of the victim's CURRENT frame
     // (f.a(IILx;I)V layer 0: (o, p − x.c.n()/2)).
     sparks.add(HitSpark(en.x,
