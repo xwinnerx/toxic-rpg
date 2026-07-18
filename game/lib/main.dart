@@ -1012,6 +1012,22 @@ class MenuGame extends FlameGame with KeyboardEvents {
         sa.setFrame(anim.frame);
         renderSpriteFrame(canvas, sword, spng, sa.spriteFrame, x, y, _gamePaint);
       }
+      // The THIRD lockstep sheet: aj.e(int) (aj.java:242-258) mirrors every
+      // pose onto the sword AND the /effect.sprite overlay (37 anims each,
+      // 1:1 with actor1) — this is the cast glow that plays OVER the sword
+      // during the skill anims. Idle/walk anims reference empty frames and
+      // draw nothing. A live swing drives _effectAnim itself (_stepAttack).
+      final ef = _effectSheet, ea = _effectAnim, epng = _effectPng;
+      if (!_attacking && ef != null && ea != null && epng != null) {
+        if (anim.animIndex < ef.anims.length) {
+          if (ea.animIndex != anim.animIndex) ea.setAnim(anim.animIndex);
+          if (ef.anims[ea.animIndex].refs.isNotEmpty) {
+            ea.setFrame(anim.frame);
+            renderSpriteFrame(
+                canvas, ef, epng, ea.spriteFrame, x, y, _gamePaint);
+          }
+        }
+      }
       return;
     }
     final fill = Paint()..color = const Color(0xFFEBB24A);

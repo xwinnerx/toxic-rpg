@@ -758,7 +758,13 @@ void registerGameHandlers(ScriptEngine e, GameWorld w) {
     w.player.tileY = a[1].i;
     w.player.dir = a[2].i;
   });
-  e.on('map_setPlayerDir', (c, a) => w.player.dir = a[0].i);
+  // setPlayerDir(dir) — f.java:2561-2563: sets the facing AND calls a(true),
+  // the force-stand. A dir change ENDS whatever pose the player holds (this
+  // is how Erix rises from the death pose at wcww op 565).
+  e.on('map_setPlayerDir', (c, a) {
+    w.player.dir = a[0].i;
+    w.player.forceStand();
+  });
   // setControl is ALSO a camera command: f.java's setControl(1) re-attaches the
   // camera to the player (`this.a((x)a, i2, false)`) — that is how the camera is
   // handed back after a cutscene pan, 103× across the game. setControl(0) only
@@ -787,7 +793,15 @@ void registerGameHandlers(ScriptEngine e, GameWorld w) {
   });
   e.on('map_removeNpc', (c, a) => w.npcs.removeWhere((n) => n.id == a[0].i));
   e.on('map_setNpcAlive', (c, a) => w.npcById(a[0].i)?.alive = a[1].i == 1);
-  e.on('map_setNpcDir', (c, a) => w.npcById(a[0].i)?.dir = a[1].i);
+  // setNpcDir(id, dir) — f.java:2551-2560: j = dir + a(true). The stand-up
+  // matters: the ambush goblins STOP their attack cartoons the moment the
+  // script turns them to face Alex's body (wcww ops 538-547).
+  e.on('map_setNpcDir', (c, a) {
+    final n = w.npcById(a[0].i);
+    if (n == null) return;
+    n.dir = a[1].i;
+    n.forceStand();
+  });
   e.on('map_setNpcSite', (c, a) {
     final n = w.npcById(a[0].i);
     if (n == null) return;

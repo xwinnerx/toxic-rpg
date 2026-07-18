@@ -316,6 +316,17 @@ class Actor implements CameraTarget {
     _cN = false;
   }
 
+  /// The FULL `al.a(true)` as the dir handlers use it (f.java:2559-2563):
+  /// **every setNpcDir/setPlayerDir stands the actor up** — force state 0 +
+  /// the facing's stand anim. This is how the death scene works: the goblins'
+  /// attack cartoons END when they turn to face the body (ops 538-547), and
+  /// Erix RISES from the death pose on `setPlayerDir(1)` (op 565). Also
+  /// leaves a cast wind-up (k 3 → 0), like the original's single k variable.
+  void forceStand() {
+    clearAction();
+    casting = false;
+  }
+
   /// `al.k = j.a(sprite, png)` (map_addNpcSprite): attach a lockstep overlay.
   void setOverlaySprite(String sprite, String png) {
     overlaySprite = sprite;
