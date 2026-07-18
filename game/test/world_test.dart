@@ -50,14 +50,16 @@ void main() {
       world.player.tileY = 27;
     });
 
-    test('walks 4 px per held-key frame, sets facing + walk anim', () {
+    test('walks 6 px per held-key frame, sets facing + walk anim', () {
       // f.e() held-key branch + al.e() state 1: pixel steps, NOT tile jumps.
+      // Speed is x.java:27-28's n=o=6 — f.p() never overrides it for the
+      // player (aj.a(int)'s 4 is the ENEMY loader).
       world.player.tileX = 10;
       world.player.tileY = 14;
       final x0 = world.player.px;
       world.keys.press(16); // the right-arrow bit — mRight covers it
       expect(world.stepPlayerWalk(), isTrue);
-      expect(world.player.px, x0 + 4, reason: 'aj.java:111 — 4 px/frame');
+      expect(world.player.px, x0 + 6, reason: 'x.java:27 — 6 px/frame');
       expect(world.player.dir, 3);
       expect(world.player.manualWalk, isTrue, reason: 'walk anim selected');
       expect(world.player.animIndex, 7, reason: 'walk-right = stand R(3) + 4');

@@ -19,12 +19,13 @@ import 'tile_map.dart';
 /// it through the same `al`/`x` route code as NPCs — see `setPlayerRoute`), so
 /// tile coords are a view onto the pixel anchor, not the other way round.
 class Player extends Actor {
-  Player() : super(-1, 0, 0, dir: Dir.up) {
-    // aj.java:111-112: the player walks 4 px/frame (n=4, o=4) — NOT x.java's
-    // 6 px NPC default. Routes drive the player through the same speeds.
-    speedX = 4;
-    speedY = 4;
-  }
+  // Speed is the x.java:27-28 default n=o=6 — the SAME as NPCs. Do NOT set 4
+  // here: aj.a(int)'s n=4/o=4 (aj.java:111-112) is the ENEMY loader (m=5,
+  // reads enemy.db); the player is built by f.p() (f.java:6533-6542), which
+  // sets only the 20×10 box + sprites and keeps the base-class 6. A slower
+  // player desynced the wcww ambush: goblin 19's D4 parked before the U4
+  // arrived and the hero climbed one tile up into him.
+  Player() : super(-1, 0, 0, dir: Dir.up);
 
   // Inverse of spriteAnchorX/Y (`tileX*16+8`, `(tileY+1)*16`).
   int get tileX => ((x - kTile / 2) / kTile).round();

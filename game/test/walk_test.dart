@@ -64,13 +64,16 @@ void main() {
       }
     });
 
-    test('walking up from the start advances 4 px/frame on the real map', () {
+    test('walking up from the start advances 6 px/frame on the real map', () {
+      // x.java:27-28: n=o=6 for the player too — f.p() never overrides it
+      // (aj.a(int)'s n=4/o=4 is the ENEMY loader). The wcww ambush relies on
+      // this: the player's U4 must land before goblin 19's D4 closes in.
       final y0 = world.player.py;
       world.keys.press(13); // up
-      for (var i = 0; i < 4; i++) {
+      for (var i = 0; i < 8; i++) {
         expect(world.stepPlayerWalk(), isTrue);
       }
-      expect(world.player.py, y0 - 16, reason: '4 frames × 4 px = one tile');
+      expect(world.player.py, y0 - 48, reason: '8 frames × 6 px = 3 tiles');
       expect(world.player.dir, Dir.up);
       expect(world.player.animIndex, 6, reason: 'walk-up = stand U(2) + 4');
     });
@@ -139,7 +142,7 @@ void main() {
       for (var i = 0; i < 5; i++) {
         world.stepPlayerWalk();
       }
-      expect(world.player.px, 120, reason: '5 × 4 px unobstructed');
+      expect(world.player.px, 130, reason: '5 × 6 px unobstructed');
     });
 
     test('tap-synthesized keys walk exactly one frame then stand', () {
@@ -147,7 +150,7 @@ void main() {
       expect(world.stepPlayerWalk(), isTrue);
       world.keys.endFrame(); // stepFrame releases synthesized taps
       expect(world.stepPlayerWalk(), isFalse);
-      expect(world.player.px, 104);
+      expect(world.player.px, 106);
       expect(world.player.manualWalk, isFalse);
     });
   });

@@ -41,6 +41,10 @@ void main() {
                 .readAsBytesSync())
         ..skillSheets = sheet;
       heroAnim = AnimPlayer(sheet('/actor1')!);
+      // start.s seeds the hero before the map script runs; without it the
+      // relative routes (U4 …) walk from (0,0) into negative space.
+      world.player.tileX = 4; // map_setPlayerTo(4, 27)
+      world.player.tileY = 27;
       registerGameHandlers(engine, world);
       registerCameraHandlers(engine, world);
       registerEnemyHandlers(engine, world);
@@ -253,6 +257,37 @@ void main() {
       expect(world.fxEffects[0], isEmpty, reason: 'every effect expired');
       expect(world.anySkillActive, isFalse,
           reason: 'no armed player cast left behind');
+    });
+
+    test('the ambush tableau: goblin 19 parks ABOVE the hero, no overlap', () {
+      // op 257 walks the player U4 (6 px/frame — x.java's default; f.p()
+      // never overrides it) while goblin 19 routes D4 head-on; the ring only
+      // forms if the player lands first and collision parks the goblin one
+      // box short. A slower player (the aj.a(int)=4 ENEMY speed, wrongly
+      // applied once) let the goblin park inside him — this test pins it.
+      _now = 0;
+      var checked = false;
+      var settle = 0;
+      onFrame = () {
+        if (checked) return;
+        final g = world.npcById(19);
+        if (g == null || world.player.walking) {
+          settle = 0;
+          return;
+        }
+        // The goblin's blocked D4 never "finishes" (anyWalking stays true —
+        // the known collision-park quirk), so wait for his position to have
+        // long settled instead of a walking flag.
+        if (++settle < 30) return;
+        checked = true;
+        expect(g.y, lessThan(world.player.y),
+            reason: 'goblin 19 stands ABOVE the hero (smaller feet-y)');
+        expect(g.collidesWith(world.player), isFalse,
+            reason: 'collision parked him a box short — no overlap');
+      };
+      playThrough(1);
+      onFrame = null;
+      expect(checked, isTrue, reason: 'the tableau was actually sampled');
     });
 
     test('a blocking route gates the script: no walking → no progress', () {
