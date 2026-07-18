@@ -347,9 +347,8 @@ class Actor implements CameraTarget {
       if (overlay.animIndex != body.animIndex) overlay.setAnim(body.animIndex);
       overlay.setFrame(body.frame); // al.e(int): k mirrors c's frame exactly
     }
-    // ac.n() of the drawn frame — box order is (top, bottom, left, right).
-    final fb = body.sheet.frames[body.spriteFrame].box;
-    curFrameH = fb[1] - fb[0];
+    // ac.n() of the drawn frame.
+    curFrameH = body.sheet.frames[body.spriteFrame].height;
     // aj.k(): the cast release rides the SAME once-per-tick ac.c() latch the
     // cartoon machine uses; casting only ever pairs with a held action pose.
     if (casting && _mode == AnimMode.action && body.loopComplete()) {

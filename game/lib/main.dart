@@ -757,8 +757,9 @@ class MenuGame extends FlameGame with KeyboardEvents {
       // map_setBecome until the ramp lands) the world is NOT drawn at all;
       // the whole frame is f.j()'s black screen + the waved hero silhouette.
       // Dialogue/flash/letterbox still paint after, so the dark monologue
-      // plays over black, exactly like the original.
-      if (inGame && gameWorld.becomeArmed) {
+      // plays over black, exactly like the original. The gate is Q ALONE —
+      // no inGame conjunct: the original replaces the frame whenever armed.
+      if (gameWorld.becomeArmed) {
         _drawBecome(canvas);
       } else {
         _drawGame(canvas);
@@ -859,7 +860,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
     // ao.a(Graphics) (t=0); the t param only changes bookkeeping. Delayed
     // copies are invisible (ac.a:Z), not frozen.
     for (final sp in gameWorld.skills) {
-      final art = _npcArt['${sp.spriteBase}.sprite'];
+      final art = _npcArt[sp.spriteKey];
       if (art != null) {
         for (final c in sp.copies) {
           if (c == null || !c.visible) continue;
@@ -873,8 +874,7 @@ class MenuGame extends FlameGame with KeyboardEvents {
       // The end-burst is glued to the SCREEN (ao.b(int) stores post-camera
       // coords); key it back into world space so it still sorts by depth.
       final b = sp.burst;
-      final bart =
-          sp.burstBase == null ? null : _npcArt['${sp.burstBase}.sprite'];
+      final bart = sp.burstKey == null ? null : _npcArt[sp.burstKey!];
       if (b != null && sp.burstVisible && bart != null) {
         ents.add((
           (sp.burstY + cy).toDouble(),

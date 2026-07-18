@@ -1,10 +1,25 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toxic_rpg/game/become_fx.dart';
 
 // The f.j(Graphics) become screen — the cosine table (j.c()/j.b(int,int)),
 // the V-shaped wave parameter and the sheet-swap midpoint, all pure int math
-// transcribed from j.java:668-731 / f.java:6115-6136.
+// transcribed from j.java:668-731 / f.java:6115-6136. The table is diffed
+// in full against the JDK oracle (reverse/tools/CosRef.java → cos_ref.txt),
+// per the repo rule that anything numeric gets a Java reference.
 void main() {
+  test('cos100 matches the JDK oracle for every observable input', () {
+    final lines = File('../reverse/converted/cos_ref.txt').readAsLinesSync();
+    expect(lines.length, 363, reason: 'd = -1..361 inclusive');
+    for (final line in lines) {
+      final i = line.indexOf(':');
+      final d = int.parse(line.substring(0, i));
+      final v = int.parse(line.substring(i + 1));
+      expect(cos100(d), v, reason: 'j.c($d)');
+    }
+  });
+
   test('cos100: anchors, int-lerp between them, out-of-range → 0', () {
     // The 16 anchors of j.c().
     const anchors = {0: 100, 22: 92, 45: 70, 68: 37, 90: 0, 112: -37,

@@ -73,26 +73,25 @@ String skillSpritePath(int spx) => spx == 0 ? '/skill' : '/skill${spx + 1}';
 class SkillDef {
   final int id;
   final String name;
-  final int dmg; // a:S col5 — hit deals caster.n + this (f.C(); unused here)
   final int type; // e:B col8 — the placement/behaviour selector (效果类型)
   final List<int> anims; // a:[B — the expanded anim-id list
-  final List<int> altAnims; // e:[B — secondary list (types 13/17/18/19/25)
   final int spx; // sprite index into [skillSpritePath]
   final int num; // f:B — copy count (default 1)
-  final bool worldSorted; // b:Z — t param (default 1); kept for reference only:
-  // BOTH values y-sort with actors — j's depth queue keys every copy by its
-  // screen y, whether it draws from the world array (t=1) or ao.a(Graphics)
-  // (t=0). t only changes bookkeeping + equal-depth tie order.
   final int s; // g:B — orbit step (deg/frame) or px speed
   final int r; // f:S — radius px
   final int time; // c:S — hold time in frames; 0 = no repeat
   final int tre; // k:B — shake mode for the per-completion f.a(k,2,0)
   final int effspx, effact; // the end-burst sprite/anim (-1 = none; act def 5)
-  final int ea1, ea2; // on-hit /skill12 anims spawned by f.C() (-1 = skip)
 
-  SkillDef._(this.id, this.name, this.dmg, this.type, this.anims, this.altAnims,
-      this.spx, this.num, this.worldSorted, this.s, this.r, this.time, this.tre,
-      this.effspx, this.effact, this.ea1, this.ea2);
+  // UNPORTED (f.C(), the damage/on-hit half — no reachable caster yet):
+  // the dmg add (a:S col5, hit deals caster.n + this), the on-hit /skill12
+  // anims ea1/ea2 (d:[B), the secondary anim list e:[B (types 13/17/18/19/25
+  // — none shipped), and the t param b:Z (NOT a draw-layer switch: both
+  // values y-sort with the actors through j's depth queue, see P26). Re-add
+  // them WITH their consumers when f.C() is ported.
+
+  SkillDef._(this.id, this.name, this.type, this.anims, this.spx, this.num,
+      this.s, this.r, this.time, this.tre, this.effspx, this.effact);
 
   /// `ao.a(int)` + `a(int,String)`'s parse half. [facing] is the caster's
   /// `al.j` — multi-variant frame columns (split on '|') are per-facing.
@@ -123,12 +122,12 @@ class SkillDef {
     }
 
     List<int> anims;
-    var altAnims = const <int>[];
     final framesCol = row[9];
     if (type == 13 || type == 17 || type == 18 || type == 19 || type == 25) {
-      final halves = framesCol.split('|');
-      anims = expand(halves[0]);
-      if (halves.length > 1) altAnims = expand(halves[1]);
+      // Special types: the '|' halves are primary|secondary lists; only the
+      // primary is consumed here (the secondary e:[B feeds the unported
+      // f.C() retarget/alt paths — no shipped row is one of these types).
+      anims = expand(framesCol.split('|')[0]);
     } else {
       final variants =
           framesCol.split('|').where((v) => v.isNotEmpty).toList();
@@ -149,21 +148,16 @@ class SkillDef {
     return SkillDef._(
       id,
       row[1],
-      int.tryParse(row[5]) ?? 0,
       type,
       anims,
-      altAnims,
       prm('spx', 0),
       prm('num', 1),
-      prm('t', 1) == 1,
       prm('s', 0),
       prm('r', 0),
       prm('time', 0),
       prm('tre', 0),
       prm('effspx', -1),
       prm('effact', 5),
-      prm('ea1', -1),
-      prm('ea2', -1),
     );
   }
 }
@@ -208,9 +202,12 @@ class SkillPlayer {
   bool burstVisible = false;
 
   /// The sprite base every copy renders with (spx → path); the burst uses
-  /// [burstBase]. The renderer resolves both to loaded art.
+  /// [burstBase]. The renderer resolves both to loaded art via the
+  /// precomputed keys — never rebuild the key string per frame.
   final String spriteBase;
+  late final String spriteKey = '$spriteBase.sprite';
   String? burstBase;
+  String? burstKey;
 
   SkillPlayer(this.def, this.caster,
       {required this.camera,
@@ -298,6 +295,7 @@ class SkillPlayer {
     // End-burst (ao.java:176-181): effspx≠-1 → its sprite, anim effact, hidden.
     if (def.effspx != -1) {
       burstBase = skillSpritePath(def.effspx);
+      burstKey = '${burstBase!}.sprite';
       final bs = sheets?.call(burstBase!);
       if (bs != null && def.effact >= 0 && def.effact < bs.anims.length) {
         burst = AnimPlayer(bs, anim: def.effact);
@@ -311,8 +309,8 @@ class SkillPlayer {
     final sheet = en.bodySheet;
     final frame = en.bodyFrame;
     if (sheet == null) return true; // x.c == null → offscreen
-    final box = sheet.frames[frame].box; // (top, bottom, left, right)
-    final w = box[3] - box[2], h = box[1] - box[0];
+    final fr = sheet.frames[frame];
+    final w = fr.width, h = fr.height; // ac.m()/ac.n()
     return !aabbOverlap(en.x.round() - (w >> 1), en.y.round() - h, w, h,
         camera.x, camera.y, kScreenW, kScreenH);
   }
@@ -321,7 +319,11 @@ class SkillPlayer {
   /// case — bolts never move), then the shared per-copy tail, then the finish.
   void tick() {
     if (!active) return;
-    i++;
+    // ao.i is a BYTE: `(byte)(i + 1)` wraps 127 → −128, and the type-12
+    // gates (i == time / i <= time) depend on it for skills that outlive
+    // 127 frames. The shipped casts finish in ≤ ~58 ticks, but keep the
+    // wrap so longer ported skills diverge exactly like the original.
+    i = (i + 1).toSigned(8);
 
     if (def.type == 12) {
       if (i == def.time) fx.setTremor(2, 1, 0); // shake starts, runs unbounded
@@ -339,8 +341,9 @@ class SkillPlayer {
             c.angle += 360;
           }
         }
-        r -= 3; // the ring shrinks 3 px/frame (negative r mirrors through
-        //         the center for the last copies — faithful)
+        // The ring shrinks 3 px/frame (negative r mirrors through the center
+        // for the last copies — faithful). f:S is a SHORT: keep its wrap.
+        r = (r - 3).toSigned(16);
       }
     }
 

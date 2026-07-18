@@ -658,6 +658,10 @@ void main() {
           for (final sp in w2.skills) {
             final art = sp.spriteBase == '/skill7' ? skill7 : skill8;
             final artPng = sp.spriteBase == '/skill7' ? skill7Png : skill8Png;
+            // The burst resolves via burstBase, NOT the copy sheet — mirror
+            // main.dart's separate lookup (they differ when effspx != spx).
+            final bArt = sp.burstBase == '/skill7' ? skill7 : skill8;
+            final bPng = sp.burstBase == '/skill7' ? skill7Png : skill8Png;
             for (final k in sp.copies) {
               if (k == null || !k.visible) continue;
               ents.add((k.y.toDouble(), () {
@@ -668,7 +672,7 @@ void main() {
             final b = sp.burst;
             if (b != null && sp.burstVisible) {
               ents.add(((sp.burstY + cy).toDouble(), () {
-                renderSpriteFrame(c, art, artPng, b.spriteFrame,
+                renderSpriteFrame(c, bArt, bPng, b.spriteFrame,
                     sp.burstX.toDouble(), sp.burstY.toDouble(), p);
               }));
             }

@@ -208,10 +208,9 @@ List<HitSpark> scanPlayerHits(
     en.iframes = 3; // aj.a = 3 — one hit per 4 frames
     if (en.hp <= 0) en.state = EnemyState.hurt; // die decided at hurt-anim end
     // The effect spawner's anchor: mid-body of the victim's CURRENT frame
-    // (f.a(IILx;I)V layer 0: (o, p − x.c.n()/2); box = top,bottom,left,right).
-    final bodyBox = en.bodySheet!.frames[bodyFrame].box;
-    sparks.add(
-        HitSpark(en.x, en.y - (bodyBox[1] - bodyBox[0]) ~/ 2, sparkAnim));
+    // (f.a(IILx;I)V layer 0: (o, p − x.c.n()/2)).
+    sparks.add(HitSpark(en.x,
+        en.y - en.bodySheet!.frames[bodyFrame].height ~/ 2, sparkAnim));
   }
   return sparks;
 }

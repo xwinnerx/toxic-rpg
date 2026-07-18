@@ -73,7 +73,6 @@ void main() {
       expect(d.tre, 1);
       expect(d.effspx, 6);
       expect(d.effact, 3);
-      expect(d.worldSorted, isFalse, reason: 't=0');
     });
 
     test('row 17 "Lightning Storm": type 28, /skill8, 9 bolts, defaults', () {
@@ -85,7 +84,6 @@ void main() {
       expect(d.time, 0);
       expect(d.tre, 0);
       expect(d.effspx, -1, reason: 'no end-burst');
-      expect(d.worldSorted, isTrue, reason: 't defaults to 1');
     });
   });
 

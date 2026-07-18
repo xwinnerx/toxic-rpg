@@ -317,6 +317,20 @@ class GameWorld {
   /// `f.C()` — tick every live skill; a finished player cast releases the
   /// caster from the pose (caster.k==3 → a(true)) and frees the slot.
   void tickSkills() {
+    // Reap an orphaned pending cast: if a script (or a held key) re-posed the
+    // player away from the cast's action pose before its first anim cycle,
+    // onCastCycle can never fire and the armed SkillPlayer never enters
+    // [skills]. The original has no such leak because its cast state IS the
+    // single `k` variable the re-pose overwrites — our parallel `casting`
+    // flag has to be swept, or it sticks true (disabling free-roam walking)
+    // and `anySkillActive` never clears.
+    final pending = _playerCast;
+    if (pending != null &&
+        !skills.contains(pending) &&
+        (!player.casting || player.animMode != AnimMode.action)) {
+      player.casting = false;
+      _playerCast = null;
+    }
     for (final s in skills) {
       s.tick();
     }
@@ -376,11 +390,12 @@ class GameWorld {
   ScriptContext? _becomeCtx; // f.e — the script blocked on beginBecome
   bool heroBecome = false; // the hero currently wears the Erix skin
 
-  /// f.j: the become screen swaps sheets at S == s2/2 (s2 = 4000) — past the
-  /// midpoint the Erix form shows. While [becomeArmed] the renderer replaces
-  /// the whole world with the black + row-waved silhouette screen
-  /// (become_fx.dart); this getter also covers the post-ramp in-world skin.
-  bool get becomeShowForm => heroBecome || (becomeArmed && becomeTimer >= 2000);
+  /// The in-world Erix skin, post-ramp. During the ramp itself the renderer
+  /// is on the become SCREEN (become_fx.dart picks its sheet from the timer
+  /// via becomeShowsNewSkin), so _drawPlayer can never see [becomeArmed] —
+  /// the old `(becomeArmed && becomeTimer >= 2000)` disjunct was dead code
+  /// left over from the deleted dim-veil renderer.
+  bool get becomeShowForm => heroBecome;
 
   /// `map_setBecome`: prime the transform (the prologue passes empty sprite
   /// names, so there is no custom become sprite — the skin swap does the work).
@@ -459,12 +474,13 @@ class GameWorld {
   bool stepPlayerWalk() {
     final p = player;
     // NB: no `teaching` gate — map_setTeachKey ENABLES control precisely so
-    // the player can practise the movement keys.
+    // the player can practise the movement keys. Only a BLOCKING dialogue
+    // freezes input — a non-blocking cue (main_toCue with blockFlag != 0)
+    // leaves the VM running and the original keeps walking under it.
     if (!control ||
-        dialogue != null ||
-        p.walking || // a scripted route owns the actor (state 30)
-        p.casting ||
-        p.animMode != AnimMode.follow) {
+        _dlgCtx != null ||
+        p.walking) {
+      // a scripted route owns the actor (state 30)
       p.manualWalk = false;
       return false;
     }
@@ -479,6 +495,15 @@ class GameWorld {
     } else {
       p.manualWalk = false; // f.f(): a.a(false) — back to stand
       return false;
+    }
+    // f.e(): a held direction unconditionally takes the actor over — `l(1)`
+    // overwrites whatever `k` held (a frozen one-shot cartoon, a cast
+    // wind-up; the input branch has no k gate). Our parallel mode/casting
+    // state must follow, or the pose traps free-roam forever. An orphaned
+    // pending cast is reaped by [tickSkills].
+    if (p.animMode != AnimMode.follow) {
+      p.clearAction();
+      p.casting = false;
     }
     p.manualWalk = true;
     _walkStep(p);

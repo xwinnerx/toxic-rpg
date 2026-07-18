@@ -22,8 +22,15 @@ class SpriteFrame {
   // 4 shorts (top, bottom, left, right) = (minY, maxY, minX, maxX) — NOT
   // x,y,w,h. ac.java:337-359: i()/j() add the y-pos to box[0]/box[1] and
   // n()=box[1]-box[0] is the height; k()/l() add the x-pos to box[2]/box[3]
-  // and m()=box[3]-box[2] is the width.
+  // and m()=box[3]-box[2] is the width. Use [height]/[width] — never index
+  // the raw shorts at call sites.
   final List<int> box;
+
+  /// `ac.n()` — the frame's bbox height (bottom − top).
+  int get height => box[1] - box[0];
+
+  /// `ac.m()` — the frame's bbox width (right − left).
+  int get width => box[3] - box[2];
   final List<int> g; // [n7, n8, n9] group counts
   final List<SpritePart> parts; // group 1 (drawable placements)
 
